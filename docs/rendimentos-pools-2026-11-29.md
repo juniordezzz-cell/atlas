@@ -44,3 +44,14 @@ Taxas 24h = volume do dia × fee tier; sem fee tier, APR da fonte ÷ 365
   (razão ≤ 0,50, TVL < $100 mil, bloqueada).
 - Pools sem APR aparecem com "—" no rendimento (só na busca e na tabela;
   o top 10 exige APR).
+
+## Ajuste no mesmo dia: busca e frase do topo
+
+- A busca de ativo saiu do topo e fica **embaixo da esteira, à
+  esquerda**, em todas as abas do Mercado. É a mesma caixa (mesmos
+  ouvintes): `renderDashboard` a move para `.mk-busca-topo` e a devolve
+  ao topo no `__academyOnLeave` (página do ativo). Com ela fora, o topo
+  some (`body.mk-sem-topbar`).
+- A **frase do dia** ("Dólar rende 3,04% na Aave…") saiu das quatro
+  abas (DeFi, Tokens, RWA, Rendimentos), pela regra "mudança vale para
+  as telas irmãs". `topo()` agora só monta os 5 números.

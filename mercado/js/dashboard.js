@@ -3,8 +3,8 @@
    Painel do Mercado: quatro abas centralizadas — DeFi · Tokens · RWA ·
    Rendimentos. Sempre abre em DeFi.
 
-   Esqueleto igual em todas: esteira de cotações, abas, frase do dia
-   (montada a partir dos números), faixa de 5 números, miolo em três
+   Esqueleto igual em todas: esteira de cotações, busca de ativo, abas
+   (a frase do dia saiu em 29/11/2026, pedido do dono), faixa de 5 números, miolo em três
    colunas com o mapa de calor no centro, três painéis embaixo e tabela.
    Design aprovado: docs/superpowers/specs/2026-11-26-mercado-painel-design.md
 
@@ -240,18 +240,17 @@
     return tape;
   }
 
-  /* ---------- topo: frase + 5 números ---------- */
+  /* ---------- topo: 5 números (a frase do dia saiu em 29/11/2026) ---------- */
   function topo(rotulos) {
     var hero = h("div", "mk-hero");
-    var frase = h("p", "mk-frase", " ");
     var faixa = h("div", "mk-kpis");
     var cel = rotulos.map(function (r) {
       var d = h("div", "mk-kpi"); var v = h("b", null, "…"); var s = h("small", null, " ");
       add(d, h("span", null, r), v, s); faixa.appendChild(d);
       return { set: function (valor, sub, classe) { v.textContent = valor == null ? "—" : valor; s.textContent = sub || " "; s.className = classe || ""; } };
     });
-    add(hero, frase, faixa);
-    return { el: hero, kpi: cel, frase: function (t) { frase.textContent = t || " "; } };
+    add(hero, faixa);
+    return { el: hero, kpi: cel };
   }
   function rotuloFG(v) { return v == null ? "" : v <= 25 ? "medo extremo" : v < 45 ? "medo" : v <= 55 ? "neutro" : v < 75 ? "ganância" : "ganância extrema"; }
   function classeFG(v) { return v == null ? "" : v < 45 ? "aviso" : v > 55 ? "up" : ""; }
@@ -361,19 +360,6 @@
         T.kpi[2].set(D.taxas ? big(D.taxas.total24h) : null, "pagas pelos usuários", "mute");
         T.kpi[3].set(D.st ? big(D.st.total) : null, D.st && D.st.change7d != null ? pc(D.st.change7d) + " em 7 dias" : "", cls(D.st && D.st.change7d));
         T.kpi[4].set(D.fg ? String(D.fg.value) : null, rotuloFG(D.fg && D.fg.value), classeFG(D.fg && D.fg.value));
-        // frase do dia
-        var cs = (D.chains || []).filter(function (c) { return c.change7d != null; });
-        // só conta como "ganha/perde" quem andou pelo menos 0,5% na semana
-        var sobe = cs.slice().sort(function (a, b) { return b.change7d - a.change7d; }).filter(function (c) { return c.change7d >= 0.5; }).slice(0, 2);
-        var cai = cs.slice().sort(function (a, b) { return a.change7d - b.change7d; }).filter(function (c) { return c.change7d <= -0.5; }).slice(0, 2);
-        function nomes(l) { return l.map(function (c) { return rede(c.name); }).join(" e "); }
-        var f = [];
-        if (D.tvl) f.push("DeFi " + (Math.abs(D.tvl.change24h || 0) < 1 ? "estável em " : (D.tvl.change24h > 0 ? "sobe para " : "cai para ")) + big(D.tvl.current) + ".");
-        if (sobe.length && cai.length) f.push(nomes(sobe) + (sobe.length > 1 ? " ganham" : " ganha") + " dinheiro na semana; " + nomes(cai) + (cai.length > 1 ? " perdem." : " perde."));
-        else if (sobe.length) f.push(nomes(sobe) + (sobe.length > 1 ? " ganham" : " ganha") + " dinheiro na semana.");
-        else if (cai.length) f.push(nomes(cai) + (cai.length > 1 ? " perdem" : " perde") + " mais dinheiro na semana.");
-        if (D.fg) f.push("Mercado com " + rotuloFG(D.fg.value) + ".");
-        T.frase(f.join(" "));
         if (!D.protos.length) { pMapa.indisponivel(carregar); pTab.indisponivel(carregar); }
         else { montaRedes(); desenhaMapa(); desenhaTabela(); }
         // fluxo da semana
@@ -464,11 +450,6 @@
         var btc = mk.filter(function (x) { return x.symbol === "BTC"; })[0];
         var altas = Q.slice().sort(function (a, b) { return b.change24h - a.change24h; });
         var quedas = Q.slice().sort(function (a, b) { return a.change24h - b.change24h; });
-        var f = [];
-        if (btc) f.push("Bitcoin " + (btc.change24h >= 0 ? "sobe " : "cai ") + pc(btc.change24h).slice(1) + " em 24h.");
-        if (top100.length) f.push(up >= top100.length * 0.6 ? "A maioria dos tokens sobe." : up <= top100.length * 0.4 ? "A maioria dos tokens cai." : "Mercado dividido.");
-        if (altas[0] && altas[0].change24h > 0) f.push(altas[0].symbol + " lidera as altas (" + pc(altas[0].change24h) + ")" + (quedas[0] && quedas[0].change24h < 0 ? "; " + quedas[0].symbol + " lidera as quedas (" + pc(quedas[0].change24h) + ")." : "."));
-        T.frase(f.join(" "));
         // mapa: 30 maiores sem stablecoins; altas e quedas pelo filtro de qualidade
         var mapa = mk.filter(function (x) { return x.marketCap > 0 && !STABLE_SYM[x.symbol] && !/^(usd|eur)/i.test(x.symbol || ""); })
           .sort(function (a, b) { return b.marketCap - a.marketCap; }).slice(0, 20);
@@ -557,17 +538,6 @@
       AcademyTreemap.render(caixa, [{ nome: "Ações", itens: itens }], { titulos: false, escala: 4 });
       pMapa.dica(dica);
     }
-    function frase() {
-      var f = [];
-      var tot = C && C["tokenized-products"];
-      if (tot) f.push("Ativos tokenizados somam " + big(tot.valor) + (tot.change24h != null ? " (" + pc(tot.change24h) + " em 24h)." : "."));
-      if (A && A.length) {
-        var media = A.reduce(function (s, x) { return s + x.change24h; }, 0) / A.length;
-        var lider = A.slice().sort(function (a, b) { return b.change24h - a.change24h; })[0];
-        f.push("Ações tokenizadas " + (media >= 0 ? "sobem " : "caem ") + pc(Math.abs(media)).slice(1) + " em média" + (lider && lider.change24h > 0 ? ", com " + lider.symbol + " na frente." : "."));
-      }
-      T.frase(f.join(" "));
-    }
     function sinaisRwa() {
       var S = [];
       if (C) CLASSES_RWA.concat([["tokenized-stock", "Ações tokenizadas"]]).forEach(function (k) {
@@ -590,12 +560,12 @@
           .sort(function (a, b) { return C[b[0]].valor - C[a[0]].valor; })
           .map(function (k) { return linha(k[1], big(C[k[0]].valor), C[k[0]].change24h); })));
         else pClasses.indisponivel(carregar);
-        desenhaMapa(); frase();
+        desenhaMapa();
         // ações uma a uma (CoinGecko de novo: um respiro para não bater no limite)
         setTimeout(function () {
           AcademyData.tokenizedStocksAll().then(function (acoes) {
             A = (acoes || []).filter(function (x) { return x.change24h != null; });
-            desenhaMapa(); frase();
+            desenhaMapa();
             var neg = A.filter(function (x) { return x.volume24h > 0; }).sort(function (a, b) { return b.volume24h - a.volume24h; }).slice(0, 7);
             if (neg.length) pNeg.estado(lista(neg.map(function (x) { return linhaAtivo(x, big(x.volume24h), x.change24h, assetLink(x.id, x.symbol)); })));
             else pNeg.indisponivel(carregar);
@@ -796,11 +766,6 @@
         T.kpi[3].set(sol ? apy(sol.apy) : null, sol ? sol.projeto + " (" + sol.simbolo + ")" : "", "mute");
         T.kpi[4].set(melhor ? apy(melhor.apr) : null, melhor ? melhor.pool + " · nota " + n(melhor.nota || 0, 1) : "Scanner sem resposta", "mute");
         if (R) {
-          var f = [];
-          if (aave && regua) f.push("Dólar rende " + apy(aave.apy) + " na Aave, " + (aave.apy >= regua ? "acima" : "abaixo") + " do Tesouro americano (" + apy(regua) + ").");
-          else if (regua) f.push("O Tesouro americano tokenizado paga " + apy(regua) + ".");
-          if (regua) f.push("Acima dessa régua, alguém está pagando por risco.");
-          T.frase(f.join(" "));
           pDolar.estado(lista(R.dolar.map(linhaRend)));
           pStk.estado(lista(R.staking.map(linhaRend)));
         }
@@ -861,7 +826,14 @@
     refreshers = [];
     var esteira = tickerTape();
     var atualizaEsteira = refreshers.slice();
-    add(root, esteira, nav, conteudo);
+    /* 29/11/2026: a busca de ativo desce para baixo da esteira, à esquerda
+       (pedido do dono). A caixa é a mesma do topo (mesmos ouvintes): só
+       muda de lugar e volta para o topo quando o painel sai (página do ativo). */
+    var buscaSlot = h("div", "mk-busca-topo");
+    var caixaBusca = document.querySelector(".topbar .searchbox");
+    var casaBusca = caixaBusca && caixaBusca.parentNode;
+    if (caixaBusca) { buscaSlot.appendChild(caixaBusca); document.body.classList.add("mk-sem-topbar"); }
+    add(root, esteira, caixaBusca ? buscaSlot : null, nav, conteudo);
     desenha(atual);
     el.appendChild(root);
 
@@ -872,6 +844,9 @@
       atualizaEsteira.forEach(function (f) { try { f(); } catch (e) {} });
       if (abas[window.__academyTab]) atualizaAba(abas[window.__academyTab]);
     }, CINCO_MIN);
-    window.__academyOnLeave = function () { clearInterval(timer); };
+    window.__academyOnLeave = function () {
+      clearInterval(timer);
+      if (caixaBusca && casaBusca) { casaBusca.appendChild(caixaBusca); document.body.classList.remove("mk-sem-topbar"); }
+    };
   };
 })();
