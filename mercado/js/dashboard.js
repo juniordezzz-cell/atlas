@@ -163,7 +163,9 @@
   /* tabela ordenável: cols [{rot, val(r), fmt(v,r), num:true}] */
   function tabela(p, cols, rows, opts) {
     opts = opts || {};
-    var ordem = { i: opts.ordem != null ? opts.ordem : 2, desc: true }, limite = opts.limite || 25;
+    // opts.estado: objeto guardado por quem chama, para a ordem escolhida sobreviver a um filtro
+    var ordem = opts.estado || { i: opts.ordem != null ? opts.ordem : 2, desc: true }, limite = opts.limite || 25;
+    if (ordem.i == null) { ordem.i = opts.ordem != null ? opts.ordem : 2; ordem.desc = true; }
     function desenha() {
       var rs = rows.slice().sort(function (a, b) {
         var va = cols[ordem.i].val(a), vb = cols[ordem.i].val(b);
@@ -188,12 +190,15 @@
           var v = c.val(r); var td = h("td", c.num ? "num" : null);
           var txt = c.fmt ? c.fmt(v, r) : (v == null ? "—" : String(v));
           if (c.cor) td.className += " " + cls(v);
-          td.textContent = txt; linhaT.appendChild(td);
+          if (c.classe) { var k = c.classe(v, r); if (k) td.className += " " + k; }
+          if (c.no) td.appendChild(c.no(v, r)); else td.textContent = txt;
+          linhaT.appendChild(td);
         });
         tb.appendChild(linhaT);
       });
       add(t, tb); w.appendChild(t);
       var box = h("div"); box.appendChild(w);
+      if (!rows.length) box.appendChild(h("div", "mk-vazio", opts.vazio || "Nada com esses filtros."));
       if (rows.length > limite) {
         var mais = h("button", "mk-mais", "Mostrar mais " + Math.min(25, rows.length - limite)); mais.type = "button";
         mais.addEventListener("click", function () { limite += 25; desenha(); }); box.appendChild(mais);
@@ -617,7 +622,6 @@
   /* ==========================================================
      ABA RENDIMENTOS
      ========================================================== */
-  var COR_RISCO = { baixo: "var(--verde)", medio: "var(--dourado)", alto: "var(--vermelho)" };
   var NOME_RISCO = { baixo: "baixo", medio: "médio", alto: "alto" };
   function linhaRend(x) {
     var r = h("div", "mk-rend");
@@ -626,20 +630,161 @@
     return r;
   }
 
+  /* ---------- pools do Scanner (29/11/2026) ----------
+     A aba Rendimentos virou vitrine das pools de liquidez: o centro mostra
+     as melhores (nota ou razão) com busca por ativo, e a tabela de baixo
+     tem filtros no cabeçalho. Os números são os do Scanner (razão = volume
+     do dia ÷ TVL, verde a partir de 3×). */
+  var NOME_CLASSE = { stable: "dólar com dólar", grande_stable: "grande com dólar", grande: "grande com grande", cauda: "com altcoin" };
+  /* nome da empresa → símbolo (ações tokenizadas: "nvidia" acha NVDAx) */
+  var APELIDO = { NVIDIA: "NVDA", TESLA: "TSLA", APPLE: "AAPL", MICROSOFT: "MSFT", AMAZON: "AMZN", GOOGLE: "GOOGL", ALPHABET: "GOOGL",
+    META: "META", COINBASE: "COIN", MICROSTRATEGY: "MSTR", STRATEGY: "MSTR", NETFLIX: "NFLX", CIRCLE: "CRCL", ROBINHOOD: "HOOD",
+    PALANTIR: "PLTR", OURO: "XAU", BITCOIN: "BTC", ETHEREUM: "ETH", SOLANA: "SOL", DOLAR: "USD", "DÓLAR": "USD" };
+  function feeTxt(p) { return p.fee > 0 ? p.fee.toLocaleString("pt-BR", { maximumFractionDigits: 4 }) + "%" : "—"; }
+  function razaoCls(r) { return r >= 3 ? "rz-g" : r >= 1 ? "rz-a" : "rz-r"; }
+  function razaoTxt(r) { return r > 0 ? n(r, r >= 10 ? 1 : 2) + "×" : "—"; }
+  function simular(p) { return function () { location.href = "../Ferramentas/simulador-de-pool/?pool=" + encodeURIComponent(p.sid); }; }
+  function icoPar(p) {
+    var w = h("span", "mk-par");
+    (p.tokens || []).slice(0, 2).forEach(function (t) {
+      var c = h("span", "mk-ico mk-ico-p", String(t.simbolo || "?").slice(0, 3));
+      if (t.simbolo) c.setAttribute("data-atlas-token", t.simbolo);
+      w.appendChild(c);
+    });
+    return w;
+  }
+  function poolBate(p, termo) {
+    if (!termo) return true;
+    var q = termo.toUpperCase().replace(/[^A-Z0-9À-Ú]/g, ""), alvo = APELIDO[q] || q;
+    if (!alvo) return true;
+    var low = termo.toLowerCase().trim();
+    return (p.tokens || []).some(function (t) {
+      var s = String(t.simbolo || "").toUpperCase();
+      return s.indexOf(alvo) > -1 || (q !== alvo && s.indexOf(q) > -1) || (t.cg && String(t.cg).indexOf(low) > -1);
+    }) || String(p.pool || "").toUpperCase().replace(/[^A-Z0-9]/g, "").indexOf(alvo) > -1;
+  }
+  function linhaPool(p, i) {
+    var r = h("button", "mk-pool"); r.type = "button"; r.addEventListener("click", simular(p));
+    r.title = "Abrir no Simulador de Pools";
+    var nome = add(h("span", "mk-pool-nome"), h("b", null, p.pool), p.grupo === "caca" ? h("span", "mk-risco risco-medio", "pendente") : null);
+    var txt = add(h("span", "mk-pool-txt"), nome, h("small", null, rede(p.network) + " · " + p.platform + " · taxa " + feeTxt(p) + " · TVL " + big(p.tvl)));
+    var rz = h("span", "mk-razao " + razaoCls(p.razao), razaoTxt(p.razao)); rz.title = "Razão: volume do dia ÷ TVL";
+    var num = add(h("span", "mk-pool-num"), h("b", null, apy(p.apr)), h("small", null, "nota " + (p.nota == null ? "—" : n(p.nota, 1))));
+    return add(r, h("span", "mk-pool-pos", String(i + 1)), icoPar(p), txt, rz, num);
+  }
+
+  /* centro: as melhores pools, com busca por ativo */
+  function painelMelhoresPools(p) {
+    var modo = "nota", qtd = 10, termo = "", todas = [];
+    filtroPainel(p, [["nota", "Melhor nota"], ["razao", "Maior razão"], ["rend", "Maior rendimento"]], function (k) { modo = k; desenha(); });
+    var caixa = h("div", "mk-pools");
+    var busca = add(h("label", "mk-busca"), h("span", "mk-busca-ico", "⌕"));
+    var inp = document.createElement("input"); inp.type = "search"; inp.placeholder = "Buscar pool por ativo (ex.: NVIDIA, SOL, USDC)";
+    inp.setAttribute("aria-label", "Buscar pool por ativo"); inp.autocomplete = "off"; busca.appendChild(inp);
+    var listaEl = h("div", "mk-lista mk-pools-lista");
+    var rodape = h("div", "mk-pools-rodape");
+    add(caixa, busca, listaEl, rodape);
+    var timer = null;
+    inp.addEventListener("input", function () { clearTimeout(timer); timer = setTimeout(function () { termo = inp.value.trim(); desenha(); }, 150); });
+
+    function desenha() {
+      limpa(listaEl); limpa(rodape);
+      var base, dica;
+      if (termo) {
+        // a busca olha Sólidas e Pendentes (a pendente vem marcada)
+        base = todas.filter(function (x) { return poolBate(x, termo); }).sort(function (a, b) {
+          return (a.grupo === b.grupo ? 0 : a.grupo === "solida" ? -1 : 1) || ordenar(a, b);
+        });
+        dica = base.length ? base.length + " pool" + (base.length > 1 ? "s" : "") + " com “" + termo + "”" : "";
+        if (!base.length) { listaEl.appendChild(h("div", "mk-vazio", "Nenhuma pool do Scanner com “" + termo + "”.")); p.dica("busca nas Sólidas e Pendentes"); return; }
+        base = base.slice(0, 20);
+      } else {
+        base = todas.filter(function (x) { return x.grupo === "solida" && x.apr != null; }).sort(ordenar).slice(0, qtd);
+        dica = "Sólidas · top " + qtd + " · clique para simular";
+      }
+      base.forEach(function (x, i) { listaEl.appendChild(linhaPool(x, i)); });
+      p.dica(dica);
+      if (!termo) {
+        var b = h("button", "mk-mais", qtd === 10 ? "Ver top 20" : "Ver só o top 10"); b.type = "button";
+        b.addEventListener("click", function () { qtd = qtd === 10 ? 20 : 10; desenha(); });
+        rodape.appendChild(b);
+      }
+    }
+    function ordenar(a, b) {
+      if (modo === "razao") return (b.razao || 0) - (a.razao || 0);
+      if (modo === "rend") return (b.apr || 0) - (a.apr || 0);
+      return (b.nota || 0) - (a.nota || 0);
+    }
+    return { carregar: function (lst) { todas = lst; p.estado(caixa); desenha(); } };
+  }
+
+  /* baixo: todas as pools, com filtros no cabeçalho */
+  function tabelaPools(p) {
+    var grupo = "solida", fRede = "", fClasse = "", fTvl = 0, todas = [], ordemTab = {};
+    filtroPainel(p, [["solida", "Sólidas"], ["caca", "Pendentes"], ["todas", "Todas"]], function (k) { grupo = k; desenha(); });
+    var linhaF = h("div", "mk-filtros-linha");
+    function sel(rot, opcoes, aoMudar) {
+      var l = add(h("label", "mk-sel"), h("span", null, rot)); var s = document.createElement("select");
+      opcoes.forEach(function (o) { var op = document.createElement("option"); op.value = o[0]; op.textContent = o[1]; s.appendChild(op); });
+      s.addEventListener("change", function () { aoMudar(s.value); desenha(); });
+      l.appendChild(s); linhaF.appendChild(l); return s;
+    }
+    var sRede = sel("Rede", [["", "Todas"]], function (v) { fRede = v; });
+    sel("Par", [["", "Todos"], ["stable", "Dólar com dólar"], ["grande_stable", "Grande com dólar"], ["grande", "Grande com grande"], ["cauda", "Com altcoin"]], function (v) { fClasse = v; });
+    sel("TVL", [["0", "Qualquer"], ["1000000", "Acima de $1 mi"], ["10000000", "Acima de $10 mi"], ["50000000", "Acima de $50 mi"]], function (v) { fTvl = Number(v); });
+    p.querySelector(".mk-p-head").appendChild(linhaF);
+
+    var cols = [
+      { rot: "Pool", val: function (x) { return x.pool; }, no: function (v, x) { return add(h("span", "mk-tab-par"), icoPar(x), h("span", null, v), x.grupo === "caca" ? h("span", "mk-risco risco-medio", "pendente") : null); } },
+      { rot: "Rede · DEX", val: function (x) { return rede(x.network) + " · " + x.platform; } },
+      { rot: "Par", val: function (x) { return x.classe ? NOME_CLASSE[x.classe] : null; } },
+      { rot: "Taxa", num: true, val: function (x) { return x.fee > 0 ? x.fee : null; }, fmt: function (v, x) { return feeTxt(x); } },
+      { rot: "Nota", num: true, val: function (x) { return x.nota; }, fmt: function (v) { return v == null ? "—" : n(v, 1); } },
+      { rot: "Razão", num: true, val: function (x) { return x.razao || null; }, fmt: razaoTxt, classe: function (v) { return v ? razaoCls(v) : ""; } },
+      { rot: "Rendimento", num: true, val: function (x) { return x.apr; }, fmt: apy },
+      { rot: "Taxas 24h", num: true, val: function (x) { return x.taxas24h; }, fmt: big },
+      { rot: "TVL", num: true, val: function (x) { return x.tvl; }, fmt: big },
+      { rot: "Volume 24h", num: true, val: function (x) { return x.vol24h || null; }, fmt: big },
+      { rot: "TVL 7d", num: true, cor: true, val: function (x) { return x.varTvl7d == null ? null : x.varTvl7d * 100; }, fmt: function (v) { return pc(v); } },
+      { rot: "Idade", num: true, val: function (x) { return x.idadeDias; }, fmt: function (v) { return v == null ? "—" : v + " d"; } }
+    ];
+    function desenha() {
+      var rs = todas.filter(function (x) {
+        return (grupo === "todas" || x.grupo === grupo) && (!fRede || x.network === fRede) && (!fClasse || x.classe === fClasse) && (x.tvl || 0) >= fTvl;
+      });
+      p.dica(rs.length + " pool" + (rs.length === 1 ? "" : "s") + " · clique para simular");
+      tabela(p, cols, rs, { ordem: 4, estado: ordemTab, aoClicar: function (x) { simular(x)(); }, vazio: "Nenhuma pool com esses filtros." });
+    }
+    return { carregar: function (lst) {
+      todas = lst;
+      var redes = {}; lst.forEach(function (x) { if (x.network) redes[x.network] = (redes[x.network] || 0) + 1; });
+      var atual = sRede.value;
+      while (sRede.options.length > 1) sRede.remove(1);
+      Object.keys(redes).sort(function (a, b) { return redes[b] - redes[a]; }).forEach(function (r) {
+        var op = document.createElement("option"); op.value = r; op.textContent = rede(r) + " (" + redes[r] + ")"; sRede.appendChild(op);
+      });
+      if (redes[atual]) sRede.value = atual; else { sRede.value = ""; fRede = ""; }
+      desenha();
+    } };
+  }
+
   function abaRendimentos(mount) {
     var T = topo(["Tesouro americano", "Dólar na Aave", "ETH em staking", "SOL em staking", "Melhor pool do Scanner"]);
     mount.appendChild(T.el);
     var grade = h("div", "mk-miolo");
-    var pDolar = painel("Dólar parado", "stablecoins · maiores");
-    var pRisco = painel("Rendimento × risco", "risco estimado pelo tipo de produto"); pRisco.classList.add("mk-p-mapa");
+    // 29/11: "Dólar parado" não dizia o que é; o centro virou as melhores pools
+    var pDolar = painel("Dólar rendendo", "stablecoin emprestada ou em poupança");
+    var pPools = painel("Melhores pools de liquidez", "Sólidas · top 10"); pPools.classList.add("mk-p-mapa", "mk-p-pools");
     var pStk = painel("Staking", "rende na própria moeda");
-    add(grade, pDolar, pRisco, pStk); mount.appendChild(grade);
-    var pTab = painel("Melhores pools do Scanner", "Sólidas · maior nota primeiro · clique para simular"); pTab.classList.add("mk-p-tabela"); mount.appendChild(pTab);
+    add(grade, pDolar, pPools, pStk); mount.appendChild(grade);
+    var pTab = painel("Pools do Scanner", ""); pTab.classList.add("mk-p-tabela", "mk-p-filtros"); mount.appendChild(pTab);
+    var melhores = painelMelhoresPools(pPools), tab = tabelaPools(pTab);
 
     function carregar() {
-      Promise.all([AcademyData.rendimentos().catch(nada), AcademyData.scannerPools(8).catch(function () { return []; })]).then(function (r) {
-        var R = r[0], pools = r[1] || [];
-        if (!R) { [pDolar, pRisco, pStk].forEach(function (p) { p.indisponivel(carregar); }); }
+      Promise.all([AcademyData.rendimentos().catch(nada), AcademyData.scannerTodas().catch(function () { return []; })]).then(function (r) {
+        var R = r[0], todas = r[1] || [];
+        var pools = todas.filter(function (x) { return x.grupo === "solida" && x.apr != null; });
+        if (!R) { [pDolar, pStk].forEach(function (p) { p.indisponivel(carregar); }); }
         var regua = R && R.regua;
         function acha(lst, slug, sym) { return (lst || []).filter(function (x) { return x.slug === slug && (!sym || x.simbolo === sym); })[0]; }
         var aave = R && (acha(R.dolar, "aave-v3", "USDC") || acha(R.dolar, "aave-v3"));
@@ -658,25 +803,9 @@
           T.frase(f.join(" "));
           pDolar.estado(lista(R.dolar.map(linhaRend)));
           pStk.estado(lista(R.staking.map(linhaRend)));
-          // barras: régua + dólar + staking + 3 melhores pools
-          var itens = R.dolar.slice(0, 5).concat(R.staking.slice(0, 3)).map(function (x) { return { nome: x.projeto + " " + x.simbolo, valor: x.apy, rotulo: apy(x.apy), cor: COR_RISCO[x.risco] }; });
-          pools.slice(0, 3).forEach(function (p) { itens.push({ nome: p.pool + " · " + p.platform, valor: p.apr, rotulo: apy(p.apr), cor: COR_RISCO[regua && p.apr > regua * 2 ? "alto" : "medio"] }); });
-          itens.sort(function (a, b) { return a.valor - b.valor; });
-          var box = h("div", "mk-risco-box");
-          if (regua) box.appendChild(add(h("div", "mk-regua"), h("span", null, "Régua: Tesouro americano tokenizado"), h("b", null, apy(regua))));
-          box.appendChild(barras(itens, Math.max(20, (regua || 4) * 8)));
-          box.appendChild(h("p", "mk-nota", "Verde risco baixo, amarelo médio, vermelho alto. O risco é estimado pelo tipo de produto (Tesouro, empréstimo nos grandes e staking = baixo; dólar sintético ou mais de 2× a régua = alto). Não é recomendação."));
-          pRisco.estado(box);
         }
-        if (pools.length) tabela(pTab, [
-          { rot: "Pool", val: function (p) { return p.pool; } },
-          { rot: "Rede · DEX", val: function (p) { return rede(p.network) + " · " + p.platform; } },
-          { rot: "Nota", num: true, val: function (p) { return p.nota; }, fmt: function (v) { return v == null ? "—" : n(v, 1); } },
-          { rot: "Rendimento", num: true, val: function (p) { return p.apr; }, fmt: apy },
-          { rot: "TVL", num: true, val: function (p) { return p.tvl; }, fmt: big },
-          { rot: "Volume 24h", num: true, val: function (p) { return p.vol24h; }, fmt: big }
-        ], pools, { ordem: 2, aoClicar: function (p) { location.href = "../Ferramentas/simulador-de-pool/?pool=" + encodeURIComponent(p.sid); } });
-        else pTab.indisponivel(carregar, "As pools do Scanner não responderam agora.");
+        if (todas.length) { melhores.carregar(todas); tab.carregar(todas); }
+        else [pPools, pTab].forEach(function (p) { p.indisponivel(carregar, "As pools do Scanner não responderam agora."); });
       });
     }
     carregar(); refreshers.push(carregar);

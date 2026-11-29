@@ -214,3 +214,63 @@ button.tmap-titulo:hover { color: var(--atlas-acao, #00BFFF); }
 
 /* submenu de redes da DeFi: linha própria embaixo do título, rola de lado se faltar espaço */
 .mk-filtro.mk-filtro-largo { order: 3; flex-basis: 100%; max-width: max-content; overflow-x: auto; scrollbar-width: none; margin-top: 6px; }
+
+/* ---------- Rendimentos: pools do Scanner (29/11/2026) ----------
+   Centro: melhores pools com busca por ativo. Baixo: tabela com filtros
+   no cabeçalho. Razão no padrão do Scanner: verde a partir de 3×. */
+.mk-pools { display: flex; flex-direction: column; gap: 8px; flex: 1; }
+.mk-busca { display: flex; align-items: center; gap: 8px; margin: 0 8px 4px; padding: 0 14px; height: 40px;
+  border-radius: var(--atlas-r-pill, 999px); background: var(--mk-sup-hi); }
+.mk-busca:focus-within { outline: 2px solid var(--atlas-acao, #00BFFF); outline-offset: 1px; }
+.mk-busca-ico { font-size: 17px; color: var(--texto-fraco); line-height: 1; }
+.mk-busca input { all: unset; flex: 1; min-width: 0; font-size: 13.5px; color: var(--texto); }
+.mk-busca input::placeholder { color: var(--texto-fraco); }
+.mk-pools-lista { gap: 2px; }
+.mk-pool { all: unset; box-sizing: border-box; cursor: pointer; display: grid; grid-template-columns: 22px auto minmax(0, 1fr) auto 86px;
+  align-items: center; gap: 12px; padding: 9px 12px; border-radius: var(--atlas-r-sm, 12px); transition: background .15s; }
+.mk-pool:hover { background: var(--mk-hover); }
+.mk-pool:focus-visible { outline: 2px solid var(--atlas-acao, #00BFFF); outline-offset: -2px; }
+.mk-pool-pos { font-family: var(--mono, monospace); font-size: 12px; color: var(--texto-fraco); text-align: right; }
+.mk-par { display: inline-flex; flex: none; }
+.mk-ico.mk-ico-p { width: 26px; height: 26px; display: inline-flex; align-items: center; justify-content: center;
+  font-size: 8.5px; font-weight: 700; color: var(--texto-suave); box-shadow: 0 0 0 2px var(--atlas-surface-solid, #0d1422); }
+.mk-par .mk-ico-p + .mk-ico-p { margin-left: -8px; }
+.mk-pool-txt { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.mk-pool-nome { display: flex; align-items: center; min-width: 0; }
+.mk-pool-nome b { font-size: 13.5px; font-weight: 600; color: var(--texto); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.mk-pool-txt small { font-size: 11.5px; color: var(--texto-fraco); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.mk-razao { font-family: var(--mono, monospace); font-size: 12px; font-weight: 700; padding: 3px 9px; border-radius: var(--atlas-r-pill, 999px); white-space: nowrap; }
+.mk-razao.rz-g, .mk-tabela td.rz-g { color: var(--verde); }
+.mk-razao.rz-a, .mk-tabela td.rz-a { color: var(--dourado); }
+.mk-razao.rz-r, .mk-tabela td.rz-r { color: var(--vermelho); }
+.mk-razao.rz-g { background: color-mix(in srgb, var(--verde) 14%, transparent); }
+.mk-razao.rz-a { background: color-mix(in srgb, var(--dourado) 14%, transparent); }
+.mk-razao.rz-r { background: color-mix(in srgb, var(--vermelho) 14%, transparent); }
+.mk-pool-num { display: flex; flex-direction: column; align-items: flex-end; gap: 2px; }
+.mk-pool-num b { font-family: var(--mono, monospace); font-size: 15px; font-weight: 600; color: var(--texto); }
+.mk-pool-num small { font-size: 11px; color: var(--texto-fraco); white-space: nowrap; }
+.mk-pools-rodape { margin-top: auto; }
+.mk-p-pools .mk-p-corpo { padding-top: 8px; }
+
+/* tabela de pools: filtros no cabeçalho */
+.mk-p-filtros .mk-p-head { align-items: center; }
+.mk-p-filtros .mk-p-titulo { margin-right: 8px; }
+.mk-filtros-linha { order: 3; flex-basis: 100%; display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
+.mk-sel { display: inline-flex; align-items: center; gap: 8px; padding: 4px 6px 4px 14px; border-radius: var(--atlas-r-pill, 999px); background: var(--mk-sup-hi); }
+.mk-sel span { font-size: 11.5px; color: var(--texto-fraco); }
+.mk-sel select { appearance: none; -webkit-appearance: none; border: 0; background: transparent; color: var(--texto); font: inherit; font-size: 12.5px;
+  font-weight: 600; padding: 4px 22px 4px 4px; cursor: pointer; border-radius: var(--atlas-r-pill, 999px);
+  background-image: linear-gradient(45deg, transparent 50%, currentColor 50%), linear-gradient(135deg, currentColor 50%, transparent 50%);
+  background-position: calc(100% - 11px) 52%, calc(100% - 7px) 52%; background-size: 4px 4px; background-repeat: no-repeat; }
+.mk-sel select option { background: var(--atlas-surface-solid, #0d1422); color: var(--texto); }
+.mk-sel:focus-within { outline: 2px solid var(--atlas-acao, #00BFFF); outline-offset: 1px; }
+.mk-tab-par { display: inline-flex; align-items: center; gap: 10px; }
+.mk-tab-par .mk-ico-p { width: 22px; height: 22px; font-size: 7.5px; }
+.mk-tab-par .mk-risco { margin-left: 0; }
+@media (max-width: 720px) {
+  .mk-pool { grid-template-columns: auto minmax(0, 1fr) auto; gap: 10px; }
+  .mk-pool-pos { display: none; }
+  .mk-pool .mk-razao { grid-row: 2; grid-column: 2; justify-self: start; }
+  .mk-pool-num { grid-row: 1 / 3; grid-column: 3; }
+}
+@media (prefers-reduced-motion: reduce) { .mk-pool { transition: none; } }
