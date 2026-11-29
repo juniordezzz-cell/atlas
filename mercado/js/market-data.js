@@ -163,14 +163,46 @@
     /* Pools do Scanner (as mesmas que o Simulador lê), só as Sólidas,
        maior nota primeiro. Precisa de ferramentas/scanner-pools/servidor.js. */
     scannerPools: function (n) {
+      return AcademyData.scannerTodas().then(function (ps) {
+        return ps.filter(function (p) { return p.grupo === "solida" && p.apr != null; }).slice(0, n || 6);
+      });
+    },
+
+    /* Todas as pools que o Scanner mostra (Sólidas e Pendentes; as ocultas
+       ficam de fora pela mesma regra do Scanner), maior nota primeiro.
+       Cada uma ganha: grupo ("solida" | "caca"), razao (volume do dia ÷
+       TVL, igual à coluna Razão do Scanner), classe do par e taxas 24h.
+       29/11/2026: a aba Rendimentos virou vitrine das pools. */
+    scannerTodas: function () {
       var S = window.ScannerServidor;
       if (!S) return Promise.resolve([]);
-      return S.carregar().then(function (d) {
-        var lista = S.lerTokens(), decisoes = S.lerDecisoes(), marcas = S.lerMarcas();
-        var ps = S.semDuplicatas((d.pools || []).map(function (r) { return S.paraPool(r, marcas[r.id]); }));
-        return ps.filter(function (p) { return S.trilhoEfetivo(p, lista, decisoes) === "solida" && p.apr != null; })
-                 .sort(function (a, b) { return (b.nota || 0) - (a.nota || 0); }).slice(0, n || 6);
-      }).catch(function () { return []; });
+      // cache só em memória (5 min): a pool inteira é pesada demais para o localStorage
+      var m = AcademyData._poolsMem;
+      if (m && Date.now() - m.t < 300000) return m.p;
+      var prom = Promise.resolve().then(function () {
+        return S.carregar().then(function (d) {
+          var lista = S.lerTokens(), decisoes = S.lerDecisoes(), marcas = S.lerMarcas();
+          var ps = S.semDuplicatas((d.pools || []).map(function (r) { return S.paraPool(r, marcas[r.id]); }));
+          var out = [];
+          ps.forEach(function (p) {
+            var g = S.trilhoEfetivo(p, lista, decisoes);
+            if (g === "oculta") return;
+            var vd = p.vol24h > 0 ? p.vol24h : (p.vol7d > 0 ? p.vol7d / 7 : 0);
+            p.grupo = g;
+            p.razao = p.tvl > 0 ? vd / p.tvl : 0;
+            p.classe = (p.sinais || {}).classe_par || null;
+            p.taxas24h = p.fee > 0 ? vd * p.fee / 100 : (p.apr > 0 && p.tvl > 0 ? p.apr / 100 / 365 * p.tvl : null);
+            p.idadeDias = p.criadaEm ? Math.max(0, Math.floor((Date.now() - p.criadaEm) / 864e5)) : null;
+            out.push(p);
+          });
+          out.sort(function (a, b) { return (b.nota || 0) - (a.nota || 0); });
+          if (!out.length) AcademyData._poolsMem = null;
+          AcademyData.idade.pools = Date.now();
+          return out;
+        });
+      }).catch(function () { AcademyData._poolsMem = null; return []; });
+      AcademyData._poolsMem = { t: Date.now(), p: prom };
+      return prom;
     },
 
     /* Classes de ativo tokenizado pelas categorias da CoinGecko (uma chamada).
