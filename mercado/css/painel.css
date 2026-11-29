@@ -274,3 +274,10 @@ button.tmap-titulo:hover { color: var(--atlas-acao, #00BFFF); }
   .mk-pool-num { grid-row: 1 / 3; grid-column: 3; }
 }
 @media (prefers-reduced-motion: reduce) { .mk-pool { transition: none; } }
+
+/* 29/11/2026: busca de ativo embaixo da esteira, à esquerda; o topo
+   (que só tinha a busca) some enquanto o painel está aberto */
+body.mk-sem-topbar .topbar { display: none; }
+.mk-busca-topo { display: flex; justify-content: flex-start; margin-top: -8px; }
+.mk-busca-topo .searchbox { width: 340px; max-width: 100%; min-width: 0; }
+@media (max-width: 720px) { .mk-busca-topo .searchbox { width: 100%; } }
