@@ -55,7 +55,35 @@ pools reais, como um simulador no estilo da Metrix Finance.
 
 ## Testes
 
-`Ferramentas/simulador-de-pool/simulador.test.cjs` (5), no CI
+`Ferramentas/simulador-de-pool/simulador.test.cjs` (9), no CI
 `scanner-testes.yml`: preço parado sem perda e taxa exata, fora da faixa sem
-taxa, fatia limitada a 100%, inversão e tokens do par. A página foi
-conferida com pools e velas simuladas (sem acesso à rede neste ambiente).
+taxa, fatia limitada a 100%, inversão, tokens do par e (desde 29/11) tempo
+na faixa e faixa guardada. A página foi conferida com pools e velas simuladas
+(sem acesso à rede neste ambiente). Em 29/11 foi conferida com dados reais da
+GeckoTerminal (SOL/USDC na Orca), no desktop e no celular.
+
+## Tempo na faixa (29/11/2026)
+
+Pedido do dono: saber quantos dias o preço ficou dentro e fora da faixa da
+pool (ex.: SPCX, 160 dias entre 120 e 180 com ~20 abaixo = 140 dentro), com a
+faixa escolhida por ele e adaptada a cada ativo.
+
+- **Painel "Tempo na faixa"** na coluna da direita, logo abaixo dos atalhos de
+  faixa: frase pronta ("Nos últimos 180 dias, o preço fechou X dias dentro…
+  e Y fora: A abaixo e B acima"), linha do tempo com uma barrinha por vela
+  (verde dentro, amarelo acima, vermelho abaixo), números (dentro, abaixo,
+  acima, saídas), maior trecho seguido dentro e há quanto tempo está como
+  está agora. Atualiza ao digitar a faixa, ao usar um atalho e ao arrastar.
+- **Conta:** `tempoNaFaixa(linhas, a, b, porDia)` em `simulador.js`, pelo
+  **fechamento** de cada vela, sobre **todas** as velas carregadas (diário =
+  180 dias; por hora = 7 dias, convertidos em dias). Não depende do período
+  do teste (7/30/90/180). Saída = vela dentro seguida de vela fora.
+- **Faixa guardada por par:** toda faixa que a pessoa digita, escolhe por
+  atalho ou arrasta fica em `localStorage` `atlas.simpool.faixas.v1`, chave
+  `BASE/COTACAO` (ex.: `SOL/USDC`). Ao abrir qualquer pool do mesmo par, a
+  faixa volta; numa pool com os tokens trocados (USDC/SOL) volta invertida.
+  A faixa automática (±10%) **não** é guardada. Link "Esquecer" no painel.
+- **Indicador do TradingView com a mesma conta:**
+  `Ferramentas/simulador-de-pool/pool_range_time.pine` (Pine v6). Lá a faixa
+  de cada ativo fica numa lista nas configurações (`UNI=5-15`, uma por linha),
+  porque o TradingView não guarda configuração por ativo.

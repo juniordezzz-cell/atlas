@@ -42,7 +42,7 @@
   };
 
   var SIM = { id: null, busca: "", a: 0, b: 0, dep: 1000, tempo: "day", dias: 30, dados: null, carregando: false, erro: "",
-    rank: null, rankCarregando: false, pedido: 0 };
+    rank: null, rankCarregando: false, pedido: 0, guardada: false };
   var BASE = { pools: [], carregado: false, erro: "", doCache: false, em: 0 };
   var cache = {};
 
@@ -175,6 +175,83 @@
   }
   function nVelas() { return SIM.dias * TEMPO[SIM.tempo].porDia; }
 
+  /* ---------- tempo na faixa (pedido de 29/11/2026) ----------
+     Em todas as velas carregadas (diário = 180 dias), quantos dias o preço
+     FECHOU dentro, acima e abaixo da faixa; quantas vezes saiu; o maior
+     trecho seguido dentro; e há quanto tempo está como está agora.
+     É a mesma conta do indicador do TradingView (Ferramentas/simulador-de-pool/pool_range_time.pine). */
+  function tempoNaFaixa(linhas, a, b, porDia) {
+    if (!linhas || linhas.length < 2 || !(a > 0 && b > a)) return null;
+    porDia = porDia > 0 ? porDia : 1;
+    var n = linhas.length, cont = { dentro: 0, acima: 0, abaixo: 0 }, saidas = 0, seq = 0, maior = 0, ant = null, estados = [];
+    for (var i = 0; i < n; i++) {
+      var c = linhas[i].c, est = c > b ? "acima" : c < a ? "abaixo" : "dentro";
+      estados.push(est); cont[est]++;
+      if (ant === "dentro" && est !== "dentro") saidas++;
+      seq = est === "dentro" ? seq + 1 : 0; if (seq > maior) maior = seq;
+      ant = est;
+    }
+    var agora = estados[n - 1], k = 0;
+    for (var j = n - 1; j >= 0 && estados[j] === agora; j--) k++;
+    return { velas: n, dias: n / porDia, dentro: cont.dentro / porDia, acima: cont.acima / porDia, abaixo: cont.abaixo / porDia,
+      fora: (cont.acima + cont.abaixo) / porDia, pct: cont.dentro / n, saidas: saidas, maiorSeguido: maior / porDia,
+      agora: agora, haQuanto: k / porDia, estados: estados, inicio: linhas[0].t, fim: linhas[n - 1].t };
+  }
+
+  /* ---------- faixa guardada por par (volta sozinha ao abrir o mesmo par) ---------- */
+  var CHAVE_FAIXAS = "atlas.simpool.faixas.v1";
+  function lerFaixas() { try { var f = JSON.parse(localStorage.getItem(CHAVE_FAIXAS) || "{}"); return f && typeof f === "object" ? f : {}; } catch (e) { return {}; } }
+  function faixaOk(f) { return !!f && f.a > 0 && f.b > f.a; }
+  /* a faixa de SOL/USDC também serve para USDC/SOL, invertida */
+  function faixaGuardada(d, f) {
+    f = f || lerFaixas();
+    var k = f[d.base + "/" + d.quote], inv = f[d.quote + "/" + d.base];
+    if (faixaOk(k)) return { a: k.a, b: k.b };
+    if (faixaOk(inv)) return { a: +(1 / inv.b).toPrecision(6), b: +(1 / inv.a).toPrecision(6) };
+    return null;
+  }
+  function guardarFaixa() {
+    var d = SIM.dados; if (!d || !(SIM.a > 0 && SIM.b > SIM.a)) return;
+    var f = lerFaixas(); delete f[d.quote + "/" + d.base];
+    f[d.base + "/" + d.quote] = { a: SIM.a, b: SIM.b, em: Date.now() };
+    try { localStorage.setItem(CHAVE_FAIXAS, JSON.stringify(f)); SIM.guardada = true; } catch (e) { /* sem localStorage: segue sem guardar */ }
+  }
+  function esquecerFaixa() {
+    var d = SIM.dados; if (!d) return;
+    var f = lerFaixas(); delete f[d.base + "/" + d.quote]; delete f[d.quote + "/" + d.base];
+    try { localStorage.setItem(CHAVE_FAIXAS, JSON.stringify(f)); } catch (e) { /* segue */ }
+    SIM.guardada = false;
+  }
+
+  function fdias(v) { return v >= 10 || v === Math.round(v) ? Math.round(v).toLocaleString("pt-BR") : v.toLocaleString("pt-BR", { maximumFractionDigits: 1 }); }
+  function ndias(v) { return fdias(v) + (Math.round(v * 10) === 10 ? " dia" : " dias"); }
+  function htmlTempoNaFaixa(d, a, b) {
+    var r = tempoNaFaixa(d.linhas, a, b, TEMPO[d.tempo].porDia); if (!r) return "";
+    var rot = { dentro: "dentro", acima: "fora, acima", abaixo: "fora, abaixo" };
+    var frase = "Nos últimos <b>" + ndias(r.dias) + "</b>, o preço fechou <b class=\"sim-pos\">" + ndias(r.dentro) + " dentro</b> da faixa (" + Math.round(r.pct * 100) + "%)" +
+      (r.fora > 0 ? " e <b class=\"sim-neg\">" + ndias(r.fora) + " fora</b>" + (r.abaixo > 0 && r.acima > 0 ? ": " + ndias(r.abaixo) + " abaixo e " + ndias(r.acima) + " acima" : r.abaixo > 0 ? ", todos abaixo" : ", todos acima") : ", sem sair nenhuma vez") + ".";
+    var frase2 = (r.saidas ? "Saiu da faixa " + r.saidas + (r.saidas === 1 ? " vez" : " vezes") + ". " : "") +
+      (r.maiorSeguido > 0 ? "O maior trecho seguido dentro foi de " + ndias(r.maiorSeguido) + ". " : "") +
+      "Agora está <b class=\"" + (r.agora === "dentro" ? "sim-pos" : "sim-neg") + "\">" + rot[r.agora] + "</b> há " + ndias(r.haQuanto) + ".";
+    var cor = { dentro: "d", acima: "ac", abaixo: "ab" };
+    var fmt = d.tempo === "hour" ? { day: "2-digit", month: "2-digit", hour: "2-digit" } : { day: "2-digit", month: "2-digit", year: "2-digit" };
+    return "<h3>Tempo na faixa</h3><div class=\"sim-tnf\">" +
+      "<p class=\"sim-tnf-frase\">" + frase + "</p>" +
+      "<div class=\"sim-tnf-barra\" role=\"img\" aria-label=\"Linha do tempo: verde dentro da faixa, amarelo acima, vermelho abaixo\">" +
+        r.estados.map(function (e) { return "<i class=\"" + cor[e] + "\"></i>"; }).join("") + "</div>" +
+      "<div class=\"sim-tnf-datas\"><span>" + new Date(r.inicio).toLocaleString("pt-BR", fmt) + "</span><span>hoje</span></div>" +
+      "<div class=\"sim-tnf-kpis\">" +
+        "<div><span><i class=\"d\"></i>Dentro</span><b>" + fdias(r.dentro) + "</b></div>" +
+        "<div><span><i class=\"ab\"></i>Abaixo</span><b>" + fdias(r.abaixo) + "</b></div>" +
+        "<div><span><i class=\"ac\"></i>Acima</span><b>" + fdias(r.acima) + "</b></div>" +
+        "<div><span>Saídas</span><b>" + r.saidas + "</b></div>" +
+      "</div>" +
+      "<p class=\"sim-tnf-frase sim-tnf-menor\">" + frase2 + "</p>" +
+      "<p class=\"sim-nota\">Conta pelo fechamento de cada vela " + (d.tempo === "hour" ? "por hora. Para ver 6 meses, troque para o <b>Diário</b>." : "diária, em todo o histórico do gráfico.") + "</p>" +
+      (SIM.guardada ? "<p class=\"sim-nota\">Faixa guardada para " + esc(d.base + "/" + d.quote) + ": volta sozinha quando você abrir qualquer pool desse par. <a href=\"#\" id=\"simEsquecer\">Esquecer</a></p>" : "") +
+    "</div>";
+  }
+
   /* ---------- montagem da página ---------- */
   function montar() {
     $("simDias").addEventListener("click", function (ev) { var b = ev.target.closest("button[data-d]"); if (!b) return; SIM.dias = +b.dataset.d; SIM.rank = null; desenharTudo(); });
@@ -233,9 +310,12 @@
     ohlcv(p, SIM.tempo).then(function (d) {
       if (meu !== SIM.pedido) return;
       SIM.dados = d; SIM.carregando = false;
-      var agora = d.linhas[d.linhas.length - 1].c;
-      /* faixa nova só quando não há uma faixa válida perto do preço */
-      if (!(SIM.a > 0 && SIM.b > SIM.a && SIM.b > agora / 3 && SIM.a < agora * 3)) { SIM.a = +(agora / 1.1).toPrecision(6); SIM.b = +(agora * 1.1).toPrecision(6); }
+      var agora = d.linhas[d.linhas.length - 1].c, g = faixaGuardada(d);
+      SIM.guardada = !!g;
+      /* 1º a faixa que a pessoa guardou para este par; senão, faixa nova só
+         quando não há uma faixa válida perto do preço */
+      if (g) { SIM.a = g.a; SIM.b = g.b; }
+      else if (!(SIM.a > 0 && SIM.b > SIM.a && SIM.b > agora / 3 && SIM.a < agora * 3)) { SIM.a = +(agora / 1.1).toPrecision(6); SIM.b = +(agora * 1.1).toPrecision(6); }
       desenharTudo();
     }).catch(function (e) {
       if (meu !== SIM.pedido) return;
@@ -292,6 +372,7 @@
       '<p class="sim-nota">Preço = ' + esc(d.base) + " em " + esc(d.quote) + ". Faixa de " + fpct((a / hoje.pAgora - 1) * 100) + " a " + fpct((b / hoje.pAgora - 1) * 100) + " do preço de hoje.</p>" +
       '<div class="sim-seg" id="simPre">' + presets().map(function (x, i) { return '<button type="button" data-i="' + i + '">' + x[0] + "</button>"; }).join("") + "</div>" +
       '<p class="sim-nota">"1 semana" e "1 mês": faixa do tamanho da oscilação real da pool nesse prazo.</p>' +
+      htmlTempoNaFaixa(d, a, b) +
       "<h3>Hoje</h3><div class=\"sim-kpis\">" +
         '<div class="sim-kpi destaque"><span>Taxa estimada</span><b>' + fu(hoje.dia) + '/dia</b><em>' + (hoje.dentro ? "com o preço dentro da faixa" : "preço fora da faixa: não rende") + "</em></div>" +
         '<div class="sim-kpi"><span>APR estimado</span><b>' + hoje.apr.toLocaleString("pt-BR", { maximumFractionDigits: 1 }) + "%</b><em>concentração " + concentracao(a, b).toLocaleString("pt-BR", { maximumFractionDigits: 1 }) + "×</em></div>" +
@@ -315,9 +396,10 @@
       '<div class="sim-linha"><button type="button" class="sim-btn" id="simFav">' + (p.fav ? "★ No Radar do Scanner" : "☆ Acompanhar no Radar") + '</button><a class="sim-btn" href="../estrategia-de-pool/index.html">Entender esta faixa ↗</a></div>';
     dir.innerHTML = html;
     $("simDep").addEventListener("change", function () { var v = num(this.value); if (v > 0) { SIM.dep = v; SIM.rank = null; desenharTudo(); } });
-    $("simA").addEventListener("change", function () { var v = num(this.value); if (v > 0 && v < SIM.b) { SIM.a = v; SIM.rank = null; desenharTudo(); } });
-    $("simB").addEventListener("change", function () { var v = num(this.value); if (v > SIM.a) { SIM.b = v; SIM.rank = null; desenharTudo(); } });
-    $("simPre").addEventListener("click", function (ev) { var bt = ev.target.closest("button[data-i]"); if (!bt) return; var x = presets()[+bt.dataset.i]; SIM.a = +x[1].toPrecision(6); SIM.b = +x[2].toPrecision(6); SIM.rank = null; desenharTudo(); });
+    $("simA").addEventListener("change", function () { var v = num(this.value); if (v > 0 && v < SIM.b) { SIM.a = v; SIM.rank = null; guardarFaixa(); desenharTudo(); } });
+    $("simB").addEventListener("change", function () { var v = num(this.value); if (v > SIM.a) { SIM.b = v; SIM.rank = null; guardarFaixa(); desenharTudo(); } });
+    $("simPre").addEventListener("click", function (ev) { var bt = ev.target.closest("button[data-i]"); if (!bt) return; var x = presets()[+bt.dataset.i]; SIM.a = +x[1].toPrecision(6); SIM.b = +x[2].toPrecision(6); SIM.rank = null; guardarFaixa(); desenharTudo(); });
+    var esq = $("simEsquecer"); if (esq) esq.addEventListener("click", function (ev) { ev.preventDefault(); esquecerFaixa(); renderDireita(p); });
     $("simFav").addEventListener("click", function () { alternarRadar(p); renderDireita(p); });
     desenharMini();
   }
@@ -462,7 +544,7 @@
       SIM.rank = null; desenharGrafico();
       clearTimeout(t); t = setTimeout(atualizar, 90);
     });
-    function solta() { if (alvo) { alvo = null; clearTimeout(t); atualizar(); } }
+    function solta() { if (alvo) { alvo = null; clearTimeout(t); guardarFaixa(); atualizar(); } }
     cv.addEventListener("pointerup", solta); cv.addEventListener("pointercancel", solta);
   }
 
@@ -498,7 +580,8 @@
     });
   }
 
-  window.SimuladorPool = { _testar: testar, _clAmt: clAmt, _tokens: tokens, _inverter: inverter, _volatilidadeDia: volatilidadeDia };
+  window.SimuladorPool = { _testar: testar, _clAmt: clAmt, _tokens: tokens, _inverter: inverter, _volatilidadeDia: volatilidadeDia,
+    _tempoNaFaixa: tempoNaFaixa, _faixaGuardada: faixaGuardada };
   if (typeof document !== "undefined" && document.readyState === "loading") document.addEventListener("DOMContentLoaded", iniciar);
   else iniciar();
 })();
