@@ -61,3 +61,48 @@ test("tokens do par tiram a taxa do nome e tratam WETH como ETH", () => {
   assert.deepStrictEqual(Array.from(S._tokens({ pool: "WETH/USDC 0.05%" })), ["ETH", "USDC"]);
   assert.deepStrictEqual(Array.from(S._tokens({ pool: "SOL-USDC" })), ["SOL", "USDC"]);
 });
+
+/* Tempo na faixa (29/11/2026): o exemplo do dono, SPCX 160 dias entre 120 e 180 com ~20 abaixo */
+function fechamentos(lista) { return lista.map((c, i) => ({ t: i * 864e5, o: c, h: c, l: c, c })); }
+
+test("tempo na faixa: 160 dias com 20 abaixo dá 140 dentro e 1 saída", () => {
+  const S = carregar();
+  const precos = [].concat(Array(60).fill(150), Array(20).fill(110), Array(80).fill(140));
+  const r = S._tempoNaFaixa(fechamentos(precos), 120, 180, 1);
+  assert.strictEqual(r.dias, 160);
+  assert.strictEqual(r.dentro, 140);
+  assert.strictEqual(r.abaixo, 20);
+  assert.strictEqual(r.acima, 0);
+  assert.strictEqual(r.saidas, 1);
+  assert.strictEqual(r.maiorSeguido, 80);
+  assert.strictEqual(r.agora, "dentro");
+  assert.strictEqual(r.haQuanto, 80);
+});
+
+test("tempo na faixa: conta saídas por cima e por baixo e o estado de agora", () => {
+  const S = carregar();
+  const r = S._tempoNaFaixa(fechamentos([100, 200, 100, 50, 50, 100, 300, 300]), 80, 150, 1);
+  assert.strictEqual(r.saidas, 3);
+  assert.strictEqual(r.acima, 3);
+  assert.strictEqual(r.abaixo, 2);
+  assert.strictEqual(r.agora, "acima");
+  assert.strictEqual(r.haQuanto, 2);
+  assert.strictEqual(r.maiorSeguido, 1);
+});
+
+test("tempo na faixa: velas por hora viram dias e faixa inválida não conta", () => {
+  const S = carregar();
+  const r = S._tempoNaFaixa(fechamentos(Array(48).fill(10)), 5, 15, 24);
+  assert.strictEqual(r.dias, 2);
+  assert.strictEqual(r.dentro, 2);
+  assert.strictEqual(S._tempoNaFaixa(fechamentos([1, 2, 3]), 5, 4, 1), null);
+});
+
+test("faixa guardada: a de SOL/USDC volta invertida numa pool USDC/SOL", () => {
+  const S = carregar();
+  const f = { "SOL/USDC": { a: 60, b: 120 } };
+  assert.deepStrictEqual({ ...S._faixaGuardada({ base: "SOL", quote: "USDC" }, f) }, { a: 60, b: 120 });
+  const inv = S._faixaGuardada({ base: "USDC", quote: "SOL" }, f);
+  assert.ok(Math.abs(inv.a * 120 - 1) < 1e-5 && Math.abs(inv.b * 60 - 1) < 1e-5, "inverte com 6 algarismos");
+  assert.strictEqual(S._faixaGuardada({ base: "ETH", quote: "USDC" }, f), null);
+});
