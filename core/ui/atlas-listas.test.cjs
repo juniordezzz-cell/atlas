@@ -1,7 +1,8 @@
 /* ATLAS · core/ui/atlas-listas.test.cjs
    Confere que as listas do menu lateral (core/ui/atlas-listas.js) batem
    com o que as páginas mostram:
-     - Ferramentas: os cards de pages/ferramentas.html, na mesma ordem;
+     - Ferramentas: as mesmas ferramentas dos cards de pages/ferramentas.html,
+       e o menu em ordem alfabética (desde 30/11/2026);
      - Academy: as abas de academy/index.html (fora o "Início").
 
        node --test core/ui/atlas-listas.test.cjs
@@ -31,14 +32,19 @@ test('Ferramentas · a página tem cards (o leitor do teste ainda funciona)', ()
   assert.ok(cardsDaPagina().length >= 5, 'nenhum card achado: o formato do <a class="tool-card"> mudou?');
 });
 
-test('Ferramentas · lista e cards são os mesmos, na mesma ordem', () => {
+test('Ferramentas · lista e cards têm as mesmas ferramentas', () => {
   const cards = cardsDaPagina();
   const lista = L.FERRAMENTAS.map((f) => f.href);
   const soNaPagina = cards.filter((h) => !lista.includes(h));
   const soNaLista = lista.filter((h) => !cards.includes(h));
   assert.deepEqual(soNaPagina, [], 'card sem linha em core/ui/atlas-listas.js: ' + soNaPagina.join(', '));
   assert.deepEqual(soNaLista, [], 'linha da lista sem card em pages/ferramentas.html: ' + soNaLista.join(', '));
-  assert.deepEqual(lista, cards, 'mesma coisa, ordem diferente: a lista segue a ordem dos cards');
+});
+
+test('Ferramentas · o menu está em ordem alfabética pelo nome', () => {
+  const nomes = L.FERRAMENTAS.map((f) => f.nome);
+  const certo = [...nomes].sort((a, b) => a.localeCompare(b, 'pt-BR'));
+  assert.deepEqual(nomes, certo, 'ponha a linha nova no lugar alfabético em core/ui/atlas-listas.js');
 });
 
 test('Ferramentas · cada item aponta para uma página que existe', () => {
