@@ -8,7 +8,7 @@
 <link rel="icon" type="image/png" href="../../assets/iconeatlas.png">
 <link rel="stylesheet" href="../../themes/atlas-fonts.css">
 <link rel="stylesheet" href="../../core/ui/atlas-shell.css">
-<link rel="stylesheet" href="simulador.css?v=sim-6">
+<link rel="stylesheet" href="simulador.css?v=sim-7">
 <!-- Trava de login do ATLAS: sem sessão autorizada, vai para pages/login.html. -->
 <script src="../../core/atlas-auth.js"></script>
 <script src="../../core/atlas-secure.js"></script>
@@ -46,8 +46,14 @@
         <div class="sim-seg" id="simTempo" aria-label="Tempo gráfico"></div>
         <span class="sim-nota">Teste</span>
         <div class="sim-seg" id="simDias" aria-label="Período do teste"></div>
+        <div class="sim-seg sim-zoom" id="simZoom" aria-label="Zoom do gráfico">
+          <button type="button" data-z="menos" title="Afastar (mais datas)" aria-label="Afastar">−</button>
+          <button type="button" data-z="mais" title="Aproximar (menos datas)" aria-label="Aproximar">+</button>
+          <button type="button" data-z="ajustar" title="Volta ao período padrão (ou duplo clique no gráfico)">Ajustar</button>
+        </div>
       </div>
-      <div class="sim-chart" id="simChart"><canvas id="simCv" aria-label="Velas da pool com a faixa da simulação. Arraste as linhas roxas para mudar a faixa."></canvas></div>
+      <div class="sim-chart" id="simChart"><canvas id="simCv" aria-label="Velas da pool com a faixa da simulação. Roda do mouse dá zoom, arrastar move as datas, as linhas roxas mudam a faixa."></canvas></div>
+      <p class="sim-nota sim-dica">Roda do mouse: zoom · arrastar: mover as datas · linhas roxas: mín e máx · barra roxa na régua de preço: mover a faixa inteira · duplo clique: ajustar</p>
       <section id="simFaixas"></section>
       <section id="simRank"></section>
       <section id="simCen"></section>
@@ -61,7 +67,9 @@
 <!-- pools do coletor (visões scanner_* no Supabase) e as regras do Scanner -->
 <script src="../../core/atlas-supabase-config.js"></script>
 <script src="../scanner-pools/servidor.js?v=sim-2"></script>
-<script src="simulador.js?v=sim-5"></script>
+<!-- contas comuns da bancada: tempo na faixa (tempoNaFaixa) -->
+<script src="../_comum/calculos.js?v=tnf-2"></script>
+<script src="simulador.js?v=sim-8"></script>
 <script src="../../core/ui/atlas-shell.js"></script>
 </body>
 </html>

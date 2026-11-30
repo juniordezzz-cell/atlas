@@ -19,7 +19,7 @@ Interface em português e cor de ação única (`--atlas-acao`): [registro de 15
 Tom do texto e telas vazias ("Primeiros passos"): [registro de 17/11](docs/tom-e-telas-vazias-2026-11-17.md).
 Plano de venda **futuro** (não implementado; Grátis + Premium, preços mínimos): [registro de 17/11](docs/plano-de-venda-futuro-2026-11-17.md).
 Pendências adiadas (CSP, auditoria de segurança, depois do domínio próprio): [pendências futuras](docs/pendencias-futuras.md).
-Simulador de Pools de Liquidez (ferramenta própria, lê as pools do Scanner; desde 29/11 tem "Tempo na faixa" e faixa guardada por par): [registro de 17/11](docs/simulador-de-pool-2026-11-17.md).
+Simulador de Pools de Liquidez (ferramenta própria, lê as pools do Scanner; desde 29/11 tem "Tempo na faixa" e faixa guardada por par; desde 30/11 gráfico com zoom, datas e 15m/1h/4h/D/S, e o quadro de dias também nas Estratégias): [registro de 17/11](docs/simulador-de-pool-2026-11-17.md).
 Desempenho do site (ícone de 2,1 MB → 32 KB, fundo animado enxuto, revisão das ferramentas): [registro de 18/11](docs/desempenho-2026-11-18.md).
 Mercado objetivo (Panorama: ciclo, dinheiro e RWA; saíram altas/quedas, alertas, Análises e Rendimentos): [registro de 18/11](docs/mercado-objetivo-2026-11-18.md) — **substituído** pela reforma de 26/11.
 Mercado reformado (abas DeFi · Tokens · RWA · Rendimentos centralizadas, mapa de calor, Hyperliquid): [registro de 26/11](docs/mercado-painel-2026-11-26.md).

@@ -104,3 +104,9 @@ a{color:#7ea6ff}
   /* o botão do menu do site fica no canto: o topo abre espaço para ele */
   html.atlas-moldura .sim-topo{padding-left:46px}
 }
+/* gráfico com zoom (30/11/2026) */
+.sim-zoom{margin-left:auto}
+.sim-zoom button{min-width:30px}
+.sim-chart canvas{cursor:crosshair}
+.sim-dica{font-size:11.5px; margin-top:-4px}
+@media (max-width:760px){.sim-zoom{margin-left:0}}

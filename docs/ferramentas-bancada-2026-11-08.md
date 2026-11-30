@@ -316,3 +316,12 @@ Metrix Finance mais adiante.
   preço médio de venda combinado (ponderado pelos tokens) e o valor somado
   em −30% a +30%. As faixas guardadas aparecem mais claras no gráfico e são
   apagadas quando muda o ativo.
+
+## Atualização 30/11/2026 — Tempo na faixa nas Estratégias de Pools
+
+Aba Pool, abaixo de "Faixa e depósito": quadro com os dias que o preço fechou
+dentro, acima e abaixo da faixa nas velas que estão na tela (zoom e arraste
+mudam o período), saídas, maior trecho dentro e o estado de agora. Conta
+comum `AtlasCalculos.tempoNaFaixa` em `_comum/calculos.js` (a mesma do
+Simulador de Pools). Detalhes no
+[registro do Simulador](simulador-de-pool-2026-11-17.md#gráfico-novo-e-tempo-na-faixa-pelo-que-está-na-tela-30112026).

@@ -578,3 +578,18 @@ test('Fontes em ordem · todas falham: rejeita para a tela mostrar o aviso', asy
 test('Fontes em ordem · lista vazia rejeita', async () => {
   await assert.rejects(F.tentarEmOrdem([]), /nenhuma fonte/);
 });
+
+/* Tempo na faixa (29-30/11/2026): conta comum do Simulador e das Estratégias */
+test('Pool · tempo na faixa: 160 dias com 20 abaixo dá 140 dentro e 1 saída', () => {
+  const ls = [].concat(Array(60).fill(150), Array(20).fill(110), Array(80).fill(140)).map((c, i) => ({ t: i * 864e5, c }));
+  const r = F.tempoNaFaixa(ls, 120, 180, 1);
+  assert.equal(r.dias, 160); assert.equal(r.dentro, 140); assert.equal(r.abaixo, 20); assert.equal(r.saidas, 1);
+  assert.equal(r.agora, 'dentro'); assert.equal(r.haQuanto, 80); assert.equal(r.maiorSeguido, 80);
+});
+test('Pool · arredondarTempo: as partes fecham com o total', () => {
+  const r = { dias: 83.33, dentro: 10.83, abaixo: 0, acima: 72.5 };
+  const z = F.arredondarTempo(r);
+  assert.equal(z.dias, 83); assert.equal(z.dentro + z.abaixo + z.acima, 83); assert.equal(z.fora, 83 - z.dentro);
+  const h = F.arredondarTempo({ dias: 14, dentro: 0.125, abaixo: 13.875, acima: 0 });
+  assert.equal(h.dentro, 0.1); assert.equal(Math.round((h.dentro + h.abaixo + h.acima) * 10) / 10, 14);
+});

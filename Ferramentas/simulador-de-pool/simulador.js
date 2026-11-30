@@ -35,14 +35,21 @@
   var EMBRULHADO = { WETH: "ETH", WSOL: "SOL", WBTC: "BTC", CBBTC: "BTC", WBNB: "BNB", WAVAX: "AVAX", WPOL: "POL", WMATIC: "POL", WHYPE: "HYPE",
     /* versões em ponte da mesma moeda: mesmo mercado para quem monta a pool */
     "USDC.E": "USDC", USDBC: "USDC", "USDT.E": "USDT", USDT0: "USDT", "WETH.E": "ETH" };
-  /* tempo gráfico: velas por dia e períodos do teste (em dias) */
+  /* tempo gráfico (30/11/2026: 15m, 1h, 4h, diário e semanal, como nas Estratégias).
+     gt/ag = caminho e agregação da GeckoTerminal (até 1000 velas por pedido);
+     o semanal junta as velas diárias aqui. visivel = velas na tela ao abrir. */
   var TEMPO = {
-    day: { rot: "Diário", porDia: 1, limite: 180, periodos: [7, 30, 90, 180], padrao: 30 },
-    hour: { rot: "Por hora", porDia: 24, limite: 168, periodos: [1, 3, 7], padrao: 7 }
+    "15m": { rot: "15m", gt: "minute", ag: 15, ms: 9e5, porDia: 96, limite: 1000, visivel: 288, periodos: [1, 3, 7], padrao: 3 },
+    "1h": { rot: "1h", gt: "hour", ag: 1, ms: 36e5, porDia: 24, limite: 1000, visivel: 336, periodos: [1, 7, 30], padrao: 7 },
+    "4h": { rot: "4h", gt: "hour", ag: 4, ms: 144e5, porDia: 6, limite: 1000, visivel: 360, periodos: [7, 30, 90], padrao: 30 },
+    day: { rot: "Diário", gt: "day", ag: 1, ms: 864e5, porDia: 1, limite: 1000, visivel: 180, periodos: [7, 30, 90, 180, 365], padrao: 30 },
+    week: { rot: "Semanal", gt: "day", ag: 1, ms: 6048e5, porDia: 1 / 7, limite: 1000, visivel: 160, semanal: true, periodos: [90, 180, 365], padrao: 180 }
   };
+  /* tempo na faixa: a conta é a comum da bancada (Ferramentas/_comum/calculos.js) */
+  function TNF(linhas, a, b, porDia) { return window.AtlasCalculos ? window.AtlasCalculos.tempoNaFaixa(linhas, a, b, porDia) : null; }
 
   var SIM = { id: null, busca: "", a: 0, b: 0, dep: 1000, tempo: "day", dias: 30, dados: null, carregando: false, erro: "",
-    rank: null, rankCarregando: false, pedido: 0, guardada: false };
+    rank: null, rankCarregando: false, pedido: 0, guardada: false, v: null, mouse: null };
   var BASE = { pools: [], carregado: false, erro: "", doCache: false, em: 0 };
   var cache = {};
 
@@ -110,7 +117,7 @@
     if (!rede || !end) return Promise.reject(new Error("sem-endereco"));
     var k = rede + ":" + end + ":" + tempo;
     if (cache[k] && Date.now() - cache[k].t < 10 * 60e3) return Promise.resolve(cache[k].d);
-    var url = "https://api.geckoterminal.com/api/v2/networks/" + rede + "/pools/" + encodeURIComponent(end) + "/ohlcv/" + tempo + "?aggregate=1&limit=" + T.limite;
+    var url = "https://api.geckoterminal.com/api/v2/networks/" + rede + "/pools/" + encodeURIComponent(end) + "/ohlcv/" + T.gt + "?aggregate=" + T.ag + "&limit=" + T.limite;
     var op = { ttl: 0, timeout: 15000, retries: 1 };
     return Promise.all([AtlasHttp.getJSON(url + "&currency=usd", op), AtlasHttp.getJSON(url + "&currency=token", op)]).then(function (r) {
       var u = (((r[0] || {}).data || {}).attributes || {}).ohlcv_list || [];
@@ -125,12 +132,23 @@
         linhas.push({ t: x[0] * 1000, o: o, h: h, l: l, c: c, bu: bu, qu: bu / c, vol: vol > 0 ? vol : 0 });
       });
       linhas.sort(function (a, b) { return a.t - b.t; });
+      if (T.semanal) linhas = semanal(linhas);
       var base = String(((meta.base || {}).symbol) || ""), quote = String(((meta.quote || {}).symbol) || "");
       var d = { linhas: linhas, tempo: tempo, base: normSym(base) || tokens(p)[0] || "A", quote: normSym(quote) || tokens(p)[1] || "B" };
       if (linhas.length < 8) throw new Error("poucos-dados");
       cache[k] = { t: Date.now(), d: d };
       return d;
     });
+  }
+  /* velas diárias → semanais, semana começando na segunda (01/01/1970 foi quinta) */
+  function semanal(ls) {
+    var out = [], cur = null;
+    ls.forEach(function (x) {
+      var w = Math.floor((Math.floor(x.t / 864e5) + 3) / 7);
+      if (!cur || cur.w !== w) { cur = { w: w, t: (w * 7 - 3) * 864e5, o: x.o, h: x.h, l: x.l, c: x.c, bu: x.bu, qu: x.qu, vol: x.vol }; out.push(cur); }
+      else { cur.h = Math.max(cur.h, x.h); cur.l = Math.min(cur.l, x.l); cur.c = x.c; cur.bu = x.bu; cur.qu = x.qu; cur.vol += x.vol; }
+    });
+    return out.map(function (c) { return { t: c.t, o: c.o, h: c.h, l: c.l, c: c.c, bu: c.bu, qu: c.qu, vol: c.vol }; });
   }
   /* mesma pool com os tokens na ordem trocada (USDC/SOL em vez de SOL/USDC) */
   function inverter(d) {
@@ -173,30 +191,7 @@
     var m = r.reduce(function (s, v) { return s + v; }, 0) / r.length;
     return Math.sqrt(r.reduce(function (s, v) { return s + (v - m) * (v - m); }, 0) / (r.length - 1)) * Math.sqrt(porDia);
   }
-  function nVelas() { return SIM.dias * TEMPO[SIM.tempo].porDia; }
-
-  /* ---------- tempo na faixa (pedido de 29/11/2026) ----------
-     Em todas as velas carregadas (diário = 180 dias), quantos dias o preço
-     FECHOU dentro, acima e abaixo da faixa; quantas vezes saiu; o maior
-     trecho seguido dentro; e há quanto tempo está como está agora.
-     É a mesma conta do indicador do TradingView (Ferramentas/simulador-de-pool/pool_range_time.pine). */
-  function tempoNaFaixa(linhas, a, b, porDia) {
-    if (!linhas || linhas.length < 2 || !(a > 0 && b > a)) return null;
-    porDia = porDia > 0 ? porDia : 1;
-    var n = linhas.length, cont = { dentro: 0, acima: 0, abaixo: 0 }, saidas = 0, seq = 0, maior = 0, ant = null, estados = [];
-    for (var i = 0; i < n; i++) {
-      var c = linhas[i].c, est = c > b ? "acima" : c < a ? "abaixo" : "dentro";
-      estados.push(est); cont[est]++;
-      if (ant === "dentro" && est !== "dentro") saidas++;
-      seq = est === "dentro" ? seq + 1 : 0; if (seq > maior) maior = seq;
-      ant = est;
-    }
-    var agora = estados[n - 1], k = 0;
-    for (var j = n - 1; j >= 0 && estados[j] === agora; j--) k++;
-    return { velas: n, dias: n / porDia, dentro: cont.dentro / porDia, acima: cont.acima / porDia, abaixo: cont.abaixo / porDia,
-      fora: (cont.acima + cont.abaixo) / porDia, pct: cont.dentro / n, saidas: saidas, maiorSeguido: maior / porDia,
-      agora: agora, haQuanto: k / porDia, estados: estados, inicio: linhas[0].t, fim: linhas[n - 1].t };
-  }
+  function nVelas() { return Math.max(1, Math.round(SIM.dias * TEMPO[SIM.tempo].porDia)); }
 
   /* ---------- faixa guardada por par (volta sozinha ao abrir o mesmo par) ---------- */
   var CHAVE_FAIXAS = "atlas.simpool.faixas.v1";
@@ -225,29 +220,33 @@
 
   function fdias(v) { return v >= 10 || v === Math.round(v) ? Math.round(v).toLocaleString("pt-BR") : v.toLocaleString("pt-BR", { maximumFractionDigits: 1 }); }
   function ndias(v) { return fdias(v) + (Math.round(v * 10) === 10 ? " dia" : " dias"); }
+  /* Tempo na faixa (29/11; desde 30/11 conta as velas que estão NA TELA:
+     o zoom e o arraste escolhem o período). Volta só o miolo de #simTnfBox. */
   function htmlTempoNaFaixa(d, a, b) {
-    var r = tempoNaFaixa(d.linhas, a, b, TEMPO[d.tempo].porDia); if (!r) return "";
+    var vis = visiveis(), r = TNF(vis, a, b, TEMPO[d.tempo].porDia); if (!r) return "";
+    var z = window.AtlasCalculos.arredondarTempo(r);
+    var ate = vis[vis.length - 1] === d.linhas[d.linhas.length - 1];
     var rot = { dentro: "dentro", acima: "fora, acima", abaixo: "fora, abaixo" };
-    var frase = "Nos últimos <b>" + ndias(r.dias) + "</b>, o preço fechou <b class=\"sim-pos\">" + ndias(r.dentro) + " dentro</b> da faixa (" + Math.round(r.pct * 100) + "%)" +
-      (r.fora > 0 ? " e <b class=\"sim-neg\">" + ndias(r.fora) + " fora</b>" + (r.abaixo > 0 && r.acima > 0 ? ": " + ndias(r.abaixo) + " abaixo e " + ndias(r.acima) + " acima" : r.abaixo > 0 ? ", todos abaixo" : ", todos acima") : ", sem sair nenhuma vez") + ".";
+    var frase = (ate ? "Nos últimos <b>" + ndias(z.dias) + "</b>" : "De " + rotLongo(r.inicio) + " a " + rotLongo(r.fim) + " (<b>" + ndias(z.dias) + "</b>)") + ", o preço fechou <b class=\"sim-pos\">" + ndias(z.dentro) + " dentro</b> da faixa (" + Math.round(r.pct * 100) + "%)" +
+      (z.fora > 0 ? " e <b class=\"sim-neg\">" + ndias(z.fora) + " fora</b>" + (z.abaixo > 0 && z.acima > 0 ? ": " + ndias(z.abaixo) + " abaixo e " + ndias(z.acima) + " acima" : z.abaixo > 0 ? ", todos abaixo" : ", todos acima") : ", sem sair nenhuma vez") + ".";
     var frase2 = (r.saidas ? "Saiu da faixa " + r.saidas + (r.saidas === 1 ? " vez" : " vezes") + ". " : "") +
       (r.maiorSeguido > 0 ? "O maior trecho seguido dentro foi de " + ndias(r.maiorSeguido) + ". " : "") +
-      "Agora está <b class=\"" + (r.agora === "dentro" ? "sim-pos" : "sim-neg") + "\">" + rot[r.agora] + "</b> há " + ndias(r.haQuanto) + ".";
+      (ate ? "Agora está" : "No fim deste trecho estava") + " <b class=\"" + (r.agora === "dentro" ? "sim-pos" : "sim-neg") + "\">" + rot[r.agora] + "</b> há " + ndias(r.haQuanto) + ".";
     var cor = { dentro: "d", acima: "ac", abaixo: "ab" };
-    var fmt = d.tempo === "hour" ? { day: "2-digit", month: "2-digit", hour: "2-digit" } : { day: "2-digit", month: "2-digit", year: "2-digit" };
-    return "<h3>Tempo na faixa</h3><div class=\"sim-tnf\">" +
+    return "<div class=\"sim-tnf\">" +
       "<p class=\"sim-tnf-frase\">" + frase + "</p>" +
       "<div class=\"sim-tnf-barra\" role=\"img\" aria-label=\"Linha do tempo: verde dentro da faixa, amarelo acima, vermelho abaixo\">" +
         r.estados.map(function (e) { return "<i class=\"" + cor[e] + "\"></i>"; }).join("") + "</div>" +
-      "<div class=\"sim-tnf-datas\"><span>" + new Date(r.inicio).toLocaleString("pt-BR", fmt) + "</span><span>hoje</span></div>" +
+      "<div class=\"sim-tnf-datas\"><span>" + rotLongo(r.inicio) + "</span><span>" + (ate ? "hoje" : rotLongo(r.fim)) + "</span></div>" +
       "<div class=\"sim-tnf-kpis\">" +
-        "<div><span><i class=\"d\"></i>Dentro</span><b>" + fdias(r.dentro) + "</b></div>" +
-        "<div><span><i class=\"ab\"></i>Abaixo</span><b>" + fdias(r.abaixo) + "</b></div>" +
-        "<div><span><i class=\"ac\"></i>Acima</span><b>" + fdias(r.acima) + "</b></div>" +
+        "<div><span><i class=\"d\"></i>Dentro</span><b>" + fdias(z.dentro) + "</b></div>" +
+        "<div><span><i class=\"ab\"></i>Abaixo</span><b>" + fdias(z.abaixo) + "</b></div>" +
+        "<div><span><i class=\"ac\"></i>Acima</span><b>" + fdias(z.acima) + "</b></div>" +
         "<div><span>Saídas</span><b>" + r.saidas + "</b></div>" +
       "</div>" +
       "<p class=\"sim-tnf-frase sim-tnf-menor\">" + frase2 + "</p>" +
-      "<p class=\"sim-nota\">Conta pelo fechamento de cada vela " + (d.tempo === "hour" ? "por hora. Para ver 6 meses, troque para o <b>Diário</b>." : "diária, em todo o histórico do gráfico.") + "</p>" +
+      "<p class=\"sim-nota\">Conta o fechamento de cada vela que está no gráfico (" + esc(TEMPO[d.tempo].rot) + "). Dê zoom ou arraste o gráfico para mudar o período." +
+        (TEMPO[d.tempo].ms < 864e5 ? " Para ver 6 meses, use o <b>Diário</b>." : "") + "</p>" +
       (SIM.guardada ? "<p class=\"sim-nota\">Faixa guardada para " + esc(d.base + "/" + d.quote) + ": volta sozinha quando você abrir qualquer pool desse par. <a href=\"#\" id=\"simEsquecer\">Esquecer</a></p>" : "") +
     "</div>";
   }
@@ -261,7 +260,17 @@
     });
     $("simBusca").addEventListener("input", function () { SIM.busca = this.value; renderLista(); });
     $("simLista").addEventListener("click", function (ev) { var b = ev.target.closest("button[data-id]"); if (b) escolher(+b.dataset.id); });
-    ligarArraste();
+    $("simDir").addEventListener("click", function (ev) {
+      if (!ev.target.closest("#simEsquecer")) return;
+      ev.preventDefault(); esquecerFaixa(); atualizarTnf();
+    });
+    $("simZoom").addEventListener("click", function (ev) {
+      var b = ev.target.closest("button[data-z]"); if (!b || !SIM.dados) return;
+      if (b.dataset.z === "ajustar") SIM.v = null;
+      else { var v = janela(), f = b.dataset.z === "mais" ? 0.7 : 1 / 0.7, c = Math.min(v.i1, SIM.dados.linhas.length - 1); v.i0 = c - (c - v.i0) * f; v.i1 = c + (v.i1 - c) * f; prender(); }
+      mudouVista();
+    });
+    ligarGrafico();
     new ResizeObserver(function () { desenharGrafico(); desenharMini(); }).observe($("simChart"));
   }
 
@@ -309,7 +318,7 @@
     var meu = ++SIM.pedido; desenharTudo();
     ohlcv(p, SIM.tempo).then(function (d) {
       if (meu !== SIM.pedido) return;
-      SIM.dados = d; SIM.carregando = false;
+      SIM.dados = d; SIM.carregando = false; SIM.v = null; SIM.mouse = null;
       var agora = d.linhas[d.linhas.length - 1].c, g = faixaGuardada(d);
       SIM.guardada = !!g;
       /* 1º a faixa que a pessoa guardou para este par; senão, faixa nova só
@@ -372,7 +381,7 @@
       '<p class="sim-nota">Preço = ' + esc(d.base) + " em " + esc(d.quote) + ". Faixa de " + fpct((a / hoje.pAgora - 1) * 100) + " a " + fpct((b / hoje.pAgora - 1) * 100) + " do preço de hoje.</p>" +
       '<div class="sim-seg" id="simPre">' + presets().map(function (x, i) { return '<button type="button" data-i="' + i + '">' + x[0] + "</button>"; }).join("") + "</div>" +
       '<p class="sim-nota">"1 semana" e "1 mês": faixa do tamanho da oscilação real da pool nesse prazo.</p>' +
-      htmlTempoNaFaixa(d, a, b) +
+      "<h3>Tempo na faixa</h3><div id=\"simTnfBox\">" + htmlTempoNaFaixa(d, a, b) + "</div>" +
       "<h3>Hoje</h3><div class=\"sim-kpis\">" +
         '<div class="sim-kpi destaque"><span>Taxa estimada</span><b>' + fu(hoje.dia) + '/dia</b><em>' + (hoje.dentro ? "com o preço dentro da faixa" : "preço fora da faixa: não rende") + "</em></div>" +
         '<div class="sim-kpi"><span>APR estimado</span><b>' + hoje.apr.toLocaleString("pt-BR", { maximumFractionDigits: 1 }) + "%</b><em>concentração " + concentracao(a, b).toLocaleString("pt-BR", { maximumFractionDigits: 1 }) + "×</em></div>" +
@@ -399,7 +408,6 @@
     $("simA").addEventListener("change", function () { var v = num(this.value); if (v > 0 && v < SIM.b) { SIM.a = v; SIM.rank = null; guardarFaixa(); desenharTudo(); } });
     $("simB").addEventListener("change", function () { var v = num(this.value); if (v > SIM.a) { SIM.b = v; SIM.rank = null; guardarFaixa(); desenharTudo(); } });
     $("simPre").addEventListener("click", function (ev) { var bt = ev.target.closest("button[data-i]"); if (!bt) return; var x = presets()[+bt.dataset.i]; SIM.a = +x[1].toPrecision(6); SIM.b = +x[2].toPrecision(6); SIM.rank = null; guardarFaixa(); desenharTudo(); });
-    var esq = $("simEsquecer"); if (esq) esq.addEventListener("click", function (ev) { ev.preventDefault(); esquecerFaixa(); renderDireita(p); });
     $("simFav").addEventListener("click", function () { alternarRadar(p); renderDireita(p); });
     desenharMini();
   }
@@ -483,69 +491,211 @@
     });
   }
 
-  /* ---------- gráfico principal: velas + faixa arrastável ---------- */
+  /* ---------- gráfico principal (30/11/2026) ----------
+     Velas com zoom (roda do mouse, botões − + Ajustar), arraste para os
+     lados, datas no eixo de baixo, mira com data e preço e a faixa roxa:
+     arraste uma linha para mudar o mín ou o máx, ou arraste a faixa pela
+     régua de preço (direita) para mover as duas juntas. A janela visível
+     (SIM.v, índices de vela) também é o período do "Tempo na faixa". */
   var G = { y: null };
+  var MES = ["jan", "fev", "mar", "abr", "mai", "jun", "jul", "ago", "set", "out", "nov", "dez"];
+  /* unidades do eixo do tempo: [chave, duração aproximada em ms] */
+  var UNID = [[9e5, 9e5], [18e5, 18e5], [36e5, 36e5], [72e5, 72e5], [108e5, 108e5], [216e5, 216e5], [432e5, 432e5],
+    [864e5, 864e5], [1728e5, 1728e5], [6048e5, 6048e5], [12096e5, 12096e5], ["mes", 2629746e3], ["tri", 7889238e3], ["ano", 31556952e3]];
+  function dois(n) { return ("0" + n).slice(-2); }
+  function chaveT(t, u) {
+    var d = new Date(t);
+    if (u === "mes") return d.getFullYear() * 12 + d.getMonth();
+    if (u === "tri") return d.getFullYear() * 4 + Math.floor(d.getMonth() / 3);
+    if (u === "ano") return d.getFullYear();
+    return Math.floor((t - d.getTimezoneOffset() * 6e4) / u);
+  }
+  function rotT(t, u, tAnt) {
+    var d = new Date(t);
+    if (u === "ano") return String(d.getFullYear());
+    if (u === "mes" || u === "tri") return d.getMonth() === 0 ? String(d.getFullYear()) : MES[d.getMonth()] + " " + String(d.getFullYear()).slice(2);
+    var dm = dois(d.getDate()) + "/" + dois(d.getMonth() + 1);
+    if (u >= 864e5 || chaveT(t, 864e5) !== chaveT(tAnt, 864e5)) return dm;
+    return dois(d.getHours()) + ":" + dois(d.getMinutes());
+  }
+  function rotLongo(t) {
+    var d = new Date(t), s = dois(d.getDate()) + "/" + dois(d.getMonth() + 1) + "/" + String(d.getFullYear()).slice(2);
+    return TEMPO[SIM.tempo].ms < 864e5 ? s + " " + dois(d.getHours()) + ":" + dois(d.getMinutes()) : s;
+  }
+
+  /* janela visível em índices de vela (fracionários) */
+  function janela() {
+    var n = SIM.dados ? SIM.dados.linhas.length : 0;
+    if (!SIM.v && n) { var k = Math.min(n, TEMPO[SIM.tempo].visivel || n); SIM.v = { i0: n - k - 0.5, i1: n - 0.5 + Math.max(2, Math.round(k * 0.05)) }; }
+    return SIM.v || { i0: 0, i1: 1 };
+  }
+  function prender() {
+    if (!SIM.dados || !SIM.v) return;
+    var n = SIM.dados.linhas.length, v = SIM.v, span = v.i1 - v.i0;
+    span = Math.max(Math.min(12, n), Math.min(span, n * 1.3 + 10));
+    var c = (v.i0 + v.i1) / 2; v.i0 = c - span / 2; v.i1 = c + span / 2;
+    var maxI1 = n - 1 + span * 0.5, minI0 = -span * 0.5;
+    if (v.i1 > maxI1) { v.i0 -= v.i1 - maxI1; v.i1 = maxI1; }
+    if (v.i0 < minI0) { v.i1 += minI0 - v.i0; v.i0 = minI0; }
+  }
+  function visiveis() {
+    var d = SIM.dados; if (!d) return [];
+    var v = janela(), a0 = Math.max(0, Math.ceil(v.i0)), a1 = Math.min(d.linhas.length - 1, Math.floor(v.i1));
+    return a1 >= a0 ? d.linhas.slice(a0, a1 + 1) : [];
+  }
+  /* o miolo é montado só com números e nomes passados por esc() */
+  function atualizarTnf() {
+    var el = $("simTnfBox"); if (!el || !SIM.dados) return;
+    el.textContent = ""; el.insertAdjacentHTML("beforeend", htmlTempoNaFaixa(SIM.dados, SIM.a, SIM.b));
+  }
+  var tVista = null;
+  function mudouVista() { desenharGrafico(); clearTimeout(tVista); tVista = setTimeout(atualizarTnf, 120); }
+
   function desenharGrafico() {
     var cv = $("simCv"); if (!cv) return;
     var r = cv.getBoundingClientRect(); if (!r.width) return;
     var dpr = window.devicePixelRatio || 1; cv.width = r.width * dpr; cv.height = r.height * dpr;
     var g = cv.getContext("2d"); g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, r.width, r.height);
-    var d = SIM.dados; G.y = null;
+    var d = SIM.dados; G = { y: null };
     g.fillStyle = "#7d8aa0"; g.font = "13px Inter, system-ui, sans-serif"; g.textBaseline = "middle";
     if (!d) { g.fillText(SIM.carregando ? "Carregando o histórico…" : "Escolha uma pool para ver o gráfico.", 16, 28); return; }
-    var ls = d.linhas, W = r.width, H = r.height, L = 8, R = W - 76, T = 16, B = H - 24;
-    var mn = Infinity, mx = -Infinity; ls.forEach(function (c) { mn = Math.min(mn, c.l); mx = Math.max(mx, c.h); });
-    var span = mx - mn; [SIM.a, SIM.b].forEach(function (v) { if (v > mn - span && v < mx + span) { mn = Math.min(mn, v); mx = Math.max(mx, v); } });
+    var ls = d.linhas, n = ls.length, v = janela(), W = r.width, H = r.height, L = 8, AX = 78, R = W - AX, T = 30, B = H - 26;
+    var vis = visiveis(); if (!vis.length) vis = ls.slice(-2);
+    var mn = Infinity, mx = -Infinity; vis.forEach(function (c) { mn = Math.min(mn, c.l); mx = Math.max(mx, c.h); });
+    var span = mx - mn; [SIM.a, SIM.b].forEach(function (p) { if (p > mn - span && p < mx + span) { mn = Math.min(mn, p); mx = Math.max(mx, p); } });
     var pad = (mx - mn) * 0.06 || mx * 0.05; mn -= pad; mx += pad;
-    var Y = function (v) { return T + (mx - v) / (mx - mn) * (B - T); };
-    G.y = Y; G.iv = function (y) { return mx - (y - T) / (B - T) * (mx - mn); };
-    g.font = "10.5px JetBrains Mono, monospace";
-    for (var k = 0; k <= 5; k++) { var v = mn + (mx - mn) * k / 5; g.strokeStyle = "rgba(148,170,215,.08)"; g.beginPath(); g.moveTo(L, Y(v)); g.lineTo(R, Y(v)); g.stroke(); g.fillStyle = "#7d8aa0"; g.fillText(fp(v), R + 6, Y(v)); }
+    var Y = function (p) { return T + (mx - p) / (mx - mn) * (B - T); };
+    var X = function (i) { return L + (i - v.i0) / (v.i1 - v.i0) * (R - L); }, bw = (R - L) / (v.i1 - v.i0);
+    G = { y: Y, iv: function (y) { return mx - (y - T) / (B - T) * (mx - mn); }, ix: function (x) { return v.i0 + (x - L) / (R - L) * (v.i1 - v.i0); },
+      bw: bw, L: L, R: R, T: T, B: B };
+    var a0 = Math.max(0, Math.ceil(v.i0)), a1 = Math.min(n - 1, Math.floor(v.i1));
+
+    /* eixo do tempo: a menor unidade que deixa ~80 px entre as datas */
+    var cms = TEMPO[SIM.tempo].ms, u = "ano";
+    for (var q = 0; q < UNID.length; q++) { if (UNID[q][1] >= cms && UNID[q][1] / cms * bw >= 80) { u = UNID[q][0]; break; } }
+    var marcas = [], ultX = -1e9;
+    for (var i = Math.max(1, a0); i <= a1; i++) {
+      if (chaveT(ls[i].t, u) !== chaveT(ls[i - 1].t, u) && X(i) - ultX >= 64) { marcas.push(i); ultX = X(i); }
+    }
+
+    /* grade */
+    var passo = (mx - mn) / 6, ordem = Math.pow(10, Math.floor(Math.log10(passo))), st = [1, 2, 2.5, 5, 10].map(function (k) { return k * ordem; }).find(function (k) { return k >= passo; }) || passo;
+    g.lineWidth = 1; g.strokeStyle = "rgba(148,170,215,.08)";
+    for (var pg = Math.ceil(mn / st) * st; pg <= mx; pg += st) { g.beginPath(); g.moveTo(L, Math.round(Y(pg)) + 0.5); g.lineTo(R, Math.round(Y(pg)) + 0.5); g.stroke(); }
+    marcas.forEach(function (k) { g.beginPath(); g.moveTo(Math.round(X(k)) + 0.5, T); g.lineTo(Math.round(X(k)) + 0.5, B); g.stroke(); });
+
+    g.save(); g.beginPath(); g.rect(L, 0, R - L, B); g.clip();
     var ya = Y(SIM.a), yb = Y(SIM.b);
-    g.fillStyle = "rgba(177,151,252,.12)"; g.fillRect(L, Math.max(T, yb), R - L, Math.max(0, Math.min(B, ya) - Math.max(T, yb)));
-    var n = ls.length, w = (R - L) / n, X = function (i) { return L + w * (i + 0.5); };
-    var ini = ls.length - (nVelas() + 1);
-    if (ini > 0) { g.fillStyle = "rgba(0,0,0,.2)"; g.fillRect(L, T, X(ini) - w / 2 - L, B - T); }
-    ls.forEach(function (c, i) {
-      var up = c.c >= c.o; g.strokeStyle = g.fillStyle = up ? "#2ec785" : "#f0556a";
-      g.beginPath(); g.moveTo(X(i), Y(c.h)); g.lineTo(X(i), Y(c.l)); g.stroke();
-      var y1 = Y(Math.max(c.o, c.c)), y2 = Y(Math.min(c.o, c.c)); g.fillRect(X(i) - Math.max(1, w * 0.32), y1, Math.max(2, w * 0.64), Math.max(1, y2 - y1));
-    });
-    if (ini > 0) { g.strokeStyle = "#5b8cff"; g.setLineDash([4, 4]); g.beginPath(); g.moveTo(X(ini), T); g.lineTo(X(ini), B); g.stroke(); g.setLineDash([]); g.fillStyle = "#7ea6ff"; g.font = "600 11px Inter, sans-serif"; g.fillText("início do teste", X(ini) + 5, T + 6); }
-    /* preço de agora */
+    g.fillStyle = "rgba(177,151,252,.12)"; g.fillRect(L, Math.max(0, yb), R - L, Math.max(0, Math.min(B, ya) - Math.max(0, yb)));
+    var ini = n - (nVelas() + 1);
+    if (ini > 0 && X(ini) > L) { g.fillStyle = "rgba(0,0,0,.2)"; g.fillRect(L, 0, Math.min(R, X(ini)) - L, B); }
+    var w = Math.max(1, Math.min(14, bw * 0.66));
+    for (var k = Math.max(0, a0 - 1); k <= Math.min(n - 1, a1 + 1); k++) {
+      var c = ls[k], up = c.c >= c.o, x = X(k); g.strokeStyle = g.fillStyle = up ? "#2ec785" : "#f0556a";
+      g.beginPath(); g.moveTo(Math.round(x) + 0.5, Y(c.h)); g.lineTo(Math.round(x) + 0.5, Y(c.l)); g.stroke();
+      var y1 = Y(Math.max(c.o, c.c)), y2 = Y(Math.min(c.o, c.c)); g.fillRect(x - w / 2, y1, w, Math.max(1, y2 - y1));
+    }
+    if (ini > 0 && X(ini) > L && X(ini) < R) { g.strokeStyle = "#5b8cff"; g.setLineDash([4, 4]); g.beginPath(); g.moveTo(X(ini), T); g.lineTo(X(ini), B); g.stroke(); g.setLineDash([]); g.fillStyle = "#7ea6ff"; g.font = "600 11px Inter, sans-serif"; g.fillText("início do teste", X(ini) + 5, T + 6); }
     var pA = ls[n - 1].c; g.strokeStyle = "rgba(126,166,255,.6)"; g.setLineDash([2, 3]); g.beginPath(); g.moveTo(L, Y(pA)); g.lineTo(R, Y(pA)); g.stroke(); g.setLineDash([]);
-    [[SIM.a, "mín"], [SIM.b, "máx"]].forEach(function (x) {
-      var y = Y(x[0]); if (y < T - 2 || y > B + 2) return;
+    [[SIM.a, "mín"], [SIM.b, "máx"]].forEach(function (x2) {
+      var y = Y(x2[0]); if (y < -2 || y > B + 2) return;
       g.strokeStyle = "#b197fc"; g.lineWidth = 2; g.setLineDash([7, 4]); g.beginPath(); g.moveTo(L, y); g.lineTo(R, y); g.stroke(); g.setLineDash([]); g.lineWidth = 1;
-      g.fillStyle = "#b197fc"; g.fillRect(R, y - 9, 76, 18); g.fillStyle = "#0a0e17"; g.font = "600 10.5px JetBrains Mono, monospace"; g.fillText(fp(x[0]), R + 4, y);
-      g.fillStyle = "#b197fc"; g.font = "600 11px Inter, sans-serif"; g.fillText(x[1] + " (arraste)", L + 4, y - 10);
+      g.fillStyle = "#b197fc"; g.font = "600 11px Inter, sans-serif"; g.fillText(x2[1] + " (arraste)", L + 4, y - 10);
     });
-    g.fillStyle = "#7d8aa0"; g.font = "10.5px Inter, sans-serif"; g.textAlign = "center";
-    var fmt = SIM.tempo === "hour" ? { day: "2-digit", month: "2-digit", hour: "2-digit" } : { day: "2-digit", month: "2-digit" };
-    [0, Math.floor(n / 4), Math.floor(n / 2), Math.floor(3 * n / 4), n - 1].forEach(function (i) { g.fillText(new Date(ls[i].t).toLocaleString("pt-BR", fmt), X(i), H - 10); });
+    /* mira */
+    var m = SIM.mouse, hi = -1;
+    if (m && m.x >= L && m.x <= R && m.y <= B) {
+      hi = Math.max(a0, Math.min(a1, Math.round(G.ix(m.x))));
+      g.strokeStyle = "rgba(200,210,230,.35)"; g.setLineDash([4, 4]);
+      g.beginPath(); g.moveTo(Math.round(X(hi)) + 0.5, 0); g.lineTo(Math.round(X(hi)) + 0.5, B); g.moveTo(L, Math.round(m.y) + 0.5); g.lineTo(R, Math.round(m.y) + 0.5); g.stroke(); g.setLineDash([]);
+    }
+    g.restore();
+
+    /* régua de preço (direita) */
+    g.fillStyle = "rgba(10,14,23,.55)"; g.fillRect(R, 0, AX, H);
+    g.strokeStyle = "rgba(148,170,215,.14)"; g.beginPath(); g.moveTo(R + 0.5, 0); g.lineTo(R + 0.5, H); g.moveTo(0, B + 0.5); g.lineTo(W, B + 0.5); g.stroke();
+    g.font = "10.5px JetBrains Mono, monospace"; g.fillStyle = "#7d8aa0";
+    for (var pp = Math.ceil(mn / st) * st; pp <= mx; pp += st) { var yp = Y(pp); if (yp > T - 6 && yp < B - 6) g.fillText(fp(pp), R + 6, yp); }
+    /* faixa na régua: a barra entre mín e máx também arrasta */
+    if (yb < B && ya > 0) { g.fillStyle = "rgba(177,151,252,.22)"; g.fillRect(R + 1, Math.max(0, yb), AX - 1, Math.min(B, ya) - Math.max(0, yb)); }
+    [[SIM.a, ya], [SIM.b, yb]].forEach(function (x2) {
+      if (x2[1] < -2 || x2[1] > B + 2) return;
+      g.fillStyle = "#b197fc"; g.fillRect(R + 1, x2[1] - 9, AX - 1, 18); g.fillStyle = "#0a0e17"; g.font = "600 10.5px JetBrains Mono, monospace"; g.fillText(fp(x2[0]), R + 5, x2[1]);
+    });
+    if (m && m.x >= L && m.x <= R && m.y >= 0 && m.y <= B) {
+      g.fillStyle = "#e6ecf5"; g.fillRect(R + 1, m.y - 9, AX - 1, 18); g.fillStyle = "#0a0e17"; g.font = "600 10.5px JetBrains Mono, monospace"; g.fillText(fp(G.iv(m.y)), R + 5, m.y);
+    }
+    /* datas embaixo */
+    g.font = "10.5px Inter, sans-serif"; g.fillStyle = "#8a97ad"; g.textAlign = "center";
+    marcas.forEach(function (k) { var xx = X(k); if (xx > L + 20 && xx < R - 20) g.fillText(rotT(ls[k].t, u, ls[k - 1].t), xx, B + 13); });
+    if (hi >= 0) {
+      var s = rotLongo(ls[hi].t); g.font = "600 10.5px Inter, sans-serif"; var tw = g.measureText(s).width + 14, xm = Math.max(L + tw / 2, Math.min(R - tw / 2, X(hi)));
+      g.fillStyle = "#e6ecf5"; g.fillRect(xm - tw / 2, B + 2, tw, 22); g.fillStyle = "#0a0e17"; g.fillText(s, xm, B + 13);
+    }
     g.textAlign = "left";
+    /* cabeçalho: vela sob o mouse (ou a última) */
+    var cc = ls[hi >= 0 ? hi : n - 1], xh = L + 4;
+    g.font = "600 11px Inter, sans-serif"; g.fillStyle = "#c9d3e3"; var sd = rotLongo(cc.t); g.fillText(sd, xh, 14); xh += g.measureText(sd).width + 12;
+    [["Abr", cc.o], ["Máx", cc.h], ["Mín", cc.l], ["Fch", cc.c]].forEach(function (x2) {
+      g.font = "11px Inter, sans-serif"; g.fillStyle = "#7d8aa0"; g.fillText(x2[0], xh, 14); xh += g.measureText(x2[0] + " ").width;
+      g.font = "11px JetBrains Mono, monospace"; g.fillStyle = cc.c >= cc.o ? "#2ec785" : "#f0556a"; var s2 = fp(x2[1]); g.fillText(s2, xh, 14); xh += g.measureText(s2).width + 10;
+    });
   }
-  function ligarArraste() {
+
+  function ligarGrafico() {
     var cv = $("simCv"), alvo = null, t = null;
-    function y(ev) { var r = cv.getBoundingClientRect(); return ev.clientY - r.top; }
+    function pt(ev) { var r = cv.getBoundingClientRect(); return { x: ev.clientX - r.left, y: ev.clientY - r.top }; }
     function atualizar() { var p = poolPorId(SIM.id); if (p && SIM.dados) { renderDireita(p); renderFaixas(p); renderCenarios(p); renderRank(p); } }
+    function alcance(q) {
+      if (!G.y || !SIM.dados) return null;
+      var da = Math.abs(G.y(SIM.a) - q.y), db = Math.abs(G.y(SIM.b) - q.y);
+      if (Math.min(da, db) <= 10 && q.y <= G.B) return da <= db ? "a" : "b";
+      if (q.x > G.R && q.y > G.y(SIM.b) && q.y < G.y(SIM.a)) return "faixa";
+      return null;
+    }
     cv.addEventListener("pointerdown", function (ev) {
       if (!G.y || !SIM.dados) return;
-      var yy = y(ev), da = Math.abs(G.y(SIM.a) - yy), db = Math.abs(G.y(SIM.b) - yy);
-      if (Math.min(da, db) > 14) return;
-      alvo = da <= db ? "a" : "b"; cv.setPointerCapture(ev.pointerId); ev.preventDefault();
+      var q = pt(ev), h = alcance(q), v = janela();
+      if (h) alvo = { k: h, a0: SIM.a, b0: SIM.b, p0: G.iv(q.y) };
+      else if (q.x < G.R && q.y < G.B) alvo = { k: "pan", x0: q.x, i0: v.i0, i1: v.i1 };
+      else return;
+      cv.setPointerCapture(ev.pointerId); ev.preventDefault();
+      cv.style.cursor = alvo.k === "pan" || alvo.k === "faixa" ? "grabbing" : "ns-resize";
     });
     cv.addEventListener("pointermove", function (ev) {
       if (!G.y) return;
-      var yy = y(ev);
-      if (!alvo) { var perto = SIM.dados && Math.min(Math.abs(G.y(SIM.a) - yy), Math.abs(G.y(SIM.b) - yy)) <= 14; cv.style.cursor = perto ? "ns-resize" : "default"; return; }
-      var v = G.iv(yy); if (!(v > 0)) return;
-      if (alvo === "a") SIM.a = +Math.min(v, SIM.b * 0.999).toPrecision(6); else SIM.b = +Math.max(v, SIM.a * 1.001).toPrecision(6);
+      var q = pt(ev); SIM.mouse = alvo && alvo.k !== "pan" ? null : q;
+      if (!alvo) {
+        var h = alcance(q);
+        cv.style.cursor = h === "a" || h === "b" ? "ns-resize" : h === "faixa" ? "grab" : q.x < G.R && q.y < G.B ? "crosshair" : "default";
+        desenharGrafico(); return;
+      }
+      if (alvo.k === "pan") {
+        var di = (q.x - alvo.x0) / G.bw; SIM.v.i0 = alvo.i0 - di; SIM.v.i1 = alvo.i1 - di; prender(); mudouVista(); return;
+      }
+      var p = G.iv(q.y); if (!(p > 0)) return;
+      if (alvo.k === "a") SIM.a = +Math.min(p, SIM.b * 0.999).toPrecision(6);
+      else if (alvo.k === "b") SIM.b = +Math.max(p, SIM.a * 1.001).toPrecision(6);
+      else { var f = p / alvo.p0; if (f > 0) { SIM.a = +(alvo.a0 * f).toPrecision(6); SIM.b = +(alvo.b0 * f).toPrecision(6); } }
       SIM.rank = null; desenharGrafico();
       clearTimeout(t); t = setTimeout(atualizar, 90);
     });
-    function solta() { if (alvo) { alvo = null; clearTimeout(t); guardarFaixa(); atualizar(); } }
+    function solta() {
+      if (!alvo) return;
+      var k = alvo.k; alvo = null; cv.style.cursor = "crosshair";
+      if (k !== "pan") { clearTimeout(t); guardarFaixa(); atualizar(); }
+    }
     cv.addEventListener("pointerup", solta); cv.addEventListener("pointercancel", solta);
+    cv.addEventListener("pointerleave", function () { if (!alvo) { SIM.mouse = null; desenharGrafico(); } });
+    cv.addEventListener("wheel", function (ev) {
+      if (!SIM.dados || !G.y) return;
+      ev.preventDefault();
+      var q = pt(ev), v = janela();
+      if (Math.abs(ev.deltaX) > Math.abs(ev.deltaY)) { var di = ev.deltaX / G.bw; v.i0 += di; v.i1 += di; }
+      else { var f = Math.exp(ev.deltaY * 0.0015), c = G.ix(Math.min(q.x, G.R)); v.i0 = c - (c - v.i0) * f; v.i1 = c + (v.i1 - c) * f; }
+      prender(); mudouVista();
+    }, { passive: false });
+    cv.addEventListener("dblclick", function () { SIM.v = null; mudouVista(); });
   }
 
   /* ---------- mini gráfico do teste ---------- */
@@ -581,7 +731,7 @@
   }
 
   window.SimuladorPool = { _testar: testar, _clAmt: clAmt, _tokens: tokens, _inverter: inverter, _volatilidadeDia: volatilidadeDia,
-    _tempoNaFaixa: tempoNaFaixa, _faixaGuardada: faixaGuardada };
+    _faixaGuardada: faixaGuardada, _semanal: semanal };
   if (typeof document !== "undefined" && document.readyState === "loading") document.addEventListener("DOMContentLoaded", iniciar);
   else iniciar();
 })();

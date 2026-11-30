@@ -696,6 +696,45 @@
     return s.length >= (minimo || 2) ? s : null;
   };
 
+  /* ══════════════════════════════════════════════════════════════
+     POOL: TEMPO NA FAIXA (29/11/2026)
+     ══════════════════════════════════════════════════════════════ */
+
+  /* Velas [{t, c}] em ordem de tempo e a faixa [a, b]: quantos dias o
+     preço FECHOU dentro, acima e abaixo; quantas vezes saiu (vela dentro
+     seguida de vela fora); o maior trecho seguido dentro; e há quanto
+     tempo está como está agora. porDia = velas por dia (diário 1,
+     4h 6, 1h 24, 15m 96, semanal 1/7). Usado pelo Simulador de Pools e
+     pelas Estratégias de Pools; mesma conta do indicador do TradingView
+     (Ferramentas/simulador-de-pool/pool_range_time.pine). */
+  F.tempoNaFaixa = function (linhas, a, b, porDia) {
+    if (!linhas || linhas.length < 2 || !(a > 0 && b > a)) return null;
+    porDia = porDia > 0 ? porDia : 1;
+    var n = linhas.length, cont = { dentro: 0, acima: 0, abaixo: 0 }, saidas = 0, seq = 0, maior = 0, ant = null, estados = [];
+    for (var i = 0; i < n; i++) {
+      var c = linhas[i].c, est = c > b ? 'acima' : c < a ? 'abaixo' : 'dentro';
+      estados.push(est); cont[est]++;
+      if (ant === 'dentro' && est !== 'dentro') saidas++;
+      seq = est === 'dentro' ? seq + 1 : 0; if (seq > maior) maior = seq;
+      ant = est;
+    }
+    var agora = estados[n - 1], k = 0;
+    for (var j = n - 1; j >= 0 && estados[j] === agora; j--) k++;
+    return { velas: n, dias: n / porDia, dentro: cont.dentro / porDia, acima: cont.acima / porDia, abaixo: cont.abaixo / porDia,
+      fora: (cont.acima + cont.abaixo) / porDia, pct: cont.dentro / n, saidas: saidas, maiorSeguido: maior / porDia,
+      agora: agora, haQuanto: k / porDia, estados: estados, inicio: linhas[0].t, fim: linhas[n - 1].t };
+  };
+
+  /* Para mostrar: arredonda os dias de um jeito que as partes fecham com o
+     total (dentro + abaixo + acima = dias). Inteiros a partir de 30 dias;
+     abaixo disso, uma casa decimal. */
+  F.arredondarTempo = function (r) {
+    var casas = r.dias >= 30 ? 1 : 10, f = function (v) { return Math.round(v * casas) / casas; };
+    var dias = f(r.dias), dentro = Math.min(dias, f(r.dentro)), abaixo = Math.min(dias - dentro, f(r.abaixo));
+    var acima = Math.max(0, f(dias - dentro - abaixo));
+    return { dias: dias, dentro: dentro, abaixo: abaixo, acima: acima, fora: f(abaixo + acima) };
+  };
+
   /* ══════════════════════════════════════════════════════════════ */
   if (typeof module !== 'undefined' && module.exports) module.exports = F;
   raiz.AtlasCalculos = F;

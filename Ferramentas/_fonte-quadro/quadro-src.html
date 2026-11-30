@@ -119,6 +119,20 @@ tr.next td:first-child::before{content:"▸ "}
 .kv em{font-style:normal;font-family:var(--f-mono);font-size:12px}
 .kv.hl{border-color:var(--avg)} .kv.hl b{color:var(--avg)}
 .kv.pv{border-color:var(--pool)} .kv.pv b{color:var(--pool)}
+/* Tempo na faixa (30/11/2026): frase + linha do tempo por vela + números */
+.tnf{background:var(--bg);border:1px solid var(--line);border-radius:var(--atlas-r-xs, 8px);padding:10px 12px;display:flex;flex-direction:column;gap:8px}
+.tnf p{margin:0;font-size:13px;line-height:1.55}
+.tnf .up{color:var(--up)} .tnf .dn{color:var(--down)}
+.tnf-barra{display:flex;height:14px;border-radius:var(--atlas-r-xxs, 4px);overflow:hidden;background:var(--panel)}
+.tnf-barra i{flex:1 1 0;min-width:0}
+.tnf .d{background:var(--up)} .tnf .ac{background:var(--avg)} .tnf .ab{background:var(--down)}
+.tnf-datas{display:flex;justify-content:space-between;font-size:11px;color:var(--muted);margin-top:-4px}
+.tnf-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.tnf-kpis div{background:var(--panel);border-radius:var(--atlas-r-xs, 8px);padding:5px 8px;min-width:0}
+.tnf-kpis span{display:block;font-size:10.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tnf-kpis span i{display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:4px}
+.tnf-kpis b{font-family:var(--f-mono);font-size:15px;font-variant-numeric:tabular-nums}
+@media (max-width:520px){.tnf-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .note{font-size:13px;line-height:1.5;color:var(--muted);margin:0}
 .note strong{color:var(--fg);font-weight:600}
 .note .a{color:var(--avg)} .note .p{color:var(--pool)} .note .t{color:var(--test)}
@@ -416,6 +430,7 @@ body[data-tool="pool"] .cmpp{border-color:var(--pool)}
             <div class="f"><label class="lbl" for="dep" id="depL">Depósito ($)</label><input class="inp" id="dep" inputmode="decimal"></div>
           </div>
           <div class="f"><label class="lbl" for="pRatio">Proporção na entrada: <span id="pRatioL" style="color:var(--pool)"></span></label><input type="range" id="pRatio" min="0" max="100" step="1"></div>
+          <div id="tnfBox" class="stack"></div>
           <h3 class="passo"><i>3</i>O que acontece</h3>
           <div id="poolRes" class="stack"></div>
           <h3>Taxas da pool</h3>
@@ -518,7 +533,7 @@ body[data-tool="pool"] .cmpp{border-color:var(--pool)}
 <script src="../../core/http.js"></script>
 <script src="../../core/dados/tokens-top.js"></script>
 <script src="../../core/atlas-dados.js?v=1"></script>
-<script src="../_comum/calculos.js?v=2"></script>
+<script src="../_comum/calculos.js?v=4"></script>
 <script type="application/json" id="snap">__SNAP__</script>
 <script>
 (()=>{
@@ -812,6 +827,35 @@ function drawChrome(tags,m,st,tstep,ts0,Rr){
     const s=fmtT(tOf(I(m.x)),true);ctx.font='11px '+FM;const tw=ctx.measureText(s).width+12;ctx.fillStyle=COL.fg;ctx.fillRect(m.x-tw/2,H-BOT+2,tw,BOT-4);ctx.fillStyle=COL.bg;ctx.textAlign='center';ctx.fillText(s,m.x,H-BOT/2);ctx.textAlign='left'}
   if(!S.autoY){ctx.font='600 10px '+FB;ctx.fillStyle=COL.muted;ctx.fillText('ESCALA MANUAL',Rr+6,H-BOT/2)}
   if(S.card||document.body.classList.contains('present'))drawCard();
+  if(TOOL==='pool'){clearTimeout(S.tTnf);S.tTnf=setTimeout(renderTnf,120)}
+}
+/* Tempo na faixa (30/11/2026): conta as velas que estão na tela do gráfico
+   (zoom e arraste mudam o período) pelo fechamento. Conta comum da bancada:
+   AtlasCalculos.tempoNaFaixa (Ferramentas/_comum/calculos.js), a mesma do
+   Simulador de Pools e do indicador do TradingView. */
+let TNFK='';
+function renderTnf(){
+  const el=$('#tnfBox');if(!el||!n())return;
+  try{tnfDesenhar(el)}catch(e){TNFK='';console.warn('Tempo na faixa:',e)}
+}
+function tnfDesenhar(el){
+  const N=visN(),a0=Math.max(0,Math.ceil(S.vx0)||0),a1=Math.min(N-1,isFinite(S.vx1)?Math.floor(S.vx1):N-1),{a,b}=S.pool,tf=TF[S.tf]&&S.mode!=='sim'?S.tf:'4h';
+  const k=[S.key,tf,S.pstrat,a0,a1,a,b,el.childElementCount].join('|');if(k===TNFK)return;
+  const r=a1>a0&&S.pstrat!=='full'?AtlasCalculos.tempoNaFaixa(S.candles.slice(a0,a1+1),a,b,864e5/TF[tf].ms):null;
+  if(!r){setHTML(el,'');return}
+  const z=AtlasCalculos.arredondarTempo(r);
+  TNFK=[S.key,tf,S.pstrat,a0,a1,a,b,2].join('|');
+  const ate=a1>=n()-1,fd=v=>v>=10||v===Math.round(v)?Math.round(v).toLocaleString('pt-BR'):v.toLocaleString('pt-BR',{maximumFractionDigits:1}),
+    nd=v=>fd(v)+(Math.round(v*10)===10?' dia':' dias'),dt=t=>fmtT(t,true),rot={dentro:'dentro',acima:'fora, acima',abaixo:'fora, abaixo'},cor={dentro:'d',acima:'ac',abaixo:'ab'};
+  const fora=z.fora>0?` e <b class="dn">${nd(z.fora)} fora</b>${z.abaixo>0&&z.acima>0?`: ${nd(z.abaixo)} abaixo e ${nd(z.acima)} acima`:z.abaixo>0?', todos abaixo':', todos acima'}`:', sem sair nenhuma vez';
+  setHTML(el,`<h3>Tempo na faixa</h3><div class="tnf">
+    <p>${ate?`Nos últimos <b>${nd(z.dias)}</b>`:`De ${esc(dt(r.inicio))} a ${esc(dt(r.fim))} (<b>${nd(z.dias)}</b>)`}, o preço fechou <b class="up">${nd(z.dentro)} dentro</b> da faixa (${Math.round(r.pct*100)}%)${fora}.</p>
+    <div class="tnf-barra" role="img" aria-label="Linha do tempo: verde dentro da faixa, amarelo acima, vermelho abaixo">${r.estados.map(e=>`<i class="${cor[e]}"></i>`).join('')}</div>
+    <div class="tnf-datas"><span>${esc(dt(r.inicio))}</span><span>${ate?'hoje':esc(dt(r.fim))}</span></div>
+    <div class="tnf-kpis"><div><span><i class="d"></i>Dentro</span><b>${fd(z.dentro)}</b></div><div><span><i class="ab"></i>Abaixo</span><b>${fd(z.abaixo)}</b></div><div><span><i class="ac"></i>Acima</span><b>${fd(z.acima)}</b></div><div><span>Saídas</span><b>${r.saidas}</b></div></div>
+    <p class="note">${r.saidas?`Saiu da faixa ${r.saidas} ${r.saidas===1?'vez':'vezes'}. `:''}${r.maiorSeguido>0?`O maior trecho seguido dentro foi de ${nd(r.maiorSeguido)}. `:''}${ate?'Agora está':'No fim deste trecho estava'} <b class="${r.agora==='dentro'?'up':'dn'}">${rot[r.agora]}</b> há ${nd(r.haQuanto)}.</p>
+    <p class="note">Conta o fechamento de cada vela que está no gráfico (${esc(TF[tf].lbl)}). Dê zoom com a roda do mouse ou arraste o gráfico para mudar o período.${TF[tf].ms<864e5?' Para ver meses, use o <b>Diário</b> ou o <b>Semanal</b>.':''}</p>
+  </div>`);
 }
 function drawCard(){
   const cl=cardLines();if(!cl)return;const[title,rows]=cl;

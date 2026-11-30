@@ -10,7 +10,7 @@ pools reais, como um simulador no estilo da Metrix Finance.
 - **Pools** (coluna da esquerda, fixa ao rolar): as pools do Scanner que não
   são `oculta`, com TVL de no mínimo US$ 100 mil e endereço conhecido. Busca
   por token ou par (WETH = ETH, USDC.e = USDC). Pendentes aparecem marcadas.
-- **Gráfico grande** com velas **diárias (180) ou por hora (168)** da pool, a
+- **Gráfico grande** com velas de **15m, 1h, 4h, diário ou semanal** (desde 30/11; antes só diário 180 e por hora 168) da pool, a
   faixa roxa arrastável, a linha do preço de agora e o início do teste.
 - **Simulação** (direita): depósito, faixa e atalhos (±5/10/20/50%,
   "1 semana" e "1 mês" pela oscilação real, cheia). Mostra a taxa estimada
@@ -34,7 +34,7 @@ pools reais, como um simulador no estilo da Metrix Finance.
   `paraPool`, `semDuplicatas`, `trilhoEfetivo`, `enderecoPool`) com
   `core/atlas-supabase-config.js`. **As regras do Scanner (spec de 26/09) não
   mudam**: o Simulador só lê.
-- Velas: `api.geckoterminal.com/api/v2/networks/{rede}/pools/{end}/ohlcv/{day|hour}`
+- Velas: `api.geckoterminal.com/api/v2/networks/{rede}/pools/{end}/ohlcv/{minute|hour|day}?aggregate=` (15m = minute/15, 4h = hour/4; até 1000 velas; o semanal junta as diárias, semana começando na segunda)
   em `currency=usd` e `currency=token`, com cache de 10 min. Rede pelo mapa
   do coletor (`config.GECKO_NET`).
 - Conta: `clAmt` (a mesma das Estratégias). Taxa por vela = fee × volume da
@@ -87,3 +87,42 @@ faixa escolhida por ele e adaptada a cada ativo.
   `Ferramentas/simulador-de-pool/pool_range_time.pine` (Pine v6). Lá a faixa
   de cada ativo fica numa lista nas configurações (`UNI=5-15`, uma por linha),
   porque o TradingView não guarda configuração por ativo.
+
+## Gráfico novo e Tempo na faixa pelo que está na tela (30/11/2026)
+
+Pedido do dono: gráfico melhor, com datas embaixo, zoom pelo mouse, faixa
+mexida direto no gráfico, tempos 15m/1h/4h/diário/semanal, e o mesmo quadro
+de dias também nas Estratégias de Pools.
+
+- **Tempos:** `TEMPO` em `simulador.js` (`15m`, `1h`, `4h`, `day`, `week`),
+  cada um com o caminho da GeckoTerminal, os períodos do teste e quantas velas
+  aparecem ao abrir (`visivel`: diário 180, 4h 360, 1h 336, 15m 288).
+- **Gráfico:** roda do mouse dá zoom em volta do cursor; arrastar move as
+  datas; botões − + Ajustar (e duplo clique) voltam ao padrão. Eixo de datas
+  que escolhe a unidade pelo zoom (hora, dia, semana, mês, ano), mira com a
+  data e o preço da vela, cabeçalho com abertura/máxima/mínima/fechamento.
+  A escala de preço se ajusta às velas visíveis.
+- **Faixa no gráfico:** linhas roxas arrastam o mín e o máx; a barra roxa na
+  régua de preço (direita) move a faixa inteira, mantendo a largura em %.
+  Tudo grava a faixa do par (`atlas.simpool.faixas.v1`).
+- **Tempo na faixa** agora conta as velas **visíveis** (o zoom escolhe o
+  período). Quando o trecho não chega a hoje, a frase diz as datas ("De
+  10/08/26 a 07/11/26…") e "No fim deste trecho estava…".
+- **Conta comum:** `tempoNaFaixa` e `arredondarTempo` saíram do
+  `simulador.js` para `Ferramentas/_comum/calculos.js`
+  (`AtlasCalculos`), usados também pelas Estratégias. `arredondarTempo` faz
+  dentro + abaixo + acima fecharem com o total mostrado.
+- **Estratégias de Pools:** o gráfico delas já tinha zoom, arraste, datas,
+  linhas da faixa arrastáveis e os 5 tempos (Binance). Ganhou o quadro
+  "Tempo na faixa" na aba Pool, abaixo da faixa e do depósito
+  (`renderTnf` em `_fonte-quadro/quadro-src.html`, rodar o `build.js`).
+  Some na "Faixa cheia (V2)", que é sempre 100% dentro.
+- **Observação de teste:** com o painel do navegador escondido, o
+  navegador pausa o redesenho e o quadro das Estratégias só aparece quando a
+  página fica visível. Com a GeckoTerminal no limite (429), qualquer tempo
+  mostra "Não foi possível buscar o histórico"; espere um minuto.
+
+Testes: `node --test Ferramentas/_comum/calculos.test.cjs Ferramentas/simulador-de-pool/simulador.test.cjs`
+(semanal, tempo na faixa no semanal, arredondamento). Conferido no
+navegador com dados reais (SOL/USDC na Orca: diário, semanal, 4h, 1h, 15m;
+zoom, arraste, faixa pela régua) e nas Estratégias (ENA, 4h, Binance).
