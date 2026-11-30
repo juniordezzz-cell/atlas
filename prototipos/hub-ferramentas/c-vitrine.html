@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hub de Ferramentas · Versão C — Vitrine</title>
+<link rel="stylesheet" href="base.css">
+<style>
+  .pagina { max-width: 1240px; margin: 0 auto; padding: 36px max(16px, env(safe-area-inset-left)) 64px; }
+  .topo h1 { margin: 0; font-size: 30px; font-weight: 650; letter-spacing: -.022em; line-height: 1.15; }
+  .topo p { margin: 6px 0 24px; color: var(--apagado); max-width: 56ch; }
+
+  .duas { display: grid; grid-template-columns: minmax(320px, 430px) minmax(0, 1fr); gap: 24px; align-items: start; }
+
+  /* coluna da lista */
+  .lado { display: flex; flex-direction: column; gap: 12px; }
+  .secoes { display: flex; flex-wrap: wrap; gap: 4px; }
+  .secoes button {
+    display: inline-flex; align-items: center; gap: 7px; border: 1px solid var(--linha); background: transparent;
+    color: var(--apagado); font: inherit; font-size: 13px; padding: 5px 11px; border-radius: 999px; cursor: pointer;
+  }
+  .secoes button:hover { color: var(--texto); }
+  .secoes button[aria-pressed="true"] { color: var(--texto); border-color: var(--linha-forte); background: var(--elevado); }
+  .secoes i { width: 7px; height: 7px; border-radius: 50%; background: var(--c); }
+  .lista { display: flex; flex-direction: column; gap: 2px; background: var(--superficie); border: 1px solid var(--linha); border-radius: var(--r-lg); padding: 6px; }
+  .item {
+    display: grid; grid-template-columns: 40px minmax(0, 1fr) 8px; gap: 12px; align-items: center;
+    padding: 8px 10px; border-radius: var(--r-sm);
+  }
+  .item img { width: 40px; height: 40px; object-fit: cover; border-radius: 9px; background: var(--elevado); }
+  .item b { display: block; font-size: 14.5px; font-weight: 600; letter-spacing: -.005em; }
+  .item span { display: block; color: var(--apagado); font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .item i { width: 6px; height: 6px; border-radius: 50%; background: var(--c); justify-self: end; opacity: .9; }
+  .item:hover { background: rgba(148, 170, 215, .05); }
+  .item[aria-current="true"] { background: var(--elevado); box-shadow: inset 2px 0 0 var(--acao); }
+
+  /* vitrine da ferramenta escolhida */
+  .vitrine {
+    position: sticky; top: 20px; background: var(--superficie); border: 1px solid var(--linha);
+    border-radius: var(--r-lg); overflow: hidden;
+  }
+  .vitrine figure { margin: 0; aspect-ratio: 16 / 8.2; background: var(--elevado); overflow: hidden; position: relative; }
+  .vitrine figure img { width: 100%; height: 100%; object-fit: cover; }
+  .vitrine figure::after { content: ""; position: absolute; inset: auto 0 0; height: 40%; background: linear-gradient(transparent, var(--superficie)); }
+  .vitrine .texto { padding: 4px 28px 28px; display: flex; flex-direction: column; gap: 14px; }
+  .vitrine .sec { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; color: var(--apagado); }
+  .vitrine .sec i { width: 8px; height: 8px; border-radius: 50%; background: var(--c); }
+  .vitrine h2 { margin: 0; font-size: 26px; font-weight: 650; letter-spacing: -.02em; line-height: 1.2; }
+  .vitrine p { margin: 0; color: #c3cbda; font-size: 15.5px; line-height: 1.6; max-width: 60ch; }
+  .vitrine ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px 22px; color: var(--apagado); font-size: 14px; }
+  .vitrine li { display: flex; align-items: center; gap: 8px; }
+  .vitrine li::before { content: ""; width: 12px; height: 2px; border-radius: 2px; background: var(--c); }
+  .abrir {
+    align-self: flex-start; margin-top: 4px; display: inline-flex; align-items: center; height: 42px; padding: 0 18px;
+    background: var(--acao); color: #04121c; font-weight: 600; font-size: 14.5px; border-radius: var(--r-sm);
+  }
+  .abrir:hover { background: #33ccff; }
+  .dica { color: var(--fraco); font-size: 12.5px; margin: 2px 0 0; }
+
+  @media (max-width: 900px) {
+    .duas { grid-template-columns: 1fr; }
+    .vitrine { display: none; }
+    .item span { white-space: normal; }
+    .item[aria-current="true"] { box-shadow: none; background: transparent; }
+  }
+</style>
+</head>
+<body>
+<nav class="proto" aria-label="Versões do protótipo"><b>Protótipo do hub</b>
+  <a href="a-diretorio.html">A · Diretório</a><a href="b-quadro.html">B · Quadro</a><a href="c-vitrine.html" aria-current="page">C · Vitrine</a></nav>
+
+<div class="pagina">
+  <header class="topo">
+    <h1>Ferramentas</h1>
+    <p>Calculadoras e simuladores ao lado da sua carteira, sem mexer nela.</p>
+  </header>
+  <div class="duas">
+    <div class="lado">
+      <label class="busca">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input id="q" type="search" placeholder="Procurar ferramenta" aria-label="Procurar ferramenta" autocomplete="off">
+        <kbd>/</kbd>
+      </label>
+      <div class="secoes" id="secoes" aria-label="Seções"></div>
+      <nav class="lista" id="lista" aria-label="Ferramentas"></nav>
+      <p class="dica">Setas para escolher, Enter para abrir.</p>
+    </div>
+    <article class="vitrine" id="vitrine" aria-live="polite"></article>
+  </div>
+</div>
+
+<script src="dados.js"></script>
+<script>
+(function () {
+  var H = window.HUB, sec = 'todas', q = document.getElementById('q'), atual = H.FERRAMENTAS[0], lista = [];
+  function cor(x) { return H.secao(x.sec).cor; }
+  function secoes() {
+    var bts = [{ id: 'todas', nome: 'Todas', cor: 'transparent' }].concat(H.SECOES.map(function (s) { return { id: s.id, nome: s.nome, cor: s.cor }; }));
+    H.pinta(document.getElementById('secoes'), bts.map(function (b) {
+      return '<button type="button" data-sec="' + b.id + '" aria-pressed="' + (b.id === sec) + '" style="--c:' + b.cor + '">' + (b.id === 'todas' ? '' : '<i></i>') + H.esc(b.nome) + '</button>';
+    }).join(''));
+  }
+  function desenharLista() {
+    lista = H.filtrar(sec, q.value);
+    if (lista.length && lista.indexOf(atual) === -1) atual = lista[0];
+    H.pinta(document.getElementById('lista'), lista.length ? lista.map(function (x, i) {
+      return '<a class="item" href="' + x.href + '" data-i="' + i + '" aria-current="' + (x === atual) + '" style="--c:' + cor(x) + '"><img src="' + x.arte + '" alt="" loading="lazy" style="object-position:' + x.pos + '"><div><b>' + H.esc(x.nome) + '</b><span>' + H.esc(x.curta) + '</span></div><i aria-hidden="true"></i></a>';
+    }).join('') : '<p class="vazio" style="padding:14px">Nenhuma ferramenta com “' + H.esc(q.value) + '”. Tente pool, imposto ou CDI.</p>');
+    vitrine();
+  }
+  function vitrine() {
+    var x = atual, s = H.secao(x.sec);
+    H.pinta(document.getElementById('vitrine'), '<figure><img src="' + x.arte + '" alt="" style="object-position:' + x.pos + '"></figure>' +
+      '<div class="texto" style="--c:' + s.cor + '"><span class="sec"><i></i>' + H.esc(s.nome) + '</span><h2>' + H.esc(x.nome) + '</h2><p>' + H.esc(x.longa) + '</p>' +
+      '<ul>' + x.faz.map(function (t) { return '<li>' + H.esc(t) + '</li>'; }).join('') + '</ul>' +
+      '<a class="abrir" href="' + x.href + '">Abrir ' + H.esc(x.nome) + '</a></div>');
+  }
+  function escolher(x) {
+    if (!x || x === atual) return; atual = x;
+    document.querySelectorAll('#lista .item').forEach(function (a) { a.setAttribute('aria-current', String(lista[+a.dataset.i] === atual)); });
+    vitrine();
+  }
+  var el = document.getElementById('lista');
+  el.addEventListener('mouseover', function (e) { var a = e.target.closest('.item'); if (a) escolher(lista[+a.dataset.i]); });
+  el.addEventListener('focusin', function (e) { var a = e.target.closest('.item'); if (a) escolher(lista[+a.dataset.i]); });
+  document.getElementById('secoes').addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return; sec = b.dataset.sec; secoes(); desenharLista(); });
+  q.addEventListener('input', desenharLista);
+  document.addEventListener('keydown', function (e) {
+    if (e.key !== 'ArrowDown' && e.key !== 'ArrowUp' && e.key !== 'Enter') return;
+    if (!lista.length || (document.activeElement && document.activeElement !== q && document.activeElement.tagName === 'INPUT')) return;
+    var i = lista.indexOf(atual);
+    if (e.key === 'Enter') { if (document.activeElement === q || document.activeElement === document.body) { e.preventDefault(); location.href = atual.href; } return; }
+    e.preventDefault();
+    i = e.key === 'ArrowDown' ? Math.min(lista.length - 1, i + 1) : Math.max(0, i - 1);
+    escolher(lista[i]);
+    var a = el.querySelector('[data-i="' + i + '"]'); if (a) a.scrollIntoView({ block: 'nearest' });
+  });
+  H.atalhoBusca(q); secoes(); desenharLista();
+})();
+</script>
+</body>
+</html>

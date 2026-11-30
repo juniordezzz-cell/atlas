@@ -525,3 +525,62 @@ html .tools-grid .tool-card--art {
   .tools-tabs { width: auto; }
   html .tools-grid .tool-card--art { height: 470px; }
 }
+
+/* ============================================================
+   HUB DE FERRAMENTAS (30/11/2026) — versão B "Quadro", escolhida pelo dono,
+   com os cards um pouco maiores que no protótipo.
+   As quatro seções lado a lado; cada ferramenta é um card compacto com a
+   arte em miniatura, o nome e uma frase. A cor da seção (--c) só marca a
+   seção: o fio no alto da coluna. Sem 3D, sem brilho (visual sereno).
+   Protótipos: prototipos/hub-ferramentas/. Registro: docs/ferramentas-hub-2026-11-30.md
+   ============================================================ */
+.hub-topo { display: flex; align-items: center; justify-content: space-between; gap: 12px 24px; flex-wrap: wrap; margin: 0 0 20px; }
+.hub-busca {
+  display: flex; align-items: center; gap: 8px; width: min(360px, 100%); height: 42px; padding: 0 12px;
+  background: rgba(11, 18, 34, .78); border: 1px solid rgba(148, 170, 215, .14); border-radius: var(--atlas-r-sm, 12px);
+}
+.hub-busca:focus-within { border-color: rgba(148, 170, 215, .32); }
+.hub-busca svg { flex: none; color: #6b7891; }
+.hub-busca input { flex: 1; min-width: 0; height: 100%; border: 0; outline: 0; background: transparent; color: var(--atlas-text, #e8edf6); font: inherit; font-size: 14px; }
+.hub-busca input::placeholder { color: #6b7891; }
+.hub-busca kbd { font: 500 11px Inter, sans-serif; color: #6b7891; border: 1px solid rgba(148, 170, 215, .16); border-radius: 6px; padding: 1px 6px; }
+.hub-aviso { margin: 0; color: #8f9bb3; font-size: 13.5px; }
+.hub-aviso:empty { display: none; }
+
+.hub { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; align-items: start; }
+.hub-col {
+  position: relative; overflow: hidden; padding: 8px;
+  background: rgba(11, 18, 34, .82); border: 1px solid rgba(148, 170, 215, .11); border-radius: var(--atlas-r-lg, 20px);
+  display: flex; flex-direction: column; gap: 6px;
+}
+.hub-col::before { content: ""; position: absolute; inset: 0 0 auto; height: 2px; background: var(--c); opacity: .85; }
+.hub-col__head { padding: 14px 12px 8px; }
+.hub-col__title { margin: 0; display: flex; justify-content: space-between; gap: 8px; font-size: 16px; font-weight: 600; letter-spacing: -.01em; color: var(--atlas-text, #e8edf6); }
+.hub-col__count { color: #6b7891; font-weight: 500; font-variant-numeric: tabular-nums; }
+.hub-col__sub { margin: 4px 0 0; color: #6f7c95; font-size: 13px; line-height: 1.4; }
+
+.hub-card {
+  display: grid; grid-template-columns: 72px minmax(0, 1fr); gap: 14px; align-items: center;
+  padding: 12px; border-radius: var(--atlas-r-md, 16px); text-decoration: none; color: inherit;
+  background: rgba(148, 170, 215, .035); transition: background .15s, opacity .2s;
+}
+.hub-card:hover { background: rgba(148, 170, 215, .08); }
+.hub-card:focus-visible { outline: 2px solid var(--atlas-acao, #00bfff); outline-offset: 2px; }
+.hub-card__art { width: 72px; height: 72px; object-fit: cover; border-radius: var(--atlas-r-sm, 12px); background: #111a2e; display: block; }
+.hub-card__txt { min-width: 0; }
+.hub-card__nome { display: block; font-size: 15.5px; font-weight: 600; letter-spacing: -.005em; line-height: 1.3; color: var(--atlas-text, #e8edf6); }
+.hub-card__desc { display: block; margin-top: 3px; color: #97a3ba; font-size: 13.5px; line-height: 1.45; }
+
+/* a busca apaga o resto em vez de sumir com ele: o quadro não pula */
+.hub.is-buscando .hub-card:not(.is-achado) { opacity: .22; }
+.hub.is-buscando .hub-card.is-achado { background: rgba(148, 170, 215, .1); }
+
+@media (max-width: 1280px) { .hub { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 640px) {
+  .hub { grid-template-columns: 1fr; }
+  .hub-busca { width: 100%; }
+  .hub-card { grid-template-columns: 60px minmax(0, 1fr); }
+  .hub-card__art { width: 60px; height: 60px; }
+  .hub.is-buscando .hub-card:not(.is-achado), .hub.is-buscando .hub-col:not(:has(.is-achado)) { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { .hub-card { transition: none; } }

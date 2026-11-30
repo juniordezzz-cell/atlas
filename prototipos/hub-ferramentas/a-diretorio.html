@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hub de Ferramentas · Versão A — Diretório</title>
+<link rel="stylesheet" href="base.css">
+<style>
+  .pagina { max-width: 1180px; margin: 0 auto; padding: 36px max(16px, env(safe-area-inset-left)) 64px; }
+  .topo { display: grid; grid-template-columns: minmax(0, 1fr) minmax(240px, 340px); gap: 16px 32px; align-items: end; margin-bottom: 32px; }
+  .topo h1 { margin: 0; font-size: 30px; font-weight: 650; letter-spacing: -.022em; line-height: 1.15; }
+  .topo p { margin: 6px 0 0; color: var(--apagado); font-size: 15px; max-width: 52ch; }
+
+  .corpo { display: grid; grid-template-columns: 210px minmax(0, 1fr); gap: 32px; align-items: start; }
+
+  /* filtro lateral: as seções com a cor e a contagem */
+  .filtro { position: sticky; top: 20px; display: flex; flex-direction: column; gap: 2px; }
+  .filtro button {
+    display: grid; grid-template-columns: 10px 1fr auto; align-items: center; gap: 10px;
+    text-align: left; background: transparent; border: 0; color: var(--apagado);
+    font: inherit; font-size: 14px; padding: 9px 12px; border-radius: var(--r-xs); cursor: pointer;
+  }
+  .filtro button:hover { color: var(--texto); background: rgba(148, 170, 215, .05); }
+  .filtro button[aria-pressed="true"] { color: var(--texto); background: var(--elevado); }
+  .filtro i { width: 8px; height: 8px; border-radius: 50%; background: var(--c, var(--fraco)); }
+  .filtro button[data-sec="todas"] i { background: transparent; box-shadow: inset 0 0 0 1.5px var(--fraco); }
+  .filtro span { font-variant-numeric: tabular-nums; font-size: 12.5px; color: var(--fraco); }
+
+  /* grupos */
+  .grupos { display: flex; flex-direction: column; gap: 28px; }
+  .grupo header { display: flex; align-items: baseline; gap: 10px; margin: 0 4px 10px; }
+  .grupo h2 { margin: 0; font-size: 16px; font-weight: 600; letter-spacing: -.01em; display: flex; align-items: center; gap: 9px; }
+  .grupo h2::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--c); }
+  .grupo header p { margin: 0; color: var(--fraco); font-size: 13.5px; }
+  .lista {
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+    background: var(--superficie); border: 1px solid var(--linha); border-radius: var(--r-lg);
+    overflow: hidden;
+  }
+  .item {
+    display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 16px; align-items: center;
+    padding: 14px 18px; border-top: 1px solid var(--linha); transition: background .15s;
+  }
+  .item:nth-child(-n+2) { border-top: 0; }
+  .item:nth-child(odd) { border-right: 1px solid var(--linha); }
+  .item:hover { background: var(--elevado); }
+  /* grupo com número ímpar: a última linha ocupa a largura toda, sem buraco */
+  .item:last-child:nth-child(odd) { grid-column: 1 / -1; border-right: 0; }
+  .item img { width: 64px; height: 64px; object-fit: cover; border-radius: var(--r-sm); background: var(--elevado); }
+  .item b { display: block; font-size: 15px; font-weight: 600; letter-spacing: -.005em; }
+  .item span { display: block; color: var(--apagado); font-size: 13.5px; line-height: 1.45; margin-top: 2px; }
+
+  @media (max-width: 900px) {
+    .topo { grid-template-columns: 1fr; }
+    .corpo { grid-template-columns: 1fr; gap: 18px; }
+    .filtro { position: static; flex-direction: row; overflow-x: auto; gap: 4px; scrollbar-width: none; }
+    .filtro button { flex: none; grid-template-columns: 8px auto auto; }
+  }
+  @media (max-width: 640px) {
+    .grupo header { flex-direction: column; gap: 2px; }
+    .lista { grid-template-columns: 1fr; }
+    .item:nth-child(odd) { border-right: 0; }
+    .item:nth-child(2) { border-top: 1px solid var(--linha); }
+    .item { grid-template-columns: 52px minmax(0, 1fr); gap: 14px; padding: 12px 14px; }
+    .item img { width: 52px; height: 52px; }
+  }
+</style>
+</head>
+<body>
+<nav class="proto" aria-label="Versões do protótipo"><b>Protótipo do hub</b>
+  <a href="a-diretorio.html" aria-current="page">A · Diretório</a><a href="b-quadro.html">B · Quadro</a><a href="c-vitrine.html">C · Vitrine</a></nav>
+
+<div class="pagina">
+  <header class="topo">
+    <div>
+      <h1>Ferramentas</h1>
+      <p>Calculadoras e simuladores ao lado da sua carteira, sem mexer nela.</p>
+    </div>
+    <label class="busca">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="q" type="search" placeholder="Procurar ferramenta" aria-label="Procurar ferramenta" autocomplete="off">
+      <kbd>/</kbd>
+    </label>
+  </header>
+  <div class="corpo">
+    <nav class="filtro" id="filtro" aria-label="Seções"></nav>
+    <main class="grupos" id="grupos"></main>
+  </div>
+</div>
+
+<script src="dados.js"></script>
+<script>
+(function () {
+  var H = window.HUB, sec = 'todas', q = document.getElementById('q');
+  function filtro() {
+    var bts = [{ id: 'todas', nome: 'Todas', n: H.FERRAMENTAS.length }].concat(H.SECOES.map(function (s) {
+      return { id: s.id, nome: s.nome, cor: s.cor, n: H.FERRAMENTAS.filter(function (x) { return x.sec === s.id; }).length };
+    }));
+    H.pinta(document.getElementById('filtro'), bts.map(function (b) {
+      return '<button type="button" data-sec="' + b.id + '" aria-pressed="' + (b.id === sec) + '" style="--c:' + (b.cor || '') + '"><i></i>' + H.esc(b.nome) + '<span>' + b.n + '</span></button>';
+    }).join(''));
+  }
+  function grupos() {
+    var lista = H.filtrar(sec, q.value), html = '';
+    H.SECOES.forEach(function (s) {
+      var itens = lista.filter(function (x) { return x.sec === s.id; });
+      if (!itens.length) return;
+      html += '<section class="grupo" style="--c:' + s.cor + '"><header><h2>' + H.esc(s.nome) + '</h2><p>' + H.esc(s.pergunta) + '</p></header><div class="lista">' +
+        itens.map(function (x) {
+          return '<a class="item" href="' + x.href + '"><img src="' + x.arte + '" alt="" loading="lazy" style="object-position:' + x.pos + '"><div><b>' + H.esc(x.nome) + '</b><span>' + H.esc(x.curta) + '</span></div></a>';
+        }).join('') + '</div></section>';
+    });
+    H.pinta(document.getElementById('grupos'), html || '<p class="vazio">Nenhuma ferramenta com “' + H.esc(q.value) + '”. Tente outra palavra, como pool, imposto ou CDI.</p>');
+  }
+  document.getElementById('filtro').addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b) return; sec = b.dataset.sec; filtro(); grupos();
+  });
+  q.addEventListener('input', grupos);
+  H.atalhoBusca(q); filtro(); grupos();
+})();
+</script>
+</body>
+</html>

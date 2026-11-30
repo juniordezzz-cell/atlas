@@ -293,3 +293,7 @@ empilhadas formavam fileiras de 2, 3, 4 e 2 cards.
 
 Conferido (navegador do Claude, modo dev): nas 4 abas, a 1440 px e a 390 px,
 todos os títulos na mesma altura e sem rolagem horizontal.
+
+## 30/11/2026 — página de Ferramentas virou hub
+
+Os cards 3D (Atropos) e as artes grandes saíram de `pages/ferramentas.html`: a página virou um quadro compacto com a arte em miniatura. O cenário de fundo continua. Ver [o registro do hub](ferramentas-hub-2026-11-30.md).

@@ -15,7 +15,7 @@
   <link rel="stylesheet" href="../css/variables.css">
   <link rel="stylesheet" href="../css/global.css">
   <link rel="stylesheet" href="../css/dashboard.css">
-  <link rel="stylesheet" href="../css/ferramentas.css?v=9">
+  <link rel="stylesheet" href="../css/ferramentas.css?v=10">
 
   <!-- ===== ATLAS · camada global ===== -->
   <link rel="stylesheet" href="../themes/atlas-theme.css">
@@ -38,12 +38,10 @@
   <link rel="stylesheet" href="../themes/atlas-sereno.css">
 
   <!-- ===== Visual novo das Ferramentas (piloto 15/10/2026) =====
-       Cenário de fundo (Paper Shaders) + cards 3D (Atropos).
+       Cenário de fundo (Paper Shaders). Os cards 3D (Atropos) saíram desta
+       página em 30/11/2026, com o hub compacto.
        Registro: docs/visual-ferramentas-2026-10-15.md -->
-  <link rel="stylesheet" href="../assets/vendor/atropos-2.0.2.min.css">
   <link rel="stylesheet" href="../core/ui/atlas-cenario.css?v=5">
-  <script src="../assets/vendor/atropos-2.0.2.min.js" defer></script>
-  <script src="../core/ui/atlas-cards3d.js?v=4" defer></script>
   <script type="module" src="../core/ui/atlas-cenario.js?v=3"></script>
 </head>
 <body>
@@ -65,401 +63,125 @@
     <header class="topbar">
       <div class="greet">
         <h1>Ferramentas</h1>
-        <p>A bancada do ATLAS — utilidades que rodam ao lado do sistema</p>
+        <p>Calculadoras e simuladores ao lado da sua carteira, sem mexer nela.</p>
       </div>
       <div class="topbar-right">
         <div class="avatar" aria-hidden="true"></div>
       </div>
     </header>
 
-    <!-- Abas dos grupos: montadas por js/ferramentas-abas.js a partir das
-         <section class="tools-sec"> abaixo (título + contador). Sem JS, as
-         seções aparecem todas, uma embaixo da outra. -->
-    <nav class="tools-tabs" role="tablist" aria-label="Grupos de ferramentas" hidden></nav>
-    <p class="tools-tabs__sub" hidden></p>
-
     <!-- ============================================================
-         COMO CRESCER ESTA TELA
-         Para adicionar uma ferramenta: duplique um <a class="tool-card">
-         dentro da .tools-grid da seção certa, aponte o href para o
-         index.html dela em ../Ferramentas/<pasta>/… e atualize o
-         contador (.tools-sec__count) da seção. Para um grupo novo,
-         duplique a <section class="tools-sec"> inteira.
-         O "F" maiúsculo de Ferramentas/ importa: o site publicado no
-         GitHub Pages roda em Linux, que diferencia maiúsculas.
+         HUB DE FERRAMENTAS (30/11/2026, versão B "Quadro" escolhida pelo dono)
+         As quatro seções lado a lado, cada ferramenta num card compacto com
+         a arte em miniatura, o nome e uma frase. A busca (js/ferramentas-hub.js)
+         apaga as outras em vez de sumir com elas. Protótipos das 3 versões:
+         prototipos/hub-ferramentas/. Registro: docs/ferramentas-hub-2026-11-30.md
+
+         PARA ADICIONAR UMA FERRAMENTA: copie um <a class="hub-card"> para a
+         coluna certa, aponte o href para ../Ferramentas/<pasta>/index.html,
+         atualize o .hub-col__count e ponha a linha em core/ui/atlas-listas.js
+         (o menu, em ordem alfabética). O teste confere os dois:
+             node --test core/ui/atlas-listas.test.cjs
+         O "F" maiúsculo de Ferramentas/ importa: o GitHub Pages diferencia.
          ============================================================ -->
+    <div class="hub-topo">
+      <label class="hub-busca">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input id="hubBusca" type="search" placeholder="Procurar ferramenta" aria-label="Procurar ferramenta" autocomplete="off">
+        <kbd aria-hidden="true">/</kbd>
+      </label>
+      <p class="hub-aviso" id="hubAviso" aria-live="polite"></p>
+    </div>
 
-    <!-- .tools-lista: na aba "Todas", as seções somem como caixa e os 11
-         cards correm numa grade só, sem separação por grupo (pedido do
-         dono, 17/11/2026). Nas outras abas, nada muda. -->
-    <div class="tools-lista">
-
-    <!-- ============ SEÇÃO · Gerir o dinheiro ============ -->
-    <section class="tools-sec" id="sec-gerir" data-aba="gerir">
-      <div class="tools-sec__head">
-        <span class="tools-sec__icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
-               stroke-linecap="round" stroke-linejoin="round">
-            <rect x="2" y="5" width="20" height="14" rx="2"/>
-            <path d="M2 10h20"/>
-          </svg>
-        </span>
-        <h2 class="tools-sec__title">Gerir o dinheiro</h2>
-        <span class="tools-sec__sub">Para onde vai o seu caixa?</span>
-        <span class="tools-sec__count">2</span>
-      </div>
-
-      <div class="tools-grid">
-
-        <!-- FERRAMENTA · Finanças (entradas e saídas)
-             Mora em Ferramentas/entradas-saidas/financas/ e é um app
-             próprio, com manifest e service worker dele — por isso o
-             link sai da casca do ATLAS e entra no index.html da tool. -->
-        <a class="tool-card tool-card--art" href="../Ferramentas/entradas-saidas/financas/index.html" data-atlas-3d>
-          <span class="tool-card__badge tool-card__badge--free" data-atropos-offset="5">Grátis</span>
-          <!-- Arte de fundo própria (moedas e cédula): camada mais funda do 3D.
-               Imagem em assets/ferramentas/ (ver docs/visual-ferramentas-2026-10-15.md). -->
-          <img class="tool-card__art" src="../assets/ferramentas/card-fin.webp?v=2" alt="" decoding="async"
-               style="object-position: 50% 6%" data-atropos-offset="-4">
-          <span class="tool-card__veil" aria-hidden="true"></span>
-          <div class="tool-card__body" data-atropos-offset="2">
-            <h3 class="tool-card__title">Finanças</h3>
-            <p class="tool-card__desc">Registre entradas e despesas, planeje o mês e acompanhe seus investimentos.</p>
-            <div class="tool-card__chips">
-              <span class="tool-card__chip">Entradas e saídas</span>
-              <span class="tool-card__chip">Planejamento</span>
-              <span class="tool-card__chip">Relatórios</span>
-            </div>
-          </div>
+    <div class="hub" id="hub">
+      <!-- ============ SEÇÃO · Gerir o dinheiro ============ -->
+      <section class="hub-col" id="sec-gerir" style="--c:#4fb8ff" aria-labelledby="h-gerir">
+        <header class="hub-col__head">
+          <h2 class="hub-col__title" id="h-gerir">Gerir o dinheiro<span class="hub-col__count">2</span></h2>
+          <p class="hub-col__sub">Para onde vai o seu caixa?</p>
+        </header>
+        <a class="hub-card" href="../Ferramentas/entradas-saidas/financas/index.html" data-busca="Finanças Entradas, despesas e o plano do mês. Entradas e saídas Planejamento Relatórios">
+          <img class="hub-card__art" src="../assets/ferramentas/card-fin.webp?v=2" alt="" loading="lazy" decoding="async" style="object-position:50% 6%">
+          <span class="hub-card__txt"><b class="hub-card__nome">Finanças</b><span class="hub-card__desc">Entradas, despesas e o plano do mês.</span></span>
         </a>
-
-        <!-- FERRAMENTA · Conversor e Câmbio
-             Mora em Ferramentas/conversor/. Registro: docs/ferramentas-bancada-2026-11-08.md
-             Capa: card-conv.webp (arte final, 15/11/2026). -->
-        <a class="tool-card tool-card--art" href="../Ferramentas/conversor/index.html" data-atlas-3d>
-          <span class="tool-card__badge tool-card__badge--free" data-atropos-offset="5">Grátis</span>
-          <img class="tool-card__art" src="../assets/ferramentas/card-conv.webp?v=1" alt="" decoding="async"
-               style="object-position: 50% 20%" data-atropos-offset="-4">
-          <span class="tool-card__veil" aria-hidden="true"></span>
-          <div class="tool-card__body" data-atropos-offset="2">
-            <h3 class="tool-card__title">Conversor e Câmbio</h3>
-            <p class="tool-card__desc">Converta real, dólar e euro para as principais criptos pela cotação do mercado.</p>
-            <div class="tool-card__chips">
-              <span class="tool-card__chip">Cripto ⇄ moeda</span>
-              <span class="tool-card__chip">Câmbio via stablecoin</span>
-              <span class="tool-card__chip">Ao vivo</span>
-            </div>
-          </div>
+        <a class="hub-card" href="../Ferramentas/conversor/index.html" data-busca="Conversor e Câmbio Real, dólar e euro em cripto, na cotação do mercado. Cripto e moeda Câmbio via stablecoin Ao vivo">
+          <img class="hub-card__art" src="../assets/ferramentas/card-conv.webp?v=1" alt="" loading="lazy" decoding="async" style="object-position:50% 20%">
+          <span class="hub-card__txt"><b class="hub-card__nome">Conversor e Câmbio</b><span class="hub-card__desc">Real, dólar e euro em cripto, na cotação do mercado.</span></span>
         </a>
+      </section>
 
-      </div>
-    </section>
-
-    <!-- ============ SEÇÃO · Planejar entradas e saídas ============ -->
-    <section class="tools-sec" id="sec-planejar" data-aba="planejar">
-      <div class="tools-sec__head">
-        <span class="tools-sec__icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
-               stroke-linecap="round" stroke-linejoin="round">
-            <path d="M3 20h4v-4h4v-4h4V8h4V4"/>
-          </svg>
-        </span>
-        <h2 class="tools-sec__title">Planejar entradas e saídas</h2>
-        <span class="tools-sec__sub">Como entrar, quanto sobra e quanto arriscar</span>
-        <span class="tools-sec__count">3</span>
-      </div>
-
-      <div class="tools-grid">
-
-        <!-- FERRAMENTA · DCA · Preço Médio (pasta escada-dca/; antes "Escada")
-             Mora em Ferramentas/escada-dca/. Registro: docs/ferramentas-bancada-2026-11-08.md
-             Capa: card-escada.webp (arte final, 15/11/2026). -->
-        <a class="tool-card tool-card--art" href="../Ferramentas/escada-dca/index.html" data-atlas-3d>
-          <span class="tool-card__badge tool-card__badge--free" data-atropos-offset="5">Grátis</span>
-          <img class="tool-card__art" src="../assets/ferramentas/card-escada.webp?v=1" alt="" loading="lazy" decoding="async"
-               style="object-position: 50% 0%" data-atropos-offset="-4">
-          <span class="tool-card__veil" aria-hidden="true"></span>
-          <div class="tool-card__body" data-atropos-offset="2">
-            <h3 class="tool-card__title">DCA · Preço Médio</h3>
-            <p class="tool-card__desc">Divida a compra em etapas e veja o preço médio no gráfico real do token.</p>
-            <div class="tool-card__chips">
-              <span class="tool-card__chip">Preço médio</span>
-              <span class="tool-card__chip">1 compra × etapas</span>
-              <span class="tool-card__chip">Replay</span>
-            </div>
-          </div>
+      <!-- ============ SEÇÃO · Planejar entradas e saídas ============ -->
+      <section class="hub-col" id="sec-planejar" style="--c:#f2b84b" aria-labelledby="h-planejar">
+        <header class="hub-col__head">
+          <h2 class="hub-col__title" id="h-planejar">Planejar entradas e saídas<span class="hub-col__count">3</span></h2>
+          <p class="hub-col__sub">Como entrar, quanto sobra e quanto arriscar</p>
+        </header>
+        <a class="hub-card" href="../Ferramentas/escada-dca/index.html" data-busca="DCA · Preço Médio Compra em etapas e o preço médio no gráfico real. Preço médio 1 compra × etapas Replay">
+          <img class="hub-card__art" src="../assets/ferramentas/card-escada.webp?v=1" alt="" loading="lazy" decoding="async" style="object-position:50% 0%">
+          <span class="hub-card__txt"><b class="hub-card__nome">DCA · Preço Médio</b><span class="hub-card__desc">Compra em etapas e o preço médio no gráfico real.</span></span>
         </a>
-
-        <!-- FERRAMENTA · Lucro Cripto
-             Mora em Ferramentas/lucro-cripto/. Registro: docs/ferramentas-bancada-2026-11-08.md
-             Capa: card-lucro.webp (arte final, 15/11/2026). -->
-        <a class="tool-card tool-card--art" href="../Ferramentas/lucro-cripto/index.html" data-atlas-3d>
-          <span class="tool-card__badge tool-card__badge--free" data-atropos-offset="5">Grátis</span>
-          <img class="tool-card__art" src="../assets/ferramentas/card-lucro.webp?v=1" alt="" loading="lazy" decoding="async"
-               style="object-position: 50% 20%" data-atropos-offset="-4">
-          <span class="tool-card__veil" aria-hidden="true"></span>
-          <div class="tool-card__body" data-atropos-offset="2">
-            <h3 class="tool-card__title">Lucro Cripto</h3>
-            <p class="tool-card__desc">Lucro líquido de uma operação depois das taxas, com preço de empate e imposto.</p>
-            <div class="tool-card__chips">
-              <span class="tool-card__chip">Taxas</span>
-              <span class="tool-card__chip">Empate</span>
-              <span class="tool-card__chip">Imposto</span>
-            </div>
-          </div>
+        <a class="hub-card" href="../Ferramentas/lucro-cripto/index.html" data-busca="Lucro Cripto Lucro líquido depois das taxas, com empate e imposto. Taxas Empate Imposto">
+          <img class="hub-card__art" src="../assets/ferramentas/card-lucro.webp?v=1" alt="" loading="lazy" decoding="async" style="object-position:50% 20%">
+          <span class="hub-card__txt"><b class="hub-card__nome">Lucro Cripto</b><span class="hub-card__desc">Lucro líquido depois das taxas, com empate e imposto.</span></span>
         </a>
-
-        <!-- FERRAMENTA · Simulador de Trade
-             Mora em Ferramentas/simulador-de-trade/. Registro: docs/ferramentas-bancada-2026-11-08.md
-             Capa: card-trade.webp (arte final, 15/11/2026). -->
-        <a class="tool-card tool-card--art" href="../Ferramentas/simulador-de-trade/index.html" data-atlas-3d>
-          <span class="tool-card__badge tool-card__badge--free" data-atropos-offset="5">Grátis</span>
-          <img class="tool-card__art" src="../assets/ferramentas/card-trade.webp?v=1" alt="" loading="lazy" decoding="async"
-               style="object-position: 50% 20%" data-atropos-offset="-4">
-          <span class="tool-card__veil" aria-hidden="true"></span>
-          <div class="tool-card__body" data-atropos-offset="2">
-            <h3 class="tool-card__title">Simulador de Trade</h3>
-            <p class="tool-card__desc">Simule long e short com alavancagem, stop, alvo e preço de liquidação.</p>
-            <div class="tool-card__chips">
-              <span class="tool-card__chip">Alavancagem</span>
-              <span class="tool-card__chip">Liquidação</span>
-              <span class="tool-card__chip">Gestão de banca</span>
-            </div>
-          </div>
+        <a class="hub-card" href="../Ferramentas/simulador-de-trade/index.html" data-busca="Simulador de Trade Long e short com alavancagem, stop e liquidação. Alavancagem Liquidação Gestão de banca">
+          <img class="hub-card__art" src="../assets/ferramentas/card-trade.webp?v=1" alt="" loading="lazy" decoding="async" style="object-position:50% 20%">
+          <span class="hub-card__txt"><b class="hub-card__nome">Simulador de Trade</b><span class="hub-card__desc">Long e short com alavancagem, stop e liquidação.</span></span>
         </a>
+      </section>
 
-      </div>
-    </section>
-
-    <!-- ============ SEÇÃO · DeFi e renda ============
-         Scanner Pools acha a pool; Estratégia de Pool monta a faixa. -->
-    <section class="tools-sec" id="sec-defi" data-aba="defi">
-      <div class="tools-sec__head">
-        <span class="tools-sec__icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
-               stroke-linecap="round" stroke-linejoin="round">
-            <path d="M3 7h18M3 17h18"/>
-            <path d="M3 12c3-3 6 3 9 0s6 3 9 0"/>
-          </svg>
-        </span>
-        <h2 class="tools-sec__title">DeFi e renda</h2>
-        <span class="tools-sec__sub">Pools, staking e juros: quanto isso rende?</span>
-        <span class="tools-sec__count">5</span>
-      </div>
-
-      <div class="tools-grid">
-
-        <!-- FERRAMENTA · Scanner Pools (pools de liquidez)
-             Mora em Ferramentas/scanner-pools/ e é um HTML único, com a trava
-             de login do ATLAS (core/atlas-secure.js) como todo o resto.
-             As chaves de IA do Scanner ficam só no navegador (keys.json
-             é ignorado pelo git — ver Ferramentas/scanner-pools/.gitignore). -->
-        <a class="tool-card tool-card--art" href="../Ferramentas/scanner-pools/index.html" data-atlas-3d>
-          <span class="tool-card__badge tool-card__badge--free" data-atropos-offset="5">Grátis</span>
-          <!-- Arte de fundo própria (pool de vidro com a lupa): camada mais funda do 3D.
-               Imagem em assets/ferramentas/ (ver docs/visual-ferramentas-2026-10-15.md). -->
-          <img class="tool-card__art" src="../assets/ferramentas/card-scan.webp?v=2" alt="" decoding="async"
-               style="object-position: 50% 18%" data-atropos-offset="-4">
-          <span class="tool-card__veil" aria-hidden="true"></span>
-          <div class="tool-card__body" data-atropos-offset="2">
-            <h3 class="tool-card__title">Scanner de Pools de Liquidez</h3>
-            <p class="tool-card__desc">Encontre pools pelo volume real de 7 dias e compare com as suas posições.</p>
-            <div class="tool-card__chips">
-              <span class="tool-card__chip">Descobrir</span>
-              <span class="tool-card__chip">Radar</span>
-              <span class="tool-card__chip">Minhas pools</span>
-                          </div>
-          </div>
+      <!-- ============ SEÇÃO · DeFi e renda ============ -->
+      <section class="hub-col" id="sec-defi" style="--c:#b49cff" aria-labelledby="h-defi">
+        <header class="hub-col__head">
+          <h2 class="hub-col__title" id="h-defi">DeFi e renda<span class="hub-col__count">5</span></h2>
+          <p class="hub-col__sub">Pools, staking e juros: quanto isso rende?</p>
+        </header>
+        <a class="hub-card" href="../Ferramentas/scanner-pools/index.html" data-busca="Scanner de Pools Pools pelo volume real dos últimos 7 dias. Descobrir Radar Minhas pools">
+          <img class="hub-card__art" src="../assets/ferramentas/card-scan.webp?v=2" alt="" loading="lazy" decoding="async" style="object-position:50% 18%">
+          <span class="hub-card__txt"><b class="hub-card__nome">Scanner de Pools</b><span class="hub-card__desc">Pools pelo volume real dos últimos 7 dias.</span></span>
         </a>
-
-        <!-- FERRAMENTA · Simulador de Pools de Liquidez (17/11/2026)
-             Mora em Ferramentas/simulador-de-pool/. Lê as pools do Scanner e o
-             histórico da GeckoTerminal. Arte PROVISÓRIA em SVG até a capa definitiva
-             (o dono vai gerar a imagem; trocar o src por card-simpool.webp). -->
-        <a class="tool-card tool-card--art" href="../Ferramentas/simulador-de-pool/index.html" data-atlas-3d>
-          <span class="tool-card__badge tool-card__badge--free" data-atropos-offset="5">Grátis</span>
-          <img class="tool-card__art" src="../assets/ferramentas/card-simpool-provisoria.svg?v=1" alt="" loading="lazy" decoding="async"
-               style="object-position: 50% 0%" data-atropos-offset="-4">
-          <span class="tool-card__veil" aria-hidden="true"></span>
-          <div class="tool-card__body" data-atropos-offset="2">
-            <h3 class="tool-card__title">Simulador de Pools de Liquidez</h3>
-            <p class="tool-card__desc">Monte a faixa numa pool real e veja quanto teria rendido e em qual plataforma.</p>
-            <div class="tool-card__chips">
-              <span class="tool-card__chip">Pool real</span>
-              <span class="tool-card__chip">Histórico</span>
-              <span class="tool-card__chip">Plataformas</span>
-            </div>
-          </div>
+        <a class="hub-card" href="../Ferramentas/simulador-de-pool/index.html" data-busca="Simulador de Pools Uma faixa numa pool real: quanto teria rendido. Pool real Tempo na faixa Plataformas">
+          <img class="hub-card__art" src="../assets/ferramentas/card-simpool-provisoria.svg?v=1" alt="" loading="lazy" decoding="async" style="object-position:50% 0%">
+          <span class="hub-card__txt"><b class="hub-card__nome">Simulador de Pools</b><span class="hub-card__desc">Uma faixa numa pool real: quanto teria rendido.</span></span>
         </a>
-
-        <!-- FERRAMENTA · Estratégia de Pool
-             Mora em Ferramentas/estrategia-de-pool/. Registro: docs/ferramentas-bancada-2026-11-08.md
-             Capa: card-pool.webp (arte final, 15/11/2026). -->
-        <a class="tool-card tool-card--art" href="../Ferramentas/estrategia-de-pool/index.html" data-atlas-3d>
-          <span class="tool-card__badge tool-card__badge--free" data-atropos-offset="5">Grátis</span>
-          <img class="tool-card__art" src="../assets/ferramentas/card-pool.webp?v=1" alt="" loading="lazy" decoding="async"
-               style="object-position: 50% 20%" data-atropos-offset="-4">
-          <span class="tool-card__veil" aria-hidden="true"></span>
-          <div class="tool-card__body" data-atropos-offset="2">
-            <h3 class="tool-card__title">Estratégias de Pools de Liquidez</h3>
-            <p class="tool-card__desc">Monte a faixa de preço da pool e veja impermanent loss e taxas no histórico.</p>
-            <div class="tool-card__chips">
-              <span class="tool-card__chip">Faixa concentrada</span>
-              <span class="tool-card__chip">Impermanent loss</span>
-              <span class="tool-card__chip">APR real</span>
-            </div>
-          </div>
+        <a class="hub-card" href="../Ferramentas/estrategia-de-pool/index.html" data-busca="Estratégias de Pools Monte a faixa e veja taxas e impermanent loss. Faixa concentrada Impermanent loss APR real">
+          <img class="hub-card__art" src="../assets/ferramentas/card-pool.webp?v=1" alt="" loading="lazy" decoding="async" style="object-position:50% 20%">
+          <span class="hub-card__txt"><b class="hub-card__nome">Estratégias de Pools</b><span class="hub-card__desc">Monte a faixa e veja taxas e impermanent loss.</span></span>
         </a>
-
-        <!-- FERRAMENTA · Staking
-             Mora em Ferramentas/staking/. Registro: docs/ferramentas-bancada-2026-11-08.md
-             Capa: card-stake.webp (arte final, 15/11/2026). -->
-        <a class="tool-card tool-card--art" href="../Ferramentas/staking/index.html" data-atlas-3d>
-          <span class="tool-card__badge tool-card__badge--free" data-atropos-offset="5">Grátis</span>
-          <img class="tool-card__art" src="../assets/ferramentas/card-stake.webp?v=1" alt="" loading="lazy" decoding="async"
-               style="object-position: 50% 20%" data-atropos-offset="-4">
-          <span class="tool-card__veil" aria-hidden="true"></span>
-          <div class="tool-card__body" data-atropos-offset="2">
-            <h3 class="tool-card__title">Staking</h3>
-            <p class="tool-card__desc">Compare APR e APY e veja o rendimento real, descontada a inflação do token.</p>
-            <div class="tool-card__chips">
-              <span class="tool-card__chip">APR e APY</span>
-              <span class="tool-card__chip">Rendimento real</span>
-              <span class="tool-card__chip">Cenário de preço</span>
-            </div>
-          </div>
+        <a class="hub-card" href="../Ferramentas/staking/index.html" data-busca="Staking APR, APY e o rendimento real, sem a inflação do token. APR e APY Rendimento real Cenário de preço">
+          <img class="hub-card__art" src="../assets/ferramentas/card-stake.webp?v=1" alt="" loading="lazy" decoding="async" style="object-position:50% 20%">
+          <span class="hub-card__txt"><b class="hub-card__nome">Staking</b><span class="hub-card__desc">APR, APY e o rendimento real, sem a inflação do token.</span></span>
         </a>
-
-        <!-- FERRAMENTA · Juros Compostos
-             Mora em Ferramentas/juros-compostos/. Registro: docs/ferramentas-bancada-2026-11-08.md
-             Capa: card-juros.webp (arte final, 15/11/2026). -->
-        <a class="tool-card tool-card--art" href="../Ferramentas/juros-compostos/index.html" data-atlas-3d>
-          <span class="tool-card__badge tool-card__badge--free" data-atropos-offset="5">Grátis</span>
-          <img class="tool-card__art" src="../assets/ferramentas/card-juros.webp?v=1" alt="" loading="lazy" decoding="async"
-               style="object-position: 50% 20%" data-atropos-offset="-4">
-          <span class="tool-card__veil" aria-hidden="true"></span>
-          <div class="tool-card__body" data-atropos-offset="2">
-            <h3 class="tool-card__title">Juros Compostos</h3>
-            <p class="tool-card__desc">Projete aportes mensais, defina uma meta e compare com CDI e poupança.</p>
-            <div class="tool-card__chips">
-              <span class="tool-card__chip">Meta</span>
-              <span class="tool-card__chip">Inflação</span>
-              <span class="tool-card__chip">CDI e poupança</span>
-            </div>
-          </div>
+        <a class="hub-card" href="../Ferramentas/juros-compostos/index.html" data-busca="Juros Compostos Aportes mensais, uma meta e a comparação com o CDI. Meta Inflação CDI e poupança">
+          <img class="hub-card__art" src="../assets/ferramentas/card-juros.webp?v=1" alt="" loading="lazy" decoding="async" style="object-position:50% 20%">
+          <span class="hub-card__txt"><b class="hub-card__nome">Juros Compostos</b><span class="hub-card__desc">Aportes mensais, uma meta e a comparação com o CDI.</span></span>
         </a>
+      </section>
 
-      </div>
-    </section>
-
-    <!-- ============ SEÇÃO · Estudar o mercado ============ -->
-    <section class="tools-sec" id="sec-mercado" data-aba="mercado">
-      <div class="tools-sec__head">
-        <span class="tools-sec__icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
-               stroke-linecap="round" stroke-linejoin="round">
-            <path d="M3 3v18h18"/>
-            <path d="M7 15l4-4 3 3 5-6"/>
-          </svg>
-        </span>
-        <h2 class="tools-sec__title">Estudar o mercado</h2>
-        <span class="tools-sec__sub">Simulações para entender, sem mexer na carteira</span>
-        <span class="tools-sec__count">4</span>
-      </div>
-
-      <div class="tools-grid">
-
-        <!-- FERRAMENTA · Calculadora de Market Cap
-             Mora em Ferramentas/calculadora-market-cap/ (HTML + calculo.js
-             testado no Node). Ensina que o preço da unidade não diz se o
-             token é barato: valor de mercado, FDV e desbloqueio. -->
-        <a class="tool-card tool-card--art" href="../Ferramentas/calculadora-market-cap/index.html" data-atlas-3d>
-          <span class="tool-card__badge tool-card__badge--free" data-atropos-offset="5">Grátis</span>
-          <!-- Arte de fundo própria (a pizza do market cap): camada mais funda do 3D.
-               Imagem em assets/ferramentas/ (ver docs/visual-ferramentas-2026-10-15.md). -->
-          <img class="tool-card__art" src="../assets/ferramentas/card-mcap.webp?v=2" alt="" loading="lazy" decoding="async"
-               style="object-position: 50% 12%" data-atropos-offset="-4">
-          <span class="tool-card__veil" aria-hidden="true"></span>
-          <div class="tool-card__body" data-atropos-offset="2">
-            <h3 class="tool-card__title">Calculadora de Market Cap</h3>
-            <p class="tool-card__desc">Veja se um token está caro pelo valor de mercado e quanto ainda será liberado.</p>
-            <div class="tool-card__chips">
-              <span class="tool-card__chip">Preço-alvo</span>
-              <span class="tool-card__chip">Comparação</span>
-              <span class="tool-card__chip">Glossário</span>
-            </div>
-          </div>
+      <!-- ============ SEÇÃO · Estudar o mercado ============ -->
+      <section class="hub-col" id="sec-estudar" style="--c:#3fcf8e" aria-labelledby="h-estudar">
+        <header class="hub-col__head">
+          <h2 class="hub-col__title" id="h-estudar">Estudar o mercado<span class="hub-col__count">4</span></h2>
+          <p class="hub-col__sub">Para entender, sem mexer na carteira</p>
+        </header>
+        <a class="hub-card" href="../Ferramentas/calculadora-market-cap/index.html" data-busca="Market Cap Se o token está caro e quanto ainda vai ser liberado. Preço-alvo Comparação Glossário">
+          <img class="hub-card__art" src="../assets/ferramentas/card-mcap.webp?v=2" alt="" loading="lazy" decoding="async" style="object-position:50% 12%">
+          <span class="hub-card__txt"><b class="hub-card__nome">Market Cap</b><span class="hub-card__desc">Se o token está caro e quanto ainda vai ser liberado.</span></span>
         </a>
-
-        <!-- FERRAMENTA · Comparador de Ativos
-             Mora em Ferramentas/comparador-de-ativos/. Registro: docs/ferramentas-bancada-2026-11-08.md
-             Capa: card-comp.webp (arte final, 15/11/2026). -->
-        <a class="tool-card tool-card--art" href="../Ferramentas/comparador-de-ativos/index.html" data-atlas-3d>
-          <span class="tool-card__badge tool-card__badge--free" data-atropos-offset="5">Grátis</span>
-          <img class="tool-card__art" src="../assets/ferramentas/card-comp.webp?v=1" alt="" loading="lazy" decoding="async"
-               style="object-position: 50% 20%" data-atropos-offset="-4">
-          <span class="tool-card__veil" aria-hidden="true"></span>
-          <div class="tool-card__body" data-atropos-offset="2">
-            <h3 class="tool-card__title">Comparador de Ativos</h3>
-            <p class="tool-card__desc">Compare cripto com ouro, ações e CDI, em reais ou dólares, no mesmo período.</p>
-            <div class="tool-card__chips">
-              <span class="tool-card__chip">Cripto × ouro</span>
-              <span class="tool-card__chip">Ações em token</span>
-              <span class="tool-card__chip">CDI</span>
-            </div>
-          </div>
+        <a class="hub-card" href="../Ferramentas/comparador-de-ativos/index.html" data-busca="Comparador de Ativos Cripto contra ouro, ações e CDI no mesmo período. Cripto × ouro Ações em token CDI">
+          <img class="hub-card__art" src="../assets/ferramentas/card-comp.webp?v=1" alt="" loading="lazy" decoding="async" style="object-position:50% 20%">
+          <span class="hub-card__txt"><b class="hub-card__nome">Comparador de Ativos</b><span class="hub-card__desc">Cripto contra ouro, ações e CDI no mesmo período.</span></span>
         </a>
-
-        <!-- FERRAMENTA · Medo e Ganância
-             Mora em Ferramentas/medo-e-ganancia/. Registro: docs/ferramenta-medo-ganancia-2026-11-14.md
-             Capa provisória em SVG até a arte final (card-medo.webp). -->
-        <a class="tool-card tool-card--art" href="../Ferramentas/medo-e-ganancia/index.html" data-atlas-3d>
-          <span class="tool-card__badge tool-card__badge--free" data-atropos-offset="5">Grátis</span>
-          <img class="tool-card__art" src="../assets/ferramentas/card-medo.svg?v=1" alt="" loading="lazy" decoding="async"
-               style="object-position: 50% 30%" data-atropos-offset="-4">
-          <span class="tool-card__veil" aria-hidden="true"></span>
-          <div class="tool-card__body" data-atropos-offset="2">
-            <h3 class="tool-card__title">Medo e Ganância</h3>
-            <p class="tool-card__desc">O índice como indicador no gráfico, de 15 minutos a semanal, e o que aconteceu depois de cada compra no medo desde 2018: quanto ainda caiu, quanto rendeu e em quantos dias dobrou.</p>
-            <div class="tool-card__chips">
-              <span class="tool-card__chip">Gráfico com índice</span>
-              <span class="tool-card__chip">Medo → Lucro</span>
-              <span class="tool-card__chip">Aportes</span>
-            </div>
-            <span class="tool-card__cta">
-              Abrir ferramenta
-              <span class="tool-card__arrow" aria-hidden="true"></span>
-            </span>
-          </div>
+        <a class="hub-card" href="../Ferramentas/medo-e-ganancia/index.html" data-busca="Medo e Ganância O índice no gráfico e o que veio depois de cada medo. Gráfico com índice Medo e lucro Aportes">
+          <img class="hub-card__art" src="../assets/ferramentas/card-medo.svg?v=1" alt="" loading="lazy" decoding="async" style="object-position:50% 30%">
+          <span class="hub-card__txt"><b class="hub-card__nome">Medo e Ganância</b><span class="hub-card__desc">O índice no gráfico e o que veio depois de cada medo.</span></span>
         </a>
-
-        <!-- FERRAMENTA · Fundamentos de Protocolo (28/11/2026)
-             Mora em Ferramentas/fundamentos/. Registro: docs/fundamentos-2026-11-28.md
-             Capa provisória em SVG até a arte final. -->
-        <a class="tool-card tool-card--art" href="../Ferramentas/fundamentos/index.html" data-atlas-3d>
-          <span class="tool-card__badge tool-card__badge--free" data-atropos-offset="5">Grátis</span>
-          <img class="tool-card__art" src="../assets/ferramentas/card-fundamentos-provisoria.svg?v=1" alt="" loading="lazy" decoding="async"
-               style="object-position: 50% 20%" data-atropos-offset="-4">
-          <span class="tool-card__veil" aria-hidden="true"></span>
-          <div class="tool-card__body" data-atropos-offset="2">
-            <h3 class="tool-card__title">Fundamentos de Protocolo</h3>
-            <p class="tool-card__desc">O negócio por trás do token está crescendo? Volume, taxas, quanto chega a quem tem o token e quantos anos de receita o mercado paga.</p>
-            <div class="tool-card__chips">
-              <span class="tool-card__chip">Crescimento</span>
-              <span class="tool-card__chip">Receita do token</span>
-              <span class="tool-card__chip">Comparação</span>
-            </div>
-            <span class="tool-card__cta">
-              Abrir ferramenta
-              <span class="tool-card__arrow" aria-hidden="true"></span>
-            </span>
-          </div>
+        <a class="hub-card" href="../Ferramentas/fundamentos/index.html" data-busca="Fundamentos de Protocolo Volume, taxas e receita do negócio por trás do token. Crescimento Receita do token Comparação">
+          <img class="hub-card__art" src="../assets/ferramentas/card-fundamentos-provisoria.svg?v=1" alt="" loading="lazy" decoding="async" style="object-position:50% 20%">
+          <span class="hub-card__txt"><b class="hub-card__nome">Fundamentos de Protocolo</b><span class="hub-card__desc">Volume, taxas e receita do negócio por trás do token.</span></span>
         </a>
-
-      </div>
-    </section>
-
-    </div><!-- /.tools-lista -->
+      </section>
+    </div><!-- /.hub -->
 
   </main>
 </div>
@@ -497,6 +219,6 @@
 <script src="../core/ui/atlas-palette.js"></script>
 <script src="../core/atlas-vocabulario.js"></script>
 <script src="../core/ui/atlas-shell.js"></script>
-<script src="../js/ferramentas-abas.js?v=5"></script>
+<script src="../js/ferramentas-hub.js?v=1"></script>
 </body>
 </html>

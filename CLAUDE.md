@@ -26,3 +26,4 @@ Mercado reformado (abas DeFi · Tokens · RWA · Rendimentos centralizadas, mapa
 Forma suave (escala única de cantos em `core/ui/atlas-shell.css`, superfícies no lugar das seções abertas, uma animação de entrada só, Mercado sem piscar): [registro de 27/11](docs/forma-suave-2026-11-27.md).
 Mercado · Rendimentos como vitrine de pools (top 10 por nota/razão, busca por ativo, tabela com filtros): [registro de 29/11](docs/rendimentos-pools-2026-11-29.md).
 Fundamentos de Protocolo (ferramenta nova: volume, taxas, receita do token e anos de receita, 7/30/90 dias e 1 ano): [registro de 28/11](docs/fundamentos-2026-11-28.md).
+Hub de Ferramentas (pages/ferramentas.html virou um quadro com as 4 seções lado a lado e cards compactos com busca; menu lateral em ordem alfabética): [registro de 30/11](docs/ferramentas-hub-2026-11-30.md).

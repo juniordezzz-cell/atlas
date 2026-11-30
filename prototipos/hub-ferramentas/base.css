@@ -1,0 +1,63 @@
+/* Protótipos do hub de Ferramentas (30/11/2026): só o que as 3 versões
+   dividem — cores do ATLAS, fonte e a barrinha de troca de versão. */
+@import url("../../themes/atlas-fonts.css");
+
+:root {
+  --fundo: #05080f;        /* --atlas-bg-deep */
+  --superficie: #0b1222;
+  --elevado: #111a2e;      /* perto de --atlas-bg-raise */
+  --linha: rgba(148, 170, 215, .11);
+  --linha-forte: rgba(148, 170, 215, .22);
+  --texto: #e8edf6;
+  --apagado: #8f9bb3;
+  --fraco: #5f6b82;
+  --acao: #00bfff;         /* --atlas-acao: só no que está escolhido */
+  --r-xs: 8px; --r-sm: 12px; --r-md: 16px; --r-lg: 20px;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body {
+  background: var(--fundo);
+  color: var(--texto);
+  font-family: Inter, "Segoe UI", system-ui, sans-serif;
+  font-size: 15px;
+  line-height: 1.5;
+  font-feature-settings: "cv11", "ss01";
+  -webkit-font-smoothing: antialiased;
+}
+a { color: inherit; text-decoration: none; }
+img { display: block; }
+:focus-visible { outline: 2px solid var(--acao); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+
+/* barrinha do protótipo (não vai para o site) */
+.proto {
+  display: flex; align-items: center; gap: 6px; flex-wrap: wrap;
+  padding: 8px max(16px, env(safe-area-inset-left));
+  background: #0a0f1c; border-bottom: 1px solid var(--linha);
+  font-size: 12.5px; color: var(--apagado);
+}
+.proto b { color: var(--texto); font-weight: 600; margin-right: 6px; }
+.proto a { padding: 4px 10px; border-radius: 999px; }
+.proto a:hover { color: var(--texto); }
+.proto a[aria-current="page"] { background: rgba(0, 191, 255, .12); color: var(--texto); }
+
+/* campo de busca comum */
+.busca {
+  display: flex; align-items: center; gap: 8px;
+  background: var(--superficie); border: 1px solid var(--linha);
+  border-radius: var(--r-sm); padding: 0 12px; height: 40px;
+}
+.busca:focus-within { border-color: var(--linha-forte); }
+.busca svg { flex: none; color: var(--fraco); }
+.busca input {
+  flex: 1; min-width: 0; height: 100%; border: 0; outline: 0; background: transparent;
+  color: var(--texto); font: inherit; font-size: 14px;
+}
+.busca input::placeholder { color: var(--fraco); }
+.busca kbd {
+  font: 500 11px Inter, sans-serif; color: var(--fraco);
+  border: 1px solid var(--linha); border-radius: 6px; padding: 1px 6px;
+}
+.vazio { color: var(--apagado); font-size: 14px; padding: 24px 0; }

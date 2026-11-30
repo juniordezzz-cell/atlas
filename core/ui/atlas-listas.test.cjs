@@ -22,7 +22,8 @@ const ler = (p) => fs.readFileSync(path.join(RAIZ, p), 'utf8');
 /* hrefs dos cards, na ordem em que aparecem na página */
 function cardsDaPagina() {
   const html = ler('pages/ferramentas.html').replace(/<!--[\s\S]*?-->/g, '');
-  const re = /<a\s+class="tool-card[^"]*"\s+href="\.\.\/([^"]+)"/g;
+  /* desde 30/11/2026 os cards do hub são <a class="hub-card"> */
+  const re = /<a\s+class="(?:tool-card|hub-card)[^"]*"\s+href="\.\.\/([^"]+)"/g;
   const out = []; let m;
   while ((m = re.exec(html))) out.push(m[1]);
   return out;
