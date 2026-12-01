@@ -1,0 +1,37 @@
+/* ============================================================
+   ATLAS Academy · Nível 1 — PROTÓTIPO "layout B" (01/12/2026)
+   Só carrega com ?layout=b no endereço (ver curso/index.html).
+   Pedido do dono: o conteúdo ocupa praticamente a tela toda (só o menu
+   do ATLAS à esquerda, com um respiro) e o índice "Neste módulo" vai
+   para a direita, encostado no canto.
+   ============================================================ */
+
+/* conteúdo sem largura máxima: vai até a borda */
+#view-container { max-width: none !important; margin: 0 !important; padding-left: 20px !important; padding-right: 0 !important; }
+.course-bar { padding-left: 20px; padding-right: 20px; }
+
+@media (min-width: 1100px) {
+  /* conteúdo | índice (índice à direita, colado no canto) */
+  .lesson-layout { grid-template-columns: minmax(0, 1fr) 260px !important; gap: 32px !important; }
+  .lesson-layout > div { grid-column: 1; grid-row: 1; }
+  .lesson-layout > .lesson-toc {
+    grid-column: 2; grid-row: 1;
+    position: sticky; top: 76px; align-self: start;
+    max-height: calc(100vh - 96px); overflow-y: auto;
+    margin: 0; padding: 8px 18px 18px 18px;
+    border-left: 1px solid var(--atlas-border);
+    background: rgba(5, 8, 15, .55);
+    border-radius: 0;
+  }
+  .lesson-toc h2 { margin-top: 4px; }
+  .lesson-toc a { font-size: 12.5px; padding: 7px 0; }
+  .lesson-toc a.ativo { margin-left: -19px; padding-left: 17px; }
+
+  /* com mais largura, o texto da aula respira e a figura cresce junto */
+  .lesson.tem-visual { grid-template-columns: minmax(0, 1fr) minmax(380px, 48%) !important; column-gap: 40px !important; }
+}
+
+/* telas muito largas: o índice ganha um pouco mais de espaço */
+@media (min-width: 1700px) {
+  .lesson-layout { grid-template-columns: minmax(0, 1fr) 290px !important; }
+}

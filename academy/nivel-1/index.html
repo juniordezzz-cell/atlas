@@ -75,16 +75,23 @@
       <a class="ac-tab" href="../#inicio">Início</a>
       <a class="ac-tab on" href="../#cursos" aria-current="page">Cursos</a>
       <a class="ac-tab" href="../#artigos">Artigos</a>
-      <a class="ac-tab" href="../#links">Links</a>
-      <a class="ac-tab" href="../#papers">Papers</a>
+      <a class="ac-tab" href="../#biblioteca">Biblioteca</a>
     </nav>
     <iframe id="ac-frame" class="ac-frame" title="Nível 1 · Trilha de criptoeconomia"></iframe>
     <script>
       (function () {
         var rota = /^#[a-z0-9]+(\/[a-z]+)?$/.test(location.hash) ? location.hash : "";
-        document.getElementById("ac-frame").src = "curso/index.html" + rota;
+        /* protótipo 01/12/2026: ?layout=b passa para o curso (conteúdo largo,
+           índice à direita) e tira o recuo da direita desta página */
+        var layoutB = /[?&]layout=b\b/.test(location.search);
+        if (layoutB) document.documentElement.classList.add("layout-b");
+        document.getElementById("ac-frame").src = "curso/index.html" + (layoutB ? "?layout=b" : "") + rota;
       })();
     </script>
+    <style>
+      html.layout-b body .ac-course-main { padding-right: 0 !important; padding-left: 12px !important; }
+      html.layout-b .ac-course-main .topbar, html.layout-b .ac-course-main .ac-tabs { padding-right: 20px; }
+    </style>
 
   </main>
 </div>

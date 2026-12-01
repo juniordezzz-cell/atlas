@@ -22,10 +22,9 @@
       icon: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m10 9 5 3-5 3z"/>' },
     { slug: "artigos", nome: "Artigos", href: "academy/index.html#artigos",
       icon: '<path d="M6 3h12v18H6z"/><path d="M9 7h6M9 11h6M9 15h4"/>' },
-    { slug: "papers", nome: "Papers", href: "academy/index.html#papers",
-      icon: '<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5M8 7h7M8 11h7"/>' },
-    { slug: "links", nome: "Links", href: "academy/index.html#links",
-      icon: '<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>' }
+    /* 01/12/2026: Papers e Links viraram a aba Biblioteca */
+    { slug: "biblioteca", nome: "Biblioteca", href: "academy/index.html#biblioteca",
+      icon: '<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5M8 7h7M8 11h7"/>' }
   ];
 
   /* Ferramentas: grupo próprio no trilho (17/11/2026). O nome leva ao hub
