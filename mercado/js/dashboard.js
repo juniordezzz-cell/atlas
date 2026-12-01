@@ -119,11 +119,11 @@
     return marca;
   }
   /* mapa de altas ou quedas: tamanho = tamanho do movimento, cor = 24h */
-  function itensMovimento(rows, modo, n) {
+  function itensMovimento(rows, modo, n, fazItem) {
     var sinal = modo === "altas" ? 1 : -1;
     return rows.filter(function (x) { return x.change24h * sinal > 0; })
       .sort(function (a, b) { return (b.change24h - a.change24h) * sinal; }).slice(0, n)
-      .map(function (x) { return itemAtivo(x, Math.abs(x.change24h)); });
+      .map(function (x) { return (fazItem || itemAtivo)(x, Math.abs(x.change24h)); });
   }
   /* célula de ativo no mapa (01/12, pedido do dono): o quadrado mostra o
      PREÇO; o valor de mercado vai para o balão ao passar o mouse */
@@ -530,6 +530,67 @@
      BUIDL, Ondo e os ouros no /protocols em nov/2026). Ações uma a uma
      pela categoria tokenized-stock.
      ========================================================== */
+  /* A mesma ação sai por vários emissores (01/12, pedido do dono): SPCXX
+     (xStocks), SPCXB (bStocks), RSPCX (Reality), SPCX (Robinhood)… O nome
+     do token diz quem emitiu; cada emissor marca o ticker de um jeito.
+     Tirando a marca sobra o ticker da empresa, e as versões viram uma só.
+     Emissor fora da lista: o token fica sozinho, com o símbolo dele. */
+  var EMISSORES = [
+    [/xStock/i, "xStocks", null, "X"], [/bStocks/i, "bStocks", null, "B"], [/Ondo/i, "Ondo", null, "ON"],
+    [/Coinbase Tokenized/i, "Coinbase", null, "C"], [/\(Reality\)/i, "Reality", "R", null],
+    [/EQX Tokenized/i, "EQX", "EQ", null], [/^Backed /i, "Backed", "B", null],
+    [/Robinhood Token/i, "Robinhood", null, null], [/Backpack Securities/i, "Backpack", null, null]
+  ];
+  function empresaDe(x) {
+    var s = String(x.symbol || "").toUpperCase(), nome = x.name || "";
+    for (var i = 0; i < EMISSORES.length; i++) {
+      var e = EMISSORES[i];
+      if (!e[0].test(nome)) continue;
+      var base = s;
+      if (e[2] && base.indexOf(e[2]) === 0 && base.length > e[2].length) base = base.slice(e[2].length);
+      if (e[3] && base.slice(-e[3].length) === e[3] && base.length > e[3].length) base = base.slice(0, -e[3].length);
+      return { base: base, emissor: e[1] };
+    }
+    return { base: s, emissor: null };
+  }
+  function nomeEmpresa(nome) {
+    return String(nome || "").replace(/\s*\((bStocks|Ondo|Coinbase|EQX)[^)]*\)/i, "").replace(/\s*\(Backpack Securities\)/i, "")
+      .replace(/\s*Tokenized Stock\s*\(Reality\)/i, "").replace(/\s*•\s*Robinhood Token/i, "").replace(/\s*xStock$/i, "")
+      .replace(/^Backed\s+/i, "").trim();
+  }
+  /* junta as versões: valor de mercado e volume somados, preço da maior
+     versão, variação média pesada pelo valor de mercado */
+  function agrupaAcoes(rows) {
+    var porBase = {}, ordem = [];
+    rows.forEach(function (x) {
+      var e = empresaDe(x);
+      if (!porBase[e.base]) { porBase[e.base] = []; ordem.push(e.base); }
+      porBase[e.base].push({ x: x, emissor: e.emissor });
+    });
+    return ordem.map(function (base) {
+      var vs = porBase[base].sort(function (a, b) { return (b.x.marketCap || 0) - (a.x.marketCap || 0); });
+      var top = vs[0].x, mc = 0, vol = 0, peso = 0, soma = 0;
+      vs.forEach(function (v) {
+        mc += v.x.marketCap || 0; vol += v.x.volume24h || 0;
+        if (v.x.change24h != null && v.x.marketCap > 0) { peso += v.x.marketCap; soma += v.x.change24h * v.x.marketCap; }
+      });
+      return { id: top.id, symbol: base, name: nomeEmpresa(top.name), image: top.image, usd: top.usd, marketCap: mc, volume24h: vol,
+        change24h: peso ? soma / peso : top.change24h,
+        versoes: vs.map(function (v) { return { emissor: v.emissor || v.x.name, symbol: v.x.symbol, marketCap: v.x.marketCap }; }) };
+    });
+  }
+  /* célula da empresa: o balão ganha o nome e uma linha por versão */
+  function itemEmpresa(x, tamanho) {
+    var it = itemAtivo(x, tamanho);
+    it.dica.unshift(["Empresa", x.name || x.symbol]);
+    if (x.versoes && x.versoes.length > 1) {
+      it.dica.push(["Versões", String(x.versoes.length)]);
+      x.versoes.slice(0, 8).forEach(function (v) { it.dica.push(["· " + v.emissor + " (" + v.symbol + ")", big(v.marketCap)]); });
+      if (x.versoes.length > 8) it.dica.push(["· e mais " + (x.versoes.length - 8), ""]);
+    }
+    return it;
+  }
+
   var CLASSES_RWA = [["tokenized-private-credit", "Crédito privado"], ["tokenized-treasuries", "Tesouro"],
     ["tokenized-gold", "Ouro"], ["tokenized-silver", "Prata"]];
 
@@ -550,7 +611,7 @@
     add(baixo, pClasses, pNeg, pSinais); mount.appendChild(baixo);
     var pTab = painel("Ações tokenizadas", "preço na rede"); pTab.classList.add("mk-p-tabela"); mount.appendChild(pTab);
 
-    var C = null, A = null;
+    var C = null, A = null, G = null;   // A = cada token; G = uma linha por empresa
     function kpi(i, id, sub) {
       var c = C && C[id];
       T.kpi[i].set(c ? big(c.valor) : null, c && c.change24h != null ? pc(c.change24h) + " em 24h" : (sub || ""), c ? cls(c.change24h) : "mute");
@@ -558,15 +619,15 @@
     /* o dono pediu RWA = ações tokenizadas: o mapa mostra as ações; as
        classes (crédito, Tesouro, ouro) ficam nos números e na lista */
     function desenhaMapa() {
-      if (!A) return;
+      if (!G) return;
       var itens, dica;
       if (modoMapa === "maiores") {
-        var ord = A.filter(function (x) { return x.marketCap > 0; }).sort(function (a, b) { return b.marketCap - a.marketCap; });
+        var ord = G.filter(function (x) { return x.marketCap > 0; }).sort(function (a, b) { return b.marketCap - a.marketCap; });
         if (!ord.length) return pMapa.indisponivel(carregar);
-        itens = ord.slice(0, 20).map(function (x) { return itemAtivo(x, areaRaiz(x.marketCap)); });
-        dica = itens.length + " maiores · tamanho: valor de mercado (escala reduzida) · cor: variação em 24h · passe o mouse para ver o valor de mercado";
+        itens = ord.slice(0, 20).map(function (x) { return itemEmpresa(x, areaRaiz(x.marketCap)); });
+        dica = itens.length + " maiores empresas · versões de emissores diferentes somadas · tamanho: valor de mercado (escala reduzida) · cor: variação em 24h · passe o mouse para ver as versões";
       } else {
-        itens = itensMovimento(A, modoMapa, 20);
+        itens = itensMovimento(G, modoMapa, 20, itemEmpresa);
         if (!itens.length) return pMapa.indisponivel(null, modoMapa === "altas" ? "Nenhuma ação subindo agora." : "Nenhuma ação caindo agora.");
         dica = "20 maiores " + modoMapa + " · tamanho: " + (modoMapa === "altas" ? "alta" : "queda") + " em 24h";
       }
@@ -579,9 +640,9 @@
       if (C) CLASSES_RWA.concat([["tokenized-stock", "Ações tokenizadas"]]).forEach(function (k) {
         var c = C[k[0]]; if (c && c.change24h != null && Math.abs(c.change24h) >= 2) S.push({ sev: sevDe(c.change24h, 6, 3), txt: k[1] + (c.change24h >= 0 ? " sobe " : " cai ") + pc(Math.abs(c.change24h)).slice(1) + " em 24h (" + big(c.valor) + ")" });
       });
-      if (A && A.length) {
-        var al = A.slice().sort(function (a, b) { return b.change24h - a.change24h; })[0];
-        var qu = A.slice().sort(function (a, b) { return a.change24h - b.change24h; })[0];
+      if (G && G.length) {
+        var al = G.slice().sort(function (a, b) { return b.change24h - a.change24h; })[0];
+        var qu = G.slice().sort(function (a, b) { return a.change24h - b.change24h; })[0];
         if (al && al.change24h >= 3) S.push({ sev: sevDe(al.change24h, 10, 5), txt: al.symbol + " sobe " + pc(al.change24h).slice(1) + " em 24h", aoClicar: assetLink(al.id, al.symbol) });
         if (qu && qu.change24h <= -3) S.push({ sev: sevDe(qu.change24h, 10, 5), txt: qu.symbol + " cai " + pc(qu.change24h).slice(1) + " em 24h", aoClicar: assetLink(qu.id, qu.symbol) });
       }
@@ -601,8 +662,9 @@
         setTimeout(function () {
           AcademyData.tokenizedStocksAll().then(function (acoes) {
             A = (acoes || []).filter(function (x) { return x.change24h != null; });
+            G = agrupaAcoes(A);
             desenhaMapa();
-            var neg = A.filter(function (x) { return x.volume24h > 0; }).sort(function (a, b) { return b.volume24h - a.volume24h; }).slice(0, 7);
+            var neg = G.filter(function (x) { return x.volume24h > 0; }).sort(function (a, b) { return b.volume24h - a.volume24h; }).slice(0, 7);
             if (neg.length) pNeg.estado(lista(neg.map(function (x) { return linhaAtivo(x, big(x.volume24h), x.change24h, assetLink(x.id, x.symbol)); })));
             else pNeg.indisponivel(carregar);
             tabela(pTab, [
@@ -615,7 +677,7 @@
             ], A, { ordem: 2, aoClicar: function (r) { assetLink(r.id, r.symbol)(); } });
             sinaisRwa();
           }).catch(function () {
-            A = null;
+            A = null; G = null;
             [pNeg, pTab, pMapa].forEach(function (p) { p.indisponivel(carregar, "A lista de ações tokenizadas não respondeu (limite da CoinGecko)."); });
             sinaisRwa();
           });
