@@ -6,7 +6,9 @@
    escopo global do ATLAS só para ler dez nomes. */
 (function () {
   "use strict";
-  var ABAS = ["inicio", "cursos", "artigos", "links", "papers"];
+  var ABAS = ["inicio", "cursos", "artigos", "biblioteca"];
+  /* 01/12/2026: Links e Papers viraram a aba Biblioteca; endereços antigos continuam valendo */
+  var APELIDO = { links: "biblioteca", papers: "biblioteca" };
   var CURSO = "nivel-1/";
   var MODULOS = ["Criptografia", "Blockchain", "Criptomoedas e carteiras", "Bitcoin",
     "Smart contracts e Web3", "DeFi", "Stablecoins", "RWA e tokenização",
@@ -44,6 +46,7 @@
   }
 
   function abrir(aba, trocarEndereco) {
+    if (APELIDO[aba]) { aba = APELIDO[aba]; trocarEndereco = true; }
     if (ABAS.indexOf(aba) === -1) aba = "inicio";
     ABAS.forEach(function (id) {
       var b = document.getElementById("ac-tab-" + id);

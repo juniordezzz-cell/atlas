@@ -144,6 +144,34 @@
 body.modo-linear .mini { margin-top:14px; }
 @media (max-width:900px) { .mini { grid-template-columns:1fr; } .viz .fatos { grid-template-columns:110px 1fr; } .viz .emp-grade { grid-template-columns:repeat(2,minmax(0,1fr)); } }
 
+/* página de trilha: lista de módulos */
+.trilha-mods { max-width:var(--max); margin:28px auto 0; padding:0 32px 40px; }
+.trilha-mods > h2 { font:600 26px var(--f-serif); color:var(--acc-texto); margin:0 0 14px; display:flex; align-items:center; gap:12px; }
+.mods { list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:14px; }
+.mod { display:grid; grid-template-columns:64px minmax(0,1fr) auto; gap:20px; align-items:center; padding:20px 22px; border-radius:16px;
+  background:linear-gradient(180deg,var(--painel),rgba(17,17,20,.6)); border:1px solid var(--linha); color:inherit; text-decoration:none; }
+a.mod:hover { border-color:color-mix(in srgb,var(--acc) 55%,transparent); }
+a.mod:focus-visible { outline:2px solid var(--acc); outline-offset:2px; }
+.mod-n { width:64px; height:64px; border-radius:16px; display:grid; place-items:center; font:600 26px var(--f-serif); color:var(--acc-texto);
+  background:var(--acc-soft); border:1px solid color-mix(in srgb,var(--acc) 35%,transparent); }
+.mod.breve .mod-n { color:var(--tinta-mute); background:var(--painel-2); border-color:var(--linha); }
+.mod-txt h3 { margin:2px 0 4px; font:600 22px/1.25 var(--f-serif); color:var(--tinta); }
+.mod-txt p { margin:0 0 8px; font:400 15px/1.55 var(--f-sans); color:var(--tinta-fraca); }
+.mod-txt .tags { display:flex; flex-wrap:wrap; gap:6px; }
+.mod-txt .tags span { font:500 12px var(--f-sans); padding:2px 9px; border-radius:99px; background:var(--painel-2); border:1px solid var(--linha); color:var(--tinta-fraca); }
+.mod-ir { font:600 14px var(--f-sans); color:var(--acc-texto); white-space:nowrap; }
+.mod.breve .mod-ir { color:var(--alerta); font-weight:500; }
+@media (max-width:900px) { .trilha-mods { padding:0 16px 32px; } .mod { grid-template-columns:48px minmax(0,1fr); gap:14px; padding:16px; } .mod-n { width:48px; height:48px; font-size:20px; } .mod-ir { grid-column:2; } }
+
+/* rodapé de módulo: volta à trilha + próximo módulo */
+.prox-modulo { max-width:var(--max); margin:0 auto; padding:8px 32px 28px; display:flex; justify-content:space-between; align-items:center; gap:16px; flex-wrap:wrap; }
+.pm-volta { font:500 14px var(--f-sans); color:var(--tinta-fraca); text-decoration:none; }
+.pm-volta:hover { color:var(--tinta); }
+.pm-card { display:flex; flex-direction:column; gap:2px; padding:14px 18px; border-radius:12px; background:var(--painel); border:1px dashed var(--linha-forte); min-width:260px; }
+.pm-card b { font:600 18px var(--f-serif); color:var(--tinta); }
+.pm-card small { font:500 12.5px var(--f-sans); color:var(--alerta); }
+@media (max-width:900px) { .prox-modulo { padding:8px 16px 24px; } }
+
 /* fontes */
 .fontes-art { max-width:var(--max); margin:0 auto; padding:24px 32px 60px; }
 .fontes-art h2 { font:600 26px var(--f-serif); color:var(--acc-texto); display:flex; align-items:center; gap:12px; }

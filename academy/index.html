@@ -57,7 +57,7 @@
     <header class="topbar">
       <div class="greet">
         <h1>Academy</h1>
-        <p>Cursos, artigos, links e papers</p>
+        <p>Cursos, artigos e biblioteca</p>
       </div>
       <div class="topbar-right">
         <div class="avatar" aria-hidden="true"></div>
@@ -70,13 +70,20 @@
          Nível 1 é o curso que estava na pasta AtlasAcademy do dono
          (academy/nivel-1/). Artigos, Links e Papers o dono preenche aos
          poucos — por ora mostram "em breve".
+
+         01/12/2026 — a distinção que organiza as abas:
+           Curso      tem ordem e não envelhece. Dois tipos: Níveis (a
+                      escada geral) e Trilhas (cursos temáticos, em
+                      academy/trilhas/; a primeira é Tokenização).
+           Artigo     peça solta, presa a uma data (academy/artigos/).
+           Biblioteca documentos e sites de terceiros: os papers
+                      originais e os links (antes eram duas abas).
          ============================================================ -->
     <div class="ac-tabs" role="tablist" aria-label="Seções do Academy">
       <button id="ac-tab-inicio" class="ac-tab" role="tab" aria-controls="ac-pane-inicio" aria-selected="true">Início</button>
       <button id="ac-tab-cursos" class="ac-tab" role="tab" aria-controls="ac-pane-cursos" aria-selected="false" tabindex="-1">Cursos</button>
       <button id="ac-tab-artigos" class="ac-tab" role="tab" aria-controls="ac-pane-artigos" aria-selected="false" tabindex="-1">Artigos</button>
-      <button id="ac-tab-links" class="ac-tab" role="tab" aria-controls="ac-pane-links" aria-selected="false" tabindex="-1">Links</button>
-      <button id="ac-tab-papers" class="ac-tab" role="tab" aria-controls="ac-pane-papers" aria-selected="false" tabindex="-1">Papers</button>
+      <button id="ac-tab-biblioteca" class="ac-tab" role="tab" aria-controls="ac-pane-biblioteca" aria-selected="false" tabindex="-1">Biblioteca</button>
     </div>
 
     <!-- Início (21/10/2026): vitrine do Academy. Trilha 3D dos 10 módulos
@@ -121,16 +128,17 @@
       </div>
 
       <div class="ac-grid">
-        <button class="ac-card" data-ac-ir="cursos"><b>Cursos</b><span>Níveis do básico ao avançado</span></button>
-        <button class="ac-card" data-ac-ir="artigos"><b>Artigos</b><span>Textos para ler com calma</span></button>
-        <button class="ac-card" data-ac-ir="links"><b>Links</b><span>Sites e ferramentas de referência</span></button>
-        <button class="ac-card" data-ac-ir="papers"><b>Papers</b><span>Os documentos que criaram as redes</span></button>
+        <button class="ac-card" data-ac-ir="cursos"><b>Cursos</b><span>Níveis do básico ao avançado e trilhas por tema</span></button>
+        <a class="ac-card" href="trilhas/tokenizacao/"><b>Trilha Tokenização</b><span>Ações, Tesouro, ouro e stablecoins na blockchain</span></a>
+        <button class="ac-card" data-ac-ir="artigos"><b>Artigos</b><span>O que está acontecendo no mercado, com data</span></button>
+        <button class="ac-card" data-ac-ir="biblioteca"><b>Biblioteca</b><span>Os papers originais e os sites de referência</span></button>
       </div>
     </section>
 
     <section id="ac-pane-cursos" class="ac-pane" role="tabpanel" aria-labelledby="ac-tab-cursos" hidden>
       <h2>Cursos</h2>
-      <p class="ac-sub">Uma escada de níveis. Cada nível parte do que o anterior ensinou.</p>
+      <p class="ac-sub">Conteúdo em ordem, que não envelhece. Dois tipos: os níveis, uma escada do básico ao avançado, e as trilhas, cursos sobre um tema só.</p>
+      <h3 class="ac-ref-grupo">Níveis</h3>
       <div class="ac-levels">
         <a class="ac-level" href="nivel-1/">
           <span class="ac-level-n">1</span>
@@ -142,28 +150,44 @@
         <div class="ac-level locked"><span class="ac-level-n">4</span><span class="ac-level-txt"><b>Nível 4</b><span>Em breve</span></span></div>
         <div class="ac-level locked"><span class="ac-level-n">5</span><span class="ac-level-txt"><b>Nível 5</b><span>Em breve</span></span></div>
       </div>
-    </section>
-
-    <section id="ac-pane-artigos" class="ac-pane" role="tabpanel" aria-labelledby="ac-tab-artigos" hidden>
-      <!-- Artigos (01/12/2026): cada um é uma página em academy/artigos/, no
-           visual das páginas do dossiê (_engine/). Mais novo em cima. -->
-      <h2>Artigos</h2>
-      <p class="ac-sub">Textos para ler com calma, sobre o que está acontecendo no mercado. Todo número tem fonte e data.</p>
+      <h3 class="ac-ref-grupo">Trilhas</h3>
       <div class="ac-levels">
-        <a class="ac-level" href="artigos/wall-street-na-blockchain.html">
-          <span class="ac-level-n">1</span>
-          <span class="ac-level-txt"><b>Wall Street na blockchain</b><span>Como ações viram tokens, quem são os emissores e o que você realmente compra · 18 min · 01/12/2026</span></span>
-          <span class="ac-level-go">Ler →</span>
+        <a class="ac-level" href="trilhas/tokenizacao/">
+          <span class="ac-level-n">T</span>
+          <span class="ac-level-txt"><b>Trilha Tokenização</b><span>Ações, Tesouro americano, ouro e stablecoins na blockchain · 4 módulos, 1 disponível</span></span>
+          <span class="ac-level-go">Abrir →</span>
         </a>
       </div>
     </section>
 
-    <!-- Links e Papers (21/10/2026): referências que o próprio curso cita,
-         conferidas em 21/10/2026. O dono acrescenta as dele aqui. -->
-    <section id="ac-pane-links" class="ac-pane" role="tabpanel" aria-labelledby="ac-tab-links" hidden>
-      <h2>Links</h2>
-      <p class="ac-sub">Os sites que o curso usa como fonte, separados por para que servem.</p>
-      <h3 class="ac-ref-grupo">Para aprender</h3>
+    <section id="ac-pane-artigos" class="ac-pane" role="tabpanel" aria-labelledby="ac-tab-artigos" hidden>
+      <!-- Artigos (01/12/2026): peças soltas, presas a uma data, cada uma uma
+           página em academy/artigos/ no visual do dossiê (academy/_engine/).
+           Mais novo em cima. O primeiro texto escrito ("Wall Street na
+           blockchain") virou o módulo 1 da trilha Tokenização. -->
+      <h2>Artigos</h2>
+      <p class="ac-sub">Textos sobre o que está acontecendo no mercado, cada um com a data em que foi escrito. Diferente dos cursos, não têm ordem: leia o que te interessar.</p>
+      <div class="ac-empty"><b>Primeiros artigos em produção</b>O primeiro texto do Academy, "Wall Street na blockchain", virou o módulo 1 da trilha Tokenização, porque faz parte de uma sequência.<br><a class="ac-btn" href="trilhas/tokenizacao/" style="margin-top:16px">Abrir a trilha Tokenização →</a></div>
+    </section>
+
+    <!-- Biblioteca (01/12/2026; antes abas Links e Papers, de 21/10/2026):
+         referências que o próprio curso cita. O dono acrescenta as dele aqui. -->
+    <section id="ac-pane-biblioteca" class="ac-pane" role="tabpanel" aria-labelledby="ac-tab-biblioteca" hidden>
+      <h2>Biblioteca</h2>
+      <p class="ac-sub">O que outras pessoas escreveram e o curso usa como fonte: os documentos originais das redes e os sites de referência.</p>
+      <h3 class="ac-ref-grupo">Papers: os documentos originais</h3>
+      <div class="ac-refs">
+        <a class="ac-ref" href="https://bitcoin.org/bitcoin.pdf" target="_blank" rel="noopener noreferrer"><b>Bitcoin: A Peer-to-Peer Electronic Cash System</b><span>Satoshi Nakamoto, 2008. O documento que criou o Bitcoin. Módulos 1, 2 e 4.</span></a>
+        <a class="ac-ref" href="https://ethereum.org/whitepaper/" target="_blank" rel="noopener noreferrer"><b>Ethereum Whitepaper</b><span>Vitalik Buterin, 2014. A plataforma de contratos inteligentes. Módulo 5.</span></a>
+        <a class="ac-ref" href="https://lightning.network/lightning-network-paper.pdf" target="_blank" rel="noopener noreferrer"><b>The Bitcoin Lightning Network</b><span>Rascunho do paper que propõe os canais de pagamento. Módulo 4.</span></a>
+        <a class="ac-ref" href="https://eips.ethereum.org/EIPS/eip-20" target="_blank" rel="noopener noreferrer"><b>EIP-20 · Padrão de tokens</b><span>Fabian Vogelsteller e Vitalik Buterin, 2015. A base de quase todo token. Módulos 3 e 5.</span></a>
+        <a class="ac-ref" href="https://github.com/bitcoin/bips/blob/master/bip-0032.mediawiki" target="_blank" rel="noopener noreferrer"><b>BIP-32 · Carteiras HD</b><span>2012. Uma semente gera uma árvore de chaves. Módulo 3.</span></a>
+        <a class="ac-ref" href="https://github.com/bitcoin/bips/blob/master/bip-0039.mediawiki" target="_blank" rel="noopener noreferrer"><b>BIP-39 · Frase de recuperação</b><span>A lista de 2048 palavras. Módulo 1.</span></a>
+        <a class="ac-ref" href="https://github.com/bitcoin/bips/blob/master/bip-0350.mediawiki" target="_blank" rel="noopener noreferrer"><b>BIP-350 · Endereços bech32m</b><span>O formato dos endereços Taproot (bc1p). Módulo 4.</span></a>
+        <a class="ac-ref" href="https://eips.ethereum.org/EIPS/eip-3643" target="_blank" rel="noopener noreferrer"><b>ERC-3643 · Tokens regulados</b><span>Identidade, lista de permitidos e congelamento. Módulo 8.</span></a>
+        <a class="ac-ref" href="https://www.bankofengland.co.uk/quarterly-bulletin/2014/q1/money-creation-in-the-modern-economy" target="_blank" rel="noopener noreferrer"><b>Money creation in the modern economy</b><span>Banco da Inglaterra, 2014. Como os bancos criam dinheiro. Módulo 10.</span></a>
+      </div>
+      <h3 class="ac-ref-grupo">Links para aprender</h3>
       <div class="ac-refs">
         <a class="ac-ref" href="https://ethereum.org/" target="_blank" rel="noopener noreferrer"><b>ethereum.org</b><span>Documentação oficial do Ethereum: contas, gas, staking, segurança.</span></a>
         <a class="ac-ref" href="https://developer.bitcoin.org/devguide/" target="_blank" rel="noopener noreferrer"><b>Bitcoin Developer Guide</b><span>Blocos, transações e UTXOs explicados por dentro.</span></a>
@@ -192,21 +216,6 @@
       </div>
     </section>
 
-    <section id="ac-pane-papers" class="ac-pane" role="tabpanel" aria-labelledby="ac-tab-papers" hidden>
-      <h2>Papers</h2>
-      <p class="ac-sub">Os documentos originais por trás das redes e dos padrões que o curso explica.</p>
-      <div class="ac-refs">
-        <a class="ac-ref" href="https://bitcoin.org/bitcoin.pdf" target="_blank" rel="noopener noreferrer"><b>Bitcoin: A Peer-to-Peer Electronic Cash System</b><span>Satoshi Nakamoto, 2008. O documento que criou o Bitcoin. Módulos 1, 2 e 4.</span></a>
-        <a class="ac-ref" href="https://ethereum.org/whitepaper/" target="_blank" rel="noopener noreferrer"><b>Ethereum Whitepaper</b><span>Vitalik Buterin, 2014. A plataforma de contratos inteligentes. Módulo 5.</span></a>
-        <a class="ac-ref" href="https://lightning.network/lightning-network-paper.pdf" target="_blank" rel="noopener noreferrer"><b>The Bitcoin Lightning Network</b><span>Rascunho do paper que propõe os canais de pagamento. Módulo 4.</span></a>
-        <a class="ac-ref" href="https://eips.ethereum.org/EIPS/eip-20" target="_blank" rel="noopener noreferrer"><b>EIP-20 · Padrão de tokens</b><span>Fabian Vogelsteller e Vitalik Buterin, 2015. A base de quase todo token. Módulos 3 e 5.</span></a>
-        <a class="ac-ref" href="https://github.com/bitcoin/bips/blob/master/bip-0032.mediawiki" target="_blank" rel="noopener noreferrer"><b>BIP-32 · Carteiras HD</b><span>2012. Uma semente gera uma árvore de chaves. Módulo 3.</span></a>
-        <a class="ac-ref" href="https://github.com/bitcoin/bips/blob/master/bip-0039.mediawiki" target="_blank" rel="noopener noreferrer"><b>BIP-39 · Frase de recuperação</b><span>A lista de 2048 palavras. Módulo 1.</span></a>
-        <a class="ac-ref" href="https://github.com/bitcoin/bips/blob/master/bip-0350.mediawiki" target="_blank" rel="noopener noreferrer"><b>BIP-350 · Endereços bech32m</b><span>O formato dos endereços Taproot (bc1p). Módulo 4.</span></a>
-        <a class="ac-ref" href="https://eips.ethereum.org/EIPS/eip-3643" target="_blank" rel="noopener noreferrer"><b>ERC-3643 · Tokens regulados</b><span>Identidade, lista de permitidos e congelamento. Módulo 8.</span></a>
-        <a class="ac-ref" href="https://www.bankofengland.co.uk/quarterly-bulletin/2014/q1/money-creation-in-the-modern-economy" target="_blank" rel="noopener noreferrer"><b>Money creation in the modern economy</b><span>Banco da Inglaterra, 2014. Como os bancos criam dinheiro. Módulo 10.</span></a>
-      </div>
-    </section>
 
   </main>
 </div>

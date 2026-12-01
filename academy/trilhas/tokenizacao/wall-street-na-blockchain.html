@@ -1,0 +1,1043 @@
+<!doctype html>
+<html lang="pt-BR" data-module="academy">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Artigo do ATLAS Academy: como ações tradicionais viram tokens na blockchain, quem são os emissores e o que você realmente compra.">
+<title>Wall Street na blockchain · ATLAS Academy</title>
+<link rel="icon" type="image/png" href="../../../assets/iconeatlas.png">
+<link rel="stylesheet" href="../../_engine/tema-d.css">
+<link rel="stylesheet" href="../../_engine/ativo.css">
+<link rel="stylesheet" href="../../_engine/artigo.css">
+<script src="../../../core/atlas-storage.js"></script>
+<script src="../../../core/settings.js"></script>
+<script src="../../../core/atlas-demo.js"></script>
+<script src="../../../core/i18n.js"></script>
+<script src="../../../core/currency.js"></script>
+<script src="../../../core/atlas-boot.js"></script>
+<script src="../../../core/atlas-auth.js"></script>
+<script src="../../../core/atlas-secure.js"></script>
+<!--
+  ATLAS Academy · Trilha Tokenização · Módulo 1 · 01/12/2026
+  (publicado como artigo em 01/12; virou módulo 1 da trilha no mesmo dia —
+  o endereço antigo, academy/artigos/wall-street-na-blockchain.html,
+  redireciona para cá)
+  Visual: motor das páginas de ativo do dossiê (ativo.css + tema D) com o
+  complemento _engine/artigo.css. Só fato com fonte; números de mercado
+  do Mercado do ATLAS (CoinGecko) em 01/12/2026.
+  Ícones: <use href="#i-..."> do sprite no topo do body.
+-->
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-resumo" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></symbol>
+  <symbol id="i-camadas" viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/></symbol>
+  <symbol id="i-fluxo" viewBox="0 0 24 24"><circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="M8.5 6H15a3 3 0 0 1 0 6H9a3 3 0 0 0 0 6h6.5"/></symbol>
+  <symbol id="i-predio" viewBox="0 0 24 24"><path d="M3 21h18M5 21V9l7-5 7 5v12M9 21v-6h6v6"/></symbol>
+  <symbol id="i-grade" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></symbol>
+  <symbol id="i-escudo" viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/><path d="M12 8v5M12 16.5v.5"/></symbol>
+  <symbol id="i-bussola" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/></symbol>
+  <symbol id="i-capelo" viewBox="0 0 24 24"><path d="m2 9 10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/></symbol>
+  <symbol id="i-livro" viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5"/></symbol>
+  <symbol id="i-token" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9 9h6M12 9v7"/></symbol>
+</svg>
+
+<header class="topo">
+  <a class="voltar" href="./">← Trilha Tokenização</a>
+  <a class="ficha-estudo" href="#fontes">Fontes →</a>
+</header>
+
+<!-- ===================== RESUMO ===================== -->
+<section id="resumo" class="resumo">
+  <div class="resumo-cabeca">
+    <span class="resumo-logo ico-art"><svg class="ico"><use href="#i-token"/></svg></span>
+    <div class="resumo-id">
+      <span class="eyebrow">Trilha Tokenização · Módulo 1 de 4 · Dados de 01/12/2026</span>
+      <h1>Wall Street na blockchain<span class="ticker">ações tokenizadas</span></h1>
+    </div>
+    <div class="resumo-notas">
+      <div class="nota"><span class="k">Leitura</span><b>18</b><small>min</small><span class="v">nível intermediário</span></div>
+    </div>
+  </div>
+
+  <div class="kpis">
+    <div class="kpi"><span class="k">Ações tokenizadas</span><b>US$ 2,9 bi</b><span class="d">valor de todas as versões · <a href="#f-24">CoinGecko</a> · 01/12/2026</span><span class="selo selo-ok">✓ verificado</span></div>
+    <div class="kpi"><span class="k">Emissores no artigo</span><b>8</b><span class="d">Ondo, xStocks, bStocks, Robinhood, Coinbase, Reality, EQX, Backpack</span><span class="selo selo-dos">dossiê</span></div>
+    <div class="kpi"><span class="k">Empresas mapeadas</span><b>20</b><span class="d">as de maior valor tokenizado</span><span class="selo selo-dos">dossiê</span></div>
+    <div class="kpi"><span class="k">Mais tokenizada</span><b>NVIDIA</b><span class="d">6 versões de emissores diferentes</span><span class="selo selo-dos">dossiê</span></div>
+    <div class="kpi"><span class="k">Custodiante mais citado</span><b>Alpaca</b><span class="d">em 5 dos 8 emissores</span><span class="selo selo-dos">dossiê</span></div>
+    <div class="kpi"><span class="k">Maior IPO até hoje</span><b>US$ 81,3 bi</b><span class="d">Anthropic, 19/11/2026 · <a href="#f-21">CNBC</a></span><span class="selo selo-ok">✓ verificado</span></div>
+  </div>
+
+  <div class="resumo-colunas">
+    <div class="col"><h4>A ideia</h4>
+      <p>Uma ação tokenizada é um token que acompanha o preço de uma ação real. Uma corretora compra a ação, alguém guarda, e o emissor cria o mesmo número de tokens. Quem compra o token quase nunca vira acionista: tem um direito contra o emissor. Por isso o emissor importa tanto quanto a empresa.</p></div>
+    <div class="col"><h4>Riscos</h4><ul>
+      <li>Quebra ou falha do emissor</li>
+      <li>Custódia concentrada em poucas corretoras</li>
+      <li>Sem voto; dividendo quase sempre vira mais token, não dinheiro</li>
+      <li>Preço solto à noite e no fim de semana</li></ul></div>
+    <div class="col"><h4>Datas-chave</h4><ul>
+      <li><time>30/06/2025</time>Robinhood lança tokens na UE</li>
+      <li><time>03/09/2025</time>Ondo Global Markets</li>
+      <li><time>02/12/2025</time>Kraken anuncia compra da Backed</li>
+      <li><time>11/06/2026</time>bStocks aprovada em Abu Dhabi</li>
+      <li><time>24/08/2026</time>Coinbase lança na Base</li>
+      <li><time>19/11/2026</time>IPO da Anthropic</li></ul></div>
+  </div>
+
+  <div class="tres-perguntas">
+    <h3>Em 3 perguntas<small>a resposta curta; os detalhes estão nos capítulos</small></h3>
+    <div class="tp-grade">
+      <div class="tp"><span class="tp-n">1</span><h4>O que eu compro de fato?</h4><p>Exposição ao preço da ação, por meio de um contrato com o emissor (certificado, nota de dívida ou derivativo). Na maioria dos casos, sem voto e sem nome no livro de acionistas.</p></div>
+      <div class="tp"><span class="tp-n">2</span><h4>Quem garante que a ação existe?</h4><p>Uma corretora americana guarda a ação (quase sempre a Alpaca), e emissores como Ondo e bStocks publicam conferência diária do lastro.</p></div>
+      <div class="tp"><span class="tp-n">3</span><h4>Por que a mesma empresa tem seis tokens?</h4><p>Cada emissor lança a sua versão e marca o ticker do seu jeito: SPCXX, SPCXB, SPCXON… A ação por trás é a mesma; muda quem emite, onde e para quem.</p></div>
+    </div>
+  </div>
+</section>
+
+<nav id="nav-capitulos" class="nav-capitulos" aria-label="Capítulos">
+  <div class="nav-trilho">
+    <a href="#resumo" class="on"><svg class="ico"><use href="#i-resumo"/></svg>Resumo</a>
+    <a href="#cap-1"><svg class="ico"><use href="#i-camadas"/></svg><span class="n">1</span>O que é</a>
+    <a href="#cap-2"><svg class="ico"><use href="#i-fluxo"/></svg><span class="n">2</span>Como funciona</a>
+    <a href="#cap-3"><svg class="ico"><use href="#i-predio"/></svg><span class="n">3</span>Os emissores</a>
+    <a href="#cap-4"><svg class="ico"><use href="#i-grade"/></svg><span class="n">4</span>As empresas</a>
+    <a href="#cap-5"><svg class="ico"><use href="#i-escudo"/></svg><span class="n">5</span>Riscos</a>
+    <a href="#cap-6"><svg class="ico"><use href="#i-bussola"/></svg><span class="n">6</span>Onde investir</a>
+    <a href="#cap-7"><svg class="ico"><use href="#i-capelo"/></svg><span class="n">7</span>Teste</a>
+    <a href="#fontes"><svg class="ico"><use href="#i-livro"/></svg>Fontes</a>
+  </div>
+  <div class="nav-progresso"><i id="progresso"></i></div>
+</nav>
+
+<main class="grade">
+<article id="leitura" class="leitura">
+
+<!-- ===================== 1. O QUE É ===================== -->
+<section class="capitulo" id="cap-1">
+  <header class="cap-cabeca"><span class="cap-ico"><svg class="ico"><use href="#i-camadas"/></svg></span><span class="cap-num">Capítulo 1</span><h2>O que é uma ação tokenizada</h2></header>
+  <div class="secao" id="s-oque" data-painel="oque">
+    <h3>Um espelho da ação na blockchain</h3>
+    <p>Uma ação comum fica registrada no sistema tradicional: você compra por uma corretora e só negocia no horário da bolsa. Uma <strong>ação tokenizada</strong> leva a exposição a essa ação para dentro de uma blockchain, como um token que pode ficar numa carteira cripto.</p>
+    <p>A lógica é a de uma stablecoin, trocando o dólar por uma ação: para cada token em circulação deve existir uma ação real guardada por alguém.</p>
+    <p class="destaque-txt"><strong>Leitura:</strong> o token não é a ação. É um espelho dela, e quem garante o espelho é o emissor.</p>
+  </div>
+  <div class="secao" id="s-direitos" data-painel="direitos">
+    <h3>O que você tem de fato</h3>
+    <p>Na maioria dos emissores, quem tem o token <strong>não é acionista</strong>. A Ondo, por exemplo, diz na documentação que o token dá exposição econômica e não direitos de acionista<a class="ref" href="#f-2">[2]</a>. A bStocks, da Binance, diz o mesmo: o token representa um interesse sobre ações guardadas pelo emissor, não a posse direta<a class="ref" href="#f-9">[9]</a>.</p>
+    <p>Muda de emissor para emissor o tipo de contrato: certificado (bStocks), nota de dívida (EQX), derivativo regulado (Robinhood na Europa).</p>
+    <p class="destaque-txt"><strong>Leitura:</strong> antes da empresa, olhe o emissor: é contra ele que você tem o direito.</p>
+  </div>
+</section>
+
+<!-- ===================== 2. COMO FUNCIONA ===================== -->
+<section class="capitulo" id="cap-2">
+  <header class="cap-cabeca"><span class="cap-ico"><svg class="ico"><use href="#i-fluxo"/></svg></span><span class="cap-num">Capítulo 2</span><h2>Como funciona por dentro</h2></header>
+  <div class="secao" id="s-caminho" data-painel="caminho">
+    <h3>O caminho do dinheiro</h3>
+    <p>Os nomes jurídicos mudam, mas o caminho é quase sempre o mesmo. A Ondo descreve o seu na documentação<a class="ref" href="#f-1">[1]</a><a class="ref" href="#f-3">[3]</a>:</p>
+    <ul>
+      <li>você paga em stablecoin;</li>
+      <li>uma corretora americana registrada compra a ação na bolsa;</li>
+      <li>a ação fica numa conta de custódia;</li>
+      <li>o emissor cria o mesmo número de tokens, mais uma pequena margem de segurança<a class="ref" href="#f-2">[2]</a>;</li>
+      <li>no resgate, o token é destruído e o valor volta.</li>
+    </ul>
+  </div>
+  <div class="secao" id="s-conferencia" data-painel="conferencia">
+    <h3>Quem confere se a ação existe</h3>
+    <p>A garantia de um token lastreado é a conferência. A Ondo contratou a <strong>Ankura Trust</strong> para atestar todo dia que as ações existem<a class="ref" href="#f-1">[1]</a>. A bStocks publica um relatório diário que compara as ações em custódia com os tokens em circulação<a class="ref" href="#f-10">[10]</a>. A Backpack permite resgatar cada token pela ação real<a class="ref" href="#f-17">[17]</a>.</p>
+    <p class="destaque-txt"><strong>Leitura:</strong> emissor sem conferência pública é promessa, não lastro.</p>
+  </div>
+  <div class="secao" id="s-alpaca" data-painel="alpaca">
+    <h3>A peça escondida: a Alpaca</h3>
+    <p>Uma corretora americana pouco conhecida aparece por trás de quase todos: a <strong>Alpaca Securities</strong>. Ela é a infraestrutura da Ondo<a class="ref" href="#f-3">[3]</a>, corretora e custodiante da bStocks<a class="ref" href="#f-10">[10]</a>, custodiante da Coinbase<a class="ref" href="#f-14">[14]</a>, da Reality<a class="ref" href="#f-15">[15]</a> e uma das custodiantes da EQX<a class="ref" href="#f-16">[16]</a>.</p>
+    <p>A própria Alpaca diz que não é a emissora de nenhum token<a class="ref" href="#f-3">[3]</a>: ela compra e guarda; quem emite é o parceiro.</p>
+    <p class="destaque-txt"><strong>Leitura:</strong> boa parte do setor depende de uma única corretora. É um ponto de atenção.</p>
+  </div>
+  <div class="secao" id="s-dividendos" data-painel="dividendos">
+    <h3>Dividendos e eventos da empresa</h3>
+    <p>Na maioria dos emissores, <strong>o dividendo não cai em dinheiro</strong>: ele vira mais ação dentro do token.</p>
+    <ul>
+      <li><strong>Ondo:</strong> o token acompanha o retorno total; o dividendo é reinvestido e aparece no preço<a class="ref" href="#f-2">[2]</a>.</li>
+      <li><strong>xStocks:</strong> a sua quantidade de tokens aumenta sozinha quando a empresa paga<a class="ref" href="#f-25">[25]</a>.</li>
+      <li><strong>bStocks:</strong> o dividendo é reinvestido por um multiplicador, e você fica com mais token<a class="ref" href="#f-26">[26]</a>.</li>
+      <li><strong>Robinhood:</strong> é a exceção, paga o dividendo no aplicativo<a class="ref" href="#f-11">[11]</a>.</li>
+    </ul>
+    <p>E nem toda ação paga dividendo. Nos EUA, as que pagam costumam pagar a cada três meses; muitas de crescimento, como Tesla e Amazon, não pagam.</p>
+    <p class="destaque-txt"><strong>Leitura:</strong> quem quer renda em dinheiro todo trimestre não encontra isso na maioria dos tokens: o dividendo vira mais token.</p>
+  </div>
+</section>
+
+<!-- ===================== 3. EMISSORES ===================== -->
+<section class="capitulo" id="cap-3">
+  <header class="cap-cabeca"><span class="cap-ico"><svg class="ico"><use href="#i-predio"/></svg></span><span class="cap-num">Capítulo 3</span><h2>Os emissores</h2></header>
+  <div class="secao" id="s-ticker" data-painel="ticker">
+    <h3>Como ler o ticker</h3>
+    <p>É daqui que vem a confusão de tickers parecidos: cada emissor marca o ticker original do seu jeito. Com a regra, você sabe na hora de quem é o token. Teste no decodificador deste capítulo.</p>
+    <ul>
+      <li><strong>sufixo</strong>: X (xStocks), B (bStocks), ON (Ondo), C (Coinbase);</li>
+      <li><strong>prefixo</strong>: R (Reality), EQ (EQX);</li>
+      <li><strong>sem marca</strong>: Robinhood e Backpack usam o ticker original.</li>
+    </ul>
+  </div>
+
+  <div class="secao" id="s-ondo" data-painel="ondo">
+    <h3 class="com-logo"><span class="logo" data-logo="ondo" style="--c:#5B8CFF">ON</span>Ondo Global Markets <span class="marca-tk" style="--c:#5B8CFF">…ON</span></h3>
+    <p>Braço de ações da <strong>Ondo Finance</strong>, empresa de 2021 fundada por Nathan Allman e Pinku Surana, que trabalharam na área de ativos digitais do Goldman Sachs<a class="ref" href="#f-6">[6]</a>. Allman morreu em maio de 2026; Ian De Bode, presidente da empresa, assumiu como CEO<a class="ref" href="#f-5">[5]</a><a class="ref" href="#f-6">[6]</a>.</p>
+    <p>A plataforma de ações abriu em 03/09/2025<a class="ref" href="#f-4">[4]</a>. A emissora é a Ondo Global Markets (BVI), controlada pela Ondo Foundation<a class="ref" href="#f-2">[2]</a>.</p>
+  </div>
+  <div class="secao" id="s-xstocks" data-painel="xstocks">
+    <h3 class="com-logo"><span class="logo" style="--c:#9B8CFF">X</span>xStocks <span class="marca-tk" style="--c:#9B8CFF">…X</span></h3>
+    <p>Criados pela <strong>Backed Finance</strong>, da Suíça. Em 02/12/2025 a corretora <strong>Kraken</strong> anunciou a compra da Backed<a class="ref" href="#f-7">[7]</a><a class="ref" href="#f-8">[8]</a>. A Kraken já oferecia xStocks a clientes europeus elegíveis desde setembro de 2025, e a soma de negociação em corretoras e na blockchain tinha passado de US$ 10 bilhões<a class="ref" href="#f-7">[7]</a>.</p>
+  </div>
+  <div class="secao" id="s-bstocks" data-painel="bstocks">
+    <h3 class="com-logo"><span class="logo" data-logo="binance" style="--c:#F0B90B">B</span>bStocks <span class="marca-tk" style="--c:#F0B90B">…B</span></h3>
+    <p>As ações tokenizadas do <strong>grupo Binance</strong>. A emissora é a BTech Holdings, registrada no mercado financeiro de Abu Dhabi (ADGM)<a class="ref" href="#f-9">[9]</a><a class="ref" href="#f-10">[10]</a>. O regulador de lá aprovou o prospecto em 11/06/2026: os tokens são certificados sobre ações<a class="ref" href="#f-10">[10]</a>.</p>
+  </div>
+  <div class="secao" id="s-robinhood" data-painel="robinhood">
+    <h3 class="com-logo"><span class="logo" data-logo="hood" style="--c:#00C805">RH</span>Robinhood <span class="marca-tk" style="--c:#00C805">sem marca</span></h3>
+    <p>A corretora americana lançou tokens de ações e ETFs para clientes da União Europeia em 30/06/2025, na rede Arbitrum. São derivativos regulados na Europa, lastreados em ações guardadas pela Robinhood, negociados 24 horas, 5 dias por semana<a class="ref" href="#f-11">[11]</a>.</p>
+  </div>
+  <div class="secao" id="s-coinbase" data-painel="coinbase">
+    <h3 class="com-logo"><span class="logo" data-logo="coin" style="--c:#0052FF">C</span>Coinbase <span class="marca-tk" style="--c:#0052FF">…C</span></h3>
+    <p>A maior corretora cripto dos EUA lançou as suas em 24/08/2026, na rede Base, começando por Apple, NVIDIA, Meta e Alphabet, para clientes fora dos EUA<a class="ref" href="#f-12">[12]</a>. Usa um padrão próprio de token (B20)<a class="ref" href="#f-13">[13]</a>, a Alpaca na custódia<a class="ref" href="#f-14">[14]</a> e a Chainlink no preço<a class="ref" href="#f-12">[12]</a>.</p>
+  </div>
+  <div class="secao" id="s-reality" data-painel="reality">
+    <h3 class="com-logo"><span class="logo" data-logo="bitget" style="--c:#00F0FF">R</span>Reality <span class="marca-tk" style="--c:#00F0FF">R…</span></h3>
+    <p>A plataforma de tokenização da corretora <strong>Bitget</strong>. Emite os rTokens na rede Arbitrum One e, em novembro de 2026, passou de US$ 200 milhões em ativos, entrando entre os cinco maiores emissores de ações tokenizadas segundo a Token Terminal<a class="ref" href="#f-15">[15]</a>.</p>
+  </div>
+  <div class="secao" id="s-eqx" data-painel="eqx">
+    <h3 class="com-logo"><span class="logo" style="--c:#00E28A">EQ</span>EQX <span class="marca-tk" style="--c:#00E28A">EQ…</span></h3>
+    <p>Negocia na Hyperliquid, 24 horas por dia. A emissora é a EQX SPC, das Ilhas Virgens Britânicas, com uma carteira separada para cada ação. A EQX Labs só presta a tecnologia. Os tokens são <strong>notas de dívida</strong> da emissora, não a ação<a class="ref" href="#f-16">[16]</a>.</p>
+  </div>
+  <div class="secao" id="s-backpack" data-painel="backpack">
+    <h3 class="com-logo"><span class="logo" style="--c:#E33E3F">BP</span>Backpack Securities <span class="marca-tk" style="--c:#E33E3F">sem marca</span></h3>
+    <p>A corretora cripto Backpack lançou em junho de 2026 uma plataforma que junta corretora tradicional e tokenização na rede Solana<a class="ref" href="#f-18">[18]</a>. Cada token pode ser trocado pela ação real; em setembro de 2026 eram cerca de 200 ações<a class="ref" href="#f-17">[17]</a>.</p>
+  </div>
+</section>
+
+<!-- ===================== 4. EMPRESAS ===================== -->
+<section class="capitulo" id="cap-4">
+  <header class="cap-cabeca"><span class="cap-ico"><svg class="ico"><use href="#i-grade"/></svg></span><span class="cap-num">Capítulo 4</span><h2>As empresas tokenizadas</h2></header>
+  <div class="secao" id="s-mapa" data-painel="mapa">
+    <h3>As 20 mais tokenizadas</h3>
+    <p>As empresas com maior valor em versões tokenizadas no Mercado do ATLAS em 01/12/2026, somando todos os emissores<a class="ref" href="#f-24">[24]</a>. Clique numa empresa no painel para ver ticker, bolsa e quais emissores têm a ação.</p>
+    <p>Três delas ganham ficha completa abaixo. Duas abriram capital em 2026: a SpaceX em junho e a Anthropic em novembro.</p>
+  </div>
+  <div class="secao" id="s-spacex" data-painel="spacex">
+    <h3 class="com-logo"><span class="logo" data-logo="SPCX">SX</span>SpaceX <span class="marca-tk">SPCX · Nasdaq</span></h3>
+    <dl class="fatos">
+      <dt>O que faz</dt><dd>Fabrica e lança foguetes (Falcon 9, Falcon Heavy, Starship), leva carga e astronautas à órbita e opera a Starlink, internet por satélite.</dd>
+      <dt>Desde</dt><dd>2002, fundada por Elon Musk.</dd>
+      <dt>Na bolsa</dt><dd>IPO em 12/06/2026 na Nasdaq, a US$ 135 por ação<a class="ref" href="#f-19">[19]</a>. Entrou no Nasdaq-100 em 07/07/2026<a class="ref" href="#f-20">[20]</a>.</dd>
+      <dt>Fundos</dt><dd>Por estar no Nasdaq-100, faz parte dos fundos que copiam o índice<a class="ref" href="#f-20">[20]</a>.</dd>
+      <dt>Tokens</dt><dd>Seis versões: SPCXX, SPCXB, SPCXON, RSPCX, SPCX (Robinhood) e SPCX (Backpack).</dd>
+    </dl>
+  </div>
+  <div class="secao" id="s-nvidia" data-painel="nvidia">
+    <h3 class="com-logo"><span class="logo" data-logo="NVDA">NV</span>NVIDIA <span class="marca-tk">NVDA · Nasdaq</span></h3>
+    <dl class="fatos">
+      <dt>O que faz</dt><dd>Projeta chips gráficos (GPUs) e sistemas para centros de dados; é a principal fornecedora dos chips usados para treinar e rodar modelos de IA.</dd>
+      <dt>Desde</dt><dd>1993, fundada por Jensen Huang (CEO até hoje), Chris Malachowsky e Curtis Priem.</dd>
+      <dt>Na bolsa</dt><dd>Nasdaq. No Brasil, BDR NVDC34 na B3.</dd>
+      <dt>Tokens</dt><dd>Seis versões: NVDAX, NVDAB, NVDAON, RNVDA, NVDAC e NVDA (Robinhood). É a ação com mais valor tokenizado.</dd>
+    </dl>
+  </div>
+  <div class="secao" id="s-anthropic" data-painel="anthropic">
+    <h3 class="com-logo"><span class="logo" data-logo="ANT">AN</span>Anthropic <span class="marca-tk">ANT · Nasdaq</span></h3>
+    <dl class="fatos">
+      <dt>O que faz</dt><dd>Desenvolve a família de modelos de IA Claude, vendida a empresas, desenvolvedores e pessoas.</dd>
+      <dt>Desde</dt><dd>2021, fundada por ex-pesquisadores da OpenAI, entre eles Dario e Daniela Amodei.</dd>
+      <dt>Na bolsa</dt><dd>IPO em 19/11/2026 na Nasdaq, a US$ 83 por ação; levantou cerca de US$ 81,3 bilhões, a maior oferta já registrada<a class="ref" href="#f-21">[21]</a>.</dd>
+      <dt>Tokens</dt><dd>Quatro versões: ANTX, ANTB, ANTON e EQANT.</dd>
+    </dl>
+    <p class="destaque-txt"><strong>Transparência:</strong> este artigo foi escrito com ajuda do Claude, modelo da própria Anthropic. Nesta ficha há só dados com fonte.</p>
+  </div>
+</section>
+
+<!-- ===================== 5. RISCOS ===================== -->
+<section class="capitulo" id="cap-5">
+  <header class="cap-cabeca"><span class="cap-ico"><svg class="ico"><use href="#i-escudo"/></svg></span><span class="cap-num">Capítulo 5</span><h2>Riscos que pouca gente conta</h2></header>
+  <div class="secao" id="s-r-emissor" data-painel="checklist">
+    <h3>Emissor e custódia</h3>
+    <p>O token é um direito contra o emissor. Se ele quebrar, sofrer fraude ou for impedido de operar, recuperar o valor depende da estrutura jurídica e pode demorar. E como vários emissores usam a mesma corretora, um problema nela atinge muitos tokens ao mesmo tempo.</p>
+  </div>
+  <div class="secao" id="s-r-direitos" data-painel="checklist">
+    <h3>Sem direitos de acionista</h3>
+    <p>Nenhum emissor deste artigo dá voto em assembleia. E o dividendo, na maioria, vira mais token em vez de dinheiro (capítulo 2).</p>
+  </div>
+  <div class="secao" id="s-r-preco" data-painel="checklist">
+    <h3>Preço fora do pregão e liquidez</h3>
+    <p>À noite e no fim de semana a bolsa está fechada e o token negocia sozinho: o preço pode se afastar da ação e voltar com um salto na abertura. Versões pequenas têm pouca gente negociando, e a diferença entre o preço de compra e o de venda pode ser grande.</p>
+  </div>
+  <div class="secao" id="s-r-pais" data-painel="checklist">
+    <h3>Quem pode comprar</h3>
+    <p>Ondo e Coinbase oferecem só fora dos EUA<a class="ref" href="#f-2">[2]</a><a class="ref" href="#f-12">[12]</a>; a primeira geração da Robinhood é para clientes da União Europeia<a class="ref" href="#f-11">[11]</a>. Cada emissor tem a sua lista de países aceitos.</p>
+    <p class="destaque-txt"><strong>Leitura:</strong> o risco do token é o risco da ação mais o risco do emissor.</p>
+  </div>
+</section>
+
+<!-- ===================== 6. ONDE INVESTIR ===================== -->
+<section class="capitulo" id="cap-6">
+  <header class="cap-cabeca"><span class="cap-ico"><svg class="ico"><use href="#i-bussola"/></svg></span><span class="cap-num">Capítulo 6</span><h2>Onde e como investir</h2></header>
+  <div class="secao" id="s-caminhos" data-painel="caminhos">
+    <h3>Três caminhos para a mesma empresa</h3>
+    <h4>Ação direto nos EUA</h4>
+    <p>Por uma corretora com conta americana, na Nasdaq ou na NYSE. Você é acionista, com voto e dividendo em dinheiro, mas depende do horário do pregão e precisa declarar o investimento no exterior.</p>
+    <h4>BDR na B3</h4>
+    <p>Recibo da ação negociado no Brasil, em reais, pela corretora brasileira (ex.: NVDC34 para a NVIDIA). Nem toda empresa tem BDR.</p>
+    <h4>Token</h4>
+    <p>Pela plataforma do emissor ou por uma corretora cripto parceira: 24 horas, frações pequenas, na carteira cripto. Em troca, entra o risco do emissor.</p>
+  </div>
+</section>
+
+<!-- ===================== 7. TESTE ===================== -->
+<section class="capitulo" id="cap-7">
+  <header class="cap-cabeca"><span class="cap-ico"><svg class="ico"><use href="#i-capelo"/></svg></span><span class="cap-num">Capítulo 7</span><h2>Teste seu entendimento <span class="placar" id="placar">0/4</span></h2></header>
+  <div class="secao" id="s-quiz" data-painel="glossario">
+    <div class="quiz" id="quiz"></div>
+  </div>
+</section>
+
+</article>
+
+<!-- ===================== PAINÉIS ===================== -->
+<aside id="trilho" class="trilho">
+<div id="paineis" class="paineis">
+
+  <figure id="viz-oque" class="viz on" data-tipo="ficha">
+    <div class="viz-rotulo"><span>Comparação</span><span class="viz-secao">§1</span></div>
+    <h3 class="viz-titulo">Ação na corretora × ação tokenizada</h3>
+    <p class="viz-sub">A mesma empresa, dois jeitos de investir</p>
+    <div class="viz-corpo viz-html">
+      <div class="duas">
+        <div class="h"></div><div class="h">Na corretora</div><div class="h">Tokenizada</div>
+        <div class="k">Horário</div>
+        <div><b>Só no pregão</b><small>NYSE e Nasdaq: <b>11h30–18h de Brasília</b> (nov.–mar.) ou 10h30–17h (mar.–nov.). B3: 10h–17h55.</small></div>
+        <div><b>24 horas</b><small>Em dias úteis na Robinhood e na Ondo; todos os dias na EQX.</small></div>
+        <div class="k">Onde compra</div>
+        <div><b>Corretora de valores</b><small>Ações dos EUA: Avenue, Nomad, Inter, Interactive Brokers. Ações e BDRs na B3: XP, BTG, Rico, Clear.</small></div>
+        <div><b>Corretora cripto ou carteira</b><small>Kraken, Binance, Coinbase, Bitget; ou carteira própria como MetaMask e Phantom.</small></div>
+        <div class="k">Onde fica</div>
+        <div><b>No seu nome</b><small>Registrada na depositária da bolsa.</small></div>
+        <div><b>Na carteira cripto</b><small>A ação real fica com o custodiante do emissor.</small></div>
+        <div class="k">Voto</div>
+        <div><b>Sim</b><small>Nas assembleias de acionistas.</small></div>
+        <div><b>Não</b><small>Nenhum emissor deste artigo dá voto.</small></div>
+        <div class="k">Dividendo</div>
+        <div><b>Em dinheiro</b><small>Nos EUA, em geral a cada 3 meses; nem toda empresa paga.</small></div>
+        <div><b>Quase nunca em dinheiro</b><small>Vira mais token ou preço maior (Ondo, xStocks, bStocks). A Robinhood paga no app.</small></div>
+        <div class="k">Fração</div>
+        <div><b>Depende</b><small>Nos EUA, sim; na B3, mínimo de 1 ação.</small></div>
+        <div><b>Sim</b><small>Dá para comprar pedaços pequenos.</small></div>
+        <div class="k">Risco extra</div>
+        <div><b>A corretora</b><small>Instituição que guarda e registra a sua ação.</small></div>
+        <div><b>Emissor, custodiante e smart contract</b><small>Três peças a mais que podem falhar.</small></div>
+      </div>
+      <dl class="mini"><span class="mini-t">O que significa</span>
+        <div><dt>Pregão</dt><dd>período em que a bolsa está aberta para negociar.</dd></div>
+        <div><dt>NYSE e Nasdaq</dt><dd>as duas maiores bolsas dos EUA, em Nova York (9h30–16h locais).</dd></div>
+        <div><dt>Voto</dt><dd>direito do acionista de decidir em assembleia: eleger o conselho, aprovar fusões.</dd></div>
+        <div><dt>Dividendo</dt><dd>parte do lucro que a empresa distribui aos acionistas.</dd></div>
+        <div><dt>Custodiante</dt><dd>instituição que guarda o ativo real.</dd></div>
+        <div><dt>Smart contract</dt><dd>programa na blockchain que executa regras sozinho, como criar e destruir tokens.</dd></div>
+      </dl>
+    </div>
+    <figcaption class="viz-rodape"><span class="viz-fonte">Fonte: <a href="#f-28">NYSE</a>, <a href="#f-27">B3</a>, <a href="#f-25">Kraken</a>, <a href="#f-26">Binance</a>, <a href="#f-2">Ondo</a>, <a href="#f-11">Robinhood</a></span><span class="selo selo-ok">✓ verificado</span></figcaption>
+  </figure>
+
+  <figure id="viz-direitos" class="viz" data-tipo="ficha">
+    <div class="viz-rotulo"><span>Seus direitos</span><span class="viz-secao">§1</span></div>
+    <h3 class="viz-titulo">O que o token dá, e o que não dá</h3>
+    <p class="viz-sub">Regra geral dos emissores deste artigo</p>
+    <div class="viz-corpo viz-html">
+      <dl class="ficha">
+        <div class="ficha-item"><dt>Preço</dt><dd>Acompanha a ação</dd></div>
+        <div class="ficha-item"><dt>Lastro</dt><dd>1 ação por token</dd></div>
+        <div class="ficha-item"><dt>Voto</dt><dd>Não</dd></div>
+        <div class="ficha-item"><dt>Quem responde</dt><dd>O emissor</dd></div>
+      </dl>
+      <p class="bloco-t">O contrato muda de emissor para emissor</p>
+      <ul class="linhas">
+        <li><span class="logo p" data-logo="ondo">ON</span><b>Ondo</b><em>exposição econômica</em></li>
+        <li><span class="logo p" data-logo="binance">B</span><b>bStocks</b><em>certificado</em></li>
+        <li><span class="logo p">EQ</span><b>EQX</b><em>nota de dívida</em></li>
+        <li><span class="logo p" data-logo="hood">RH</span><b>Robinhood</b><em>derivativo</em></li>
+      </ul>
+      <dl class="mini"><span class="mini-t">O que significa</span>
+        <div><dt>Acionista</dt><dd>dono de parte da empresa, com nome no registro.</dd></div>
+        <div><dt>Certificado</dt><dd>papel que dá direito sobre ações guardadas por outro.</dd></div>
+        <div><dt>Nota de dívida</dt><dd>o emissor te deve o valor da ação.</dd></div>
+        <div><dt>Derivativo</dt><dd>contrato cujo valor segue outro ativo.</dd></div>
+      </dl>
+    </div>
+    <figcaption class="viz-rodape"><span class="viz-fonte">Fonte: <a href="#f-2">Ondo</a>, <a href="#f-9">Binance</a>, <a href="#f-16">EQX</a>, <a href="#f-11">Robinhood</a></span><span class="selo selo-ok">✓ verificado</span></figcaption>
+  </figure>
+
+  <figure id="viz-caminho" class="viz" data-tipo="fluxo">
+    <div class="viz-rotulo"><span>Passo a passo</span><span class="viz-secao">§2</span></div>
+    <h3 class="viz-titulo">Do seu dólar ao token</h3>
+    <p class="viz-sub">Exemplo da Ondo; os outros emissores seguem caminho parecido</p>
+    <div class="viz-corpo viz-html">
+      <ol class="fluxo">
+        <li><b>Você paga</b><span>em stablecoin (USDC, USDT), na plataforma do emissor ou numa corretora parceira</span></li>
+        <li><b>A corretora compra</b><span>uma corretora registrada nos EUA compra a ação na bolsa</span></li>
+        <li><b>O custodiante guarda</b><span>a ação fica numa conta de custódia separada</span></li>
+        <li><b>O emissor cria o token</b><span>o mesmo número de ações compradas, mais uma margem de segurança</span></li>
+        <li><b>Alguém confere</b><span>atestação diária por empresa independente (Ankura Trust)</span></li>
+        <li><b>Resgate</b><span>você devolve o token, ele é destruído e o valor volta</span></li>
+      </ol>
+      <dl class="mini"><span class="mini-t">O que significa</span>
+        <div><dt>Stablecoin</dt><dd>token que vale sempre perto de US$ 1, como USDC e USDT.</dd></div>
+        <div><dt>Corretora registrada</dt><dd>autorizada pelos reguladores dos EUA a comprar ações.</dd></div>
+        <div><dt>Criar (mint)</dt><dd>gerar tokens novos quando entra dinheiro.</dd></div>
+        <div><dt>Resgate (burn)</dt><dd>destruir o token e devolver o valor.</dd></div>
+      </dl>
+    </div>
+    <figcaption class="viz-rodape"><span class="viz-fonte">Fonte: <a href="#f-1">Ondo</a>, <a href="#f-2">[2]</a>, <a href="#f-3">Alpaca</a></span><span class="selo selo-ok">✓ verificado</span></figcaption>
+  </figure>
+
+  <figure id="viz-conferencia" class="viz" data-tipo="ficha">
+    <div class="viz-rotulo"><span>Conferência do lastro</span><span class="viz-secao">§2</span></div>
+    <h3 class="viz-titulo">Como cada um prova que tem a ação</h3>
+    <p class="viz-sub">Só o que o próprio emissor publica</p>
+    <div class="viz-corpo viz-html">
+      <ul class="linhas">
+        <li><span class="logo p" data-logo="ondo">ON</span><b>Ondo</b><em>atestação diária · Ankura Trust</em></li>
+        <li><span class="logo p" data-logo="binance">B</span><b>bStocks</b><em>relatório diário de garantia</em></li>
+        <li><span class="logo p">BP</span><b>Backpack</b><em>resgate pela ação real</em></li>
+        <li><span class="logo p" data-logo="coin">C</span><b>Coinbase</b><em>ações na custódia da Alpaca</em></li>
+      </ul>
+      <div class="caixa-p"><b>Por que importa:</b> sem conferência, você só tem a palavra do emissor de que a ação existe. Com atestação diária, um terceiro independente confere todo dia que o número de ações guardadas cobre os tokens em circulação.</div>
+      <dl class="mini"><span class="mini-t">O que significa</span>
+        <div><dt>Lastro</dt><dd>o ativo real que garante o token.</dd></div>
+        <div><dt>Atestação</dt><dd>conferência feita por empresa independente.</dd></div>
+        <div><dt>Em circulação</dt><dd>tokens que existem nas mãos dos investidores.</dd></div>
+      </dl>
+    </div>
+    <figcaption class="viz-rodape"><span class="viz-fonte">Fonte: <a href="#f-1">Ondo</a>, <a href="#f-10">bStocks</a>, <a href="#f-17">Backpack</a>, <a href="#f-14">Crypto Briefing</a></span><span class="selo selo-ok">✓ verificado</span></figcaption>
+  </figure>
+
+  <figure id="viz-alpaca" class="viz" data-tipo="ficha">
+    <div class="viz-rotulo"><span>Quem guarda as ações</span><span class="viz-secao">§2</span></div>
+    <h3 class="viz-titulo">5 de 8 emissores passam pela Alpaca</h3>
+    <p class="viz-sub">Papel da Alpaca Securities em cada emissor</p>
+    <div class="viz-corpo viz-html">
+      <ul class="linhas">
+        <li class="on"><span class="logo p" data-logo="ondo">ON</span><b>Ondo</b><em>infraestrutura de corretora</em></li>
+        <li class="on"><span class="logo p" data-logo="binance">B</span><b>bStocks</b><em>corretora e custódia</em></li>
+        <li class="on"><span class="logo p" data-logo="coin">C</span><b>Coinbase</b><em>custódia</em></li>
+        <li class="on"><span class="logo p" data-logo="bitget">R</span><b>Reality</b><em>custódia</em></li>
+        <li class="on"><span class="logo p">EQ</span><b>EQX</b><em>custódia, com Clear Street e StoneX</em></li>
+        <li><span class="logo p" data-logo="hood">RH</span><b>Robinhood</b><em>guarda as próprias ações</em></li>
+      </ul>
+      <div class="caixa-p"><b>O que é a Alpaca:</b> uma corretora americana que vende a outras empresas a estrutura para comprar e guardar ações, por meio de uma API. Ela não emite token nenhum.</div>
+      <dl class="mini"><span class="mini-t">O que significa</span>
+        <div><dt>API</dt><dd>porta de conexão entre sistemas de empresas diferentes.</dd></div>
+        <div><dt>Concentração</dt><dd>muitos dependendo de um só: se ele falha, todos sentem.</dd></div>
+      </dl>
+    </div>
+    <figcaption class="viz-rodape"><span class="viz-fonte">Fonte: <a href="#f-3">[3]</a> <a href="#f-10">[10]</a> <a href="#f-14">[14]</a> <a href="#f-15">[15]</a> <a href="#f-16">[16]</a> <a href="#f-11">[11]</a></span><span class="selo selo-ok">✓ verificado</span></figcaption>
+  </figure>
+
+  <figure id="viz-dividendos" class="viz" data-tipo="ficha">
+    <div class="viz-rotulo"><span>Dividendos</span><span class="viz-secao">§2</span></div>
+    <h3 class="viz-titulo">Para onde vai o dividendo</h3>
+    <p class="viz-sub">Na maioria dos emissores, não cai em dinheiro</p>
+    <div class="viz-corpo viz-html">
+      <ul class="linhas">
+        <li><span class="logo p" data-logo="ondo">ON</span><b>Ondo</b><em>reinvestido no preço do token</em></li>
+        <li><span class="logo p">X</span><b>xStocks</b><em>sua quantidade de tokens aumenta</em></li>
+        <li><span class="logo p" data-logo="binance">B</span><b>bStocks</b><em>mais token, por multiplicador</em></li>
+        <li><span class="logo p" data-logo="hood">RH</span><b>Robinhood</b><em>pago em dinheiro no app</em></li>
+      </ul>
+      <div class="caixa-p"><b>Toda ação paga?</b> Não. Nos EUA, quem paga costuma pagar a cada 3 meses (Apple, Microsoft). Muitas de crescimento não pagam nada, como Tesla e Amazon. Se a empresa não paga, o token também não tem o que repassar.</div>
+      <dl class="mini"><span class="mini-t">O que significa</span>
+        <div><dt>Reinvestir</dt><dd>usar o dividendo para comprar mais da mesma ação.</dd></div>
+        <div><dt>Rebase</dt><dd>ajuste automático do saldo de tokens na carteira.</dd></div>
+        <div><dt>Multiplicador</dt><dd>número que aumenta quanto cada token vale em ações.</dd></div>
+      </dl>
+    </div>
+    <figcaption class="viz-rodape"><span class="viz-fonte">Fonte: <a href="#f-2">Ondo</a>, <a href="#f-25">Kraken</a>, <a href="#f-26">Binance</a>, <a href="#f-11">Robinhood</a></span><span class="selo selo-ok">✓ verificado</span></figcaption>
+  </figure>
+
+  <figure id="viz-ticker" class="viz" data-tipo="ficha">
+    <div class="viz-rotulo"><span>Decodificador</span><span class="viz-secao">§3</span></div>
+    <h3 class="viz-titulo">Digite um ticker tokenizado</h3>
+    <p class="viz-sub">Ele diz a empresa e o emissor</p>
+    <div class="viz-corpo viz-html">
+      <div class="decod">
+        <input id="decod" value="SPCXB" maxlength="10" aria-label="Ticker tokenizado" autocomplete="off" spellcheck="false">
+        <div class="exemplos"><button type="button">NVDAON</button><button type="button">RSPCX</button><button type="button">TSLAX</button><button type="button">EQAAPL</button><button type="button">GOOGLC</button></div>
+        <output id="decodSai" aria-live="polite"></output>
+        <table class="regras"><tr><td>…X</td><td>xStocks (Backed · Kraken)</td></tr><tr><td>…B</td><td>bStocks (Binance)</td></tr><tr><td>…ON</td><td>Ondo</td></tr><tr><td>…C</td><td>Coinbase</td></tr><tr><td>R…</td><td>Reality (Bitget)</td></tr><tr><td>EQ…</td><td>EQX</td></tr><tr><td>original</td><td>Robinhood, Backpack</td></tr></table>
+      </div>
+      <dl class="mini"><span class="mini-t">O que significa</span>
+        <div><dt>Ticker</dt><dd>código curto da ação na bolsa (NVDA = NVIDIA).</dd></div>
+        <div><dt>Sufixo / prefixo</dt><dd>letras que o emissor põe no fim ou no começo.</dd></div>
+      </dl>
+    </div>
+    <figcaption class="viz-rodape"><span class="viz-fonte">Regras tiradas dos nomes dos tokens na <a href="#f-24">CoinGecko</a></span><span class="selo selo-dos">dossiê</span></figcaption>
+  </figure>
+
+  <figure id="viz-ondo" class="viz" data-tipo="ficha">
+    <div class="viz-rotulo"><span>Emissor</span><span class="viz-secao">§3</span></div>
+    <h3 class="viz-titulo">Ondo Global Markets</h3>
+    <p class="viz-sub">Ondo Finance · ações desde 03/09/2025</p>
+    <div class="viz-corpo viz-html">
+      <dl class="fatos">
+        <dt>O que é</dt><dd>Plataforma que transforma ações e ETFs americanos em tokens<small>Sufixo "on" no ticker</small></dd>
+        <dt>Emissora</dt><dd>Ondo Global Markets (BVI)<small>90,01% da Flux Finance (Ondo Foundation), 9,99% da Ondo Finance</small></dd>
+        <dt>Lastro</dt><dd>1 ação por token, mais margem<small>Ações em corretora custodiante registrada nos EUA</small></dd>
+        <dt>Conferência</dt><dd>Atestação diária pela Ankura Trust</dd>
+        <dt>Corretora</dt><dd>Infraestrutura da Alpaca</dd>
+        <dt>Dividendo</dt><dd>Reinvestido no preço</dd>
+        <dt>Para quem</dt><dd>Investidores fora dos EUA</dd>
+        <dt>Como comprar</dt><dd>Plataformas parceiras e carteiras como a MetaMask</dd>
+      </dl>
+      <p class="bloco-t">Exemplos</p>
+      <div class="chips-tk"><span>NVDAON</span><span>TSLAON</span><span>SPCXON</span><span>CRCLON</span><span>ANTON</span></div>
+      <dl class="mini"><span class="mini-t">O que significa</span>
+        <div><dt>BVI</dt><dd>Ilhas Virgens Britânicas, onde muitas empresas cripto se registram.</dd></div>
+        <div><dt>ETF</dt><dd>fundo negociado em bolsa que reúne várias ações.</dd></div>
+        <div><dt>MetaMask</dt><dd>carteira cripto, extensão de navegador e app.</dd></div>
+      </dl>
+    </div>
+    <figcaption class="viz-rodape"><span class="viz-fonte">Fonte: <a href="#f-1">[1]</a> <a href="#f-2">[2]</a> <a href="#f-3">[3]</a> <a href="#f-4">[4]</a> <a href="#f-29">[29]</a></span><span class="selo selo-ok">✓ verificado</span></figcaption>
+  </figure>
+
+  <figure id="viz-xstocks" class="viz" data-tipo="ficha">
+    <div class="viz-rotulo"><span>Emissor</span><span class="viz-secao">§3</span></div>
+    <h3 class="viz-titulo">xStocks</h3>
+    <p class="viz-sub">Backed Finance · compra anunciada pela Kraken</p>
+    <div class="viz-corpo viz-html">
+      <dl class="fatos">
+        <dt>O que é</dt><dd>Tokens de ações americanas<small>Sufixo "x" no ticker</small></dd>
+        <dt>Emissora</dt><dd>Backed Finance AG, da Suíça</dd>
+        <dt>Dono</dt><dd>A Kraken anunciou a compra da Backed em 02/12/2025</dd>
+        <dt>Lastro</dt><dd>A ação é comprada na bolsa e fica com custodiante regulado enquanto o token existir</dd>
+        <dt>Dividendo</dt><dd>Reinvestido: sua quantidade de tokens aumenta</dd>
+        <dt>Como comprar</dt><dd>Na Kraken, para clientes europeus elegíveis desde set/2025</dd>
+        <dt>Tamanho</dt><dd>Mais de US$ 10 bi negociados, somando corretoras e blockchain</dd>
+      </dl>
+      <p class="bloco-t">Exemplos</p>
+      <div class="chips-tk"><span>NVDAX</span><span>SPCXX</span><span>TSLAX</span><span>MSTRX</span><span>ANTX</span></div>
+      <div class="caixa-p"><b>Em resumo:</b> A suíça Backed compra a ação, guarda com um custodiante e emite o token; a Kraken, que anunciou a compra da Backed, é a principal vitrine.</div>
+      <dl class="mini"><span class="mini-t">O que significa</span>
+        <div><dt>Kraken</dt><dd>corretora cripto americana, fundada em 2011.</dd></div>
+        <div><dt>Custodiante regulado</dt><dd>guarda o ativo sob fiscalização de um regulador.</dd></div>
+      </dl>
+    </div>
+    <figcaption class="viz-rodape"><span class="viz-fonte">Fonte: <a href="#f-7">Kraken</a>, <a href="#f-8">Business Wire</a>, <a href="#f-25">Kraken (suporte)</a></span><span class="selo selo-ok">✓ verificado</span></figcaption>
+  </figure>
+
+  <figure id="viz-bstocks" class="viz" data-tipo="ficha">
+    <div class="viz-rotulo"><span>Emissor</span><span class="viz-secao">§3</span></div>
+    <h3 class="viz-titulo">bStocks</h3>
+    <p class="viz-sub">Grupo Binance · aprovada em 11/06/2026</p>
+    <div class="viz-corpo viz-html">
+      <dl class="fatos">
+        <dt>O que é</dt><dd>Certificado sobre ações, sem posse direta e sem voto<small>Sufixo "b" no ticker</small></dd>
+        <dt>Emissora</dt><dd>BTech Holdings Ltd, no ADGM (Abu Dhabi)</dd>
+        <dt>Aprovação</dt><dd>Prospecto aprovado pelo regulador de Abu Dhabi</dd>
+        <dt>Custódia</dt><dd>Alpaca, como corretora e custodiante</dd>
+        <dt>Conferência</dt><dd>Relatório diário de garantia</dd>
+        <dt>Dividendo</dt><dd>Mais token na carteira, por multiplicador</dd>
+        <dt>Como comprar</dt><dd>Na Binance, para clientes elegíveis</dd>
+      </dl>
+      <p class="bloco-t">Exemplos</p>
+      <div class="chips-tk"><span>NVDAB</span><span>SPCXB</span><span>CRCLB</span><span>GOOGLB</span><span>MUB</span></div>
+      <div class="caixa-p"><b>Em resumo:</b> É a versão da Binance: um certificado registrado em Abu Dhabi, com as ações guardadas na Alpaca e conferência diária publicada.</div>
+      <dl class="mini"><span class="mini-t">O que significa</span>
+        <div><dt>ADGM</dt><dd>centro financeiro de Abu Dhabi, com regulador próprio (FSRA).</dd></div>
+        <div><dt>Prospecto</dt><dd>documento oficial com as regras do produto.</dd></div>
+      </dl>
+    </div>
+    <figcaption class="viz-rodape"><span class="viz-fonte">Fonte: <a href="#f-9">Binance</a>, <a href="#f-10">bStocks</a>, <a href="#f-26">Crypto Briefing</a></span><span class="selo selo-ok">✓ verificado</span></figcaption>
+  </figure>
+
+  <figure id="viz-robinhood" class="viz" data-tipo="ficha">
+    <div class="viz-rotulo"><span>Emissor</span><span class="viz-secao">§3</span></div>
+    <h3 class="viz-titulo">Robinhood</h3>
+    <p class="viz-sub">Tokens para a União Europeia desde 30/06/2025</p>
+    <div class="viz-corpo viz-html">
+      <dl class="fatos">
+        <dt>O que é</dt><dd>Derivativo regulado na Europa<small>Usa o ticker original</small></dd>
+        <dt>Lastro</dt><dd>Ações guardadas pela própria Robinhood</dd>
+        <dt>Rede</dt><dd>Arbitrum</dd>
+        <dt>Horário</dt><dd>24 horas, de segunda a sexta</dd>
+        <dt>Dividendo</dt><dd>Pago no aplicativo</dd>
+        <dt>Voto</dt><dd>Não</dd>
+        <dt>Catálogo</dt><dd>Mais de 200 ações e ETFs no lançamento</dd>
+        <dt>Como comprar</dt><dd>No app da Robinhood, para clientes da UE</dd>
+      </dl>
+      <div class="caixa-p"><b>Em resumo:</b> O token não sai do aplicativo: é um contrato com a Robinhood que segue o preço da ação, regulado pelas regras europeias.</div>
+      <dl class="mini"><span class="mini-t">O que significa</span>
+        <div><dt>Arbitrum</dt><dd>rede que roda por cima do Ethereum, mais barata e rápida.</dd></div>
+        <div><dt>MiFID II</dt><dd>conjunto de regras europeias para investimentos.</dd></div>
+      </dl>
+    </div>
+    <figcaption class="viz-rodape"><span class="viz-fonte">Fonte: <a href="#f-11">Robinhood</a></span><span class="selo selo-ok">✓ verificado</span></figcaption>
+  </figure>
+
+  <figure id="viz-coinbase" class="viz" data-tipo="ficha">
+    <div class="viz-rotulo"><span>Emissor</span><span class="viz-secao">§3</span></div>
+    <h3 class="viz-titulo">Coinbase</h3>
+    <p class="viz-sub">Na rede Base desde 24/08/2026</p>
+    <div class="viz-corpo viz-html">
+      <dl class="fatos">
+        <dt>O que é</dt><dd>Tokens 1:1 de ações americanas<small>Sufixo "c" no ticker</small></dd>
+        <dt>Rede</dt><dd>Base, a rede da própria Coinbase</dd>
+        <dt>Padrão</dt><dd>B20, criado pela Coinbase</dd>
+        <dt>Custódia</dt><dd>Alpaca</dd>
+        <dt>Preço</dt><dd>Chainlink, contínuo</dd>
+        <dt>Como comprar</dt><dd>Na Coinbase, para clientes fora dos EUA</dd>
+      </dl>
+      <p class="bloco-t">As primeiras quatro</p>
+      <div class="chips-tk"><span>AAPLc<small>Apple</small></span><span>NVDAc<small>NVIDIA</small></span><span>METAc<small>Meta</small></span><span>GOOGLc<small>Alphabet</small></span></div>
+      <div class="caixa-p"><b>Em resumo:</b> A maior corretora cripto dos EUA levou ações para a própria rede, a Base, com custódia na Alpaca e preço da Chainlink.</div>
+      <dl class="mini"><span class="mini-t">O que significa</span>
+        <div><dt>Base</dt><dd>rede criada pela Coinbase em cima do Ethereum.</dd></div>
+        <div><dt>Chainlink</dt><dd>serviço que leva preços do mundo real para a blockchain.</dd></div>
+        <div><dt>Padrão de token</dt><dd>conjunto de regras técnicas que o token segue.</dd></div>
+      </dl>
+    </div>
+    <figcaption class="viz-rodape"><span class="viz-fonte">Fonte: <a href="#f-12">CoinDesk</a>, <a href="#f-13">[13]</a> <a href="#f-14">[14]</a></span><span class="selo selo-ok">✓ verificado</span></figcaption>
+  </figure>
+
+  <figure id="viz-reality" class="viz" data-tipo="ficha">
+    <div class="viz-rotulo"><span>Emissor</span><span class="viz-secao">§3</span></div>
+    <h3 class="viz-titulo">Reality</h3>
+    <p class="viz-sub">Plataforma de tokenização da Bitget</p>
+    <div class="viz-corpo viz-html">
+      <dl class="fatos">
+        <dt>O que é</dt><dd>Tokens de ações americanas chamados rTokens<small>Prefixo "r" no ticker</small></dd>
+        <dt>Lastro</dt><dd>1 rNVDA acompanha 1 ação da NVIDIA<small>Corretoras licenciadas compram ações da Nasdaq e da NYSE</small></dd>
+        <dt>Custódia</dt><dd>Alpaca</dd>
+        <dt>Rede</dt><dd>Arbitrum One</dd>
+        <dt>Formato</dt><dd>Token ERC-20</dd>
+        <dt>Tamanho</dt><dd>Mais de US$ 200 mi em nov/2026<small>Entre os 5 maiores emissores, segundo a Token Terminal</small></dd>
+      </dl>
+      <p class="bloco-t">Exemplos</p>
+      <div class="chips-tk"><span>RSPCX</span><span>RNVDA</span><span>RGOOGL</span><span>RCRCL</span><span>RMSTR</span></div>
+      <div class="caixa-p"><b>Em resumo:</b> É o braço de tokenização da Bitget: cada rToken corresponde a uma ação guardada na Alpaca e circula na rede Arbitrum One.</div>
+      <dl class="mini"><span class="mini-t">O que significa</span>
+        <div><dt>Bitget</dt><dd>corretora cripto global.</dd></div>
+        <div><dt>ERC-20</dt><dd>formato padrão de token das redes compatíveis com Ethereum.</dd></div>
+        <div><dt>Arbitrum One</dt><dd>principal rede do Arbitrum, por cima do Ethereum.</dd></div>
+        <div><dt>Token Terminal</dt><dd>site que mede dados de projetos cripto.</dd></div>
+      </dl>
+    </div>
+    <figcaption class="viz-rodape"><span class="viz-fonte">Fonte: <a href="#f-15">Crypto Briefing</a> (dados da Token Terminal)</span><span class="selo selo-ok">✓ verificado</span></figcaption>
+  </figure>
+
+  <figure id="viz-eqx" class="viz" data-tipo="ficha">
+    <div class="viz-rotulo"><span>Emissor</span><span class="viz-secao">§3</span></div>
+    <h3 class="viz-titulo">EQX</h3>
+    <p class="viz-sub">Ações 24 horas, todos os dias, na Hyperliquid</p>
+    <div class="viz-corpo viz-html">
+      <dl class="fatos">
+        <dt>O que é</dt><dd>Nota de dívida que acompanha a ação<small>Prefixo "EQ" no ticker</small></dd>
+        <dt>Emissora</dt><dd>EQX SPC Ltd, nas Ilhas Virgens Britânicas<small>Uma carteira separada para cada ação</small></dd>
+        <dt>Dona</dt><dd>EQX STAR Trust, nas Ilhas Cayman</dd>
+        <dt>Tecnologia</dt><dd>EQX Labs, que não emite os tokens</dd>
+        <dt>Custódia</dt><dd>Alpaca, Clear Street e StoneX</dd>
+        <dt>Onde negocia</dt><dd>Hyperliquid</dd>
+      </dl>
+      <p class="bloco-t">Exemplos</p>
+      <div class="chips-tk"><span>EQTSLA</span><span>EQAAPL</span><span>EQAMZN</span><span>EQMETA</span><span>EQANT</span></div>
+      <div class="caixa-p"><b>Em resumo:</b> O token é uma dívida da emissora com você, garantida pelas ações daquela carteira, e negocia 24 horas por dia, todos os dias.</div>
+      <dl class="mini"><span class="mini-t">O que significa</span>
+        <div><dt>Recurso limitado</dt><dd>se der errado, você só cobra o que está naquela carteira.</dd></div>
+        <div><dt>Trust</dt><dd>estrutura jurídica que guarda bens para um fim definido.</dd></div>
+        <div><dt>Hyperliquid</dt><dd>corretora descentralizada com rede própria.</dd></div>
+      </dl>
+    </div>
+    <figcaption class="viz-rodape"><span class="viz-fonte">Fonte: <a href="#f-16">EQX</a></span><span class="selo selo-ok">✓ verificado</span></figcaption>
+  </figure>
+
+  <figure id="viz-backpack" class="viz" data-tipo="ficha">
+    <div class="viz-rotulo"><span>Emissor</span><span class="viz-secao">§3</span></div>
+    <h3 class="viz-titulo">Backpack Securities</h3>
+    <p class="viz-sub">Corretora e tokenização juntas, desde jun/2026</p>
+    <div class="viz-corpo viz-html">
+      <dl class="fatos">
+        <dt>O que é</dt><dd>Corretora que compra a ação e permite transformá-la em token<small>Usa o ticker original</small></dd>
+        <dt>Rede</dt><dd>Solana, com a Sunrise</dd>
+        <dt>Resgate</dt><dd>Cada token pode ser trocado pela ação real</dd>
+        <dt>Catálogo</dt><dd>Cerca de 200 ações em set/2026</dd>
+        <dt>Como comprar</dt><dd>No app da Backpack, para clientes elegíveis</dd>
+      </dl>
+      <p class="bloco-t">Exemplo</p>
+      <div class="chips-tk"><span>SPCX<small>SpaceX, o mesmo ticker da bolsa</small></span></div>
+      <div class="caixa-p"><b>Diferença:</b> aqui o caminho também volta. Dá para sair do token e ficar com a ação de verdade, o que poucos emissores permitem.</div>
+      <dl class="mini"><span class="mini-t">O que significa</span>
+        <div><dt>Solana</dt><dd>blockchain rápida e de taxa baixa.</dd></div>
+        <div><dt>Sunrise</dt><dd>parceira que cria os tokens na Solana.</dd></div>
+      </dl>
+    </div>
+    <figcaption class="viz-rodape"><span class="viz-fonte">Fonte: <a href="#f-17">Backpack</a>, <a href="#f-18">The Block</a></span><span class="selo selo-ok">✓ verificado</span></figcaption>
+  </figure>
+
+  <figure id="viz-mapa" class="viz" data-tipo="ficha">
+    <div class="viz-rotulo"><span>As 20 empresas</span><span class="viz-secao">§4</span></div>
+    <h3 class="viz-titulo">Mais tokenizadas em 01/12/2026</h3>
+    <p class="viz-sub">O número mostra quantos emissores têm a ação · clique para ver</p>
+    <div class="viz-corpo viz-html">
+      <div class="emp-grade" id="empGrade"></div>
+      <div class="emp-det" id="empDet">Escolha uma empresa para ver setor, bolsa e os emissores que têm a ação.</div>
+      <dl class="mini"><span class="mini-t">O que significa</span>
+        <div><dt>3×</dt><dd>três emissores diferentes têm a ação.</dd></div>
+        <div><dt>ADR</dt><dd>recibo de ação estrangeira negociado nos EUA (ex.: TSMC).</dd></div>
+      </dl>
+    </div>
+    <figcaption class="viz-rodape"><span class="viz-fonte">Fonte: Mercado do ATLAS / <a href="#f-24">CoinGecko</a>; bolsas: <a href="#f-22">[22]</a> <a href="#f-23">[23]</a></span><span class="selo selo-dos">dossiê</span></figcaption>
+  </figure>
+
+  <figure id="viz-spacex" class="viz" data-tipo="ficha">
+    <div class="viz-rotulo"><span>Ficha</span><span class="viz-secao">§4</span></div>
+    <h3 class="viz-titulo">SpaceX em números</h3>
+    <p class="viz-sub">Foguetes e internet por satélite</p>
+    <div class="viz-corpo viz-html">
+      <dl class="ficha">
+        <div class="ficha-item"><dt>Preço do IPO</dt><dd>US$ 135</dd></div>
+        <div class="ficha-item"><dt>Estreia na bolsa</dt><dd>12/06/2026</dd></div>
+        <div class="ficha-item"><dt>Nasdaq-100</dt><dd>desde 07/07/2026</dd></div>
+        <div class="ficha-item"><dt>Versões tokenizadas</dt><dd>6</dd></div>
+      </dl>
+      <dl class="fatos">
+        <dt>O que faz</dt><dd>Foguetes Falcon 9 e Starship, cargas e astronautas, internet Starlink</dd>
+        <dt>Fundador</dt><dd>Elon Musk, em 2002</dd>
+        <dt>Como investir</dt><dd>Ação SPCX na Nasdaq, por corretora com conta nos EUA; ou um dos seis tokens</dd>
+      </dl>
+      <p class="bloco-t">Os seis tokens</p>
+      <div class="chips-tk"><span>SPCXX<small>xStocks</small></span><span>SPCXB<small>bStocks</small></span><span>SPCXON<small>Ondo</small></span><span>RSPCX<small>Reality</small></span><span>SPCX<small>Robinhood</small></span><span>SPCX<small>Backpack</small></span></div>
+      <dl class="mini"><span class="mini-t">O que significa</span>
+        <div><dt>IPO</dt><dd>estreia da empresa na bolsa, quando vende ações ao público.</dd></div>
+        <div><dt>Nasdaq-100</dt><dd>índice das 100 maiores empresas da Nasdaq (fora bancos).</dd></div>
+      </dl>
+    </div>
+    <figcaption class="viz-rodape"><span class="viz-fonte">Fonte: <a href="#f-19">Forbes</a>, <a href="#f-20">Wikipedia</a></span><span class="selo selo-ok">✓ verificado</span></figcaption>
+  </figure>
+
+  <figure id="viz-nvidia" class="viz" data-tipo="ficha">
+    <div class="viz-rotulo"><span>Ficha</span><span class="viz-secao">§4</span></div>
+    <h3 class="viz-titulo">NVIDIA em números</h3>
+    <p class="viz-sub">Chips que movem a inteligência artificial</p>
+    <div class="viz-corpo viz-html">
+      <dl class="ficha">
+        <div class="ficha-item"><dt>Ticker</dt><dd>NVDA</dd></div>
+        <div class="ficha-item"><dt>Fundação</dt><dd>1993</dd></div>
+        <div class="ficha-item"><dt>BDR na B3</dt><dd>NVDC34</dd></div>
+        <div class="ficha-item"><dt>Versões tokenizadas</dt><dd>6</dd></div>
+      </dl>
+      <dl class="fatos">
+        <dt>O que faz</dt><dd>Chips gráficos (GPUs) e sistemas para centros de dados de IA</dd>
+        <dt>Comando</dt><dd>Jensen Huang, cofundador e CEO desde 1993</dd>
+        <dt>Como investir</dt><dd>Ação NVDA na Nasdaq; BDR NVDC34 na B3, em reais; ou um dos seis tokens</dd>
+      </dl>
+      <p class="bloco-t">Os seis tokens</p>
+      <div class="chips-tk"><span>NVDAX<small>xStocks</small></span><span>NVDAB<small>bStocks</small></span><span>NVDAON<small>Ondo</small></span><span>RNVDA<small>Reality</small></span><span>NVDAC<small>Coinbase</small></span><span>NVDA<small>Robinhood</small></span></div>
+      <dl class="mini"><span class="mini-t">O que significa</span>
+        <div><dt>GPU</dt><dd>chip gráfico, hoje o motor do treino de IA.</dd></div>
+        <div><dt>BDR</dt><dd>recibo de ação estrangeira negociado na B3, em reais.</dd></div>
+      </dl>
+    </div>
+    <figcaption class="viz-rodape"><span class="viz-fonte">Fonte: Mercado do ATLAS / <a href="#f-24">CoinGecko</a> (versões)</span><span class="selo selo-dos">dossiê</span></figcaption>
+  </figure>
+
+  <figure id="viz-anthropic" class="viz" data-tipo="ficha">
+    <div class="viz-rotulo"><span>Ficha</span><span class="viz-secao">§4</span></div>
+    <h3 class="viz-titulo">Anthropic em números</h3>
+    <p class="viz-sub">Criadora do Claude</p>
+    <div class="viz-corpo viz-html">
+      <dl class="ficha">
+        <div class="ficha-item"><dt>Preço do IPO</dt><dd>US$ 83</dd></div>
+        <div class="ficha-item"><dt>Estreia na bolsa</dt><dd>19/11/2026</dd></div>
+        <div class="ficha-item"><dt>Levantado</dt><dd>≈ US$ 81,3 bi</dd></div>
+        <div class="ficha-item"><dt>Versões tokenizadas</dt><dd>4</dd></div>
+      </dl>
+      <dl class="fatos">
+        <dt>O que faz</dt><dd>Modelos de IA Claude, vendidos a empresas, desenvolvedores e pessoas</dd>
+        <dt>Fundadores</dt><dd>Ex-pesquisadores da OpenAI, entre eles Dario Amodei (CEO) e Daniela Amodei, em 2021</dd>
+        <dt>Como investir</dt><dd>Ação ANT na Nasdaq, por corretora com conta nos EUA; ou um dos quatro tokens</dd>
+      </dl>
+      <p class="bloco-t">Os quatro tokens</p>
+      <div class="chips-tk"><span>ANTX<small>xStocks</small></span><span>ANTB<small>bStocks</small></span><span>ANTON<small>Ondo</small></span><span>EQANT<small>EQX</small></span></div>
+      <dl class="mini"><span class="mini-t">O que significa</span>
+        <div><dt>Levantado</dt><dd>dinheiro que a empresa e os sócios receberam vendendo ações no IPO.</dd></div>
+        <div><dt>Modelo de IA</dt><dd>programa treinado para entender e gerar texto, código e imagens.</dd></div>
+      </dl>
+    </div>
+    <figcaption class="viz-rodape"><span class="viz-fonte">Fonte: <a href="#f-21">CNBC</a></span><span class="selo selo-ok">✓ verificado</span></figcaption>
+  </figure>
+
+  <figure id="viz-checklist" class="viz" data-tipo="ficha">
+    <div class="viz-rotulo"><span>Antes de comprar</span><span class="viz-secao">§5</span></div>
+    <h3 class="viz-titulo">Cinco perguntas para o emissor</h3>
+    <p class="viz-sub">Se não achar a resposta, é sinal de alerta</p>
+    <div class="viz-corpo viz-html">
+      <ol class="check">
+        <li>Quem é o emissor e onde é registrado?<small>Ex.: Ilhas Virgens Britânicas, Suíça, Abu Dhabi</small></li>
+        <li>Quem guarda as ações?<small>Corretora e custodiante com nome</small></li>
+        <li>Há conferência recente do lastro?<small>Atestação ou relatório diário publicado</small></li>
+        <li>Dá para resgatar, e por quanto?<small>Pela ação, em dinheiro, ou não dá</small></li>
+        <li>Eu, morando onde moro, posso comprar?<small>Cada emissor tem a sua lista de países</small></li>
+      </ol>
+      <dl class="mini"><span class="mini-t">O que significa</span>
+        <div><dt>Jurisdição</dt><dd>país cujas leis valem para o emissor.</dd></div>
+        <div><dt>Liquidez</dt><dd>facilidade de comprar e vender sem mexer no preço.</dd></div>
+      </dl>
+    </div>
+    <figcaption class="viz-rodape"><span class="viz-fonte">Elaborado pelo ATLAS Academy a partir dos capítulos 2 e 3</span><span class="selo selo-dos">dossiê</span></figcaption>
+  </figure>
+
+  <figure id="viz-caminhos" class="viz" data-tipo="ficha">
+    <div class="viz-rotulo"><span>Comparação</span><span class="viz-secao">§6</span></div>
+    <h3 class="viz-titulo">Ação, BDR ou token</h3>
+    <p class="viz-sub">Nenhum é melhor em tudo</p>
+    <div class="viz-corpo viz-html">
+      <div class="duas" style="grid-template-columns:86px 1fr 1fr 1fr">
+        <div class="h"></div><div class="h">Ação (EUA)</div><div class="h">BDR (B3)</div><div class="h">Token</div>
+        <div class="k">Onde</div><div>Avenue, Nomad, Inter, Interactive Brokers</div><div>XP, BTG, Rico, Clear</div><div>Kraken, Binance, Coinbase, Bitget</div>
+        <div class="k">Moeda</div><div>Dólar</div><div>Real</div><div>Stablecoin</div>
+        <div class="k">Horário (Brasília)</div><div>11h30–18h<small>10h30–17h de mar. a nov.</small></div><div>10h–17h55</div><div>24 horas</div>
+        <div class="k">Voto</div><div>Sim</div><div>Não</div><div>Não</div>
+        <div class="k">Dividendo</div><div>Em dinheiro</div><div>Em reais</div><div>Quase sempre reinvestido</div>
+        <div class="k">Risco extra</div><div>Corretora</div><div>Emissor do BDR</div><div>Emissor do token</div>
+      </div>
+      <dl class="mini"><span class="mini-t">O que significa</span>
+        <div><dt>BDR</dt><dd>recibo de ação estrangeira negociado na B3.</dd></div>
+        <div><dt>Conta no exterior</dt><dd>conta em corretora americana para comprar a ação direto.</dd></div>
+      </dl>
+    </div>
+    <figcaption class="viz-rodape"><span class="viz-fonte">Horários: <a href="#f-28">NYSE</a>, <a href="#f-27">B3</a>; dividendos: capítulo 2</span><span class="selo selo-ok">✓ verificado</span></figcaption>
+  </figure>
+
+  <figure id="viz-glossario" class="viz" data-tipo="ficha">
+    <div class="viz-rotulo"><span>Glossário</span><span class="viz-secao">§7</span></div>
+    <h3 class="viz-titulo">Termos do artigo</h3>
+    <p class="viz-sub">Consulte enquanto responde</p>
+    <div class="viz-corpo viz-html"><dl class="gloss">
+      <div><dt>Tokenização</dt><dd>Representar um ativo do mundo real como token numa blockchain.</dd></div>
+      <div><dt>Blockchain</dt><dd>Registro público e compartilhado de transações, que ninguém apaga sozinho.</dd></div>
+      <div><dt>Emissor</dt><dd>Quem cria o token e responde por ele.</dd></div>
+      <div><dt>Custodiante</dt><dd>Quem guarda o ativo real que lastreia o token.</dd></div>
+      <div><dt>Lastro 1:1</dt><dd>Uma unidade do ativo real para cada token.</dd></div>
+      <div><dt>Atestação</dt><dd>Conferência feita por terceiro de que o lastro existe.</dd></div>
+      <div><dt>Stablecoin</dt><dd>Token que vale perto de US$ 1, como USDC e USDT.</dd></div>
+      <div><dt>ADR / BDR</dt><dd>Recibo de ação estrangeira nos EUA / na B3.</dd></div>
+      <div><dt>IPO</dt><dd>Quando a empresa começa a negociar na bolsa.</dd></div>
+    </dl></div>
+    <figcaption class="viz-rodape"><span class="viz-fonte">ATLAS Academy</span><span class="selo selo-dos">dossiê</span></figcaption>
+  </figure>
+
+</div>
+</aside>
+</main>
+
+<!-- ===================== FONTES ===================== -->
+<section class="fontes-art" id="fontes">
+  <h2><svg class="ico"><use href="#i-livro"/></svg>Fontes</h2>
+  <ol>
+    <li id="f-1">Ondo — <a href="https://docs.ondo.finance/ondo-global-markets/trust-and-transparency" target="_blank" rel="noopener">Trust &amp; Transparency</a> (documentação).</li>
+    <li id="f-2">Ondo — <a href="https://docs.ondo.finance/ondo-global-markets/legal-and-regulatory" target="_blank" rel="noopener">Legal &amp; Regulatory</a> (documentação).</li>
+    <li id="f-3">Alpaca — <a href="https://alpaca.markets/blog/ondo-finance-and-alpaca-collaborate-to-tokenize-us-stocks-and-etfs/" target="_blank" rel="noopener">Ondo Finance and Alpaca collaborate to tokenize US stocks and ETFs</a>.</li>
+    <li id="f-4">Markets Media — <a href="https://www.marketsmedia.com/ondo-global-markets-makes-largest-launch-of-tokenized-equities/" target="_blank" rel="noopener">Ondo Global Markets makes largest launch of tokenized equities</a>.</li>
+    <li id="f-5">CoinDesk, 26/05/2026 — <a href="https://www.coindesk.com/markets/2026/05/26/ondo-finance-founder-nathan-allman-passes-away" target="_blank" rel="noopener">Ondo Finance founder Nathan Allman dies unexpectedly</a>.</li>
+    <li id="f-6">DeFiLlama — <a href="https://defillama.com/rwa/platform/ondo" target="_blank" rel="noopener">Ondo (plataforma RWA)</a>.</li>
+    <li id="f-7">Kraken, 02/12/2025 — <a href="https://blog.kraken.com/news/backed-acquisition" target="_blank" rel="noopener">Kraken to acquire Backed</a>.</li>
+    <li id="f-8">Business Wire, 02/12/2025 — <a href="https://www.businesswire.com/news/home/20251202666578/en/Kraken-to-Acquire-Backed-Accelerating-xStocks-Expansion-and-Unlocking-Global-Demand-for-Tokenized-Equities" target="_blank" rel="noopener">Kraken to acquire Backed, accelerating xStocks expansion</a>.</li>
+    <li id="f-9">Binance Learn — <a href="https://www.binance.com/en/learn/bstocks" target="_blank" rel="noopener">bStocks</a>.</li>
+    <li id="f-10">bStocks — <a href="https://www.bstocks.finance/en" target="_blank" rel="noopener">site oficial</a> (prospecto e relatório de garantia).</li>
+    <li id="f-11">Robinhood, 30/06/2025 — <a href="https://robinhood.com/us/en/newsroom/robinhood-launches-stock-tokens-reveals-layer-2-blockchain-and-expands-crypto-suite-in-eu-and-us-with-perpetual-futures-and-staking" target="_blank" rel="noopener">Robinhood launches stock tokens</a>.</li>
+    <li id="f-12">CoinDesk, 24/08/2026 — <a href="https://www.coindesk.com/business/2026/08/24/coinbase-debuts-tokenized-stocks-on-base-network-joining-race-to-bring-equities-on-blockchain" target="_blank" rel="noopener">Coinbase debuts tokenized stocks on Base</a>.</li>
+    <li id="f-13">Crypto Briefing — <a href="https://cryptobriefing.com/coinbase-three-models-tokenized-equities/" target="_blank" rel="noopener">Coinbase outlines three models for tokenized equities</a>.</li>
+    <li id="f-14">Crypto Briefing — <a href="https://cryptobriefing.com/coinbase-tokenized-stocks-defi-market-cap/" target="_blank" rel="noopener">Coinbase's tokenized stocks in DeFi</a>.</li>
+    <li id="f-15">Crypto Briefing, nov/2026 — <a href="https://cryptobriefing.com/reality-tokenized-stocks-200m-arbitrum/" target="_blank" rel="noopener">Reality's tokenized stocks pass $200M on Arbitrum One</a>.</li>
+    <li id="f-16">EQX Labs — <a href="https://docs.eqxlabs.io/faq" target="_blank" rel="noopener">FAQ</a> (documentação).</li>
+    <li id="f-17">Backpack — <a href="https://learn.backpack.exchange/blog/introducing-backpack-securities" target="_blank" rel="noopener">Introducing Backpack Securities</a>.</li>
+    <li id="f-18">The Block, 02/06/2026 — <a href="https://www.theblock.co/news/business/2026-06-02-backpack-launches-securities-platform-blending-traditional-and-tokenized-stock-trading-403328" target="_blank" rel="noopener">Backpack launches securities platform</a>.</li>
+    <li id="f-19">Forbes, 12/06/2026 — <a href="https://www.forbes.com/sites/tylerroush/2026/06/12/spacex-opens-at-150-surging-17-after-largest-ipo-ever-live-updates/" target="_blank" rel="noopener">SpaceX IPO: SPCX debuts</a>.</li>
+    <li id="f-20">Wikipedia — <a href="https://en.wikipedia.org/wiki/Initial_public_offering_of_SpaceX" target="_blank" rel="noopener">Initial public offering of SpaceX</a>.</li>
+    <li id="f-21">CNBC, 18/11/2026 — <a href="https://www.cnbc.com/2026/11/18/anthropic-ipo-ai-offering-price.html" target="_blank" rel="noopener">Anthropic IPO raises over $81 billion</a>.</li>
+    <li id="f-22">Morningstar, jul/2026 — <a href="https://global.morningstar.com/en-gb/stocks/sk-hynix-adrs-begin-trading-under-new-ticker" target="_blank" rel="noopener">SK Hynix ADRs begin trading under new ticker</a>.</li>
+    <li id="f-23">The Block, 05/06/2026 — <a href="https://www.theblock.co/news/deals/2026-06-05-securitize-clears-sec-registration-statement-hurdle-sets-path-to-nyse-listing-as-secz-403842" target="_blank" rel="noopener">Securitize sets path to NYSE listing as SECZ</a>.</li>
+    <li id="f-24">CoinGecko — <a href="https://www.coingecko.com/en/categories/tokenized-stock" target="_blank" rel="noopener">categoria Tokenized Stock</a>, lida pelo Mercado do ATLAS em 01/12/2026.</li>
+    <li id="f-25">Kraken (suporte) — <a href="https://support.kraken.com/articles/corporate-actions-xstocks-kraken-app" target="_blank" rel="noopener">Corporate actions with xStocks</a>.</li>
+    <li id="f-26">Crypto Briefing — <a href="https://cryptobriefing.com/binance-aaplb-apple-dividend-spot-wallets/" target="_blank" rel="noopener">Binance pays Apple dividend to AAPLB holders in more AAPLB</a>.</li>
+    <li id="f-27">B3, nov/2026 — <a href="https://www.b3.com.br/pt_br/noticias/b3-ajusta-horarios-de-negociacao-de-acoes-e-derivativos-acompanhando-fim-do-horario-de-verao-nos-eua.htm" target="_blank" rel="noopener">B3 ajusta horários de negociação com o fim do horário de verão nos EUA</a>.</li>
+    <li id="f-28">NYSE — <a href="https://www.nyse.com/markets/hours-calendars" target="_blank" rel="noopener">Holidays and trading hours</a>.</li>
+    <li id="f-29">MetaMask (suporte) — <a href="https://support.metamask.io/trade/real-world-assets/" target="_blank" rel="noopener">How to access tokenized stocks and ETFs in MetaMask</a>.</li>
+  </ol>
+</section>
+<nav class="prox-modulo" aria-label="Próximo módulo">
+  <a class="pm-volta" href="./">← Todos os módulos da trilha</a>
+  <div class="pm-card"><span class="eyebrow">Próximo · Módulo 2</span><b>Tesouro americano na blockchain</b><small>Em produção</small></div>
+</nav>
+<p class="aviso-art">Conteúdo educativo. Não é recomendação de investimento nem oferta de compra ou venda. Confira as regras do emissor e do seu país antes de investir. Fontes acessadas em 01/12/2026. ATLAS Academy.</p>
+
+<script>
+(function () {
+  "use strict";
+  /* ---------- logos: imagem por cima das iniciais; se a imagem falhar, ficam as iniciais ---------- */
+  var CG = "https://coin-images.coingecko.com/coins/images/";
+  var LOGO = {
+    ondo: CG + "26580/large/ONDO.png", binance: CG + "825/large/bnb-icon2_2x.png", bitget: CG + "11610/large/Bitget_logo.png",
+    hood: CG + "55613/large/Ticker_HOOD__Company_Name_Robinhood__size_200x200_2x.png",
+    coin: CG + "55602/large/Ticker_COIN__Company_Name_Coinbase__size_200x200_2x.png",
+    NVDA: CG + "55633/large/Ticker_NVDA__Company_Name_NVIDIA_Corp__size_200x200_2x.png",
+    CRCL: CG + "66918/large/CRCLx.png", SPCX: CG + "102173688/large/SPCXx.png",
+    STRC: CG + "71033/large/Ticker_STRCx__Company_Name_Strategy_PP_Variable__size_200x200.png",
+    MSTR: CG + "55631/large/Ticker_MSTR__Company_Name_MicroStrategy__size_200x200_2x.png",
+    GOOGL: CG + "55610/large/Ticker_GOOG__Company_Name_Alphabet_Inc.__size_200x200_2x.png",
+    MU: CG + "68574/large/muon_160x160.png", TSLA: CG + "55638/large/Ticker_TSLA__Company_Name_Tesla_Inc.__size_200x200_2x.png",
+    INTC: CG + "55615/large/Ticker_INTC__Company_Name_Intel_Corp__size_200x200_2x.png", ANT: CG + "102180104/large/ANTx.png",
+    SKHY: CG + "102174327/large/SKHYx.png", NBIS: CG + "102174367/large/nbisb-bstocks.png",
+    COIN: CG + "55602/large/Ticker_COIN__Company_Name_Coinbase__size_200x200_2x.png",
+    META: CG + "55628/large/Ticker_META__Company_Name_Meta_Platforms_Inc.__size_200x200_2x.png",
+    SECZ: CG + "102174282/large/secz_logo.png", SNDK: CG + "102172849/large/sndkx.png",
+    AMZN: CG + "55590/large/Ticker_AMZN__Company_Name_Amazon.com_Inc.__size_200x200_2x.png",
+    AAPL: CG + "55586/large/Ticker_AAPL__Company_Name_Apple_Inc.__size_200x200_2x.png",
+    BNC: CG + "102178415/large/CEA_bstock.png", TSM: CG + "69641/large/Ticker_TSMx__Company_Name_TSMC__size_200x200.png"
+  };
+  function poeLogo(el) {
+    var u = LOGO[el.getAttribute("data-logo")]; if (!u || el.querySelector("img")) return;
+    var i = new Image(); i.alt = ""; i.loading = "lazy"; i.decoding = "async";
+    i.addEventListener("error", function () { i.remove(); });
+    i.src = u; el.appendChild(i);
+  }
+
+  /* ---------- as 20 empresas (painel do capítulo 4) ---------- */
+  var MARCA = { X: "xStocks", B: "bStocks", ON: "Ondo", C: "Coinbase", R: "Reality", EQ: "EQX", RH: "Robinhood", BP: "Backpack", BK: "Backed", P: "própria" };
+  var EMP = [
+    ["NVIDIA", "NVDA", "Nasdaq", "Chips de IA", 1993, "X B ON R C RH"],
+    ["Circle", "CRCL", "NYSE", "Stablecoin (USDC)", 2013, "X B ON R RH"],
+    ["SpaceX", "SPCX", "Nasdaq", "Foguetes e Starlink", 2002, "X B ON R RH BP"],
+    ["Strategy (preferencial Stretch)", "STRC", "Nasdaq", "Tesouraria em bitcoin", 1989, "X ON"],
+    ["Strategy", "MSTR", "Nasdaq", "Tesouraria em bitcoin", 1989, "X B ON R RH"],
+    ["Alphabet (Google)", "GOOGL", "Nasdaq", "Busca, nuvem e IA", 1998, "X B ON R C RH"],
+    ["Micron", "MU", "Nasdaq", "Memória", 1978, "B ON R"],
+    ["Tesla", "TSLA", "Nasdaq", "Carros elétricos e energia", 2003, "X B ON EQ"],
+    ["Intel", "INTC", "Nasdaq", "Chips", 1968, "X B ON R"],
+    ["Anthropic", "ANT", "Nasdaq", "IA (Claude)", 2021, "X B ON EQ"],
+    ["SK hynix", "SKHY", "Nasdaq (ADR) · Bolsa da Coreia", "Memória", 1983, "X B"],
+    ["Nebius", "NBIS", "Nasdaq", "Nuvem para IA", 2024, "B"],
+    ["Coinbase", "COIN", "Nasdaq", "Corretora cripto", 2012, "X B ON BK"],
+    ["Meta", "META", "Nasdaq", "Redes sociais e IA", 2004, "X ON C EQ RH"],
+    ["Securitize", "SECZ", "NYSE", "Tokenização", 2017, "P"],
+    ["SanDisk", "SNDK", "Nasdaq", "Armazenamento", 1988, "X B"],
+    ["Amazon", "AMZN", "Nasdaq", "Varejo e nuvem", 1994, "X B ON EQ"],
+    ["Apple", "AAPL", "Nasdaq", "Eletrônicos", 1976, "X B ON EQ"],
+    ["CEA Industries", "BNC", "Nasdaq", "Tesouraria em BNB", null, "B"],
+    ["TSMC", "TSM", "NYSE (ADR) · Bolsa de Taiwan", "Fabricação de chips", 1987, "X B ON"]
+  ];
+  var grade = document.getElementById("empGrade"), det = document.getElementById("empDet");
+  function txt(tag, cls, t) { var e = document.createElement(tag); if (cls) e.className = cls; if (t != null) e.textContent = t; return e; }
+  EMP.forEach(function (e) {
+    var b = txt("button"); b.type = "button";
+    var lg = txt("span", "logo p", e[1].slice(0, 2)); lg.setAttribute("data-logo", e[1]);
+    var meio = txt("span"); meio.appendChild(txt("b", null, e[0])); meio.appendChild(txt("small", null, e[1]));
+    b.appendChild(lg); b.appendChild(meio); b.appendChild(txt("span", "n", e[5].split(" ").length + "×"));
+    b.addEventListener("click", function () {
+      grade.querySelectorAll("button").forEach(function (x) { x.classList.toggle("on", x === b); });
+      while (det.firstChild) det.removeChild(det.firstChild);
+      var t = txt("div"); t.appendChild(txt("b", null, e[0] + " · " + e[1]));
+      det.appendChild(t);
+      det.appendChild(txt("div", null, e[3] + " · " + e[2] + (e[4] ? " · desde " + e[4] : "")));
+      var v = txt("div", "vers"); e[5].split(" ").forEach(function (m) { v.appendChild(txt("span", null, MARCA[m])); });
+      det.appendChild(v);
+    });
+    grade.appendChild(b);
+  });
+  document.querySelectorAll("[data-logo]").forEach(poeLogo);
+
+  /* ---------- decodificador de ticker (mesmas regras do mapa do Mercado) ---------- */
+  var NOMES = {}; EMP.forEach(function (e) { NOMES[e[1]] = e[0]; });
+  var REGRAS = [["EQ", null, "EQX"], ["R", null, "Reality (Bitget)"], [null, "ON", "Ondo Global Markets"], [null, "X", "xStocks (Backed/Kraken)"], [null, "B", "bStocks (Binance)"], [null, "C", "Coinbase"]];
+  var ent = document.getElementById("decod"), sai = document.getElementById("decodSai");
+  function decodifica() {
+    var t = ent.value.trim().toUpperCase();
+    while (sai.firstChild) sai.removeChild(sai.firstChild);
+    if (!t) return;
+    function diz(partes) { partes.forEach(function (p) { sai.appendChild(typeof p === "string" ? document.createTextNode(p) : p); }); }
+    if (NOMES[t]) return diz([txt("b", null, t), " é o ticker da própria " + NOMES[t] + ". Robinhood e Backpack usam o ticker original."]);
+    for (var i = 0; i < REGRAS.length; i++) {
+      var p = REGRAS[i][0], s = REGRAS[i][1], base = t;
+      if (p) { if (base.indexOf(p) !== 0) continue; base = base.slice(p.length); }
+      if (s) { if (base.slice(-s.length) !== s) continue; base = base.slice(0, -s.length); }
+      if (NOMES[base]) return diz([txt("b", null, t), " = " + NOMES[base] + " (" + base + "), emitida por ", txt("b", null, REGRAS[i][2]), "."]);
+    }
+    diz(["Não reconheci ", txt("b", null, t), " entre as 20 empresas deste artigo."]);
+  }
+  ent.addEventListener("input", decodifica);
+  document.querySelectorAll(".decod .exemplos button").forEach(function (b) { b.addEventListener("click", function () { ent.value = b.textContent; decodifica(); }); });
+  decodifica();
+
+  /* ---------- quiz ---------- */
+  var QUIZ = [
+    ["Quem tem o token NVDAON é acionista da NVIDIA?", ["Sim, com direito a voto", "Não: tem exposição econômica pela Ondo", "Só se morar nos EUA"], 1, "A Ondo diz que o token dá exposição econômica, não direitos de acionista."],
+    ["O que o B em SPCXB indica?", ["Ação classe B", "Emitido pela bStocks, do grupo Binance", "Negociado na B3"], 1, "Cada emissor marca o ticker: X é xStocks, B é bStocks, ON é Ondo."],
+    ["Qual corretora guarda as ações de vários emissores ao mesmo tempo?", ["Alpaca", "Robinhood", "Kraken"], 0, "A Alpaca aparece em Ondo, bStocks, Coinbase, Reality e EQX."],
+    ["Qual destes emissores tem conferência diária publicada por terceiro?", ["Ondo, com a Ankura Trust", "EQX", "Robinhood"], 0, "A Ondo contratou a Ankura Trust para atestar o lastro todo dia."]
+  ];
+  var quiz = document.getElementById("quiz"), acertos = 0;
+  QUIZ.forEach(function (q, i) {
+    var box = txt("div", "q"); box.appendChild(txt("b", null, (i + 1) + ". " + q[0]));
+    var exp = txt("div", "exp", q[3]); exp.hidden = true;
+    q[1].forEach(function (op, j) {
+      var b = txt("button", null, op); b.type = "button";
+      b.addEventListener("click", function () {
+        box.querySelectorAll("button").forEach(function (x, k) { x.disabled = true; if (k === q[2]) x.classList.add("certa"); });
+        if (j !== q[2]) b.classList.add("errada"); else acertos++;
+        exp.hidden = false;
+        document.getElementById("placar").textContent = acertos + "/" + QUIZ.length;
+      });
+      box.appendChild(b);
+    });
+    box.appendChild(exp); quiz.appendChild(box);
+  });
+
+  /* ---------- painel acompanha a leitura; no celular desce para o texto ---------- */
+  var secoes = Array.prototype.slice.call(document.querySelectorAll(".secao[data-painel]"));
+  var linear = window.matchMedia("(max-width: 900px)");
+  function aplicaLinear() {
+    if (!linear.matches) return;
+    document.body.classList.add("modo-linear");
+    var usado = {};
+    secoes.forEach(function (s) {          // cada painel desce na primeira seção que o usa
+      var id = s.getAttribute("data-painel"); if (usado[id]) return; usado[id] = 1;
+      var f = document.getElementById("viz-" + id); if (f) s.appendChild(f);
+    });
+  }
+  aplicaLinear();
+  /* a seção "atual" é a última cujo topo já passou de 40% da tela; conta
+     direta a cada rolagem (o IntersectionObserver perdia saltos grandes) */
+  var navLinks = document.querySelectorAll(".nav-trilho a");
+  var alvos = ["resumo", "cap-1", "cap-2", "cap-3", "cap-4", "cap-5", "cap-6", "cap-7", "fontes"].map(function (id) { return document.getElementById(id); });
+  var barra = document.getElementById("progresso"), painelAtual = null, navAtual = null, pedido = false;
+  function atual(lista, linha) { var a = lista[0]; for (var i = 0; i < lista.length; i++) { if (lista[i] && lista[i].getBoundingClientRect().top <= linha) a = lista[i]; } return a; }
+  function acompanha() {
+    pedido = false;
+    var h = window.innerHeight, d = document.documentElement;
+    barra.style.width = (d.scrollTop / Math.max(1, d.scrollHeight - d.clientHeight) * 100) + "%";
+    if (!document.body.classList.contains("modo-linear")) {
+      var s = atual(secoes, h * 0.4), id = s.getAttribute("data-painel");
+      if (id !== painelAtual) { painelAtual = id; document.querySelectorAll("#paineis .viz").forEach(function (f) { f.classList.toggle("on", f.id === "viz-" + id); }); }
+    }
+    var c = atual(alvos, h * 0.25);
+    if (c && c.id !== navAtual) {
+      navAtual = c.id;
+      navLinks.forEach(function (a) { var on = a.getAttribute("href") === "#" + c.id; a.classList.toggle("on", on); if (on && a.scrollIntoView) a.parentNode.scrollLeft = a.offsetLeft - 40; });
+    }
+  }
+  // direto no evento (requestAnimationFrame atrasava em aba de fundo e deixava o painel errado)
+  window.addEventListener("scroll", acompanha, { passive: true });
+  window.addEventListener("resize", acompanha);
+  acompanha();
+})();
+</script>
+</body>
+</html>
