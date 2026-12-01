@@ -81,16 +81,16 @@
     <script>
       (function () {
         var rota = /^#[a-z0-9]+(\/[a-z]+)?$/.test(location.hash) ? location.hash : "";
-        /* protótipo 01/12/2026: ?layout=b passa para o curso (conteúdo largo,
-           índice à direita) e tira o recuo da direita desta página */
-        var layoutB = /[?&]layout=b\b/.test(location.search);
-        if (layoutB) document.documentElement.classList.add("layout-b");
-        document.getElementById("ac-frame").src = "curso/index.html" + (layoutB ? "?layout=b" : "") + rota;
+        document.getElementById("ac-frame").src = "curso/index.html" + rota;
       })();
     </script>
     <style>
-      html.layout-b body .ac-course-main { padding-right: 0 !important; padding-left: 12px !important; }
-      html.layout-b .ac-course-main .topbar, html.layout-b .ac-course-main .ac-tabs { padding-right: 20px; }
+      /* layout largo (01/12/2026): o curso vai até a borda direita da tela;
+         só o menu do ATLAS fica à esquerda, com um respiro */
+      @media (min-width: 768px) {
+        html:root body .ac-course-main { padding-right: 0 !important; padding-left: 12px !important; }
+        .ac-course-main .topbar, .ac-course-main .ac-tabs { padding-right: 20px; }
+      }
     </style>
 
   </main>

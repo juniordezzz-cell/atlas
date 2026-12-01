@@ -1,9 +1,11 @@
 /* ============================================================
-   ATLAS Academy · Nível 1 — PROTÓTIPO "layout B" (01/12/2026)
-   Só carrega com ?layout=b no endereço (ver curso/index.html).
-   Pedido do dono: o conteúdo ocupa praticamente a tela toda (só o menu
-   do ATLAS à esquerda, com um respiro) e o índice "Neste módulo" vai
-   para a direita, encostado no canto.
+   ATLAS Academy · Nível 1 — layout largo (padrão desde 01/12/2026)
+   Pedido do dono (protótipo "layout B" aprovado no mesmo dia): o
+   conteúdo ocupa praticamente a tela toda (só o menu do ATLAS à
+   esquerda, com um respiro) e o índice "Neste módulo" fica à direita,
+   encostado no canto. Carrega depois de aulas.css e sobrepõe a grade
+   antiga (índice 190px à esquerda, conteúdo com no máximo 1480px).
+   O recuo da página de fora sai em academy/nivel-1/index.html.
    ============================================================ */
 
 /* conteúdo sem largura máxima: vai até a borda */
