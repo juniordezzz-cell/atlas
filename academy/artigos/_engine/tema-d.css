@@ -1,0 +1,15 @@
+/* Tema D — família Source (piloto v2: GMX) */
+@font-face{font-family:"Source Serif 4";font-weight:400;font-style:normal;font-display:swap;src:url("fontes/source-serif-4-latin-400-normal.woff2") format("woff2")}
+@font-face{font-family:"Source Serif 4";font-weight:600;font-style:normal;font-display:swap;src:url("fontes/source-serif-4-latin-600-normal.woff2") format("woff2")}
+@font-face{font-family:"Source Serif 4";font-weight:400;font-style:italic;font-display:swap;src:url("fontes/source-serif-4-latin-400-italic.woff2") format("woff2")}
+@font-face{font-family:"Source Sans 3";font-weight:400;font-style:normal;font-display:swap;src:url("fontes/source-sans-3-latin-400-normal.woff2") format("woff2")}
+@font-face{font-family:"Source Sans 3";font-weight:500;font-style:normal;font-display:swap;src:url("fontes/source-sans-3-latin-500-normal.woff2") format("woff2")}
+@font-face{font-family:"Source Sans 3";font-weight:600;font-style:normal;font-display:swap;src:url("fontes/source-sans-3-latin-600-normal.woff2") format("woff2")}
+@font-face{font-family:"Source Code Pro";font-weight:400;font-style:normal;font-display:swap;src:url("fontes/source-code-pro-latin-400-normal.woff2") format("woff2")}
+@font-face{font-family:"Source Code Pro";font-weight:500;font-style:normal;font-display:swap;src:url("fontes/source-code-pro-latin-500-normal.woff2") format("woff2")}
+:root{
+  --f-serif:"Source Serif 4",Georgia,"Times New Roman",serif;
+  --f-sans:"Source Sans 3","Segoe UI",system-ui,sans-serif;
+  --f-mono:"Source Code Pro",Consolas,"Courier New",monospace;
+  --fontes-tema:"400 16px 'Source Serif 4'|600 16px 'Source Serif 4'|400 16px 'Source Sans 3'|600 16px 'Source Sans 3'|400 16px 'Source Code Pro'";
+}
