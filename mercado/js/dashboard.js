@@ -1,7 +1,7 @@
 /* ============================================================
    ATLAS · mercado/js/dashboard.js   (reescrito em 26/11/2026)
    Painel do Mercado: quatro abas centralizadas — DeFi · Tokens · RWA ·
-   Rendimentos. Sempre abre em DeFi.
+   Rendimentos. Sempre abre em Tokens (desde 01/12/2026).
 
    Esqueleto igual em todas: esteira de cotações, busca de ativo, abas
    (a frase do dia saiu em 29/11/2026, pedido do dono), faixa de 5 números, miolo em três
@@ -123,8 +123,18 @@
     var sinal = modo === "altas" ? 1 : -1;
     return rows.filter(function (x) { return x.change24h * sinal > 0; })
       .sort(function (a, b) { return (b.change24h - a.change24h) * sinal; }).slice(0, n)
-      .map(function (x) { return { nome: x.symbol, valor: Math.abs(x.change24h), variacao: x.change24h, detalhe: big(x.marketCap), aoClicar: assetLink(x.id, x.symbol) }; });
+      .map(function (x) { return itemAtivo(x, Math.abs(x.change24h)); });
   }
+  /* célula de ativo no mapa (01/12, pedido do dono): o quadrado mostra o
+     PREÇO; o valor de mercado vai para o balão ao passar o mouse */
+  function itemAtivo(x, tamanho) {
+    return { nome: x.symbol, valor: tamanho, variacao: x.change24h, detalhe: money(x.usd), aoClicar: assetLink(x.id, x.symbol),
+      dica: [["Preço", money(x.usd)], ["Valor de mercado", big(x.marketCap)], ["Volume 24h", big(x.volume24h)],
+             ["24h", pc(x.change24h, 2), cls(x.change24h)]] };
+  }
+  /* tamanho pela raiz do valor de mercado: BTC e ETH seguem os maiores, mas
+     não engolem o mapa e sobra espaço para mais tokens (01/12) */
+  function areaRaiz(mc) { return Math.sqrt(mc); }
   function lista(linhas) { var l = h("div", "mk-lista"); linhas.forEach(function (x) { l.appendChild(x); }); return l; }
   /* [{nome, valor, rotulo, cor?}]; teto opcional: barra para de crescer ali
      (uma pool de 250% achataria todas as outras), o rótulo mostra o valor real */
@@ -247,10 +257,35 @@
     var cel = rotulos.map(function (r) {
       var d = h("div", "mk-kpi"); var v = h("b", null, "…"); var s = h("small", null, " ");
       add(d, h("span", null, r), v, s); faixa.appendChild(d);
-      return { set: function (valor, sub, classe) { v.textContent = valor == null ? "—" : valor; s.textContent = sub || " "; s.className = classe || ""; } };
+      return { set: function (valor, sub, classe) { v.textContent = valor == null ? "—" : valor; s.textContent = sub || " "; s.className = classe || ""; },
+               medidor: function (val) { medidorFG(d, val); } };
     });
     add(hero, faixa);
     return { el: hero, kpi: cel };
+  }
+  /* medidor de medo e ganância (01/12, pedido do dono): meio círculo de 0 a
+     100 em cinco faixas (as mesmas do rotuloFG) e um ponteiro no valor.
+     Fica dentro do card, ao lado do número; sem valor, o medidor some. */
+  var NS = "http://www.w3.org/2000/svg";
+  function svg(tag, at) { var e = document.createElementNS(NS, tag); for (var k in at) e.setAttribute(k, at[k]); return e; }
+  function pontoArco(v, r) { var a = Math.PI * (1 - v / 100); return [60 + r * Math.cos(a), 60 - r * Math.sin(a)]; }
+  var FAIXAS_FG = [[0, 25, "var(--vermelho)"], [25, 45, "color-mix(in srgb, var(--vermelho) 50%, var(--dourado))"],
+    [45, 55, "var(--dourado)"], [55, 75, "color-mix(in srgb, var(--verde) 55%, var(--dourado))"], [75, 100, "var(--verde)"]];
+  function medidorFG(card, val) {
+    var velho = card.querySelector(".mk-medidor"); if (velho) velho.parentNode.removeChild(velho);
+    card.classList.toggle("mk-kpi-medidor", val != null && isFinite(val));
+    if (val == null || !isFinite(val)) return;
+    val = Math.max(0, Math.min(100, Number(val)));
+    var s = svg("svg", { viewBox: "0 0 120 68", class: "mk-medidor", role: "img", "aria-label": "Medidor de medo e ganância em " + val + " de 100" });
+    FAIXAS_FG.forEach(function (f) {
+      var a = pontoArco(f[0] + (f[0] ? 1 : 0), 48), b = pontoArco(f[1] - (f[1] < 100 ? 1 : 0), 48);
+      s.appendChild(svg("path", { d: "M" + a[0].toFixed(2) + " " + a[1].toFixed(2) + " A48 48 0 0 1 " + b[0].toFixed(2) + " " + b[1].toFixed(2),
+        fill: "none", stroke: f[2], "stroke-width": 10, opacity: val >= f[0] && val <= f[1] ? 1 : 0.35 }));
+    });
+    var p = pontoArco(val, 40);
+    s.appendChild(svg("line", { x1: 60, y1: 60, x2: p[0].toFixed(2), y2: p[1].toFixed(2), class: "mk-medidor-ponteiro" }));
+    s.appendChild(svg("circle", { cx: 60, cy: 60, r: 4.5, class: "mk-medidor-eixo" }));
+    card.appendChild(s);
   }
   function rotuloFG(v) { return v == null ? "" : v <= 25 ? "medo extremo" : v < 45 ? "medo" : v <= 55 ? "neutro" : v < 75 ? "ganância" : "ganância extrema"; }
   function classeFG(v) { return v == null ? "" : v < 45 ? "aviso" : v > 55 ? "up" : ""; }
@@ -360,6 +395,7 @@
         T.kpi[2].set(D.taxas ? big(D.taxas.total24h) : null, "pagas pelos usuários", "mute");
         T.kpi[3].set(D.st ? big(D.st.total) : null, D.st && D.st.change7d != null ? pc(D.st.change7d) + " em 7 dias" : "", cls(D.st && D.st.change7d));
         T.kpi[4].set(D.fg ? String(D.fg.value) : null, rotuloFG(D.fg && D.fg.value), classeFG(D.fg && D.fg.value));
+        T.kpi[4].medidor(D.fg ? D.fg.value : null);
         if (!D.protos.length) { pMapa.indisponivel(carregar); pTab.indisponivel(carregar); }
         else { montaRedes(); desenhaMapa(); desenhaTabela(); }
         // fluxo da semana
@@ -416,9 +452,8 @@
       if (!dadosMapa) return;
       var itens, dica;
       if (modoMapa === "maiores") {
-        itens = dadosMapa.maiores.map(function (x) {
-          return { nome: x.symbol, valor: x.marketCap, variacao: x.change24h, detalhe: big(x.marketCap), aoClicar: assetLink(x.id, x.symbol) }; });
-        dica = "20 maiores · tamanho: valor de mercado · cor: variação em 24h";
+        itens = dadosMapa.maiores.map(function (x) { return itemAtivo(x, areaRaiz(x.marketCap)); });
+        dica = itens.length + " maiores · tamanho: valor de mercado (escala reduzida) · cor: variação em 24h · passe o mouse para ver o valor de mercado";
       } else {
         itens = itensMovimento(dadosMapa.Q, modoMapa, 20);
         dica = "20 maiores " + modoMapa + " acima de $50 mi · tamanho: " + (modoMapa === "altas" ? "alta" : "queda") + " em 24h";
@@ -447,12 +482,13 @@
         T.kpi[2].set(g && g.btcDominance != null ? n(g.btcDominance, 1) + "%" : null, "do valor de mercado", "mute");
         T.kpi[3].set(top100.length ? up + " / " + (top100.length - up) : null, "dos " + top100.length + " maiores", up >= top100.length / 2 ? "up" : "down");
         T.kpi[4].set(fg ? String(fg.value) : null, rotuloFG(fg && fg.value), classeFG(fg && fg.value));
+        T.kpi[4].medidor(fg ? fg.value : null);
         var btc = mk.filter(function (x) { return x.symbol === "BTC"; })[0];
         var altas = Q.slice().sort(function (a, b) { return b.change24h - a.change24h; });
         var quedas = Q.slice().sort(function (a, b) { return a.change24h - b.change24h; });
-        // mapa: 30 maiores sem stablecoins; altas e quedas pelo filtro de qualidade
+        // mapa: 40 maiores sem stablecoins (eram 20 até 01/12); altas e quedas pelo filtro de qualidade
         var mapa = mk.filter(function (x) { return x.marketCap > 0 && !STABLE_SYM[x.symbol] && !/^(usd|eur)/i.test(x.symbol || ""); })
-          .sort(function (a, b) { return b.marketCap - a.marketCap; }).slice(0, 20);
+          .sort(function (a, b) { return b.marketCap - a.marketCap; }).slice(0, 40);
         if (mk.length) { dadosMapa = { maiores: mapa, Q: Q }; desenhaMapa(); }
         // volume fora do normal
         var va = Q.map(function (x) { return { x: x, r: x.volume24h / x.marketCap }; }).sort(function (a, b) { return b.r - a.r; }).slice(0, 6);
@@ -527,8 +563,8 @@
       if (modoMapa === "maiores") {
         var ord = A.filter(function (x) { return x.marketCap > 0; }).sort(function (a, b) { return b.marketCap - a.marketCap; });
         if (!ord.length) return pMapa.indisponivel(carregar);
-        itens = ord.slice(0, 20).map(function (x) { return { nome: x.symbol, valor: x.marketCap, variacao: x.change24h, detalhe: big(x.marketCap), aoClicar: assetLink(x.id, x.symbol) }; });
-        dica = "20 maiores · tamanho: valor de mercado · cor: variação em 24h";
+        itens = ord.slice(0, 20).map(function (x) { return itemAtivo(x, areaRaiz(x.marketCap)); });
+        dica = itens.length + " maiores · tamanho: valor de mercado (escala reduzida) · cor: variação em 24h · passe o mouse para ver o valor de mercado";
       } else {
         itens = itensMovimento(A, modoMapa, 20);
         if (!itens.length) return pMapa.indisponivel(null, modoMapa === "altas" ? "Nenhuma ação subindo agora." : "Nenhuma ação caindo agora.");
@@ -781,8 +817,9 @@
   var MONTA = { "DeFi": abaDefi, "Tokens": abaTokens, "RWA": abaRwa, "Rendimentos": abaRendimentos };
 
   window.renderDashboard = function (el) {
-    // sempre abre em DeFi; a aba escolhida só vale enquanto a página está aberta
-    var atual = TABS.indexOf(window.__academyTab) > -1 ? window.__academyTab : "DeFi";
+    // sempre abre em Tokens (pedido do dono, 01/12/2026; antes era DeFi);
+    // a aba escolhida só vale enquanto a página está aberta
+    var atual = TABS.indexOf(window.__academyTab) > -1 ? window.__academyTab : "Tokens";
     var root = h("div", "mk");
     var conteudo = h("div", "mk-conteudo");
     var nav = h("nav", "mk-abas"); nav.setAttribute("aria-label", "Mercados");

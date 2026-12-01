@@ -38,6 +38,12 @@
 .mk-kpi span { font-size: 12px; font-weight: 500; color: var(--texto-fraco); }
 .mk-kpi b { font-family: var(--mono, monospace); font-size: 22px; font-weight: 600; letter-spacing: -.02em; font-variant-numeric: tabular-nums; color: var(--texto); }
 .mk-kpi small { font-family: var(--mono, monospace); font-size: 12px; color: var(--texto-fraco); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+/* 01/12: medidor de medo e ganância dentro do card, à direita do número */
+.mk-kpi-medidor { position: relative; padding-right: 118px; }
+.mk-medidor { position: absolute; right: 16px; top: 50%; transform: translateY(-50%); width: 92px; height: auto; overflow: visible; }
+.mk-medidor path { stroke-linecap: butt; }
+.mk-medidor-ponteiro { stroke: var(--texto); stroke-width: 3; stroke-linecap: round; }
+.mk-medidor-eixo { fill: var(--texto); }
 
 /* grades */
 /* 28/11: o mapa é o centro (≈60% da faixa); as laterais ficam estreitas e compactas */
@@ -127,6 +133,15 @@ button.tmap-titulo:hover { color: var(--atlas-acao, #00BFFF); }
 .tmap-celula b { font-size: 12px; font-weight: 600; line-height: 1.05; letter-spacing: -.01em; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .tmap-celula span { font-size: 10.5px; font-weight: 500; line-height: 1.2; font-variant-numeric: tabular-nums; opacity: .9; white-space: nowrap; max-width: 100%; overflow: hidden; text-overflow: ellipsis; }
 .tmap-celula.tmap-resto { cursor: default; }
+/* 01/12: balão ao passar o mouse (preço, valor de mercado, volume, 24h) */
+.tmap-dica { display: none; position: absolute; z-index: 5; pointer-events: none; min-width: 190px;
+  padding: 10px 12px; border-radius: var(--atlas-r-sm, 12px); background: var(--fundo-card, #0d1422);
+  border: 1px solid rgba(148, 170, 215, .18); box-shadow: 0 8px 24px rgba(0, 0, 0, .45); color: var(--texto); font-size: 12px; }
+.tmap-dica b { display: block; font-size: 14px; font-weight: 600; margin-bottom: 6px; }
+.tmap-dica-linha { display: flex; justify-content: space-between; gap: 16px; line-height: 1.6; }
+.tmap-dica-linha span { color: var(--texto-fraco); }
+.tmap-dica-linha em { font-style: normal; font-family: var(--mono, monospace); font-variant-numeric: tabular-nums; }
+.tmap-dica-linha em.up { color: var(--verde); } .tmap-dica-linha em.down { color: var(--vermelho); }
 .tmap-celula.tmap-resto:hover { filter: none; }
 
 /* rendimentos */

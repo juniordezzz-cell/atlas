@@ -9,6 +9,9 @@
      opts.escala   (padrão 8): variação (%) que pinta a cor mais forte
      opts.aoClicarGrupo(grupo): clique no título do grupo
      opts.juntar   (padrão false): migalhas (< 0,3% do mapa) viram uma célula "+N"
+     item.dica     (opcional): [[rótulo, valor, classe?]] — balão ao passar o mouse
+     "valor" só decide o tamanho: quem chama pode passar a raiz do valor real
+     para os gigantes não engolirem o mapa (aba Tokens, 01/12)
 
    Algoritmo "squarified" (Bruls, Huizing e van Wijk): retângulos o mais
    perto possível de quadrados. Tudo em porcentagem da caixa, então o
@@ -74,6 +77,37 @@
     var titulos = opts.titulos !== false, escala = opts.escala || 8;
     while (caixa.firstChild) caixa.removeChild(caixa.firstChild);
     caixa.classList.add("tmap");
+    /* dica flutuante (01/12): item.dica = [[rótulo, valor, classe?]], mostrada
+       ao passar o mouse ou focar pelo teclado; segue o cursor dentro do mapa */
+    var balao = null;
+    function mostra(it, x, y) {
+      if (!balao) { balao = el("div", "tmap-dica"); balao.setAttribute("role", "tooltip"); caixa.appendChild(balao); }
+      while (balao.firstChild) balao.removeChild(balao.firstChild);
+      balao.appendChild(el("b", null, it.nome));
+      it.dica.forEach(function (d) {
+        var l = el("div", "tmap-dica-linha");
+        l.appendChild(el("span", null, d[0])); l.appendChild(el("em", d[2] || null, d[1]));
+        balao.appendChild(l);
+      });
+      balao.style.display = "block";
+      var cw = caixa.clientWidth, ch = caixa.clientHeight, bw = balao.offsetWidth, bh = balao.offsetHeight;
+      var px = x + 14, py = y + 14;
+      if (px + bw > cw - 4) px = x - bw - 14;
+      if (py + bh > ch - 4) py = y - bh - 14;
+      balao.style.left = Math.max(4, px) + "px"; balao.style.top = Math.max(4, py) + "px";
+    }
+    function esconde() { if (balao) balao.style.display = "none"; }
+    function liga(b, it) {
+      function noMouse(e) { var r = caixa.getBoundingClientRect(); mostra(it, e.clientX - r.left, e.clientY - r.top); }
+      b.addEventListener("mouseenter", noMouse);
+      b.addEventListener("mousemove", noMouse);
+      b.addEventListener("mouseleave", esconde);
+      b.addEventListener("focus", function () {
+        var r = caixa.getBoundingClientRect(), c = b.getBoundingClientRect();
+        mostra(it, c.left - r.left + c.width / 2, c.top - r.top + c.height / 2);
+      });
+      b.addEventListener("blur", esconde);
+    }
     // espaço de cálculo com a proporção real da caixa; a tela usa %
     var prop = opts.proporcao || (caixa.clientWidth > 0 && caixa.clientHeight > 0 ? caixa.clientHeight / caixa.clientWidth : 0.62);
     var W = 1000, H = 1000 * prop;
@@ -115,7 +149,11 @@
         b.style.left = (c.x / r.w * 100) + "%"; b.style.top = (c.y / r.h * 100) + "%";
         b.style.width = (c.w / r.w * 100) + "%"; b.style.height = (c.h / r.h * 100) + "%";
         b.style.background = cor(it.variacao, escala);
-        b.title = it.nome + (it.detalhe ? " · " + it.detalhe : "") + (it.resto ? "" : " · " + pc(it.variacao));
+        if (it.dica && it.dica.length) {
+          // 01/12: dica própria (aparece na hora, com rótulos); o title nativo demora e não formata
+          b.setAttribute("aria-label", it.nome + ". " + it.dica.map(function (d) { return d[0] + ": " + d[1]; }).join(". "));
+          liga(b, it);
+        } else b.title = it.nome + (it.detalhe ? " · " + it.detalhe : "") + (it.resto ? "" : " · " + pc(it.variacao));
         if (it.resto) b.classList.add("tmap-resto");
         // texto do tamanho da célula (28/11, referência do dono): nome grande
         // nas grandes, valor embaixo; célula pequena demais fica sem texto
