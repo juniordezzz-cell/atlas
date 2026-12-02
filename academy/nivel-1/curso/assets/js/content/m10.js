@@ -159,6 +159,7 @@ AcademyContent.register({
     ['Que riscos e custos se acumulam','Gestão de risco'],
     ['Por onde o dinheiro entra e sai','Sistema financeiro']
    ]},
+   {t:'example',text:'Mandar R$ 1.000 para Portugal com USDC: você compra numa corretora brasileira (taxa de exemplo de 0,5%, R$ 5), envia pela rede (centavos) e o amigo vende numa corretora europeia (mais 0,5%). Com o real a US$ 0,18 (valor de exemplo), saem uns 179 USDC, e o amigo recebe o equivalente a uns US$ 178, antes do câmbio para euro. Em cada etapa, pergunte quem guarda a chave, quando o pagamento é final e o que sustenta o USDC.'},
    {t:'summary',text:'Explicar uma operação do começo ao fim é o melhor teste do que você aprendeu.'},
    {t:'terms',terms:['Liquidação financeira']}
   ]},

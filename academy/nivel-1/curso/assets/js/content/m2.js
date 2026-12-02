@@ -76,6 +76,7 @@ AcademyContent.register({
    {t:'scene',kind:'cadeia',caption:'Cada bloco guarda o hash do bloco anterior. Mude os dados de um bloco e o hash dele muda: o bloco seguinte deixa de bater. Os hashes aqui são encurtados e ilustrativos.',alt:'Quatro blocos em fila, ligados. Cada um mostra o próprio hash e o hash do anterior. Ao alterar o bloco 2, o hash dele muda e a ligação com o bloco 3 se rompe.'},
    {t:'p',text:'Lembra do hash, do Módulo 1? Mudar uma vírgula muda o resumo inteiro. Se alguém altera uma transação antiga, a raiz de Merkle muda, o hash do bloco muda e o bloco seguinte, que guardava o hash antigo, deixa de bater.'},
    {t:'p',text:'O encadeamento torna a mudança **visível**, mas não a torna impossível sozinho. Quem quisesse mentir poderia recalcular todos os blocos seguintes. O que impede isso é o custo de refazer o trabalho ou de perder o stake, como você vai ver adiante.'},
+   {t:'example',text:'Um bloco de 1.000 transações guarda só um resumo delas, a raiz de Merkle. Se alguém troca 0,5 por 5 BTC numa transação do bloco 100, a raiz muda, o hash do bloco 100 muda, e o bloco 101, que guardava o hash antigo, deixa de bater. Para esconder a troca, seria preciso refazer o 101, o 102 e todos os seguintes até o topo.'},
    {t:'summary',text:'Cada bloco guarda o hash do anterior, então mudar algo antigo quebra a corrente de forma visível; o consenso é o que torna caro refazê-la.'},
    {t:'terms',terms:['Bloco','Hash','Árvore de Merkle','Nonce']}
   ]},
@@ -102,6 +103,7 @@ AcademyContent.register({
    {t:'figure',svg:figRegras,caption:'Um bloco que quebra as regras é recusado pelos nós honestos, não importa quem o produziu.',alt:'Um bloco proposto que cria mil moedas fora da regra envia setas para três nós. Cada nó mostra um X: recusa.'},
    {t:'p',text:'Quem produz o bloco só propõe. Um minerador grande ou um validador importante não consegue fazer um nó honesto aceitar uma transação inválida. O nó simplesmente descarta o bloco.'},
    {t:'analogy',text:'O juiz da partida escolhe quem bate o pênalti, mas não pode decidir que o gol vale três pontos. As regras do jogo valem para todos, e cada torcedor com o livro de regras pode conferir.'},
+   {t:'example',text:'Um minerador com 30% da força da rede monta um bloco que se paga 100 BTC de subsídio, quando a regra é 3,125. Cada nó confere, vê a conta errada e descarta o bloco. O minerador gastou a energia daquele bloco e não ganhou nada: força não muda regra.'},
    {t:'summary',text:'Validar é conferir as regras; consenso é escolher a ordem entre blocos válidos. Produzir um bloco não dá o poder de mudar as regras.'},
    {t:'terms',terms:['Consenso','Nó']}
   ]},
@@ -121,6 +123,7 @@ AcademyContent.register({
    {t:'data',text:'No Ethereum, o tempo é dividido em slots de 12 segundos e épocas de 32 slots. Para virar validador, é preciso depositar 32 ETH no contrato de depósito.',source:'pos',date:'2026-10-21'},
    {t:'p',text:'A punição é o que dá segurança. Quem assina votos que se contradizem, ou propõe dois blocos no mesmo slot, sofre **slashing**: parte do stake é destruída e o validador é expulso. Ficar fora do ar dá uma penalidade menor, que é outra coisa.'},
    {t:'data',text:'O Ethereum trocou a prova de trabalho pela prova de participação em 15 de setembro de 2022, na atualização chamada Paris, conhecida como The Merge.',source:'m2.forks',date:'2026-10-21'},
+   {t:'example',text:'Com slots de 12 segundos, saem 5 propostas por minuto e 7.200 por dia. Quem roda 10 validadores, com 320 ETH, tem dez vezes mais chances de ser sorteado do que quem roda um só, com 32 ETH. Se um deles assinar dois blocos no mesmo slot, perde parte do stake e é expulso.'},
    {t:'summary',text:'Na prova de participação, validadores arriscam o próprio stake: quem tem mais stake propõe mais, e quem trapaceia perde parte dele.'},
    {t:'terms',terms:['Prova de participação','Validador','Staking','Slashing']}
   ]},
@@ -147,6 +150,7 @@ AcademyContent.register({
    {t:'interactive',kind:'taxas',caption:'Escolha sua taxa e veja se você entra nos 5 lugares do próximo bloco. Na hora de pico, chegam transações dispostas a pagar mais. Valores de exemplo.',alt:'Controle da sua taxa, cinco vagas do próximo bloco preenchidas pelas maiores taxas e a fila de quem ficou de fora.'},
    {t:'p',text:'No Ethereum, o trabalho de cada operação é medido em **gas**. Uma transferência simples de ETH usa 21.000 unidades; chamar um contrato complexo usa bem mais. O valor transferido não importa: mandar 1 ou 1.000 ETH custa o mesmo gas.'},
    {t:'data',text:'Desde a atualização London, de 5 de agosto de 2021, a taxa do Ethereum tem duas partes: a taxa base, que é queimada e sai de circulação, e a gorjeta para o validador, que ajuda a entrar antes.',source:'m2.forks',date:'2026-10-21'},
+   {t:'example',text:'Uma transferência de 21.000 gas, com taxa base de 10 gwei e gorjeta de 1 gwei, paga 21.000 × 11 = 231.000 gwei, ou 0,000231 ETH. Desses, 210.000 gwei são queimados e 21.000 vão para o validador. Num pico, com taxa base de 100 gwei, a mesma transferência paga 2.121.000 gwei: mais de nove vezes.'},
    {t:'summary',text:'Espaço no bloco é escasso: com muita demanda, a taxa sobe. No Ethereum, o custo depende do gas gasto pela operação, não do valor enviado.'},
    {t:'terms',terms:['Gas','Mempool']}
   ]},
@@ -172,6 +176,7 @@ AcademyContent.register({
    {t:'p',text:'Conferir uma prova não basta se ninguém consegue baixar os dados por trás dela. Sem os dados, não dá para reconstruir os saldos nem contestar um resultado errado. Esse problema se chama **disponibilidade de dados**.'},
    {t:'p',text:'Rollups publicam seus dados na L1 justamente para que qualquer um possa recalcular tudo. Algumas soluções guardam os dados fora da L1 para economizar. Fica mais barato, mas você passa a confiar em quem guarda.'},
    {t:'data',text:'A atualização Dencun do Ethereum, de 13 de março de 2024, trouxe os blobs (EIP-4844), um espaço de dados mais barato pensado para rollups.',source:'m2.forks',date:'2026-10-21'},
+   {t:'example',text:'Um rollup junta 1.000 transações num lote e publica os dados na L1. Se a publicação custa o equivalente a US$ 5 (valor de exemplo), cada transação paga uns US$ 0,005 por ela. Guardar os dados fora da L1 sai mais barato, mas se quem guarda sumir, ninguém consegue recalcular os saldos daquelas 1.000 pessoas.'},
    {t:'summary',text:'Além de a conta estar certa, os dados precisam estar disponíveis para que qualquer pessoa possa conferir e sair sem depender do operador.'},
    {t:'terms',terms:['Disponibilidade de dados','Rollup']}
   ]},
@@ -199,6 +204,7 @@ AcademyContent.register({
     ['Quem pode mudar o código?','Chaves de atualização concentradas são um risco'],
     ['Como funcionam as pontes?','Pontes estão entre os alvos de ataque mais frequentes']
    ]},
+   {t:'example',text:'Uma rede anuncia 50.000 transações por segundo. Perguntando quantos validadores decidem os blocos, a resposta é 20, todos aprovados pela empresa fundadora. Outra faz 15 por segundo e tem milhares de nós independentes (números de exemplo). Transações por segundo, sozinhas, não dizem qual é mais difícil de censurar ou derrubar.'},
    {t:'summary',text:'Compare redes com as mesmas perguntas sobre verificação, produção de blocos, finalidade, dados, governança e pontes, não pelo número de transações por segundo.'},
    {t:'terms',terms:['Nó','Ponte']}
   ]}

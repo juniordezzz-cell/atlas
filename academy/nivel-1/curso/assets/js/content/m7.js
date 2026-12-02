@@ -72,6 +72,7 @@ AcademyContent.register({
    {t:'figure',svg:figTipos,caption:'Três modelos e o risco principal de cada um.',alt:'Três caixas: reservas, com dólares e títulos guardados por uma empresa; cripto como garantia, com mais de US$ 1 em cripto por moeda; e algorítmica, com regras e incentivos.'},
    {t:'data',text:'O ethereum.org descreve as stablecoins lastreadas em moeda como representações digitais do dólar e de outras moedas, emitidas 1 para 1 contra reservas. A vantagem é escapar da volatilidade cripto; a desvantagem é depender de um emissor e de auditorias.',source:'stable',date:'2026-10-21'},
    {t:'p',text:'Paridade é uma meta, não uma lei da natureza. Uma moeda que busca US$ 1 pode ser negociada a US$ 0,97 se o mercado duvidar dela.'},
+   {t:'example',text:'Você tem 10.000 de uma stablecoin que busca US$ 1. Se o mercado passa a pagar US$ 0,97, sua posição vale US$ 9.700 naquele momento. Se precisar vender agora, você perde US$ 300; se puder esperar o resgate no emissor a US$ 1, só perde se ele não pagar.'},
    {t:'summary',text:'Stablecoin busca valer US$ 1; o que a sustenta são reservas, garantia em cripto ou regras, cada uma com seu risco.'},
    {t:'terms',terms:['Stablecoin','Paridade']}
   ]},
@@ -88,6 +89,7 @@ AcademyContent.register({
    {t:'interactive',kind:'reservas',caption:'Escolha onde estão as reservas e quanta gente quer resgatar num único dia. Proporções de exemplo.',alt:'Seletor da composição das reservas e controle dos pedidos de resgate. Uma barra mostra a parte paga no mesmo dia e a parte que faltou.'},
    {t:'data',text:'Em maio de 2021, um relatório do Tether mostrava cerca de 2,9% das moedas lastreadas em dólar e mais de 49,6% em papéis comerciais. Em outubro de 2021, a empresa pagou multa de US$ 41,6 milhões à CFTC por afirmar, sem ser verdade, lastro total em dólar.',source:'m7.tether',date:'2026-10-21'},
    {t:'p',text:'Depois disso, o Tether trocou os papéis comerciais por títulos do Tesouro americano. A lição continua: leia a composição e a data do relatório, não só a palavra "lastreada".'},
+   {t:'example',text:'Uma stablecoin tem 1 bilhão em circulação e reservas de 1 bilhão: 10% em conta, 60% em títulos curtos e 30% em empréstimos. Se 15% dos donos pedirem resgate num dia, os 100 milhões em conta não bastam: é preciso vender títulos, o que se faz em horas. Se os pedidos passarem de 70%, entram os empréstimos, que não viram dinheiro rápido.'},
    {t:'summary',text:'Reserva boa vira dinheiro no mesmo dia; reserva ruim só aparece no dia da corrida.'},
    {t:'terms',terms:['Reservas','Corrida de resgates']}
   ]},
@@ -104,6 +106,7 @@ AcademyContent.register({
    {t:'interactive',kind:'cdp',caption:'Emita moedas contra 2 ETH e derrube o preço do ETH. Mínimo de garantia de exemplo: 150%.',alt:'Controles da quantidade emitida e do preço do ETH. Um quadro mostra a garantia, a proporção entre garantia e dívida e o preço de liquidação.'},
    {t:'data',text:'O DAI chegou ao Ethereum em 18 de dezembro de 2017. Se a proporção de garantia de um empréstimo cai abaixo do mínimo, qualquer pessoa pode disparar a venda de parte da garantia e recebe uma recompensa.',source:'m7.dai',date:'2026-10-21'},
    {t:'p',text:'A folga absorve quedas normais. Numa queda violenta, as liquidações em massa podem não dar conta. Em agosto de 2024, a MakerDAO mudou de nome para Sky, e a moeda principal passou a ser o USDS.'},
+   {t:'example',text:'Com 2 ETH a US$ 3.000, sua garantia vale US$ 6.000. Com mínimo de 150%, dá para emitir no máximo 4.000 moedas. Emitindo 3.000, a proporção fica em 200%. Ela cai a 150% quando a garantia valer US$ 4.500, ou seja, com o ETH a US$ 2.250: uma queda de 25%.'},
    {t:'summary',text:'Stablecoin com garantia em cripto tem mais de US$ 1 em cripto por moeda e liquida a garantia quando a folga acaba.'},
    {t:'terms',terms:['Sobrecolateralização','Liquidação']}
   ]},
@@ -112,6 +115,7 @@ AcademyContent.register({
    {t:'interactive',kind:'espiral',caption:'Avance os dias e veja a stablecoin e o token irmão se arrastarem um ao outro. Números de exemplo, só para mostrar o mecanismo.',alt:'Gráfico com o preço da stablecoin caindo e a quantidade do token irmão explodindo, dia a dia. Botões avançam o dia e recomeçam.'},
    {t:'data',text:'A UST, stablecoin da Terra, seguia a paridade trocando moedas por LUNA recém-criada. A partir de 9 de maio de 2022 ela perdeu a paridade, a emissão de LUNA disparou e quase US$ 45 bilhões em valor de mercado sumiram em uma semana.',source:'m7.terra',date:'2026-10-21'},
    {t:'p',text:'O problema é circular: o lastro da moeda é a confiança no próprio sistema. Quando a confiança vai embora, os dois tokens caem juntos.'},
+   {t:'example',text:'No sistema da UST, você entregava 1 UST e recebia US$ 1 em LUNA recém-criada. Com a LUNA a US$ 80, eram 0,0125 LUNA. Com a LUNA a US$ 0,01, o mesmo US$ 1 exige 100 LUNA novas. Quanto mais gente sai, mais LUNA é criada, e mais o preço dela cai.'},
    {t:'summary',text:'Algorítmica sem reservas depende de um token irmão; numa corrida, a emissão dele dispara e as duas moedas afundam.'},
    {t:'terms',terms:['Stablecoin algorítmica']}
   ]},
@@ -120,6 +124,7 @@ AcademyContent.register({
    {t:'interactive',kind:'depeg',caption:'Venda a stablecoin numa pool de 10 milhões de cada lado. Depois marque a dúvida sobre as reservas.',alt:'Controle do volume vendido e caixa da dúvida sobre as reservas. Uma barra mostra o preço na pool.'},
    {t:'data',text:'Em 11 de março de 2023, o USDC perdeu a paridade depois que a Circle informou que US$ 3,3 bilhões, cerca de 8% das reservas, estavam presos no Silicon Valley Bank, que havia quebrado. A paridade voltou quatro dias depois.',source:'m7.usdc',date:'2026-10-21'},
    {t:'p',text:'O caso mostra que mesmo uma stablecoin com reservas de verdade pode descolar. O preço no mercado reage antes de as respostas chegarem.'},
+   {t:'example',text:'Numa pool com 10 milhões da stablecoin e 10 milhões de USDC, alguém vende 2 milhões da stablecoin. Pela fórmula x · y = k, recebe uns 1,67 milhão de USDC: cerca de US$ 0,83 por moeda, 17% abaixo da paridade. Pools com fórmula própria para stablecoins seguram melhor, mas também cedem numa venda grande.'},
    {t:'summary',text:'Depeg vem de venda concentrada e de dúvida; reservas boas trazem a paridade de volta, mas não impedem o susto.'},
    {t:'terms',terms:['Depeg','Corrida de resgates']}
   ]},
@@ -143,6 +148,7 @@ AcademyContent.register({
    {t:'p',text:'Por anos, stablecoins funcionaram sem regra específica. Isso mudou na Europa e nos Estados Unidos, com exigências de reservas e de autorização para emitir.'},
    {t:'data',text:'Na União Europeia, as regras do MiCA para stablecoins passaram a valer em 30 de junho de 2024, e o restante do regulamento, em 30 de dezembro de 2024.',source:'m7.mica',date:'2026-10-21'},
    {t:'data',text:'Nos Estados Unidos, o GENIUS Act virou lei em 18 de julho de 2025 e exige lastro um para um em dólares ou outros ativos de baixo risco.',source:'m7.genius',date:'2026-10-21'},
+   {t:'example',text:'Pelo GENIUS Act, um emissor com US$ 10 bilhões em circulação precisa guardar pelo menos US$ 10 bilhões em dólares ou ativos de baixo risco, como títulos curtos do Tesouro americano. A composição do Tether em maio de 2021, com metade em papéis comerciais, ficaria fora dessa regra.'},
    {t:'summary',text:'Europa (MiCA, 2024) e Estados Unidos (GENIUS Act, 2025) passaram a exigir reservas e autorização dos emissores.'},
    {t:'terms',terms:['Reservas','Emissor']}
   ]},
@@ -161,6 +167,7 @@ AcademyContent.register({
     ['Quem pode resgatar, e como?','Prazo, valor mínimo e quem tem acesso'],
     ['Vale para qual rede e versão?','A versão de ponte pode ficar de fora']
    ]},
+   {t:'example',text:'Um relatório de 30 de junho mostra 50 bilhões em circulação e 50,5 bilhões em reservas: folga de 1%. Se 2 bilhões das reservas estão num único banco e ele quebra, a folga de 500 milhões não cobre: faltariam 1,5 bilhão, 3% do total. Data, folga e concentração dizem mais do que a palavra "lastreada".'},
    {t:'summary',text:'Data, tipo de relatório, composição, regras de resgate e versão coberta: cinco perguntas para cada relatório.'},
    {t:'terms',terms:['Atestação','Reservas']}
   ]}

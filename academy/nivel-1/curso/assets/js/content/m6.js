@@ -216,6 +216,7 @@ AcademyContent.register({
     ['De quais contratos isso depende?','Cada camada é um ponto de falha'],
     ['E se o ETH cair 40% amanhã?','Testar o cenário ruim antes de entrar']
    ]},
+   {t:'example',text:'Uma estratégia promete 15% ao ano: depositar ETH, tomar USDC com HF de 1,6 e pôr o USDC num pool. Aplicando a última pergunta: com o ETH 40% mais barato, o HF vira 1,6 × 0,6 = 0,96, abaixo de 1, e a posição é liquidada. Para passar no roteiro, o HF de partida precisa ficar perto de 1,7, que ainda daria 1,02 depois da queda.'},
    {t:'summary',text:'Fonte do rendimento, gatilhos de liquidação, saída, poder de admin, dependências e o pior cenário: responda antes de entrar.'},
    {t:'terms',terms:['DeFi']}
   ]}
