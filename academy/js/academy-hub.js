@@ -72,12 +72,12 @@
     var barra = document.getElementById("ac-continue-bar");
     if (comecou && mod) {
       titulo.textContent = "Módulo " + String(mod.n).padStart(2, "0") + " · " + mod.m.title;
-      detalhe.textContent = "Nível 1 · " + feitos + " de 10 módulos concluídos";
+      detalhe.textContent = "Curso 1 · " + feitos + " de 10 módulos concluídos";
       botao.textContent = "Continuar →";
       botao.href = CURSO + "#" + mod.m.id;
     } else {
-      titulo.textContent = "Comece pelo Nível 1";
-      detalhe.textContent = "Trilha de criptoeconomia · 10 módulos, do básico em diante";
+      titulo.textContent = "Comece pelo Curso 1";
+      detalhe.textContent = "Criptoeconomia · 10 módulos, do básico em diante";
       botao.textContent = "Começar →";
       botao.href = CURSO;
     }

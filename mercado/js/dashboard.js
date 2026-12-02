@@ -251,7 +251,9 @@
   }
 
   /* ---------- topo: 5 números (a frase do dia saiu em 29/11/2026) ---------- */
-  function topo(rotulos) {
+  /* aprenda = [texto, curso, href] (01/12/2026): link para a aula do
+     Academy que explica o que a aba mostra ("o site está pouco linkável") */
+  function topo(rotulos, aprenda) {
     var hero = h("div", "mk-hero");
     var faixa = h("div", "mk-kpis");
     var cel = rotulos.map(function (r) {
@@ -261,6 +263,11 @@
                medidor: function (val) { medidorFG(d, val); } };
     });
     add(hero, faixa);
+    if (aprenda) {
+      var a = h("a", "mk-aprenda"); a.href = aprenda[2];
+      add(a, h("span", "mk-aprenda-k", "Aprenda no Academy"), h("span", null, aprenda[0]), h("b", null, aprenda[1] + " →"));
+      hero.appendChild(a);
+    }
     return { el: hero, kpi: cel };
   }
   /* medidor de medo e ganância (01/12, pedido do dono): meio círculo de 0 a
@@ -309,7 +316,7 @@
      ABA DEFI
      ========================================================== */
   function abaDefi(mount) {
-    var T = topo(["TVL DeFi", "Volume 24h", "Taxas 24h", "Stablecoins", "Medo e ganância"]);
+    var T = topo(["TVL DeFi", "Volume 24h", "Taxas 24h", "Stablecoins", "Medo e ganância"], ["O que é DeFi: empréstimos, AMM e liquidação", "Curso 1 · módulo 6", "../academy/nivel-1/#m6/content"]);
     mount.appendChild(T.el);
     // 28/11: só o mapa na faixa central, com um submenu de redes (termos da
     // DefiLlama: TVL, redes, protocolos). "Todas" mostra os maiores protocolos
@@ -439,7 +446,7 @@
     ["meme-token", "Memes"], ["real-world-assets-rwa", "RWA"], ["depin", "DePIN"], ["privacy-coins", "Privacidade"], ["gaming", "Jogos"], ["layer-2", "Camada 2"]];
 
   function abaTokens(mount) {
-    var T = topo(["Valor de mercado", "Volume 24h", "Dominância BTC", "Subindo / caindo", "Medo e ganância"]);
+    var T = topo(["Valor de mercado", "Volume 24h", "Dominância BTC", "Subindo / caindo", "Medo e ganância"], ["Como separar token de verdade de golpe, custódia e FDV", "Curso 1 · módulo 3", "../academy/nivel-1/#m3/content"]);
     mount.appendChild(T.el);
     // 28/11: só o mapa na faixa central; altas e quedas viraram filtro do mapa
     var grade = h("div", "mk-miolo mk-miolo-so");
@@ -595,7 +602,7 @@
     ["tokenized-gold", "Ouro"], ["tokenized-silver", "Prata"]];
 
   function abaRwa(mount) {
-    var T = topo(["Ativos tokenizados", "Crédito privado", "Tesouro tokenizado", "Ouro tokenizado", "Ações tokenizadas"]);
+    var T = topo(["Ativos tokenizados", "Crédito privado", "Tesouro tokenizado", "Ouro tokenizado", "Ações tokenizadas"], ["Como ações, Tesouro e ouro viram tokens, e quem está por trás", "Curso 2 · Tokenização", "../academy/trilhas/tokenizacao/"]);
     mount.appendChild(T.el);
     // 28/11: só o mapa na faixa central; ações em alta e em queda viraram filtro do mapa
     var grade = h("div", "mk-miolo mk-miolo-so");
@@ -837,7 +844,7 @@
   }
 
   function abaRendimentos(mount) {
-    var T = topo(["Tesouro americano", "Dólar na Aave", "ETH em staking", "SOL em staking", "Melhor pool do Scanner"]);
+    var T = topo(["Tesouro americano", "Dólar na Aave", "ETH em staking", "SOL em staking", "Melhor pool do Scanner"], ["Pools de liquidez, AMM e perda impermanente", "Curso 1 · módulo 6", "../academy/nivel-1/#m6/content"]);
     mount.appendChild(T.el);
     var grade = h("div", "mk-miolo");
     // 29/11: "Dólar parado" não dizia o que é; o centro virou as melhores pools

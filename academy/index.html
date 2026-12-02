@@ -72,9 +72,12 @@
          poucos — por ora mostram "em breve".
 
          01/12/2026 — a distinção que organiza as abas:
-           Curso      tem ordem e não envelhece. Dois tipos: Níveis (a
-                      escada geral) e Trilhas (cursos temáticos, em
-                      academy/trilhas/; a primeira é Tokenização).
+           Curso      tem ordem e não envelhece. Numerados: Curso 1
+                      (Criptoeconomia, pasta nivel-1/), Curso 2
+                      (Tokenização, pasta trilhas/tokenizacao/ — as pastas
+                      ficaram com o nome antigo para não quebrar links).
+                      Os cursos se ligam entre si (ver curso/assets/js/
+                      cabecalho.js, RELACIONADOS).
            Artigo     peça solta, presa a uma data (academy/artigos/).
            Biblioteca documentos e sites de terceiros: os papers
                       originais e os links (antes eram duas abas).
@@ -93,28 +96,28 @@
     <section id="ac-pane-inicio" class="ac-pane" role="tabpanel" aria-labelledby="ac-tab-inicio">
       <div class="ac-hero">
         <div class="ac-hero-txt">
-          <p class="ac-eyebrow">ATLAS Academy · Nível 1 · Trilha de criptoeconomia</p>
+          <p class="ac-eyebrow">ATLAS Academy · Curso 1 · Criptoeconomia</p>
           <h2 class="ac-hero-h">Entenda cripto por dentro.</h2>
           <p class="ac-hero-p">Do hash ao sistema financeiro global, em 10 módulos. Aulas curtas com a figura ao lado, simulações que você mexe e cada número com a fonte e a data em que foi conferido.</p>
           <div class="ac-hero-cta">
-            <a id="ac-continue-btn" class="ac-btn" href="nivel-1/">Começar a trilha →</a>
-            <a class="ac-btn ac-btn-sec" href="#cursos" data-ac-ir="cursos">Ver os níveis</a>
+            <a id="ac-continue-btn" class="ac-btn" href="nivel-1/">Começar o Curso 1 →</a>
+            <a class="ac-btn ac-btn-sec" href="#cursos" data-ac-ir="cursos">Ver os cursos</a>
           </div>
           <div class="ac-continue">
             <p class="ac-eyebrow">Seu progresso</p>
-            <strong id="ac-continue-title">Comece pelo Nível 1</strong>
-            <small id="ac-continue-detail">Trilha de criptoeconomia · 10 módulos</small>
+            <strong id="ac-continue-title">Comece pelo Curso 1</strong>
+            <small id="ac-continue-detail">Criptoeconomia · 10 módulos</small>
             <div class="ac-bar"><span id="ac-continue-bar" style="width:0"></span></div>
           </div>
         </div>
         <div class="ac-hero-3d" id="ac-trilha">
           <div class="ac-trilha-canvas" aria-hidden="true"></div>
           <p class="ac-trilha-nome">Arraste para girar. Clique num bloco para abrir o módulo.</p>
-          <ol class="ac-trilha-plano" aria-label="Módulos do Nível 1"></ol>
+          <ol class="ac-trilha-plano" aria-label="Módulos do Curso 1"></ol>
         </div>
       </div>
 
-      <ul class="ac-numeros" aria-label="O Nível 1 em números"></ul>
+      <ul class="ac-numeros" aria-label="O Curso 1 em números"></ul>
 
       <h2 class="ac-titulo">O que você vai aprender</h2>
       <p class="ac-sub">Cada módulo parte do anterior. Você pode seguir a ordem ou abrir o que precisa agora.</p>
@@ -128,8 +131,8 @@
       </div>
 
       <div class="ac-grid">
-        <button class="ac-card" data-ac-ir="cursos"><b>Cursos</b><span>Níveis do básico ao avançado e trilhas por tema</span></button>
-        <a class="ac-card" href="trilhas/tokenizacao/"><b>Trilha Tokenização</b><span>Ações, Tesouro, ouro e stablecoins na blockchain</span></a>
+        <button class="ac-card" data-ac-ir="cursos"><b>Cursos</b><span>Do básico ao avançado, cada um com módulos em ordem</span></button>
+        <a class="ac-card" href="trilhas/tokenizacao/"><b>Curso 2 · Tokenização</b><span>Ações, Tesouro, ouro e stablecoins na blockchain</span></a>
         <button class="ac-card" data-ac-ir="artigos"><b>Artigos</b><span>O que está acontecendo no mercado, com data</span></button>
         <button class="ac-card" data-ac-ir="biblioteca"><b>Biblioteca</b><span>Os papers originais e os sites de referência</span></button>
       </div>
@@ -137,26 +140,20 @@
 
     <section id="ac-pane-cursos" class="ac-pane" role="tabpanel" aria-labelledby="ac-tab-cursos" hidden>
       <h2>Cursos</h2>
-      <p class="ac-sub">Conteúdo em ordem, que não envelhece. Dois tipos: os níveis, uma escada do básico ao avançado, e as trilhas, cursos sobre um tema só.</p>
-      <h3 class="ac-ref-grupo">Níveis</h3>
+      <p class="ac-sub">Conteúdo em ordem, que não envelhece. Comece pelo Curso 1; os seguintes aprofundam um tema e apontam de volta para a base quando precisar.</p>
       <div class="ac-levels">
         <a class="ac-level" href="nivel-1/">
           <span class="ac-level-n">1</span>
-          <span class="ac-level-txt"><b>Nível 1 · Trilha de criptoeconomia</b><span id="ac-level1-detail">10 módulos</span></span>
+          <span class="ac-level-txt"><b>Curso 1 · Criptoeconomia</b><span id="ac-level1-detail">10 módulos</span></span>
           <span class="ac-level-go">Abrir →</span>
         </a>
-        <div class="ac-level locked"><span class="ac-level-n">2</span><span class="ac-level-txt"><b>Nível 2</b><span>Em breve</span></span></div>
-        <div class="ac-level locked"><span class="ac-level-n">3</span><span class="ac-level-txt"><b>Nível 3</b><span>Em breve</span></span></div>
-        <div class="ac-level locked"><span class="ac-level-n">4</span><span class="ac-level-txt"><b>Nível 4</b><span>Em breve</span></span></div>
-        <div class="ac-level locked"><span class="ac-level-n">5</span><span class="ac-level-txt"><b>Nível 5</b><span>Em breve</span></span></div>
-      </div>
-      <h3 class="ac-ref-grupo">Trilhas</h3>
-      <div class="ac-levels">
         <a class="ac-level" href="trilhas/tokenizacao/">
-          <span class="ac-level-n">T</span>
-          <span class="ac-level-txt"><b>Trilha Tokenização</b><span>Ações, Tesouro americano, ouro e stablecoins na blockchain · 4 módulos, 1 disponível</span></span>
+          <span class="ac-level-n">2</span>
+          <span class="ac-level-txt"><b>Curso 2 · Tokenização</b><span>Ações, Tesouro americano, ouro e stablecoins na blockchain · 4 módulos, 1 disponível</span></span>
           <span class="ac-level-go">Abrir →</span>
         </a>
+        <div class="ac-level locked"><span class="ac-level-n">3</span><span class="ac-level-txt"><b>Curso 3</b><span>Em breve</span></span></div>
+        <div class="ac-level locked"><span class="ac-level-n">4</span><span class="ac-level-txt"><b>Curso 4</b><span>Em breve</span></span></div>
       </div>
     </section>
 
@@ -164,10 +161,10 @@
       <!-- Artigos (01/12/2026): peças soltas, presas a uma data, cada uma uma
            página em academy/artigos/ no visual do dossiê (academy/_engine/).
            Mais novo em cima. O primeiro texto escrito ("Wall Street na
-           blockchain") virou o módulo 1 da trilha Tokenização. -->
+           blockchain") virou o módulo 1 do Curso 2 (Tokenização). -->
       <h2>Artigos</h2>
       <p class="ac-sub">Textos sobre o que está acontecendo no mercado, cada um com a data em que foi escrito. Diferente dos cursos, não têm ordem: leia o que te interessar.</p>
-      <div class="ac-empty"><b>Primeiros artigos em produção</b>O primeiro texto do Academy, "Wall Street na blockchain", virou o módulo 1 da trilha Tokenização, porque faz parte de uma sequência.<br><a class="ac-btn" href="trilhas/tokenizacao/" style="margin-top:16px">Abrir a trilha Tokenização →</a></div>
+      <div class="ac-empty"><b>Primeiros artigos em produção</b>O primeiro texto do Academy, "Wall Street na blockchain", virou o módulo 1 do Curso 2 · Tokenização, porque faz parte de uma sequência.<br><a class="ac-btn" href="trilhas/tokenizacao/" style="margin-top:16px">Abrir o Curso 2 · Tokenização →</a></div>
     </section>
 
     <!-- Biblioteca (01/12/2026; antes abas Links e Papers, de 21/10/2026):
