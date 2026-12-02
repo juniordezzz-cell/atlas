@@ -53,3 +53,8 @@
   .cab-obj-caixa .objective-list { grid-template-columns: 1fr; }
 }
 @media print { .cab-obj-caixa { position: static; box-shadow: none; } }
+
+/* 02/12/2026: o módulo inteiro entrava com fade de 0,5 s (.fade-in, do
+   legacy.css) e somava com as entradas das aulas: a tela abria apagada.
+   Visual sereno: sem animação de entrada. */
+.fade-in { animation: none !important; }

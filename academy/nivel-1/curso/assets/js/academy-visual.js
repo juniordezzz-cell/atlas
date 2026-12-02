@@ -104,18 +104,16 @@ const AcademyVisual={
  rolar(raiz){
   if(!window.gsap||!window.ScrollTrigger)return;
   gsap.registerPlugin(ScrollTrigger);
-  const scroller=this.rolagem(),calmo=this.calmo(),largo=!!window.matchMedia?.('(min-width:1100px)').matches;
+  const scroller=this.rolagem();
   /* O índice começa por "Como tudo começou" e segue as aulas na mesma ordem. */
   const aulas=[...raiz.querySelectorAll('#tab-content .aula-historia, #tab-content .lesson')];
   const links=[...raiz.querySelectorAll('.lesson-toc a')].filter(l=>!/Indo além/.test(l.textContent));
   aulas.forEach((a,i)=>{
    ScrollTrigger.create({trigger:a,scroller,start:'top 45%',end:'bottom 45%',onToggle:s=>{if(s.isActive){links.forEach(l=>l.classList.remove('ativo'));links[i]?.classList.add('ativo');}}});
-   if(calmo)return;
-   const vis=a.querySelector('.aula-visual');
-   gsap.from(a,{opacity:0,y:24,duration:0.6,ease:'power2.out',scrollTrigger:{trigger:a,scroller,start:'top 90%',once:true}});
-   /* O palco entra da direita só quando é coluna própria (>= 1100px); no celular,
-      o deslocamento alargaria a página durante a animação. */
-   if(vis)gsap.from(vis,{opacity:0,x:largo?28:0,y:largo?0:16,duration:0.8,delay:0.12,ease:'power3.out',scrollTrigger:{trigger:a,scroller,start:'top 82%',once:true}});
+   /* 02/12/2026: saíram as entradas com opacidade 0 (aulas e palco). Ao abrir
+      o curso, tudo o que estava na tela começava apagado e aparecia aos poucos:
+      era o "escurecimento" que o dono via, mais longo em PC lento ou aba de
+      fundo. Regra do visual sereno: sem animação de entrada. */
   });
   const barra=raiz.querySelector('.aula-progresso i'),cont=raiz.querySelector('#tab-content');
   if(barra&&cont)ScrollTrigger.create({trigger:cont,scroller,start:'top top',end:'bottom bottom',onUpdate:s=>{barra.style.transform='scaleX('+s.progress.toFixed(3)+')';}});
