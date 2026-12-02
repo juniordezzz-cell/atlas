@@ -2025,7 +2025,7 @@
       /* "Aprenda no Academy" nas ferramentas (01/12/2026); usa as listas */
       var aprenda = document.createElement('script');
       aprenda.async = false;
-      aprenda.src = RAIZ + 'core/ui/atlas-aprenda.js?v=5';
+      aprenda.src = RAIZ + 'core/ui/atlas-aprenda.js?v=7';
       document.head.appendChild(aprenda);
     }
     if (!document.querySelector('script[data-atlas-voz]')) {

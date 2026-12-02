@@ -30,6 +30,7 @@
     ".atlas-aprenda{display:flex;align-items:center;gap:8px 14px;flex-wrap:wrap;margin:10px 0 14px;padding:9px 16px;" +
     "border-radius:var(--atlas-r-md,14px);background:var(--sereno-fill,rgba(148,170,215,.045));border:1px solid rgba(148,170,215,.10);" +
     "color:var(--texto-fraco,#8C9AB0);font:500 13.5px/1.4 var(--fonte-corpo,'Inter',system-ui,sans-serif);text-decoration:none}" +
+    ".atlas-aprenda{box-sizing:border-box;max-width:100%;min-width:0}" +
     "a.atlas-aprenda:hover{color:var(--texto,#E6ECF5);border-color:rgba(0,191,255,.35)}" +
     ".atlas-aprenda__k{font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--atlas-acao,#00BFFF)}" +
     "a.atlas-aprenda b{margin-left:auto;font-weight:600;color:var(--atlas-acao,#00BFFF);white-space:nowrap}" +
@@ -38,6 +39,8 @@
     "border:1px solid rgba(148,170,215,.16);color:var(--texto,#E6ECF5);text-decoration:none;font-size:13px}" +
     ".atlas-aprenda__lista a:hover{border-color:rgba(0,191,255,.45)}" +
     ".atlas-aprenda__lista small{font-size:10.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--texto-fraco,#8C9AB0)}" +
+    // depois da regra do <b> (nowrap), senão ela vence no celular
+    "@media (max-width:600px){a.atlas-aprenda b{white-space:normal;margin-left:0}}" +
     "@media print{.atlas-aprenda{display:none}}";
 
   var faixa = null;
@@ -79,7 +82,10 @@
   function coloca() {
     if (faixa.isConnected) return;
     var cab = document.querySelector("header.topbar") || document.querySelector("main header, .wrap > header, body > header") ||
-              (document.querySelector("h1") && document.querySelector("h1").closest("header, section, .hero, .cab, div"));
+              (document.querySelector("h1") && (document.querySelector("h1").closest("header") || document.querySelector("h1").closest("section, .hero, .cab, div")));
+    /* h1 dentro de um bloco que está dentro do cabeçalho (ex.: Medo e Ganância,
+       header.mg-top > div.top > h1): a faixa vai depois do cabeçalho inteiro,
+       não dentro dele (lá ela herdava recuo e estourava a tela do celular) */
     if (cab && cab.parentNode) {
       var ps = getComputedStyle(cab.parentNode);
       /* pai em grade com áreas nomeadas (ex.: Trade, "topbar" "view"): uma
