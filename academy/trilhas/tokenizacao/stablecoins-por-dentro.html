@@ -1,0 +1,501 @@
+<!doctype html>
+<html lang="pt-BR" data-module="academy">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Curso 2 · Tokenização, módulo 5: o que existe por trás de USDT, USDC e USDe, como elas seguram o US$ 1, quando perderam a paridade e o que a lei GENIUS exige.">
+<title>Stablecoins por dentro · Curso 2 · ATLAS Academy</title>
+<link rel="icon" type="image/png" href="../../../assets/iconeatlas.png">
+<link rel="stylesheet" href="../../_engine/tema-d.css">
+<link rel="stylesheet" href="../../_engine/ativo.css">
+<link rel="stylesheet" href="../../_engine/artigo.css">
+<style>:root{--acc:#6FA8FF;--acc-soft:#6FA8FF1f}</style>
+<script src="../../../core/atlas-storage.js"></script>
+<script src="../../../core/settings.js"></script>
+<script src="../../../core/atlas-demo.js"></script>
+<script src="../../../core/i18n.js"></script>
+<script src="../../../core/currency.js"></script>
+<script src="../../../core/atlas-boot.js"></script>
+<script src="../../../core/atlas-auth.js"></script>
+<script src="../../../core/atlas-secure.js"></script>
+<!--
+  ATLAS Academy · Curso 2 · Tokenização · Módulo 5 de 5 · 01/12/2026
+  Visual: academy/_engine; comportamento em _engine/modulo.js.
+  Números: Mercado do ATLAS (CoinGecko) em 01/12/2026; reservas da Tether
+  pelo atestado do 2º tri de 2026 (BDO); casos USDC/SVB 2023 e UST 2022.
+-->
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-resumo" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></symbol>
+  <symbol id="i-moeda" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M15 9.5c-.5-1-1.6-1.5-3-1.5-1.7 0-3 .8-3 2s1.3 1.7 3 2 3 .8 3 2-1.3 2-3 2c-1.4 0-2.5-.5-3-1.5M12 6v2M12 16v2"/></symbol>
+  <symbol id="i-grade" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></symbol>
+  <symbol id="i-balanca" viewBox="0 0 24 24"><path d="M12 3v18M5 21h14M6 7h12"/><path d="m6 7-3 7a3 3 0 0 0 6 0zM18 7l-3 7a3 3 0 0 0 6 0z"/></symbol>
+  <symbol id="i-cofre" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="12" cy="12" r="3.5"/><path d="M12 8.5V7M15.5 12H17M7 20v1.5M17 20v1.5"/></symbol>
+  <symbol id="i-alerta" viewBox="0 0 24 24"><path d="M12 3 2 20h20z"/><path d="M12 9v5M12 17v.5"/></symbol>
+  <symbol id="i-escudo" viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/><path d="M12 8v5M12 16.5v.5"/></symbol>
+  <symbol id="i-capelo" viewBox="0 0 24 24"><path d="m2 9 10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/></symbol>
+  <symbol id="i-livro" viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5"/></symbol>
+</svg>
+
+<header class="topo">
+  <a class="voltar" href="./">← Curso 2 · Tokenização</a>
+  <a class="ficha-estudo" href="../../nivel-1/#m7/content" style="margin-right:22px">Base: Curso 1, módulo 7 →</a>
+  <a class="ficha-estudo" href="#fontes" style="margin-left:0">Fontes →</a>
+</header>
+
+<section id="resumo" class="resumo">
+  <div class="resumo-cabeca">
+    <span class="resumo-logo ico-art"><svg class="ico"><use href="#i-moeda"/></svg></span>
+    <div class="resumo-id">
+      <span class="eyebrow">Curso 2 · Tokenização · Módulo 5 de 5 · Dados de 01/12/2026</span>
+      <h1>Stablecoins por dentro<span class="ticker">o dólar que virou token</span></h1>
+    </div>
+    <div class="resumo-notas">
+      <div class="nota"><span class="k">Leitura</span><b>16</b><small>min</small><span class="v">nível intermediário</span></div>
+    </div>
+  </div>
+
+  <div class="kpis">
+    <div class="kpi"><span class="k">USDT (Tether)</span><b>US$ 173,2 bi</b><span class="d">a maior · <a href="#f-1">CoinGecko</a> · 01/12/2026</span><span class="selo selo-ok">✓ verificado</span></div>
+    <div class="kpi"><span class="k">USDC (Circle)</span><b>US$ 68,8 bi</b><span class="d">a segunda · <a href="#f-1">CoinGecko</a> · 01/12/2026</span><span class="selo selo-ok">✓ verificado</span></div>
+    <div class="kpi"><span class="k">As 8 maiores somam</span><b>≈ US$ 263 bi</b><span class="d">conta do ATLAS · <a href="#f-1">CoinGecko</a></span><span class="selo selo-dos">dossiê</span></div>
+    <div class="kpi"><span class="k">Folga da Tether</span><b>US$ 4,1 bi</b><span class="d">reserva acima do devido · 2º tri/2026 · <a href="#f-2">The Block</a></span><span class="selo selo-ok">✓ verificado</span></div>
+    <div class="kpi"><span class="k">Pior momento do USDC</span><b>≈ US$ 0,88</b><span class="d">mar/2023, quebra do SVB · <a href="#f-7">The Block</a></span><span class="selo selo-ok">✓ verificado</span></div>
+    <div class="kpi"><span class="k">Sumiu com o UST</span><b>≈ US$ 48 bi</b><span class="d">em uma semana, mai/2022 · <a href="#f-10">The Block</a></span><span class="selo selo-ok">✓ verificado</span></div>
+  </div>
+
+  <div class="resumo-colunas">
+    <div class="col"><h4>A ideia</h4>
+      <p>Uma stablecoin é um token que tenta valer sempre US$ 1. O que segura esse preço é o que existe por trás: dinheiro e títulos do governo guardados por uma empresa, cripto travada num contrato ou uma operação de mercado. Saber qual é o lastro é saber qual é o risco.</p></div>
+    <div class="col"><h4>Riscos</h4><ul>
+      <li>Reserva guardada num banco que quebra</li>
+      <li>Emissor que não mostra tudo o que tem</li>
+      <li>Lastro em cripto que cai de preço</li>
+      <li>Modelos sem lastro real (algorítmicos)</li></ul></div>
+    <div class="col"><h4>Datas-chave</h4><ul>
+      <li><time>9/05/2022</time>UST perde a paridade; Terra para dia 13</li>
+      <li><time>10/03/2023</time>SVB quebra com US$ 3,3 bi do USDC</li>
+      <li><time>18/07/2025</time>Lei GENIUS é assinada nos EUA</li>
+      <li><time>31/07/2026</time>Atestado da Tether do 2º trimestre</li>
+      <li><time>01/12/2026</time>USDT em US$ 173,2 bi</li></ul></div>
+  </div>
+
+  <div class="tres-perguntas">
+    <h3>Em 3 perguntas<small>a resposta curta; os detalhes estão nos capítulos</small></h3>
+    <div class="tp-grade">
+      <div class="tp"><span class="tp-n">1</span><h4>O que garante o US$ 1?</h4><p>Nas maiores, uma reserva de dinheiro e títulos do Tesouro americano, guardada pelo emissor. Quem tem conta com ele pode trocar 1 token por US$ 1, e essa troca segura o preço.</p></div>
+      <div class="tp"><span class="tp-n">2</span><h4>Já deram errado?</h4><p>Sim. Em 2023 o USDC caiu a cerca de US$ 0,88 por dois dias, com parte da reserva presa num banco que quebrou, e voltou. Em 2022 o UST, sem reserva de verdade, foi a quase zero e não voltou.</p></div>
+      <div class="tp"><span class="tp-n">3</span><h4>Tem regra agora?</h4><p>Nos EUA, sim: a lei GENIUS, de julho de 2025, exige reserva 1 por 1 em dinheiro ou títulos curtos do governo e proíbe pagar juro direto a quem segura o token.</p></div>
+    </div>
+  </div>
+</section>
+
+<nav id="nav-capitulos" class="nav-capitulos" aria-label="Capítulos">
+  <div class="nav-trilho">
+    <a href="#resumo" class="on"><svg class="ico"><use href="#i-resumo"/></svg>Resumo</a>
+    <a href="#cap-1"><svg class="ico"><use href="#i-moeda"/></svg><span class="n">1</span>O que é</a>
+    <a href="#cap-2"><svg class="ico"><use href="#i-grade"/></svg><span class="n">2</span>Os tipos</a>
+    <a href="#cap-3"><svg class="ico"><use href="#i-balanca"/></svg><span class="n">3</span>O US$ 1</a>
+    <a href="#cap-4"><svg class="ico"><use href="#i-cofre"/></svg><span class="n">4</span>Reservas</a>
+    <a href="#cap-5"><svg class="ico"><use href="#i-alerta"/></svg><span class="n">5</span>Quando dá errado</a>
+    <a href="#cap-6"><svg class="ico"><use href="#i-escudo"/></svg><span class="n">6</span>Regras e riscos</a>
+    <a href="#cap-7"><svg class="ico"><use href="#i-capelo"/></svg><span class="n">7</span>Teste</a>
+    <a href="#fontes"><svg class="ico"><use href="#i-livro"/></svg>Fontes</a>
+  </div>
+  <div class="nav-progresso"><i id="progresso"></i></div>
+</nav>
+
+<main class="grade">
+<article id="leitura" class="leitura">
+
+<section class="capitulo" id="cap-1">
+  <header class="cap-cabeca"><span class="cap-ico"><svg class="ico"><use href="#i-moeda"/></svg></span><span class="cap-num">Capítulo 1</span><h2>O que é uma stablecoin</h2></header>
+  <div class="secao" id="s-oque" data-painel="oque">
+    <h3>Um dólar que anda pela blockchain</h3>
+    <p>Uma <strong>stablecoin</strong> é um token feito para valer sempre a mesma coisa, quase sempre US$ 1. Ela existe para dar ao mundo cripto um dinheiro que não sobe nem desce: serve para guardar valor entre uma operação e outra, mandar dinheiro para fora em minutos e pagar a compra de outros tokens.</p>
+    <p>Neste curso ela apareceu o tempo todo: as ações tokenizadas são pagas em stablecoin (<a href="wall-street-na-blockchain.html">módulo 1</a>), os fundos de Tesouro aceitam e devolvem USDC (<a href="tesouro-americano-na-blockchain.html">módulo 2</a>) e os pools de crédito recebem depósitos em USDC (<a href="credito-privado-tokenizado.html">módulo 4</a>).</p>
+    <p class="destaque-txt"><strong>Novo no assunto?</strong> O básico de stablecoins, para que servem e como comprar, está no <a href="../../nivel-1/#m7/content">Curso 1, módulo 7</a>. Aqui o foco é o que existe por trás de cada uma.</p>
+  </div>
+  <div class="secao" id="s-numeros" data-painel="numeros">
+    <h3>Duas empresas são quase tudo</h3>
+    <p>Em 01/12/2026, o Mercado do ATLAS mostrava o <strong>USDT</strong>, da Tether, com US$ 173,2 bilhões e o <strong>USDC</strong>, da Circle, com US$ 68,8 bilhões. As oito maiores somavam cerca de US$ 263 bilhões; as duas primeiras, sozinhas, eram mais de 90% disso<a class="ref" href="#f-1">[1]</a>. Somando todas as stablecoins, a <a href="../../../mercado/index.html?aba=defi">aba DeFi do Mercado</a> mostrava cerca de US$ 280 bilhões<a class="ref" href="#f-16">[16]</a>.</p>
+    <p>Depois delas vêm moedas bem menores e de tipos diferentes: USDS e DAI (lastro em cripto), USDe (sintética), USD1 e PYUSD (lastro em dólar)<a class="ref" href="#f-1">[1]</a>.</p>
+    <p class="destaque-txt"><strong>Leitura:</strong> "stablecoin" não é uma coisa só. Duas moedas que valem US$ 1 hoje podem ter riscos completamente diferentes.</p>
+  </div>
+</section>
+
+<section class="capitulo" id="cap-2">
+  <header class="cap-cabeca"><span class="cap-ico"><svg class="ico"><use href="#i-grade"/></svg></span><span class="cap-num">Capítulo 2</span><h2>Os quatro tipos</h2></header>
+  <div class="secao" id="s-tipos" data-painel="tipos">
+    <h3>O que existe por trás de cada uma</h3>
+    <ul>
+      <li><strong>Lastro em dólar</strong> (USDT, USDC, PYUSD, USD1): uma empresa guarda dinheiro e títulos do Tesouro e emite um token para cada dólar guardado.</li>
+      <li><strong>Lastro em cripto</strong> (DAI, USDS): o usuário trava cripto num contrato, em valor maior que as moedas que retira, como um penhor.</li>
+      <li><strong>Sintética</strong> (USDe, da Ethena): a reserva é cripto, mas com uma aposta contrária no mercado futuro que anula a variação de preço<a class="ref" href="#f-12">[12]</a>.</li>
+      <li><strong>Algorítmica</strong> (UST, da Terra, extinta): sem reserva de verdade, só um mecanismo de troca com outro token, o LUNA<a class="ref" href="#f-10">[10]</a>.</li>
+    </ul>
+    <p class="destaque-txt"><strong>Leitura:</strong> do primeiro ao último tipo, o lastro fica cada vez menos parecido com dinheiro guardado. O risco cresce junto.</p>
+  </div>
+</section>
+
+<section class="capitulo" id="cap-3">
+  <header class="cap-cabeca"><span class="cap-ico"><svg class="ico"><use href="#i-balanca"/></svg></span><span class="cap-num">Capítulo 3</span><h2>Como o preço fica em US$ 1</h2></header>
+  <div class="secao" id="s-paridade" data-painel="paridade">
+    <h3>Criar, resgatar e a arbitragem</h3>
+    <p>Nas stablecoins com lastro em dólar, quem tem conta com o emissor pode <strong>criar</strong> tokens (entrega US$ 1, recebe 1 token) e <strong>resgatar</strong> (entrega 1 token, recebe US$ 1). Essa porta de entrada e saída é o que segura o preço<a class="ref" href="#f-5">[5]</a>.</p>
+    <p>Se o token cai para US$ 0,99 numa corretora, alguém compra barato, resgata por US$ 1 e embolsa a diferença. Essa compra empurra o preço de volta. Se o token sobe para US$ 1,01, o caminho é o inverso: cria-se token por US$ 1 e vende-se mais caro. Esse jogo de comprar num lugar e vender noutro chama-se <strong>arbitragem</strong>.</p>
+    <p class="destaque-txt"><strong>Leitura:</strong> a paridade só funciona se as pessoas acreditarem que o resgate vai ser pago. Quando essa confiança balança, o preço sai do lugar, como no capítulo 5.</p>
+  </div>
+</section>
+
+<section class="capitulo" id="cap-4">
+  <header class="cap-cabeca"><span class="cap-ico"><svg class="ico"><use href="#i-cofre"/></svg></span><span class="cap-num">Capítulo 4</span><h2>Por dentro das reservas</h2></header>
+  <div class="secao" id="s-tether" data-painel="tether">
+    <h3 class="com-logo"><span class="logo" data-img="../../_engine/logos/tether.png">T</span>Tether <span class="marca-tk">USDT</span></h3>
+    <p>No atestado de 30/06/2026, feito pela empresa de contabilidade BDO e publicado em 31/07, a Tether declarou US$ 187,75 bilhões em ativos para US$ 183,64 bilhões em tokens a pagar. A diferença, a folga, era de US$ 4,11 bilhões, metade dos US$ 8,23 bilhões do trimestre anterior<a class="ref" href="#f-2">[2]</a><a class="ref" href="#f-4">[4]</a>.</p>
+    <p>A maior parte da reserva está em títulos do Tesouro americano, cerca de 80% no 1º trimestre de 2026; o resto inclui ouro, bitcoin e empréstimos<a class="ref" href="#f-3">[3]</a>. O lucro do 2º trimestre foi de US$ 1,5 bilhão, vindo principalmente dos juros desses títulos<a class="ref" href="#f-3">[3]</a>.</p>
+    <p>Um detalhe importante: <strong>atestado não é auditoria</strong>. O atestado confere os números de um dia; a auditoria completa examina a empresa inteira ao longo do ano<a class="ref" href="#f-4">[4]</a>.</p>
+  </div>
+  <div class="secao" id="s-usdc" data-painel="usdc">
+    <h3 class="com-logo"><span class="logo" data-img="../../_engine/logos/circle-internet-financial.svg">C</span>Circle <span class="marca-tk">USDC · CRCL na NYSE</span></h3>
+    <p>A maior parte da reserva do USDC fica no <strong>Circle Reserve Fund</strong>, um fundo do mercado monetário registrado na SEC e administrado pela BlackRock, que aplica em títulos curtos do Tesouro e operações compromissadas. O resto é dinheiro em grandes bancos<a class="ref" href="#f-5">[5]</a><a class="ref" href="#f-6">[6]</a>.</p>
+    <p>A Circle publica a composição da reserva e um atestado mensal de uma das quatro grandes empresas de auditoria<a class="ref" href="#f-5">[5]</a>. A empresa tem ações na bolsa de Nova York (CRCL), como aparece no <a href="wall-street-na-blockchain.html">módulo 1</a>.</p>
+  </div>
+  <div class="secao" id="s-usde" data-painel="usde">
+    <h3 class="com-logo"><span class="logo" data-img="../../_engine/logos/ethena.png">E</span>Ethena <span class="marca-tk">USDe</span></h3>
+    <p>O USDe não guarda dólar. A reserva é ether em staking, e a Ethena abre ao mesmo tempo uma posição <strong>vendida</strong> no mercado futuro do mesmo valor. Se o ether cai, a posição vendida ganha; se sobe, perde. As duas se anulam, e o conjunto fica estável<a class="ref" href="#f-12">[12]</a><a class="ref" href="#f-13">[13]</a>.</p>
+    <p>O rendimento vem do staking e da taxa de financiamento que quem aposta na alta paga a quem está vendido. Quem deposita USDe recebe <strong>sUSDe</strong>, que vale cada vez mais USDe<a class="ref" href="#f-12">[12]</a>. O risco: se essa taxa ficar negativa por muito tempo, o rendimento some e a reserva passa a pagar a conta; e parte da reserva fica em corretoras<a class="ref" href="#f-13">[13]</a>. Em junho de 2026, a Ethena pôs mais de US$ 200 milhões das reservas no fundo JAAA, de crédito (<a href="credito-privado-tokenizado.html">módulo 4</a>).</p>
+  </div>
+</section>
+
+<section class="capitulo" id="cap-5">
+  <header class="cap-cabeca"><span class="cap-ico"><svg class="ico"><use href="#i-alerta"/></svg></span><span class="cap-num">Capítulo 5</span><h2>Quando perdem o US$ 1</h2></header>
+  <div class="secao" id="s-svb" data-painel="svb">
+    <h3>USDC e o Silicon Valley Bank, 2023</h3>
+    <p>Em 10/03/2023, o banco americano Silicon Valley Bank (SVB) quebrou. A Circle tinha US$ 3,3 bilhões da reserva do USDC lá, cerca de 8% dos US$ 40 bilhões em reserva na época<a class="ref" href="#f-7">[7]</a>.</p>
+    <p>Com medo de não receber, muita gente vendeu, e o USDC chegou a cerca de US$ 0,88. Em 12/03, o governo americano garantiu todos os depósitos do banco, e o token voltou para perto de US$ 1 nos dias seguintes<a class="ref" href="#f-7">[7]</a><a class="ref" href="#f-8">[8]</a>.</p>
+    <p class="destaque-txt"><strong>Leitura:</strong> o USDC tinha reserva de verdade. O susto veio de <em>onde</em> ela estava guardada.</p>
+  </div>
+  <div class="secao" id="s-ust" data-painel="ust">
+    <h3>UST e a Terra, 2022</h3>
+    <p>O UST não tinha reserva em dólar. Para segurar o preço, o sistema deixava trocar 1 UST por US$ 1 em LUNA, o outro token da rede. Funcionava enquanto o LUNA valia muito<a class="ref" href="#f-10">[10]</a>.</p>
+    <p>Em 09/05/2022, o UST saiu da paridade. Quanto mais gente trocava UST por LUNA, mais LUNA era criado, e o preço dele desabava: de mais de US$ 80 para US$ 0,69 em cinco dias. Em uma semana, cerca de US$ 48 bilhões dos US$ 49 bilhões que os dois valiam sumiram, e a rede Terra foi parada em 13/05<a class="ref" href="#f-10">[10]</a><a class="ref" href="#f-11">[11]</a>.</p>
+    <p class="destaque-txt"><strong>Leitura:</strong> este é o efeito "espiral da morte": o mecanismo que deveria salvar o preço acelera a queda. O UST nunca voltou.</p>
+  </div>
+</section>
+
+<section class="capitulo" id="cap-6">
+  <header class="cap-cabeca"><span class="cap-ico"><svg class="ico"><use href="#i-escudo"/></svg></span><span class="cap-num">Capítulo 6</span><h2>Regras e riscos</h2></header>
+  <div class="secao" id="s-genius" data-painel="genius">
+    <h3>A lei GENIUS, nos EUA</h3>
+    <p>Assinada em 18/07/2025, a lei GENIUS é a primeira regra federal americana para stablecoins de pagamento<a class="ref" href="#f-14">[14]</a><a class="ref" href="#f-15">[15]</a>. Os pontos principais:</p>
+    <ul>
+      <li>reserva de 1 por 1, só em dinheiro, depósitos garantidos ou títulos curtos do Tesouro;</li>
+      <li>o emissor não pode pagar juro direto a quem segura o token;</li>
+      <li>limites para reaproveitar a reserva em outras operações;</li>
+      <li>se o emissor quebrar, quem tem o token recebe antes dos outros credores.</li>
+    </ul>
+    <p class="destaque-txt"><strong>Leitura:</strong> a lei proíbe o juro na stablecoin. Por isso existem produtos à parte para quem quer rendimento, como os fundos de Tesouro do <a href="tesouro-americano-na-blockchain.html">módulo 2</a>.</p>
+  </div>
+  <div class="secao" id="s-riscos" data-painel="checklist">
+    <h3>O que conferir antes de guardar dinheiro numa</h3>
+    <p>Qual é o lastro? Onde ele está guardado? O emissor publica atestados com frequência, e de quem? A moeda já perdeu a paridade, e o que aconteceu depois? Quem pode resgatar direto com o emissor?</p>
+    <p class="destaque-txt"><strong>Leitura:</strong> segurança em stablecoin vem da reserva e da transparência, não do nome. O preço de US$ 1 de hoje não diz nada sobre a crise de amanhã.</p>
+  </div>
+</section>
+
+<section class="capitulo" id="cap-7">
+  <header class="cap-cabeca"><span class="cap-ico"><svg class="ico"><use href="#i-capelo"/></svg></span><span class="cap-num">Capítulo 7</span><h2>Teste seu entendimento <span class="placar" id="placar">0/4</span></h2></header>
+  <div class="secao" id="s-quiz" data-painel="glossario">
+    <div class="quiz" id="quiz"></div>
+  </div>
+</section>
+
+</article>
+
+<aside id="trilho" class="trilho">
+<div id="paineis" class="paineis">
+
+  <figure id="viz-oque" class="viz on" data-tipo="ficha">
+    <div class="viz-rotulo"><span>Para que serve</span><span class="viz-secao">§1</span></div>
+    <h3 class="viz-titulo">Onde a stablecoin aparece no curso</h3>
+    <p class="viz-sub">Ela é o dinheiro de todos os outros módulos</p>
+    <div class="viz-corpo viz-html">
+      <ul class="linhas">
+        <li><span class="logo p">1</span><b>Ações tokenizadas</b><em>compra paga em stablecoin</em></li>
+        <li><span class="logo p">2</span><b>Tesouro tokenizado</b><em>aplicação e resgate em USDC</em></li>
+        <li><span class="logo p">3</span><b>Ouro tokenizado</b><em>XAUT é da mesma Tether do USDT</em></li>
+        <li><span class="logo p">4</span><b>Crédito privado</b><em>depósito em USDC no pool</em></li>
+      </ul>
+      <div class="caixa-p"><b>No dia a dia:</b> guardar valor sem sair do cripto, mandar dinheiro para fora em minutos, a qualquer hora, e pagar a compra de outros tokens.</div>
+      <dl class="mini"><span class="mini-t">O que significa</span>
+        <div><dt>Stablecoin</dt><dd>token feito para valer sempre o mesmo, quase sempre US$ 1.</dd></div>
+        <div><dt>Paridade</dt><dd>estar valendo exatamente o que promete (em inglês, peg).</dd></div>
+      </dl>
+    </div>
+    <figcaption class="viz-rodape"><span class="viz-fonte">ATLAS Academy, módulos 1 a 4 deste curso</span><span class="selo selo-dos">dossiê</span></figcaption>
+  </figure>
+
+  <figure id="viz-numeros" class="viz" data-tipo="ficha">
+    <div class="viz-rotulo"><span>Ranking</span><span class="viz-secao">§1</span></div>
+    <h3 class="viz-titulo">As 8 maiores stablecoins</h3>
+    <p class="viz-sub">Valor de mercado em 01/12/2026</p>
+    <div class="viz-corpo viz-html">
+      <ul class="linhas">
+        <li class="on"><span class="logo p" data-img="../../_engine/logos/tether.png">T</span><b>USDT · Tether</b><em>US$ 173,2 bi</em></li>
+        <li class="on"><span class="logo p" data-img="../../_engine/logos/circle-internet-financial.svg">C</span><b>USDC · Circle</b><em>US$ 68,8 bi</em></li>
+        <li><span class="logo p">S</span><b>USDS · Sky</b><em>US$ 7,0 bi</em></li>
+        <li><span class="logo p" data-img="../../_engine/logos/ethena.png">E</span><b>USDe · Ethena</b><em>US$ 4,8 bi</em></li>
+        <li><span class="logo p">D</span><b>DAI · Sky</b><em>US$ 4,3 bi</em></li>
+        <li><span class="logo p">W</span><b>USD1 · World Liberty</b><em>US$ 2,4 bi</em></li>
+        <li><span class="logo p" data-img="../../_engine/logos/paxos.png">P</span><b>PYUSD · PayPal</b><em>US$ 2,3 bi</em></li>
+        <li><span class="logo p">F</span><b>FDUSD · First Digital</b><em>US$ 0,3 bi</em></li>
+      </ul>
+      <dl class="mini"><span class="mini-t">O que significa</span>
+        <div><dt>Valor de mercado</dt><dd>quantos tokens existem × preço; numa stablecoin, ≈ quantos dólares ela deve.</dd></div>
+      </dl>
+    </div>
+    <figcaption class="viz-rodape"><span class="viz-fonte">Fonte: <a href="#f-1">CoinGecko via Mercado do ATLAS</a></span><span class="selo selo-ok">✓ verificado</span></figcaption>
+  </figure>
+
+  <figure id="viz-tipos" class="viz" data-tipo="ficha">
+    <div class="viz-rotulo"><span>Comparação</span><span class="viz-secao">§2</span></div>
+    <h3 class="viz-titulo">Os quatro tipos de lastro</h3>
+    <p class="viz-sub">Do mais parecido com dinheiro ao menos</p>
+    <div class="viz-corpo viz-html">
+      <div class="duas">
+        <div class="h"></div><div class="h">Lastro</div><div class="h">Exemplo e risco</div>
+        <div class="k">Em dólar</div><div>Dinheiro e Tesouro com uma empresa</div><div><b>USDT, USDC</b><small>banco, emissor, transparência</small></div>
+        <div class="k">Em cripto</div><div>Cripto travada, a mais do que o emitido</div><div><b>DAI, USDS</b><small>queda forte da garantia</small></div>
+        <div class="k">Sintética</div><div>Cripto + aposta contrária no futuro</div><div><b>USDe</b><small>taxa negativa, corretora</small></div>
+        <div class="k">Algorítmica</div><div>Nenhum, só troca por outro token</div><div><b>UST (extinta)</b><small>espiral da morte</small></div>
+      </div>
+      <dl class="mini"><span class="mini-t">O que significa</span>
+        <div><dt>Lastro</dt><dd>o que existe por trás do token e garante o valor dele.</dd></div>
+        <div><dt>Mercado futuro</dt><dd>contratos que apostam no preço de um ativo numa data futura.</dd></div>
+      </dl>
+    </div>
+    <figcaption class="viz-rodape"><span class="viz-fonte">Fonte: <a href="#f-5">Circle</a>, <a href="#f-12">CoinGecko Learn</a>, <a href="#f-10">The Block</a></span><span class="selo selo-ok">✓ verificado</span></figcaption>
+  </figure>
+
+  <figure id="viz-paridade" class="viz" data-tipo="fluxo">
+    <div class="viz-rotulo"><span>Passo a passo</span><span class="viz-secao">§3</span></div>
+    <h3 class="viz-titulo">Como o preço volta para US$ 1</h3>
+    <p class="viz-sub">A arbitragem, quando o token cai</p>
+    <div class="viz-corpo viz-html">
+      <ol class="fluxo">
+        <li><b>Queda</b><span>o token passa a valer US$ 0,99 numa corretora</span></li>
+        <li><b>Compra barata</b><span>alguém compra 1.000 tokens por US$ 990</span></li>
+        <li><b>Resgate</b><span>entrega os 1.000 tokens ao emissor e recebe US$ 1.000</span></li>
+        <li><b>Lucro</b><span>US$ 10 de diferença, sem risco de preço</span></li>
+        <li><b>Preço volta</b><span>as compras empurram o token de novo para US$ 1</span></li>
+      </ol>
+      <dl class="mini"><span class="mini-t">O que significa</span>
+        <div><dt>Arbitragem</dt><dd>comprar barato num lugar e vender mais caro em outro.</dd></div>
+        <div><dt>Resgate</dt><dd>devolver o token ao emissor e receber o dólar.</dd></div>
+      </dl>
+    </div>
+    <figcaption class="viz-rodape"><span class="viz-fonte">Exemplo elaborado pelo ATLAS; mecanismo: <a href="#f-5">Circle</a></span><span class="selo selo-dos">dossiê</span></figcaption>
+  </figure>
+
+  <figure id="viz-tether" class="viz" data-tipo="ficha">
+    <div class="viz-rotulo"><span>Reserva</span><span class="viz-secao">§4</span></div>
+    <h3 class="viz-titulo">O balanço da Tether</h3>
+    <p class="viz-sub">Atestado de 30/06/2026 (BDO)</p>
+    <div class="viz-corpo viz-html">
+      <dl class="ficha">
+        <div class="ficha-item"><dt>Ativos</dt><dd>US$ 187,75 bi</dd></div>
+        <div class="ficha-item"><dt>Tokens a pagar</dt><dd>US$ 183,64 bi</dd></div>
+        <div class="ficha-item"><dt>Folga (2º tri)</dt><dd>US$ 4,11 bi</dd></div>
+        <div class="ficha-item"><dt>Folga (1º tri)</dt><dd>US$ 8,23 bi</dd></div>
+      </dl>
+      <div class="caixa-p"><b>A conta:</b> US$ 187,75 bi − US$ 183,64 bi = US$ 4,11 bi. Para cada US$ 100 em USDT, cerca de US$ 102 em ativos. Lucro do trimestre: US$ 1,5 bi.</div>
+      <dl class="mini"><span class="mini-t">O que significa</span>
+        <div><dt>Atestado</dt><dd>conferência dos números num dia; não é auditoria completa.</dd></div>
+        <div><dt>Folga</dt><dd>reserva acima do que a empresa deve aos donos dos tokens.</dd></div>
+        <div><dt>BDO</dt><dd>empresa internacional de contabilidade que assina o atestado.</dd></div>
+      </dl>
+    </div>
+    <figcaption class="viz-rodape"><span class="viz-fonte">Fonte: <a href="#f-2">The Block</a>, <a href="#f-3">Decrypt</a>, <a href="#f-4">crypto.news</a></span><span class="selo selo-ok">✓ verificado</span></figcaption>
+  </figure>
+
+  <figure id="viz-usdc" class="viz" data-tipo="ficha">
+    <div class="viz-rotulo"><span>Reserva</span><span class="viz-secao">§4</span></div>
+    <h3 class="viz-titulo">Onde fica o dinheiro do USDC</h3>
+    <p class="viz-sub">Circle, 2026</p>
+    <div class="viz-corpo viz-html">
+      <dl class="fatos">
+        <dt>Maior parte</dt><dd>Circle Reserve Fund<small>fundo do mercado monetário registrado na SEC</small></dd>
+        <dt>Quem administra</dt><dd>BlackRock</dd>
+        <dt>Onde aplica</dt><dd>Títulos curtos do Tesouro e compromissadas</dd>
+        <dt>O resto</dt><dd>Dinheiro em grandes bancos</dd>
+        <dt>Transparência</dt><dd>Atestado mensal de uma das quatro grandes auditorias</dd>
+        <dt>Na bolsa</dt><dd>CRCL, NYSE</dd>
+      </dl>
+      <dl class="mini"><span class="mini-t">O que significa</span>
+        <div><dt>Mercado monetário</dt><dd>fundo de aplicações curtas e seguras, como títulos do governo.</dd></div>
+        <div><dt>Compromissada</dt><dd>empréstimo de um dia com título do governo como garantia.</dd></div>
+        <div><dt>SEC</dt><dd>a CVM dos EUA.</dd></div>
+      </dl>
+    </div>
+    <figcaption class="viz-rodape"><span class="viz-fonte">Fonte: <a href="#f-5">Circle</a>, <a href="#f-6">S&amp;P Global</a></span><span class="selo selo-ok">✓ verificado</span></figcaption>
+  </figure>
+
+  <figure id="viz-usde" class="viz" data-tipo="fluxo">
+    <div class="viz-rotulo"><span>Como funciona</span><span class="viz-secao">§4</span></div>
+    <h3 class="viz-titulo">O dólar sintético da Ethena</h3>
+    <p class="viz-sub">USDe: estável sem guardar dólar</p>
+    <div class="viz-corpo viz-html">
+      <ol class="fluxo">
+        <li><b>Reserva</b><span>ether em staking, que rende</span></li>
+        <li><b>Proteção</b><span>posição vendida de mesmo valor no mercado futuro</span></li>
+        <li><b>Ether cai</b><span>a reserva perde, a posição vendida ganha o mesmo</span></li>
+        <li><b>Rendimento</b><span>staking + taxa paga por quem aposta na alta</span></li>
+        <li><b>sUSDe</b><span>quem deposita recebe um token que vale cada vez mais USDe</span></li>
+      </ol>
+      <dl class="mini"><span class="mini-t">O que significa</span>
+        <div><dt>Posição vendida</dt><dd>aposta que ganha quando o preço cai (em inglês, short).</dd></div>
+        <div><dt>Taxa de financiamento</dt><dd>pagamento periódico entre quem aposta na alta e na baixa.</dd></div>
+      </dl>
+    </div>
+    <figcaption class="viz-rodape"><span class="viz-fonte">Fonte: <a href="#f-12">CoinGecko Learn</a>, <a href="#f-13">DEXTools</a></span><span class="selo selo-ok">✓ verificado</span></figcaption>
+  </figure>
+
+  <figure id="viz-svb" class="viz" data-tipo="ficha">
+    <div class="viz-rotulo"><span>Linha do tempo</span><span class="viz-secao">§5</span></div>
+    <h3 class="viz-titulo">O fim de semana do USDC</h3>
+    <p class="viz-sub">Março de 2023</p>
+    <div class="viz-corpo viz-html">
+      <ol class="tl">
+        <li class="tl-item neg"><time>10/03</time><p>SVB quebra; US$ 3,3 bi da reserva do USDC estão lá (≈ 8%)</p></li>
+        <li class="tl-item neg"><time>11/03</time><p>Venda em pânico: o USDC chega a ≈ US$ 0,88</p></li>
+        <li class="tl-item pos"><time>12/03</time><p>Governo dos EUA garante todos os depósitos do banco</p></li>
+        <li class="tl-item pos"><time>13/03</time><p>USDC volta para perto de US$ 1</p></li>
+      </ol>
+      <dl class="mini"><span class="mini-t">O que significa</span>
+        <div><dt>SVB</dt><dd>Silicon Valley Bank, banco americano de empresas de tecnologia.</dd></div>
+        <div><dt>FDIC</dt><dd>órgão americano que garante depósitos, parecido com o FGC.</dd></div>
+      </dl>
+    </div>
+    <figcaption class="viz-rodape"><span class="viz-fonte">Fonte: <a href="#f-7">The Block</a>, <a href="#f-8">Federal Reserve</a></span><span class="selo selo-ok">✓ verificado</span></figcaption>
+  </figure>
+
+  <figure id="viz-ust" class="viz" data-tipo="ficha">
+    <div class="viz-rotulo"><span>Linha do tempo</span><span class="viz-secao">§5</span></div>
+    <h3 class="viz-titulo">A espiral do UST</h3>
+    <p class="viz-sub">Maio de 2022</p>
+    <div class="viz-corpo viz-html">
+      <ol class="tl">
+        <li class="tl-item neg"><time>09/05</time><p>UST sai de US$ 1; começa a troca em massa por LUNA</p></li>
+        <li class="tl-item neg"><time>09–13/05</time><p>LUNA cai de mais de US$ 80 para US$ 0,69</p></li>
+        <li class="tl-item neg"><time>13/05</time><p>A rede Terra é parada</p></li>
+        <li class="tl-item neg"><time>1 semana</time><p>≈ US$ 48 bi de US$ 49 bi somem</p></li>
+      </ol>
+      <div class="caixa-p"><b>Por que espiral:</b> cada UST trocado criava mais LUNA; mais LUNA derrubava o preço dele; com LUNA mais barato, o UST valia ainda menos.</div>
+      <dl class="mini"><span class="mini-t">O que significa</span>
+        <div><dt>Algorítmica</dt><dd>stablecoin sem reserva, segurada só por regras de troca.</dd></div>
+        <div><dt>Espiral da morte</dt><dd>queda que se alimenta dela mesma.</dd></div>
+      </dl>
+    </div>
+    <figcaption class="viz-rodape"><span class="viz-fonte">Fonte: <a href="#f-10">The Block</a>, <a href="#f-11">Nasdaq</a>, <a href="#f-9">DefiLlama</a></span><span class="selo selo-ok">✓ verificado</span></figcaption>
+  </figure>
+
+  <figure id="viz-genius" class="viz" data-tipo="ficha">
+    <div class="viz-rotulo"><span>Regra</span><span class="viz-secao">§6</span></div>
+    <h3 class="viz-titulo">O que a lei GENIUS exige</h3>
+    <p class="viz-sub">EUA, assinada em 18/07/2025</p>
+    <div class="viz-corpo viz-html">
+      <ol class="check">
+        <li>Reserva de 1 por 1<small>dinheiro, depósitos garantidos ou títulos curtos do Tesouro</small></li>
+        <li>Sem juro para quem segura o token<small>rendimento só em produtos à parte</small></li>
+        <li>Limite para reaproveitar a reserva<small>ela não pode virar garantia de outras operações à vontade</small></li>
+        <li>Prioridade na quebra<small>quem tem o token recebe antes dos outros credores</small></li>
+        <li>Emissor autorizado<small>caminhos federal ou estadual, com supervisão</small></li>
+      </ol>
+      <dl class="mini"><span class="mini-t">O que significa</span>
+        <div><dt>Stablecoin de pagamento</dt><dd>a que promete valer um valor fixo em dinheiro e ser resgatada.</dd></div>
+        <div><dt>Credor</dt><dd>quem tem dinheiro a receber de uma empresa.</dd></div>
+      </dl>
+    </div>
+    <figcaption class="viz-rodape"><span class="viz-fonte">Fonte: <a href="#f-14">Paul Hastings</a>, <a href="#f-15">The Block</a></span><span class="selo selo-ok">✓ verificado</span></figcaption>
+  </figure>
+
+  <figure id="viz-checklist" class="viz" data-tipo="ficha">
+    <div class="viz-rotulo"><span>Antes de usar</span><span class="viz-secao">§6</span></div>
+    <h3 class="viz-titulo">Cinco perguntas para a stablecoin</h3>
+    <p class="viz-sub">Se não achar a resposta, é sinal de alerta</p>
+    <div class="viz-corpo viz-html">
+      <ol class="check">
+        <li>Qual é o lastro?<small>Dólar, cripto, aposta no futuro ou nenhum</small></li>
+        <li>Onde ele está guardado?<small>Banco, fundo, contrato, corretora</small></li>
+        <li>Com que frequência o emissor mostra?<small>Atestado mensal, trimestral, auditoria</small></li>
+        <li>Já perdeu a paridade?<small>Quanto caiu e quanto tempo levou para voltar</small></li>
+        <li>Quem pode resgatar direto?<small>Só grandes clientes ou qualquer pessoa</small></li>
+      </ol>
+      <dl class="mini"><span class="mini-t">O que significa</span>
+        <div><dt>Auditoria</dt><dd>exame completo das contas da empresa ao longo do ano.</dd></div>
+        <div><dt>Depeg</dt><dd>quando a stablecoin perde a paridade com o dólar.</dd></div>
+      </dl>
+    </div>
+    <figcaption class="viz-rodape"><span class="viz-fonte">Elaborado pelo ATLAS Academy a partir dos capítulos 2 a 5</span><span class="selo selo-dos">dossiê</span></figcaption>
+  </figure>
+
+  <figure id="viz-glossario" class="viz" data-tipo="ficha">
+    <div class="viz-rotulo"><span>Glossário</span><span class="viz-secao">§7</span></div>
+    <h3 class="viz-titulo">Termos do módulo</h3>
+    <p class="viz-sub">Consulte enquanto responde</p>
+    <div class="viz-corpo viz-html"><dl class="gloss">
+      <div><dt>Stablecoin</dt><dd>Token feito para valer sempre US$ 1.</dd></div>
+      <div><dt>Lastro</dt><dd>O que existe por trás do token.</dd></div>
+      <div><dt>Paridade (peg)</dt><dd>Valer exatamente o prometido.</dd></div>
+      <div><dt>Arbitragem</dt><dd>Comprar barato num lugar e vender caro em outro.</dd></div>
+      <div><dt>Atestado</dt><dd>Conferência dos números num dia; não é auditoria.</dd></div>
+      <div><dt>Sintética</dt><dd>Estável por uma aposta contrária, não por dólar guardado.</dd></div>
+      <div><dt>Algorítmica</dt><dd>Sem reserva, só regras de troca.</dd></div>
+    </dl></div>
+    <figcaption class="viz-rodape"><span class="viz-fonte">ATLAS Academy</span><span class="selo selo-dos">dossiê</span></figcaption>
+  </figure>
+
+</div>
+</aside>
+</main>
+
+<section class="fontes-art" id="fontes">
+  <h2><svg class="ico"><use href="#i-livro"/></svg>Fontes</h2>
+  <ol>
+    <li id="f-1">CoinGecko — <a href="https://www.coingecko.com/en/categories/stablecoins" target="_blank" rel="noopener">categoria Stablecoins</a> e fichas dos tokens, lidas pelo Mercado do ATLAS em 01/12/2026.</li>
+    <li id="f-2">The Block, 31/07/2026 — <a href="https://www.theblock.co/amp/post/399722" target="_blank" rel="noopener">atestado da Tether do 2º trimestre de 2026</a>.</li>
+    <li id="f-3">Decrypt, jul/2026 — <a href="https://decrypt.co/374796" target="_blank" rel="noopener">Tether reports $1.5B Q2 profit as USDT supply grows, gold holdings rise</a>.</li>
+    <li id="f-4">crypto.news, jul/2026 — <a href="https://crypto.news/tether-q2-profit-reserve-buffer-halves/" target="_blank" rel="noopener">Tether Q2 profit; reserve buffer halves</a>.</li>
+    <li id="f-5">Circle — <a href="https://www.circle.com/transparency" target="_blank" rel="noopener">USDC transparency</a> (composição da reserva e atestados).</li>
+    <li id="f-6">S&amp;P Global Ratings — <a href="https://www.spglobal.com/_assets/documents/ratings/research/101610806.pdf" target="_blank" rel="noopener">avaliação de estabilidade do USDC</a> (PDF).</li>
+    <li id="f-7">The Block, 11/03/2023 — <a href="https://www.theblock.co/post/218993" target="_blank" rel="noopener">Circle scrambles amid SVB fallout as USDC loses 1:1 peg</a>.</li>
+    <li id="f-8">Federal Reserve, FEDS Notes, 17/12/2025 — <a href="https://www.federalreserve.gov/econres/notes/feds-notes/in-the-shadow-of-bank-run-lessons-from-the-silicon-valley-bank-failure-and-its-impact-on-stablecoins-20251217.html" target="_blank" rel="noopener">In the shadow of bank run: lessons from the SVB failure and its impact on stablecoins</a>.</li>
+    <li id="f-9">DefiLlama Wiki — <a href="https://wiki.defillama.com/wiki/The_Great_Depegging" target="_blank" rel="noopener">The Great Depegging</a>.</li>
+    <li id="f-10">The Block — <a href="https://www.theblock.co/post/146444" target="_blank" rel="noopener">Terra, Luna and UST: how we got here</a>.</li>
+    <li id="f-11">Nasdaq — <a href="https://www.nasdaq.com/articles/the-luna-and-ust-crash-explained-in-5-charts" target="_blank" rel="noopener">The LUNA and UST crash explained in 5 charts</a>.</li>
+    <li id="f-12">CoinGecko Learn — <a href="https://www.coingecko.com/learn/what-is-ethena-ena-synthetic-dollar-usde" target="_blank" rel="noopener">What is Ethena (ENA) and the synthetic dollar USDe</a>.</li>
+    <li id="f-13">DEXTools — <a href="https://www.dextools.io/tutorials/ethenas-delta-neutral-basis-trade" target="_blank" rel="noopener">Ethena's delta-neutral basis trade</a>.</li>
+    <li id="f-14">Paul Hastings, jul/2025 — <a href="https://www.paulhastings.com/insights/crypto-policy-tracker/the-genius-act-a-comprehensive-guide-to-us-stablecoin-regulation" target="_blank" rel="noopener">The GENIUS Act: a comprehensive guide to US stablecoin regulation</a>.</li>
+    <li id="f-15">The Block — <a href="https://www.theblock.co/post/406286" target="_blank" rel="noopener">lei GENIUS: o que muda para as stablecoins</a>.</li>
+    <li id="f-16">DefiLlama — <a href="https://defillama.com/stablecoins" target="_blank" rel="noopener">Stablecoins</a> (total de todas), lido pela aba DeFi do Mercado do ATLAS em 01/12/2026.</li>
+  </ol>
+</section>
+<nav class="prox-modulo" aria-label="Módulos vizinhos">
+  <a class="pm-volta" href="credito-privado-tokenizado.html">← Módulo 4 · Crédito privado tokenizado</a>
+  <a class="pm-card" href="./"><span class="eyebrow">Curso 2 concluído</span><b>Voltar ao índice do curso</b><small>5 módulos · reveja qualquer um</small></a>
+</nav>
+<p class="aviso-art">Conteúdo educativo. Não é recomendação de investimento nem oferta de compra ou venda. Stablecoin não é depósito bancário nem tem garantia do FGC. Fontes acessadas em 01/12/2026. ATLAS Academy.</p>
+
+<script>
+window.QUIZ_MODULO = [
+  ["O que segura o preço de US$ 1 do USDT e do USDC?", ["Um algoritmo que cria e queima outro token", "Uma reserva de dinheiro e títulos do Tesouro, com resgate no emissor", "A garantia do FGC"], 1, "Quem tem conta com o emissor pode trocar 1 token por US$ 1; a arbitragem traz o preço de volta."],
+  ["Por que o USDC caiu a cerca de US$ 0,88 em março de 2023?", ["Porque não tinha reserva", "Porque US$ 3,3 bi da reserva estavam no SVB, que quebrou", "Porque a Circle foi hackeada"], 1, "A reserva existia; o medo era não recuperar a parte presa no banco. Com a garantia dos depósitos, o preço voltou."],
+  ["O que diferencia o UST das stablecoins com lastro em dólar?", ["Não tinha reserva: dependia da troca por LUNA", "Era emitido por um banco", "Pagava juro garantido pelo governo"], 0, "Sem reserva, a troca por LUNA virou uma espiral: em uma semana, ≈ US$ 48 bi sumiram."],
+  ["O que a lei GENIUS proíbe o emissor de fazer?", ["Guardar a reserva em títulos do Tesouro", "Pagar juro direto a quem segura a stablecoin", "Publicar a composição da reserva"], 1, "A lei exige reserva 1 por 1 e proíbe o juro; rendimento fica para produtos à parte, como os fundos de Tesouro."]
+];
+</script>
+<script src="../../_engine/modulo.js"></script>
+</body>
+</html>

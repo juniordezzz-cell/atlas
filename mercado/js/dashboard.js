@@ -320,7 +320,7 @@
      ABA DEFI
      ========================================================== */
   function abaDefi(mount) {
-    var T = topo(["TVL DeFi", "Volume 24h", "Taxas 24h", "Stablecoins", "Medo e ganância"], ["O que é DeFi: empréstimos, AMM e liquidação", "Curso 1 · módulo 6", "../academy/nivel-1/#m6/content"]);
+    var T = topo(["TVL DeFi", "Volume 24h", "Taxas 24h", ["Stablecoins", "../academy/trilhas/tokenizacao/stablecoins-por-dentro.html"], "Medo e ganância"], ["O que é DeFi: empréstimos, AMM e liquidação", "Curso 1 · módulo 6", "../academy/nivel-1/#m6/content"]);
     mount.appendChild(T.el);
     // 28/11: só o mapa na faixa central, com um submenu de redes (termos da
     // DefiLlama: TVL, redes, protocolos). "Todas" mostra os maiores protocolos

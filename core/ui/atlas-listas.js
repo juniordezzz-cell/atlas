@@ -125,6 +125,7 @@
       { tipo: "curso", nome: "Tesouro tokenizado · Curso 2, módulo 2", href: "academy/trilhas/tokenizacao/tesouro-americano-na-blockchain.html" },
       { tipo: "curso", nome: "Ouro tokenizado · Curso 2, módulo 3", href: "academy/trilhas/tokenizacao/ouro-e-commodities-tokenizados.html" },
       { tipo: "curso", nome: "Crédito privado · Curso 2, módulo 4", href: "academy/trilhas/tokenizacao/credito-privado-tokenizado.html" },
+      { tipo: "curso", nome: "Stablecoins por dentro · Curso 2, módulo 5", href: "academy/trilhas/tokenizacao/stablecoins-por-dentro.html" },
       { tipo: "curso", nome: "RWA e tokenização · Curso 1, módulo 8", href: "academy/nivel-1/#m8/content" }
     ],
     "pages/carteiras.html": [
