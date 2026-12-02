@@ -1,0 +1,498 @@
+<!doctype html>
+<html lang="pt-BR" data-module="academy">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Curso 2 · Tokenização, módulo 4: empréstimos em token (Figure, Maple, Centrifuge), de onde vem o juro, as garantias e o que acontece quando o devedor não paga.">
+<title>Crédito privado tokenizado · Curso 2 · ATLAS Academy</title>
+<link rel="icon" type="image/png" href="../../../assets/iconeatlas.png">
+<link rel="stylesheet" href="../../_engine/tema-d.css">
+<link rel="stylesheet" href="../../_engine/ativo.css">
+<link rel="stylesheet" href="../../_engine/artigo.css">
+<style>:root{--acc:#5FD3A0;--acc-soft:#5FD3A01f}</style>
+<script src="../../../core/atlas-storage.js"></script>
+<script src="../../../core/settings.js"></script>
+<script src="../../../core/atlas-demo.js"></script>
+<script src="../../../core/i18n.js"></script>
+<script src="../../../core/currency.js"></script>
+<script src="../../../core/atlas-boot.js"></script>
+<script src="../../../core/atlas-auth.js"></script>
+<script src="../../../core/atlas-secure.js"></script>
+<!--
+  ATLAS Academy · Curso 2 · Tokenização · Módulo 4 · 01/12/2026
+  Visual: academy/_engine; comportamento em _engine/modulo.js.
+  Números: Mercado do ATLAS (CoinGecko) em 01/12/2026 e rwa.xyz (via guia
+  de nov/2026). Achado do módulo: a categoria de crédito privado da
+  CoinGecko é praticamente um token só, o da Figure.
+-->
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-resumo" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></symbol>
+  <symbol id="i-mao" viewBox="0 0 24 24"><path d="M3 13h4l4 3h4a2 2 0 0 0 0-4h-3"/><path d="M7 17l4 3h5l5-5"/><circle cx="16" cy="6" r="3"/></symbol>
+  <symbol id="i-fluxo" viewBox="0 0 24 24"><circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="M8.5 6H15a3 3 0 0 1 0 6H9a3 3 0 0 0 0 6h6.5"/></symbol>
+  <symbol id="i-grade" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></symbol>
+  <symbol id="i-grafico" viewBox="0 0 24 24"><path d="M3 20h18"/><path d="m4 15 5-5 4 3 7-7"/></symbol>
+  <symbol id="i-alerta" viewBox="0 0 24 24"><path d="M12 3 2 20h20z"/><path d="M12 9v5M12 17v.5"/></symbol>
+  <symbol id="i-escudo" viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/><path d="M12 8v5M12 16.5v.5"/></symbol>
+  <symbol id="i-capelo" viewBox="0 0 24 24"><path d="m2 9 10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/></symbol>
+  <symbol id="i-livro" viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5"/></symbol>
+</svg>
+
+<header class="topo">
+  <a class="voltar" href="./">← Curso 2 · Tokenização</a>
+  <a class="ficha-estudo" href="../../nivel-1/#m6/content" style="margin-right:22px">Base: Curso 1, módulo 6 →</a>
+  <a class="ficha-estudo" href="#fontes" style="margin-left:0">Fontes →</a>
+</header>
+
+<section id="resumo" class="resumo">
+  <div class="resumo-cabeca">
+    <span class="resumo-logo ico-art"><svg class="ico"><use href="#i-mao"/></svg></span>
+    <div class="resumo-id">
+      <span class="eyebrow">Curso 2 · Tokenização · Módulo 4 de 5 · Dados de 01/12/2026</span>
+      <h1>Crédito privado tokenizado<span class="ticker">empréstimos que viram token</span></h1>
+    </div>
+    <div class="resumo-notas">
+      <div class="nota"><span class="k">Leitura</span><b>15</b><small>min</small><span class="v">nível intermediário</span></div>
+    </div>
+  </div>
+
+  <div class="kpis">
+    <div class="kpi"><span class="k">No Mercado do ATLAS</span><b>US$ 28,9 bi</b><span class="d">quase tudo é a Figure · <a href="#f-14">CoinGecko</a> · 01/12/2026</span><span class="selo selo-ok">✓ verificado</span></div>
+    <div class="kpi"><span class="k">Circula entre carteiras</span><b>US$ 8,5 bi</b><span class="d">crédito "distribuído" · <a href="#f-1">rwa.xyz</a> · 17/11/2026</span><span class="selo selo-ok">✓ verificado</span></div>
+    <div class="kpi"><span class="k">Só registrado na rede</span><b>US$ 42,9 bi</b><span class="d">crédito "representado" · <a href="#f-1">rwa.xyz</a></span><span class="selo selo-ok">✓ verificado</span></div>
+    <div class="kpi"><span class="k">Maple sob gestão</span><b>US$ 4,8 bi</b><span class="d">set/2026 · <a href="#f-5">KuCoin News</a></span><span class="selo selo-ok">✓ verificado</span></div>
+    <div class="kpi"><span class="k">Rendimento do syrupUSDC</span><b>≈ 4,8% a.a.</b><span class="d">ago/2026 · <a href="#f-7">DEXTools</a></span><span class="selo selo-ok">✓ verificado</span></div>
+    <div class="kpi"><span class="k">Maior calote da Maple</span><b>US$ 36 mi</b><span class="d">Orthogonal, dez/2022 · <a href="#f-8">The Block</a></span><span class="selo selo-ok">✓ verificado</span></div>
+  </div>
+
+  <div class="resumo-colunas">
+    <div class="col"><h4>A ideia</h4>
+      <p>Investidores emprestam para empresas ou famílias por meio de um pool, e recebem um token que representa sua parte. O juro é maior que o do Tesouro porque quem toma o empréstimo pode não pagar. A garantia e o gestor do pool decidem o tamanho do risco.</p></div>
+    <div class="col"><h4>Riscos</h4><ul>
+      <li>Calote: o devedor pode não pagar</li>
+      <li>Garantia em cripto pode cair de preço</li>
+      <li>Resgate depende de os empréstimos vencerem</li>
+      <li>Um emissor (Figure) é quase todo o mercado</li></ul></div>
+    <div class="col"><h4>Datas-chave</h4><ul>
+      <li><time>jun/2022</time>Babel Finance deixa de pagar na Maple</li>
+      <li><time>dez/2022</time>Orthogonal: calote de US$ 36 mi após a FTX</li>
+      <li><time>set/2025</time>Figure abre capital na Nasdaq</li>
+      <li><time>jun/2026</time>Ethena aplica US$ 200 mi+ no JAAA</li>
+      <li><time>17/11/2026</time>US$ 8,5 bi circulando em token</li></ul></div>
+  </div>
+
+  <div class="tres-perguntas">
+    <h3>Em 3 perguntas<small>a resposta curta; os detalhes estão nos capítulos</small></h3>
+    <div class="tp-grade">
+      <div class="tp"><span class="tp-n">1</span><h4>De onde vem o juro?</h4><p>De quem pegou o dinheiro emprestado: empresas, fundos de cripto ou famílias que deram a casa como garantia. Eles pagam juros, e o pool repassa aos investidores.</p></div>
+      <div class="tp"><span class="tp-n">2</span><h4>E se o devedor não pagar?</h4><p>Primeiro, vende-se a garantia. Se ela não cobrir, quem emprestou perde. Foi o que aconteceu na Maple em 2022: num dos pools, a perda chegou a cerca de 80%.</p></div>
+      <div class="tp"><span class="tp-n">3</span><h4>Por que US$ 28,9 bi no Mercado?</h4><p>Porque a CoinGecko conta o token da Figure, que registra empréstimos de casas em blockchain. Ele sozinho é praticamente todo o valor da categoria.</p></div>
+    </div>
+  </div>
+</section>
+
+<nav id="nav-capitulos" class="nav-capitulos" aria-label="Capítulos">
+  <div class="nav-trilho">
+    <a href="#resumo" class="on"><svg class="ico"><use href="#i-resumo"/></svg>Resumo</a>
+    <a href="#cap-1"><svg class="ico"><use href="#i-mao"/></svg><span class="n">1</span>O que é</a>
+    <a href="#cap-2"><svg class="ico"><use href="#i-fluxo"/></svg><span class="n">2</span>Como funciona</a>
+    <a href="#cap-3"><svg class="ico"><use href="#i-grade"/></svg><span class="n">3</span>Quem faz</a>
+    <a href="#cap-4"><svg class="ico"><use href="#i-grafico"/></svg><span class="n">4</span>Quanto rende</a>
+    <a href="#cap-5"><svg class="ico"><use href="#i-alerta"/></svg><span class="n">5</span>Quando dá errado</a>
+    <a href="#cap-6"><svg class="ico"><use href="#i-escudo"/></svg><span class="n">6</span>Riscos</a>
+    <a href="#cap-7"><svg class="ico"><use href="#i-capelo"/></svg><span class="n">7</span>Teste</a>
+    <a href="#fontes"><svg class="ico"><use href="#i-livro"/></svg>Fontes</a>
+  </div>
+  <div class="nav-progresso"><i id="progresso"></i></div>
+</nav>
+
+<main class="grade">
+<article id="leitura" class="leitura">
+
+<section class="capitulo" id="cap-1">
+  <header class="cap-cabeca"><span class="cap-ico"><svg class="ico"><use href="#i-mao"/></svg></span><span class="cap-num">Capítulo 1</span><h2>O que é crédito privado</h2></header>
+  <div class="secao" id="s-oque" data-painel="oque">
+    <h3>Emprestar sem passar pelo banco</h3>
+    <p><strong>Crédito privado</strong> é empréstimo feito fora dos bancos: fundos e investidores emprestam direto para empresas ou pessoas. Como o devedor não é o governo, o risco é maior, e por isso o juro também.</p>
+    <p>Na versão tokenizada, o investidor deposita stablecoin num <strong>pool</strong>, o pool empresta para quem precisa, e o investidor recebe um token que representa sua parte. Os juros pagos pelos devedores fazem esse token valer mais com o tempo.</p>
+    <p class="destaque-txt"><strong>Novo no assunto?</strong> Empréstimos, garantias e liquidação no mundo cripto estão no <a href="../../nivel-1/#m6/content">Curso 1, módulo 6 · DeFi</a>. A versão "segura" disso, emprestar ao governo, está no <a href="tesouro-americano-na-blockchain.html">módulo 2 deste curso</a>.</p>
+  </div>
+  <div class="secao" id="s-numeros" data-painel="numeros">
+    <h3>Dois números muito diferentes</h3>
+    <p>O rwa.xyz separa o crédito tokenizado em dois. O <strong>distribuído</strong> é o que fica em carteiras e pode passar de mão em mão: US$ 8,5 bilhões em 17/11/2026. O <strong>representado</strong> são empréstimos registrados em blockchain, mas presos dentro de plataformas fechadas: US$ 42,9 bilhões<a class="ref" href="#f-1">[1]</a>.</p>
+    <p>A maior parte do representado é da <strong>Figure</strong>, com empréstimos garantidos por casas<a class="ref" href="#f-1">[1]</a>. No Mercado do ATLAS, que lê a CoinGecko, a categoria de crédito privado tinha US$ 28,9 bilhões em 01/12/2026, e o token da Figure sozinho também valia US$ 28,9 bilhões<a class="ref" href="#f-14">[14]</a>.</p>
+    <p class="destaque-txt"><strong>Leitura:</strong> quando aparecer "crédito privado é a maior classe de RWA", lembre que boa parte desse número é registro em blockchain, não token que você consegue comprar.</p>
+  </div>
+</section>
+
+<section class="capitulo" id="cap-2">
+  <header class="cap-cabeca"><span class="cap-ico"><svg class="ico"><use href="#i-fluxo"/></svg></span><span class="cap-num">Capítulo 2</span><h2>Como funciona por dentro</h2></header>
+  <div class="secao" id="s-caminho" data-painel="caminho">
+    <h3>O caminho do empréstimo</h3>
+    <p>Usando a Maple como exemplo<a class="ref" href="#f-7">[7]</a><a class="ref" href="#f-4">[4]</a>:</p>
+    <ul>
+      <li>investidores depositam USDC e recebem o token do pool (syrupUSDC);</li>
+      <li>a Maple empresta esse dinheiro a instituições, com juro fixo;</li>
+      <li>o tomador deixa uma <strong>garantia</strong> em cripto, maior que o valor emprestado;</li>
+      <li>os juros pagos entram no pool;</li>
+      <li>o token vale cada vez mais USDC: chegou a cerca de 1,06 USDC no 1º trimestre de 2026<a class="ref" href="#f-7">[7]</a>.</li>
+    </ul>
+  </div>
+  <div class="secao" id="s-garantia" data-painel="garantia">
+    <h3>A garantia é o que segura o risco</h3>
+    <p>Na Maple, os empréstimos são <strong>sobrecolateralizados</strong>: o tomador deixa mais garantia do que pega emprestado. Um relatório de risco de fevereiro de 2026 contou US$ 1,44 bilhão em garantias para US$ 831 milhões em empréstimos no pool syrupUSD, ou 173,9%<a class="ref" href="#f-6">[6]</a>.</p>
+    <p>Na Figure, a garantia é outra: a <strong>casa</strong>. Os empréstimos são linhas de crédito com garantia de imóvel (em inglês, HELOC), e cada um fica registrado na blockchain Provenance<a class="ref" href="#f-2">[2]</a>.</p>
+  </div>
+  <div class="secao" id="s-tranches" data-painel="tranches">
+    <h3>Fatias de risco: sênior e júnior</h3>
+    <p>Alguns pools dividem o dinheiro em fatias. Na Centrifuge, os pools antigos (Tinlake) emitiam dois tokens: <strong>DROP</strong>, a fatia sênior, e <strong>TIN</strong>, a fatia júnior<a class="ref" href="#f-13">[13]</a>. Se um devedor não paga, quem perde primeiro é o júnior; em troca, ele recebe um juro maior.</p>
+    <p class="destaque-txt"><strong>Leitura:</strong> mesma carteira de empréstimos, dois produtos de risco diferente. Antes de comprar, descubra em qual fatia você está.</p>
+  </div>
+</section>
+
+<section class="capitulo" id="cap-3">
+  <header class="cap-cabeca"><span class="cap-ico"><svg class="ico"><use href="#i-grade"/></svg></span><span class="cap-num">Capítulo 3</span><h2>Quem faz</h2></header>
+  <div class="secao" id="s-figure" data-painel="figure">
+    <h3 class="com-logo"><span class="logo">FG</span>Figure <span class="marca-tk">FIGR · Nasdaq</span></h3>
+    <p>Empresa americana de crédito que registra empréstimos com garantia de imóvel na <strong>Provenance</strong>, uma blockchain criada por ela. Abriu capital na Nasdaq em setembro de 2025, a US$ 25 por ação, avaliada em US$ 5,29 bilhões; na época, tinha US$ 11,7 bilhões em empréstimos registrados na rede, e mais de 165 instituições usavam a Provenance<a class="ref" href="#f-2">[2]</a><a class="ref" href="#f-3">[3]</a>.</p>
+  </div>
+  <div class="secao" id="s-maple" data-painel="maple">
+    <h3 class="com-logo"><span class="logo" data-img="../../_engine/logos/maple-finance.png">MP</span>Maple Finance <span class="marca-tk">syrupUSDC</span></h3>
+    <p>Plataforma que empresta a instituições, com juro fixo e garantia maior que o empréstimo<a class="ref" href="#f-4">[4]</a>. Em setembro de 2026 tinha US$ 4,8 bilhões sob gestão e US$ 7,4 bilhões emprestados no ano<a class="ref" href="#f-5">[5]</a>. O syrupUSDC é o token aberto a qualquer pessoa, que representa uma parte da carteira de empréstimos<a class="ref" href="#f-7">[7]</a>.</p>
+  </div>
+  <div class="secao" id="s-centrifuge" data-painel="centrifuge">
+    <h3 class="com-logo"><span class="logo" data-img="../../_engine/logos/centrifuge.png">CF</span>Centrifuge <span class="marca-tk">pools e fundos</span></h3>
+    <p>Infraestrutura para tokenizar carteiras de crédito e fundos. O produto de destaque é o <strong>JAAA</strong>, um fundo de CLOs com nota AAA, emitido pela Anemoy com a gestora <strong>Janus Henderson</strong><a class="ref" href="#f-10">[10]</a><a class="ref" href="#f-11">[11]</a>. Em junho de 2026, a Ethena aplicou mais de US$ 200 milhões das reservas da stablecoin USDe nesse fundo<a class="ref" href="#f-12">[12]</a>. Em 01/12/2026, o JAAA somava US$ 613 milhões<a class="ref" href="#f-14">[14]</a>.</p>
+  </div>
+</section>
+
+<section class="capitulo" id="cap-4">
+  <header class="cap-cabeca"><span class="cap-ico"><svg class="ico"><use href="#i-grafico"/></svg></span><span class="cap-num">Capítulo 4</span><h2>Quanto rende, e por quê</h2></header>
+  <div class="secao" id="s-rende" data-painel="rende">
+    <h3>Mais juro, mais risco</h3>
+    <p>Em agosto de 2026, o syrupUSDC pagava cerca de 4,8% ao ano<a class="ref" href="#f-7">[7]</a>. No mesmo período, os fundos de Tesouro tokenizado rendiam perto de 3,6% (<a href="tesouro-americano-na-blockchain.html">módulo 2</a>). A diferença é o prêmio por correr o risco de calote.</p>
+    <p>O rendimento muda com a procura por empréstimos: quando muita gente quer pegar dinheiro, os juros sobem; quando a procura cai, o rendimento cai junto.</p>
+    <p class="destaque-txt"><strong>Leitura:</strong> rendimento alto sem explicação clara de quem paga e com qual garantia é sinal de alerta, não de oportunidade.</p>
+  </div>
+</section>
+
+<section class="capitulo" id="cap-5">
+  <header class="cap-cabeca"><span class="cap-ico"><svg class="ico"><use href="#i-alerta"/></svg></span><span class="cap-num">Capítulo 5</span><h2>Quando dá errado</h2></header>
+  <div class="secao" id="s-calote" data-painel="calote">
+    <h3>O caso Maple, 2022</h3>
+    <p>Em dezembro de 2022, a Orthogonal Trading, um fundo de cripto, deixou de pagar cerca de US$ 36 milhões em oito empréstimos na Maple, uns 30% dos empréstimos ativos. O dinheiro dela tinha ficado preso na FTX, a corretora que quebrou em novembro<a class="ref" href="#f-8">[8]</a><a class="ref" href="#f-9">[9]</a>.</p>
+    <p>A maior parte, US$ 31 milhões, estava no pool M11 USDC, onde quem tinha emprestado ficou com uma perda de cerca de 80%. Era o segundo calote na plataforma naquele ano: em junho, a Babel Finance já tinha deixado de pagar<a class="ref" href="#f-8">[8]</a>.</p>
+    <p>Na época, boa parte desses empréstimos era feita sem garantia, só com base na reputação do tomador<a class="ref" href="#f-15">[15]</a>. Hoje a Maple descreve seu modelo como empréstimos sobrecolateralizados<a class="ref" href="#f-4">[4]</a>.</p>
+  </div>
+</section>
+
+<section class="capitulo" id="cap-6">
+  <header class="cap-cabeca"><span class="cap-ico"><svg class="ico"><use href="#i-escudo"/></svg></span><span class="cap-num">Capítulo 6</span><h2>Riscos</h2></header>
+  <div class="secao" id="s-r-calote" data-painel="checklist">
+    <h3>Calote e garantia</h3>
+    <p>O devedor pode não pagar. Se a garantia for cripto, ela pode cair de preço justamente na crise, quando mais se precisa dela. Se for imóvel, vender leva tempo.</p>
+  </div>
+  <div class="secao" id="s-r-resgate" data-painel="checklist">
+    <h3>Resgate e concentração</h3>
+    <p>O dinheiro está emprestado; para devolver, o pool depende de os empréstimos vencerem ou de entrar dinheiro novo. Em momentos de pânico, a fila de resgate pode demorar. E o mercado é concentrado: a Figure sozinha é quase todo o número da categoria.</p>
+  </div>
+  <div class="secao" id="s-r-entender" data-painel="checklist">
+    <h3>Entender o que se compra</h3>
+    <p>Distribuído ou representado? Sênior ou júnior? Garantia em cripto ou em imóvel? A resposta muda completamente o risco.</p>
+    <p class="destaque-txt"><strong>Leitura:</strong> é a classe de RWA que mais paga e a que mais exige leitura das letras miúdas.</p>
+  </div>
+</section>
+
+<section class="capitulo" id="cap-7">
+  <header class="cap-cabeca"><span class="cap-ico"><svg class="ico"><use href="#i-capelo"/></svg></span><span class="cap-num">Capítulo 7</span><h2>Teste seu entendimento <span class="placar" id="placar">0/4</span></h2></header>
+  <div class="secao" id="s-quiz" data-painel="glossario">
+    <div class="quiz" id="quiz"></div>
+  </div>
+</section>
+
+</article>
+
+<aside id="trilho" class="trilho">
+<div id="paineis" class="paineis">
+
+  <figure id="viz-oque" class="viz on" data-tipo="ficha">
+    <div class="viz-rotulo"><span>Comparação</span><span class="viz-secao">§1</span></div>
+    <h3 class="viz-titulo">Tesouro × crédito privado</h3>
+    <p class="viz-sub">Os dois emprestam; muda para quem</p>
+    <div class="viz-corpo viz-html">
+      <div class="duas">
+        <div class="h"></div><div class="h">Tesouro tokenizado</div><div class="h">Crédito privado tokenizado</div>
+        <div class="k">Quem deve</div><div>Governo dos EUA</div><div><b>Empresas, fundos ou famílias</b></div>
+        <div class="k">Juro</div><div>Menor (≈ 3,6% a.a.)</div><div><b>Maior</b><small>ex.: syrupUSDC ≈ 4,8% a.a.</small></div>
+        <div class="k">Calote</div><div>Quase impossível</div><div><b>Acontece</b><small>Maple, 2022</small></div>
+        <div class="k">Garantia</div><div>O próprio governo</div><div>Cripto, imóvel ou recebíveis</div>
+        <div class="k">Resgate</div><div>Rápido, fundo líquido</div><div>Depende de os empréstimos vencerem</div>
+      </div>
+      <dl class="mini"><span class="mini-t">O que significa</span>
+        <div><dt>Crédito privado</dt><dd>empréstimo feito fora dos bancos, direto a empresas ou pessoas.</dd></div>
+        <div><dt>Pool</dt><dd>dinheiro de vários investidores juntado para emprestar.</dd></div>
+        <div><dt>Calote</dt><dd>quando o devedor não paga (em inglês, default).</dd></div>
+      </dl>
+    </div>
+    <figcaption class="viz-rodape"><span class="viz-fonte">Fonte: <a href="#f-7">DEXTools</a>, <a href="#f-8">The Block</a>; módulo 2</span><span class="selo selo-ok">✓ verificado</span></figcaption>
+  </figure>
+
+  <figure id="viz-numeros" class="viz" data-tipo="ficha">
+    <div class="viz-rotulo"><span>Tamanho</span><span class="viz-secao">§1</span></div>
+    <h3 class="viz-titulo">Três números, três medidas</h3>
+    <p class="viz-sub">Por que as fontes não batem</p>
+    <div class="viz-corpo viz-html">
+      <dl class="ficha">
+        <div class="ficha-item"><dt>Circula entre carteiras</dt><dd>US$ 8,5 bi</dd></div>
+        <div class="ficha-item"><dt>Só registrado na rede</dt><dd>US$ 42,9 bi</dd></div>
+        <div class="ficha-item"><dt>Mercado do ATLAS</dt><dd>US$ 28,9 bi</dd></div>
+        <div class="ficha-item"><dt>Token da Figure</dt><dd>US$ 28,9 bi</dd></div>
+      </dl>
+      <div class="caixa-p"><b>O detalhe:</b> no Mercado do ATLAS, o valor da categoria e o do token da Figure são praticamente iguais. A CoinGecko está contando, na prática, um emissor só.</div>
+      <dl class="mini"><span class="mini-t">O que significa</span>
+        <div><dt>Distribuído</dt><dd>token em carteiras, que pode ser transferido.</dd></div>
+        <div><dt>Representado</dt><dd>empréstimo registrado em blockchain, preso numa plataforma.</dd></div>
+      </dl>
+    </div>
+    <figcaption class="viz-rodape"><span class="viz-fonte">Fonte: <a href="#f-1">rwa.xyz (via InvestaX)</a>, <a href="#f-14">CoinGecko</a></span><span class="selo selo-ok">✓ verificado</span></figcaption>
+  </figure>
+
+  <figure id="viz-caminho" class="viz" data-tipo="fluxo">
+    <div class="viz-rotulo"><span>Passo a passo</span><span class="viz-secao">§2</span></div>
+    <h3 class="viz-titulo">Do depósito ao juro, na Maple</h3>
+    <p class="viz-sub">Como um pool de crédito funciona</p>
+    <div class="viz-corpo viz-html">
+      <ol class="fluxo">
+        <li><b>Depósito</b><span>o investidor deposita USDC e recebe syrupUSDC</span></li>
+        <li><b>Empréstimo</b><span>a Maple empresta a instituições, com juro fixo</span></li>
+        <li><b>Garantia</b><span>o tomador deixa cripto de valor maior que o empréstimo</span></li>
+        <li><b>Juros</b><span>os pagamentos entram no pool</span></li>
+        <li><b>Token vale mais</b><span>≈ 1,06 USDC por syrupUSDC no 1º tri de 2026</span></li>
+      </ol>
+      <dl class="mini"><span class="mini-t">O que significa</span>
+        <div><dt>Tomador</dt><dd>quem pega o dinheiro emprestado.</dd></div>
+        <div><dt>Juro fixo</dt><dd>taxa combinada no início, que não muda até o vencimento.</dd></div>
+      </dl>
+    </div>
+    <figcaption class="viz-rodape"><span class="viz-fonte">Fonte: <a href="#f-7">DEXTools</a>, <a href="#f-4">DeFiLlama</a></span><span class="selo selo-ok">✓ verificado</span></figcaption>
+  </figure>
+
+  <figure id="viz-garantia" class="viz" data-tipo="ficha">
+    <div class="viz-rotulo"><span>Garantia</span><span class="viz-secao">§2</span></div>
+    <h3 class="viz-titulo">O que segura cada empréstimo</h3>
+    <p class="viz-sub">Dois modelos diferentes</p>
+    <div class="viz-corpo viz-html">
+      <ul class="linhas">
+        <li><span class="logo p" data-img="../../_engine/logos/maple-finance.png">MP</span><b>Maple</b><em>cripto, 173,9% do empréstimo</em></li>
+        <li><span class="logo p">FG</span><b>Figure</b><em>a casa do tomador (HELOC)</em></li>
+        <li><span class="logo p" data-img="../../_engine/logos/centrifuge.png">CF</span><b>Centrifuge</b><em>carteiras de crédito e CLOs</em></li>
+      </ul>
+      <div class="caixa-p"><b>Conta da Maple (fev/2026):</b> US$ 1,44 bilhão em garantias ÷ US$ 831 milhões emprestados = 173,9%. Para cada US$ 100 emprestados, US$ 174 de garantia.</div>
+      <dl class="mini"><span class="mini-t">O que significa</span>
+        <div><dt>Sobrecolateralizado</dt><dd>garantia maior que o valor emprestado.</dd></div>
+        <div><dt>HELOC</dt><dd>linha de crédito com a casa como garantia.</dd></div>
+      </dl>
+    </div>
+    <figcaption class="viz-rodape"><span class="viz-fonte">Fonte: <a href="#f-6">relatório de risco</a>, <a href="#f-2">Decrypt</a>, <a href="#f-10">DeFiLlama</a></span><span class="selo selo-ok">✓ verificado</span></figcaption>
+  </figure>
+
+  <figure id="viz-tranches" class="viz" data-tipo="ficha">
+    <div class="viz-rotulo"><span>Fatias</span><span class="viz-secao">§2</span></div>
+    <h3 class="viz-titulo">Sênior e júnior</h3>
+    <p class="viz-sub">Quem perde primeiro</p>
+    <div class="viz-corpo viz-html">
+      <div class="duas">
+        <div class="h"></div><div class="h">Sênior (DROP)</div><div class="h">Júnior (TIN)</div>
+        <div class="k">Recebe</div><div>Primeiro</div><div>Depois do sênior</div>
+        <div class="k">Perde</div><div>Por último</div><div><b>Primeiro</b></div>
+        <div class="k">Juro</div><div>Menor</div><div><b>Maior</b></div>
+        <div class="k">Para quem</div><div>Quem quer segurança</div><div>Quem aceita risco</div>
+      </div>
+      <div class="caixa-p"><b>Exemplo:</b> num pool de US$ 100 com US$ 20 de júnior, um calote de US$ 15 é absorvido inteiro pelo júnior. O sênior só perde se o calote passar de US$ 20.</div>
+      <dl class="mini"><span class="mini-t">O que significa</span>
+        <div><dt>Tranche</dt><dd>fatia de um investimento com regra própria de risco.</dd></div>
+        <div><dt>Tinlake</dt><dd>primeira versão dos pools da Centrifuge.</dd></div>
+      </dl>
+    </div>
+    <figcaption class="viz-rodape"><span class="viz-fonte">Fonte: <a href="#f-13">Coinpaprika</a>; exemplo elaborado pelo ATLAS</span><span class="selo selo-ok">✓ verificado</span></figcaption>
+  </figure>
+
+  <figure id="viz-figure" class="viz" data-tipo="ficha">
+    <div class="viz-rotulo"><span>Emissor</span><span class="viz-secao">§3</span></div>
+    <h3 class="viz-titulo">Figure</h3>
+    <p class="viz-sub">Empréstimos de casas na blockchain</p>
+    <div class="viz-corpo viz-html">
+      <dl class="fatos">
+        <dt>O que faz</dt><dd>Linhas de crédito com garantia de imóvel (HELOC)</dd>
+        <dt>Blockchain</dt><dd>Provenance, criada pela Figure</dd>
+        <dt>Na bolsa</dt><dd>FIGR, Nasdaq, desde set/2025<small>IPO a US$ 25, avaliada em US$ 5,29 bi</small></dd>
+        <dt>Na rede (IPO)</dt><dd>US$ 11,7 bi em empréstimos</dd>
+        <dt>Uso</dt><dd>Mais de 165 instituições usam a Provenance</dd>
+        <dt>Token hoje</dt><dd>FIGR_HELOC, US$ 28,9 bi na CoinGecko</dd>
+      </dl>
+      <dl class="mini"><span class="mini-t">O que significa</span>
+        <div><dt>Provenance</dt><dd>blockchain feita para registrar empréstimos e títulos.</dd></div>
+        <div><dt>IPO</dt><dd>estreia da empresa na bolsa.</dd></div>
+      </dl>
+    </div>
+    <figcaption class="viz-rodape"><span class="viz-fonte">Fonte: <a href="#f-2">Decrypt</a>, <a href="#f-3">SiliconANGLE</a>, <a href="#f-14">CoinGecko</a></span><span class="selo selo-ok">✓ verificado</span></figcaption>
+  </figure>
+
+  <figure id="viz-maple" class="viz" data-tipo="ficha">
+    <div class="viz-rotulo"><span>Plataforma</span><span class="viz-secao">§3</span></div>
+    <h3 class="viz-titulo">Maple Finance</h3>
+    <p class="viz-sub">Crédito para instituições</p>
+    <div class="viz-corpo viz-html">
+      <dl class="fatos">
+        <dt>Modelo</dt><dd>Juro fixo e garantia maior que o empréstimo</dd>
+        <dt>Token aberto</dt><dd>syrupUSDC<small>uma parte da carteira de empréstimos</small></dd>
+        <dt>Sob gestão</dt><dd>US$ 4,8 bi em set/2026</dd>
+        <dt>Emprestado no ano</dt><dd>US$ 7,4 bi até set/2026</dd>
+        <dt>Rendimento</dt><dd>≈ 4,8% a.a. em ago/2026</dd>
+        <dt>Histórico</dt><dd>Dois calotes em 2022 (Babel e Orthogonal)</dd>
+      </dl>
+      <dl class="mini"><span class="mini-t">O que significa</span>
+        <div><dt>Sob gestão</dt><dd>total de dinheiro que a plataforma administra.</dd></div>
+      </dl>
+    </div>
+    <figcaption class="viz-rodape"><span class="viz-fonte">Fonte: <a href="#f-4">[4]</a> <a href="#f-5">[5]</a> <a href="#f-7">[7]</a> <a href="#f-8">[8]</a></span><span class="selo selo-ok">✓ verificado</span></figcaption>
+  </figure>
+
+  <figure id="viz-centrifuge" class="viz" data-tipo="ficha">
+    <div class="viz-rotulo"><span>Plataforma</span><span class="viz-secao">§3</span></div>
+    <h3 class="viz-titulo">Centrifuge</h3>
+    <p class="viz-sub">Infraestrutura para fundos tokenizados</p>
+    <div class="viz-corpo viz-html">
+      <dl class="fatos">
+        <dt>O que faz</dt><dd>Tokeniza carteiras de crédito e fundos</dd>
+        <dt>Destaque</dt><dd>JAAA, fundo de CLOs com nota AAA</dd>
+        <dt>Quem faz o JAAA</dt><dd>Anemoy, com gestão da Janus Henderson</dd>
+        <dt>Marco</dt><dd>Ethena aplicou US$ 200 mi+ das reservas do USDe (jun/2026)</dd>
+        <dt>JAAA hoje</dt><dd>US$ 613 mi em 01/12/2026</dd>
+      </dl>
+      <dl class="mini"><span class="mini-t">O que significa</span>
+        <div><dt>CLO</dt><dd>pacote de empréstimos a empresas, dividido em fatias com nota.</dd></div>
+        <div><dt>Nota AAA</dt><dd>a melhor nota de crédito, a de menor risco de calote.</dd></div>
+        <div><dt>Janus Henderson</dt><dd>gestora internacional de investimentos.</dd></div>
+      </dl>
+    </div>
+    <figcaption class="viz-rodape"><span class="viz-fonte">Fonte: <a href="#f-10">[10]</a> <a href="#f-11">[11]</a> <a href="#f-12">[12]</a> <a href="#f-14">[14]</a></span><span class="selo selo-ok">✓ verificado</span></figcaption>
+  </figure>
+
+  <figure id="viz-rende" class="viz" data-tipo="ficha">
+    <div class="viz-rotulo"><span>Rendimento</span><span class="viz-secao">§4</span></div>
+    <h3 class="viz-titulo">O prêmio pelo risco</h3>
+    <p class="viz-sub">Rendimento ao ano, 2026</p>
+    <div class="viz-corpo viz-html">
+      <ul class="linhas">
+        <li><span class="logo p">T</span><b>Tesouro tokenizado</b><em>≈ 3,6%</em></li>
+        <li class="on"><span class="logo p" data-img="../../_engine/logos/maple-finance.png">MP</span><b>syrupUSDC (Maple)</b><em>≈ 4,8%</em></li>
+      </ul>
+      <div class="caixa-p"><b>A diferença</b> de cerca de 1,2 ponto por ano é o que o investidor recebe para aceitar o risco de calote. Quanto mais arriscado o tomador, maior precisa ser esse prêmio.</div>
+      <dl class="mini"><span class="mini-t">O que significa</span>
+        <div><dt>Prêmio de risco</dt><dd>juro a mais pago para compensar um risco maior.</dd></div>
+        <div><dt>APY</dt><dd>rendimento ao ano, já contando juros sobre juros.</dd></div>
+      </dl>
+    </div>
+    <figcaption class="viz-rodape"><span class="viz-fonte">Fonte: <a href="#f-7">DEXTools</a>; Tesouro: <a href="tesouro-americano-na-blockchain.html">módulo 2</a></span><span class="selo selo-ok">✓ verificado</span></figcaption>
+  </figure>
+
+  <figure id="viz-calote" class="viz" data-tipo="ficha">
+    <div class="viz-rotulo"><span>Linha do tempo</span><span class="viz-secao">§5</span></div>
+    <h3 class="viz-titulo">O ano ruim da Maple</h3>
+    <p class="viz-sub">2022, do primeiro calote ao pior</p>
+    <div class="viz-corpo viz-html">
+      <ol class="tl">
+        <li class="tl-item neg"><time>jun/2022</time><p>Babel Finance deixa de pagar seus empréstimos na Maple</p></li>
+        <li class="tl-item neg"><time>nov/2022</time><p>A corretora FTX quebra; o dinheiro da Orthogonal fica preso lá</p></li>
+        <li class="tl-item neg"><time>dez/2022</time><p>Orthogonal deixa de pagar US$ 36 mi, cerca de 30% dos empréstimos ativos</p></li>
+        <li class="tl-item neg"><time>dez/2022</time><p>No pool M11 USDC (US$ 31 mi), perda de cerca de 80%</p></li>
+        <li class="tl-item pos"><time>depois</time><p>Maple passa a descrever o modelo como sobrecolateralizado</p></li>
+      </ol>
+      <dl class="mini"><span class="mini-t">O que significa</span>
+        <div><dt>FTX</dt><dd>corretora cripto que quebrou em novembro de 2022.</dd></div>
+        <div><dt>Contágio</dt><dd>quando a quebra de um derruba outros ligados a ele.</dd></div>
+      </dl>
+    </div>
+    <figcaption class="viz-rodape"><span class="viz-fonte">Fonte: <a href="#f-8">The Block</a>, <a href="#f-9">Bloomberg</a>, <a href="#f-4">DeFiLlama</a></span><span class="selo selo-ok">✓ verificado</span></figcaption>
+  </figure>
+
+  <figure id="viz-checklist" class="viz" data-tipo="ficha">
+    <div class="viz-rotulo"><span>Antes de comprar</span><span class="viz-secao">§6</span></div>
+    <h3 class="viz-titulo">Cinco perguntas para o pool</h3>
+    <p class="viz-sub">Se não achar a resposta, é sinal de alerta</p>
+    <div class="viz-corpo viz-html">
+      <ol class="check">
+        <li>Para quem o dinheiro é emprestado?<small>Instituições, empresas, famílias?</small></li>
+        <li>Qual é a garantia, e quanto ela cobre?<small>Ex.: 173,9% na Maple</small></li>
+        <li>Estou na fatia sênior ou júnior?<small>Quem perde primeiro</small></li>
+        <li>Como e quando consigo resgatar?<small>Fila, prazo, vencimento dos empréstimos</small></li>
+        <li>Já teve calote? Como foi resolvido?<small>O histórico conta</small></li>
+      </ol>
+      <dl class="mini"><span class="mini-t">O que significa</span>
+        <div><dt>Fila de resgate</dt><dd>ordem de espera para receber o dinheiro de volta.</dd></div>
+        <div><dt>Liquidação</dt><dd>venda da garantia quando o devedor não paga (<a href="../../nivel-1/#m6/content">Curso 1, módulo 6</a>).</dd></div>
+      </dl>
+    </div>
+    <figcaption class="viz-rodape"><span class="viz-fonte">Elaborado pelo ATLAS Academy a partir dos capítulos 2 a 5</span><span class="selo selo-dos">dossiê</span></figcaption>
+  </figure>
+
+  <figure id="viz-glossario" class="viz" data-tipo="ficha">
+    <div class="viz-rotulo"><span>Glossário</span><span class="viz-secao">§7</span></div>
+    <h3 class="viz-titulo">Termos do módulo</h3>
+    <p class="viz-sub">Consulte enquanto responde</p>
+    <div class="viz-corpo viz-html"><dl class="gloss">
+      <div><dt>Crédito privado</dt><dd>Empréstimo feito fora dos bancos.</dd></div>
+      <div><dt>Pool</dt><dd>Dinheiro de vários investidores juntado para emprestar.</dd></div>
+      <div><dt>Sobrecolateralizado</dt><dd>Garantia maior que o empréstimo.</dd></div>
+      <div><dt>HELOC</dt><dd>Crédito com a casa como garantia.</dd></div>
+      <div><dt>Sênior / júnior</dt><dd>Fatias de risco: o júnior perde primeiro e ganha mais.</dd></div>
+      <div><dt>CLO</dt><dd>Pacote de empréstimos a empresas, dividido em fatias com nota.</dd></div>
+      <div><dt>Distribuído / representado</dt><dd>Token que circula / empréstimo só registrado em blockchain.</dd></div>
+      <div><dt>Calote</dt><dd>Quando o devedor não paga.</dd></div>
+    </dl></div>
+    <figcaption class="viz-rodape"><span class="viz-fonte">ATLAS Academy</span><span class="selo selo-dos">dossiê</span></figcaption>
+  </figure>
+
+</div>
+</aside>
+</main>
+
+<section class="fontes-art" id="fontes">
+  <h2><svg class="ico"><use href="#i-livro"/></svg>Fontes</h2>
+  <ol>
+    <li id="f-1">InvestaX, nov/2026, citando rwa.xyz — <a href="https://investax.io/blog/the-institutional-guide-to-tokenizing-private-credit" target="_blank" rel="noopener">Guide to tokenizing private credit</a>.</li>
+    <li id="f-2">Decrypt, set/2025 — <a href="https://decrypt.co/339024/blockchain-lender-figure-nasdaq-5-3-billion-valuation" target="_blank" rel="noopener">Blockchain lender Figure hits Nasdaq at $5.3 billion valuation</a>.</li>
+    <li id="f-3">SiliconANGLE, 11/09/2025 — <a href="https://siliconangle.com/2025/09/11/shares-blockchain-company-figure-climb-21-787m-ipo/" target="_blank" rel="noopener">Shares of blockchain company Figure climb after $787M IPO</a>.</li>
+    <li id="f-4">DeFiLlama — <a href="https://defillama.com/rwa/platform/maple" target="_blank" rel="noopener">Maple (plataforma RWA)</a>.</li>
+    <li id="f-5">KuCoin News, set/2026 — <a href="https://kucoin.com/news/flash/maple-finance-hits-4-8b-aum-and-7-4b-ytd-originations-in-2026" target="_blank" rel="noopener">Maple Finance hits $4.8B AUM and $7.4B YTD originations</a>.</li>
+    <li id="f-6">Jupiter Lend, fev/2026 — <a href="https://static-r2.jup.ag/lend/risk-research/maple-risk-report.pdf" target="_blank" rel="noopener">Maple risk report</a> (PDF).</li>
+    <li id="f-7">DEXTools — <a href="https://www.dextools.io/tutorials/maple-syrupusdc-institutional-loan-yield-explained" target="_blank" rel="noopener">Maple syrupUSDC: institutional loan yield explained</a>.</li>
+    <li id="f-8">The Block, 05/12/2022 — <a href="https://www.theblock.co/post/192097/maple-finance-default-orthogonal-trading" target="_blank" rel="noopener">Orthogonal Trading defaults on $36 million of loans on Maple Finance</a>.</li>
+    <li id="f-9">Bloomberg, 06/12/2022 — <a href="https://www.bloomberg.com/news/articles/2022-12-06/crypto-fund-orthogonal-defaults-on-36-million-debt-as-ftx-contagion-spreads" target="_blank" rel="noopener">A hedge fund hit by FTX collapse defaults on $36 million of debt</a>.</li>
+    <li id="f-10">DeFiLlama — <a href="https://defillama.com/rwa/platform/centrifuge" target="_blank" rel="noopener">Centrifuge (plataforma RWA)</a>.</li>
+    <li id="f-11">Crypto Briefing — <a href="https://cryptobriefing.com/centrifuge-tokenizes-jaaa-clo-fund/" target="_blank" rel="noopener">Centrifuge tokenizes JAAA fund</a>.</li>
+    <li id="f-12">Onchain Allocators, jun/2026 — <a href="https://buttondown.com/onchainallocators/archive/ethenas-jaaa-allocation-the-bid-for-compliant/" target="_blank" rel="noopener">Ethena's JAAA allocation</a>.</li>
+    <li id="f-13">Coinpaprika — <a href="https://coinpaprika.com/education/centrifuge-cfg/" target="_blank" rel="noopener">Centrifuge (CFG): bridging real-world assets to DeFi</a>.</li>
+    <li id="f-14">CoinGecko — <a href="https://www.coingecko.com/en/categories/tokenized-private-credit" target="_blank" rel="noopener">categoria Tokenized Private Credit</a> e fichas dos tokens, lidas pelo Mercado do ATLAS em 01/12/2026.</li>
+    <li id="f-15">FXStreet (CoinDesk), 12/12/2022 — <a href="https://www.fxstreet.com/cryptocurrencies/news/maple-finances-54m-of-sour-debt-shows-risks-of-crypto-lending-without-collateral-202212120416" target="_blank" rel="noopener">Maple Finance's $54M of sour debt shows risks of crypto lending without collateral</a>.</li>
+  </ol>
+</section>
+<nav class="prox-modulo" aria-label="Módulos vizinhos">
+  <a class="pm-volta" href="ouro-e-commodities-tokenizados.html">← Módulo 3 · Ouro e commodities tokenizados</a>
+  <div class="pm-card"><span class="eyebrow">Próximo · Módulo 5</span><b>Stablecoins por dentro</b><small>Em produção</small></div>
+</nav>
+<p class="aviso-art">Conteúdo educativo. Não é recomendação de investimento nem oferta de compra ou venda. Rendimentos passados não garantem os futuros. Fontes acessadas em 01/12/2026. ATLAS Academy.</p>
+
+<script>
+window.QUIZ_MODULO = [
+  ["De onde vem o juro de um pool de crédito privado?", ["Do governo dos EUA", "Dos devedores que pegaram o dinheiro emprestado", "Da valorização do bitcoin"], 1, "Empresas, fundos ou famílias pegam o dinheiro e pagam juros; o pool repassa aos investidores."],
+  ["Num pool dividido em fatias, quem perde primeiro num calote?", ["A fatia sênior", "A fatia júnior", "Os dois ao mesmo tempo"], 1, "A júnior absorve as primeiras perdas; em troca, recebe um juro maior."],
+  ["O que aconteceu na Maple em dezembro de 2022?", ["Um hacker roubou o pool", "A Orthogonal deixou de pagar US$ 36 mi após a quebra da FTX", "O rendimento ficou negativo por um dia"], 1, "O dinheiro da Orthogonal ficou preso na FTX; no pool M11, a perda chegou a cerca de 80%."],
+  ["Por que o crédito privado aparece com US$ 28,9 bi no Mercado do ATLAS?", ["Porque soma Maple e Centrifuge", "Porque a CoinGecko conta o token da Figure, que é quase todo o valor", "Porque inclui stablecoins"], 1, "O token da Figure, de empréstimos com garantia de imóvel, sozinho vale praticamente o total da categoria."]
+];
+</script>
+<script src="../../_engine/modulo.js"></script>
+</body>
+</html>

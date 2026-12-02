@@ -129,6 +129,9 @@
 .viz .fluxo li { padding:9px 12px 9px 54px; }
 .viz .fluxo li::after { width:28px; height:28px; left:13px; font-size:13px; }
 .viz .fluxo li+li::before { top:-13px; height:12px; left:26px; }
+/* linha do tempo compacta no painel (no ativo.css ela estica para a altura toda) */
+.viz .tl { min-height:0; justify-content:flex-start; }
+.viz .tl-item { padding-bottom:10px; }
 /* grade das 20 em 3 colunas, compacta */
 .viz .emp-grade { grid-template-columns:repeat(3,minmax(0,1fr)); gap:6px; }
 .viz .emp-grade button { grid-template-columns:24px minmax(0,1fr) auto; gap:8px; padding:6px 8px; }

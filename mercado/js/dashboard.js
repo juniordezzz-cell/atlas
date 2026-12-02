@@ -606,7 +606,7 @@
     ["tokenized-gold", "Ouro"], ["tokenized-silver", "Prata"]];
 
   function abaRwa(mount) {
-    var T = topo(["Ativos tokenizados", "Crédito privado", ["Tesouro tokenizado", "../academy/trilhas/tokenizacao/tesouro-americano-na-blockchain.html"], ["Ouro tokenizado", "../academy/trilhas/tokenizacao/ouro-e-commodities-tokenizados.html"], ["Ações tokenizadas", "../academy/trilhas/tokenizacao/wall-street-na-blockchain.html"]], ["Como ações, Tesouro e ouro viram tokens, e quem está por trás", "Curso 2 · Tokenização", "../academy/trilhas/tokenizacao/"]);
+    var T = topo(["Ativos tokenizados", ["Crédito privado", "../academy/trilhas/tokenizacao/credito-privado-tokenizado.html"], ["Tesouro tokenizado", "../academy/trilhas/tokenizacao/tesouro-americano-na-blockchain.html"], ["Ouro tokenizado", "../academy/trilhas/tokenizacao/ouro-e-commodities-tokenizados.html"], ["Ações tokenizadas", "../academy/trilhas/tokenizacao/wall-street-na-blockchain.html"]], ["Como ações, Tesouro e ouro viram tokens, e quem está por trás", "Curso 2 · Tokenização", "../academy/trilhas/tokenizacao/"]);
     mount.appendChild(T.el);
     // 28/11: só o mapa na faixa central; ações em alta e em queda viraram filtro do mapa
     var grade = h("div", "mk-miolo mk-miolo-so");
