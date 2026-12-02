@@ -61,6 +61,8 @@ a.ac-level:hover { border-color: var(--card-borda-forte); }
   display: flex; align-items: center; justify-content: center;
   background: rgba(0, 191, 255, .10); color: var(--azul-principal); font-weight: 700;
 }
+/* artigos: a data no lugar do número (02/12/2026) */
+.ac-level-n.ac-data { width: auto; padding: 0 12px; border-radius: 999px; font-size: 13px; font-variant-numeric: tabular-nums; }
 .ac-level-txt { flex: 1; min-width: 0; }
 .ac-level-txt b { display: block; font-size: 15px; font-weight: 600; }
 .ac-level-txt span { color: var(--texto-suave); font-size: 13px; }
