@@ -39,8 +39,36 @@
   function el(tag, cls, txt) { var e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; }
   function link(href, cls, txt) { var a = el("a", cls, txt); a.href = href; a.target = "_top"; return a; }
 
+  /* Ferramentas ligadas a este módulo: o mesmo mapa (AtlasListas.APRENDA)
+     que põe "Aprenda no Academy" nas ferramentas. Caminho a partir do curso. */
+  function poeFerramentas(id) {
+    var L = window.AtlasListas;
+    if (!L || !L.APRENDA || document.querySelector(".prat-card")) return;
+    var lista = (L.FERRAMENTAS || []).filter(function (f) { return L.APRENDA[f.slug] && L.APRENDA[f.slug].modulo === id; });
+    var alvo = document.querySelector("#tab-content .note-box");
+    if (!lista.length || !alvo) return;
+    var card = el("aside", "prat-card");
+    card.appendChild(el("span", "rel-olho", "Pratique com as ferramentas do ATLAS"));
+    card.appendChild(el("p", null, "Use números reais para testar o que este módulo explica."));
+    var grade = el("div", "prat-grade");
+    lista.forEach(function (f) {
+      var a = link("../../../" + f.href, "prat-item", null);
+      var ic = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+      ic.setAttribute("viewBox", "0 0 24 24"); ic.setAttribute("aria-hidden", "true");
+      // ícone vem da lista do próprio site (atlas-listas.js), não de fora
+      ic.appendChild(document.createRange().createContextualFragment('<g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">' + f.icon + "</g>"));
+      a.appendChild(ic);
+      var txt = el("span", null); txt.appendChild(el("b", null, f.nome)); txt.appendChild(el("small", null, L.APRENDA[f.slug].aula));
+      a.appendChild(txt);
+      grade.appendChild(a);
+    });
+    card.appendChild(grade);
+    alvo.parentNode.insertBefore(card, alvo);
+  }
+
   function poeRelacionado(linha) {
     var id = (location.hash.match(/^#(m\d+)/) || [])[1], r = id && RELACIONADOS[id];
+    if (id) poeFerramentas(id);
     if (!r) return;
     linha.appendChild(link(r.href, "cab-rel", r.curto + " →"));
     var alvo = document.querySelector("#tab-content .note-box");

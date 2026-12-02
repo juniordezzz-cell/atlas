@@ -2015,13 +2015,18 @@
          nos dois mantém a ordem de execução */
       var listas = document.createElement('script');
       listas.async = false;
-      listas.src = RAIZ + 'core/ui/atlas-listas.js?v=2';
+      listas.src = RAIZ + 'core/ui/atlas-listas.js?v=3';
       document.head.appendChild(listas);
       var mold = document.createElement('script');
       mold.async = false;
       mold.setAttribute('data-atlas-moldura', '');
       mold.src = RAIZ + 'core/ui/atlas-moldura.js?v=8';
       document.head.appendChild(mold);
+      /* "Aprenda no Academy" nas ferramentas (01/12/2026); usa as listas */
+      var aprenda = document.createElement('script');
+      aprenda.async = false;
+      aprenda.src = RAIZ + 'core/ui/atlas-aprenda.js?v=1';
+      document.head.appendChild(aprenda);
     }
     if (!document.querySelector('script[data-atlas-voz]')) {
       var voz = document.createElement('script');

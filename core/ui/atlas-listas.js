@@ -63,6 +63,31 @@
       icon: '<path d="m12 3 9 5-9 5-9-5 9-5z"/><path d="m3 13 9 5 9-5"/>' }
   ];
 
+  /* Ferramenta ↔ aula do Academy (01/12/2026, "o site está pouco
+     linkável"). Fonte única das duas pontas:
+       - core/ui/atlas-aprenda.js põe a faixa "Aprenda no Academy" na
+         página da ferramenta;
+       - academy/nivel-1/curso/assets/js/cabecalho.js põe o card
+         "Pratique com as ferramentas" no módulo.
+     modulo = id do módulo do Curso 1 (academy/nivel-1/#mN); aula = o
+     assunto que a pessoa encontra lá (títulos conferidos nas aulas). */
+  L.MODULOS_CURSO1 = { m3: "Criptomoedas e carteiras", m6: "DeFi", m9: "Investimentos e gestão de risco", m10: "Sistema financeiro global" };
+  L.APRENDA = {
+    "scanner-pools":          { modulo: "m6",  aula: "AMM, liquidez e perda impermanente" },
+    "simulador-de-pool":      { modulo: "m6",  aula: "AMM, liquidez e perda impermanente" },
+    "estrategia-de-pool":     { modulo: "m6",  aula: "AMM, liquidez e perda impermanente" },
+    "staking":                { modulo: "m6",  aula: "Staking solo, em grupo ou líquido" },
+    "fundamentos":            { modulo: "m6",  aula: "de onde vêm os juros e as taxas no DeFi" },
+    "calculadora-market-cap": { modulo: "m3",  aula: "capitalização, oferta e FDV" },
+    "escada-dca":             { modulo: "m9",  aula: "aportes regulares: mensal × tudo de uma vez" },
+    "juros-compostos":        { modulo: "m9",  aula: "aportes regulares e simulação não é previsão" },
+    "comparador-de-ativos":   { modulo: "m9",  aula: "diversificar de verdade e correlação" },
+    "medo-e-ganancia":        { modulo: "m9",  aula: "quedas e a matemática da recuperação" },
+    "simulador-de-trade":     { modulo: "m9",  aula: "o tamanho da posição e o mapa de risco" },
+    "lucro-cripto":           { modulo: "m9",  aula: "o tamanho da posição e o mapa de risco" },
+    "conversor":              { modulo: "m10", aula: "mandar dinheiro para outro país" }
+  };
+
   if (typeof module !== 'undefined' && module.exports) module.exports = L;
   raiz.AtlasListas = L;
 })(typeof globalThis !== 'undefined' ? globalThis : this);
