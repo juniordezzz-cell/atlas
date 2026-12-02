@@ -90,6 +90,7 @@ AcademyContent.register({
    {t:'interactive',kind:'endereco',caption:'Os exemplos vêm de documentos públicos do Bitcoin (bloco gênese e vetores de teste do BIP-350). A conferência aqui olha só o formato.',alt:'Campo para colar um endereço e cinco botões de exemplo. Embaixo aparece o tipo detectado e uma explicação.'},
    {t:'data',text:'Pelo guia de design do Bitcoin, endereços legados começam com 1, de script com 3, SegWit com bc1q e Taproot com bc1p.',source:'m4.design',date:'2026-10-21'},
    {t:'p',text:'Endereços que começam com 0x são de Ethereum e redes parecidas, não de Bitcoin. E endereços de rede de teste existem só para desenvolvedores: as moedas de lá não valem nada.'},
+   {t:'example',text:'Você quer receber 0,01 BTC e passa um endereço que começa com bc1q. Quem envia de uma carteira antiga, com endereço começando em 1, consegue mandar normalmente: os formatos conversam entre si. Já um endereço 0x… da sua carteira de Ethereum não serve: a carteira de Bitcoin recusa, porque não é um formato de Bitcoin.'},
    {t:'summary',text:'1 = legado, 3 = script, bc1q = SegWit, bc1p = Taproot; todos se comunicam, e os mais novos costumam pagar menos taxa.'},
    {t:'terms',terms:['SegWit','Taproot','Endereço']}
   ]},
@@ -99,6 +100,7 @@ AcademyContent.register({
    {t:'data',text:'A recompensa cai à metade a cada 210.000 blocos, e a emissão continua até chegar a 21 milhões de bitcoins no total.',source:'m4.wiki-btc',date:'2026-10-21'},
    {t:'data',text:'O quarto halving aconteceu em abril de 2024 e reduziu a recompensa de 6,25 para 3,125 bitcoins por bloco.',source:'m2.historia',date:'2026-10-21'},
    {t:'p',text:'Como a recompensa vai caindo à metade, a soma nunca passa de 21 milhões. Mais de 90% já foi emitido; o resto sai cada vez mais devagar.'},
+   {t:'example',text:'Com um bloco a cada 10 minutos, saem uns 144 blocos por dia. Antes de abril de 2024 eram 144 × 6,25 = 900 bitcoins novos por dia; depois, 144 × 3,125 = 450. No halving seguinte, previsto para por volta de 2028, a emissão cai para uns 225 por dia.'},
    {t:'summary',text:'O subsídio cai à metade a cada 210 mil blocos, e a oferta total se aproxima de 21 milhões sem passar disso.'},
    {t:'terms',terms:['Halving','Subsídio do bloco']}
   ]},
@@ -107,6 +109,7 @@ AcademyContent.register({
    {t:'figure',svg:figRecompensa,caption:'O subsídio (violeta) cai à metade a cada era. As taxas (ciano) são ilustrativas e foram ampliadas para aparecer no gráfico.',alt:'Barras por era: a parte do subsídio cai pela metade a cada era, de 50 para 1,5625; uma faixa menor de taxas fica por cima.'},
    {t:'data',text:'O documento do Bitcoin diz que a primeira transação de cada bloco cria moedas novas para quem fez o bloco, um incentivo para apoiar a rede e uma forma de distribuir as moedas sem uma autoridade central.',source:'bitcoin',date:'2026-10-21'},
    {t:'p',text:'Com o subsídio encolhendo, a segurança do Bitcoin vai depender cada vez mais das taxas. Essa transição é um dos debates abertos sobre o futuro da rede.'},
+   {t:'example',text:'Um minerador acha um bloco com 3,125 BTC de subsídio e 0,1 BTC de taxas: recebe 3,225 BTC, e as taxas são uns 3% do total. Três halvings depois, o subsídio será de 0,39 BTC; se as taxas continuarem em 0,1, passam a ser cerca de 20% da renda do bloco.'},
    {t:'summary',text:'Recompensa = subsídio + taxas; o subsídio encolhe a cada halving, e as taxas ganham peso.'},
    {t:'terms',terms:['Subsídio do bloco','Mineração']}
   ]},
@@ -123,6 +126,7 @@ AcademyContent.register({
    {t:'interactive',kind:'acelerar',caption:'Sua transação pagou 2 sat/vB e travou. Teste as três saídas. Tamanhos e valores de exemplo.',alt:'Sua transação presa e, ao lado, uma transação filha que aparece no CPFP. Botões para esperar, usar RBF e usar CPFP.'},
    {t:'p',text:'No **RBF** (substituir pela taxa), a carteira manda outra versão da mesma transação, gastando as mesmas moedas, com taxa maior. No **CPFP** (a filha paga pela mãe), você gasta o troco ainda não confirmado com uma taxa alta; para levar a filha, o minerador precisa levar a mãe.'},
    {t:'data',text:'Pelo BIP-125, uma transação pode sinalizar que aceita ser substituída, e a substituta precisa pagar uma taxa total pelo menos igual à soma do que as originais pagavam.',source:'m4.bip125',date:'2026-10-21'},
+   {t:'example',text:'Sua transação tem 200 vbytes (a unidade de tamanho) e pagou 2 sats por vbyte: 400 sats. A fila está aceitando uns 20 sats por vbyte. No RBF, a nova versão paga 20 × 200 = 4.000 sats. No CPFP, uma filha de 150 vbytes precisa cobrir as duas juntas: 20 × 350 − 400 = 6.600 sats.'},
    {t:'summary',text:'Transação presa se resolve esperando, substituindo com taxa maior (RBF) ou gastando o troco com taxa alta (CPFP).'},
    {t:'terms',terms:['RBF','CPFP','Mempool']}
   ]},
@@ -155,12 +159,14 @@ AcademyContent.register({
    {t:'p',text:'O Bitcoin muda devagar e com cuidado. As atualizações costumam ser compatíveis: nós antigos continuam aceitando os blocos novos, e quem quer usa os recursos novos.'},
    {t:'data',text:'A atualização SegWit foi ativada em agosto de 2017, e a Taproot, em novembro de 2021.',source:'m4.wiki-btc',date:'2026-10-21'},
    {t:'data',text:'Pelo BIP-350, os endereços SegWit da versão 0 continuam no formato bech32, e os da versão 1 em diante, como os de Taproot, usam o formato bech32m.',source:'m4.bip350',date:'2026-10-21'},
+   {t:'example',text:'Uma transação comum, com 1 entrada e 2 saídas, ocupa uns 226 vbytes num endereço legado (começa com 1) e uns 141 num SegWit (bc1q). Pagando 10 sats por vbyte, são 2.260 contra 1.410 sats: cerca de 38% mais barato só por usar o formato novo.'},
    {t:'summary',text:'SegWit (2017) e Taproot (2021) chegaram como atualizações compatíveis, trazendo os endereços bc1q e bc1p.'},
    {t:'terms',terms:['SegWit','Taproot']}
   ]},
   {id:'emissao-e-preco',title:'Oferta previsível não garante preço',optional:true,sources:['bitcoin','risks'],blocks:[
    {t:'p',text:'A regra de emissão diz quantos bitcoins vão existir e quando. Ela não diz quanto cada um vai valer: o preço sai de quem quer comprar e de quem quer vender.'},
    {t:'p',text:'Halvings costumam ser lembrados como gatilho de alta, mas a data de cada halving é conhecida com anos de antecedência. Uma oferta previsível convive com quedas fortes e longas no preço.'},
+   {t:'example',text:'No halving de abril de 2024, a emissão caiu de 900 para 450 bitcoins por dia, numa data conhecida havia anos. Se num dia de pânico os vendedores oferecem 5.000 BTC a mais do que os compradores querem (valor de exemplo), os 450 a menos de emissão quase não pesam: o preço é decidido por quem negocia.'},
    {t:'summary',text:'A oferta é fixa e previsível; o preço depende da demanda e pode cair muito mesmo assim.'},
    {t:'terms',terms:['Halving']}
   ]}

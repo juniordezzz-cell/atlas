@@ -66,6 +66,7 @@ AcademyContent.register({
    {t:'interactive',kind:'recuperacao',caption:'Escolha a queda e veja a alta necessária para voltar ao ponto de partida.',alt:'Controle da queda a partir do topo e duas barras: a queda e a alta necessária para voltar.'},
    {t:'data',text:'O drawdown máximo é a pior queda de um topo até um fundo desde o início do investimento.',source:'m9.drawdown',date:'2026-10-21'},
    {t:'p',text:'Uma queda de 50% exige alta de 100%. Uma de 80%, que já aconteceu várias vezes em cripto, exige alta de 400%. Evitar quedas fundas vale mais do que pegar a alta máxima.'},
+   {t:'example',text:'Você tem R$ 10.000 e cai 80%: sobram R$ 2.000. Para voltar aos R$ 10.000, os R$ 2.000 precisam quintuplicar, uma alta de 400%. Se a queda fosse de 40%, sobrariam R$ 6.000, e bastaria subir 67%.'},
    {t:'summary',text:'Depois de cair X%, é preciso subir mais que X% para voltar; quedas fundas custam caro.'},
    {t:'terms',terms:['Drawdown']}
   ]},
@@ -81,6 +82,7 @@ AcademyContent.register({
    {t:'p',text:'**Correlação** mede o quanto dois ativos andam juntos. Calculada num período calmo, ela pode enganar: numa crise, todo mundo vende o que dá para vender, e ativos que se compensavam caem juntos.'},
    {t:'figure',svg:figCorrelacao,caption:'Duas séries ilustrativas: compensam-se em dias normais e afundam juntas na crise.',alt:'Gráfico com dois ativos que se movem em direções opostas em dias normais e caem juntos numa faixa marcada como crise.'},
    {t:'p',text:'Por isso, não confie numa correlação calculada como se fosse fixa. Pergunte: numa venda em pânico, esses ativos ainda se protegem?'},
+   {t:'example',text:'Você divide R$ 10.000 entre dois tokens que, num ano calmo, quase não andavam juntos. Numa venda em pânico, os dois caem 50% no mesmo dia, e a carteira vai a R$ 5.000. A diversificação que parecia cortar a queda pela metade não cortou nada.'},
    {t:'summary',text:'Correlação é uma média do passado e pode subir na crise; proteja-se pensando no pior momento.'},
    {t:'terms',terms:['Correlação']}
   ]},
@@ -88,6 +90,7 @@ AcademyContent.register({
    {t:'p',text:'O risco de um investimento depende muito do quanto você coloca nele. Uma aposta arriscada pequena pode fazer sentido; a mesma aposta com metade da carteira, não.'},
    {t:'interactive',kind:'tamanho',caption:'Defina a perda que aceita na carteira toda e quanto o ativo pode cair. O resultado é o tamanho máximo.',alt:'Controles da perda máxima aceita e da queda possível do ativo. Um quadro mostra o tamanho máximo da posição e a fatia da carteira.'},
    {t:'p',text:'A conta é simples: tamanho máximo = perda que você aceita ÷ queda possível. Se o ativo pode cair 70% e você aceita perder 5% da carteira, a posição não passa de cerca de 7% dela.'},
+   {t:'example',text:'Carteira de R$ 50.000. Você aceita perder no máximo 5%, ou R$ 2.500, num token que pode cair 70%. Tamanho máximo = 2.500 ÷ 0,70 ≈ R$ 3.571, cerca de 7% da carteira. Se ele cair os 70%, você perde os R$ 2.500 que já tinha aceitado, e não mais.'},
    {t:'summary',text:'Defina antes quanto aceita perder e dimensione a posição por isso, não pelo quanto espera ganhar.'},
    {t:'terms',terms:['Tamanho de posição']}
   ]},
@@ -95,6 +98,7 @@ AcademyContent.register({
    {t:'p',text:'Você define uma divisão-alvo, por exemplo metade em BTC e metade em dólar digital. Com o tempo, o que sobe passa a pesar mais. **Rebalancear** é vender um pouco do que subiu e comprar do que caiu para voltar ao alvo.'},
    {t:'interactive',kind:'rebal',caption:'Mexa na variação do BTC e veja o quanto a carteira se afasta do alvo de 50/50.',alt:'Controle da variação do BTC e uma barra com o peso do BTC na carteira frente ao alvo de 50%. Um quadro mostra o peso, o total e a ação para voltar ao alvo.'},
    {t:'p',text:'Rebalancear força a comprar barato e vender caro sem precisar adivinhar nada. Custa taxas e pode gerar imposto, então costuma ser feito em datas fixas ou quando o desvio passa de um limite.'},
+   {t:'example',text:'Alvo: 50% em BTC e 50% em dólar digital, com R$ 10.000. O BTC sobe 60%: a parte dele vira R$ 8.000, a outra fica em R$ 5.000, total de R$ 13.000. Para voltar ao alvo, cada lado deve ter R$ 6.500: venda R$ 1.500 de BTC e compre R$ 1.500 de dólar digital.'},
    {t:'summary',text:'Rebalancear devolve a carteira ao alvo, realizando parte dos ganhos e comprando na baixa.'},
    {t:'terms',terms:['Rebalanceamento']}
   ]},
@@ -103,6 +107,7 @@ AcademyContent.register({
    {t:'interactive',kind:'dca',caption:'Compare R$ 100 por mês com R$ 600 no primeiro mês, em três cenários de preço de exemplo.',alt:'Seletor de cenário e gráfico dos preços em seis meses. Um quadro mostra o preço médio do aporte mensal e o valor final das duas estratégias.'},
    {t:'data',text:'Benjamin Graham descreveu em 1949 o investimento da mesma quantia todo mês ou trimestre. Em simulações históricas da Vanguard, investir de uma vez uma quantia que já se tinha ganhou do investimento em etapas cerca de dois terços das vezes, porque o mercado tendeu a subir.',source:'m9.dca',date:'2026-10-21'},
    {t:'p',text:'Para quem investe parte do salário todo mês, a questão nem se coloca: o aporte mensal é o natural. A disciplina de manter os aportes nas quedas é o que mais pesa.'},
+   {t:'example',text:'Você aporta R$ 500 por mês durante três meses, com o preço em R$ 100, R$ 50 e R$ 100. Compra 5, 10 e 5 unidades: 20 no total, por R$ 1.500. O custo médio fica em R$ 75, abaixo da média dos preços (R$ 83,33), porque o mês da queda comprou mais unidades.'},
    {t:'summary',text:'Aporte mensal compra mais na baixa e reduz o risco de entrar no pior momento; de uma vez tende a ganhar quando o mercado sobe.'},
    {t:'terms',terms:['Aporte mensal (DCA)']}
   ]},
@@ -124,6 +129,7 @@ AcademyContent.register({
     ['Emissor','Quem promete pagar, e se quebrar?'],
     ['Concentração','Quanto da carteira depende disso?']
    ]},
+   {t:'example',text:'Uma carteira de R$ 20.000 tem R$ 12.000 em tokens na mesma corretora. No mapa, a linha da custódia mostra: se essa corretora parar, 60% do patrimônio fica preso. Passar R$ 6.000 para autocustódia corta essa exposição para 30%.'},
    {t:'summary',text:'Preço, liquidez, custódia, contrato, emissor e concentração: escreva cada um para cada posição grande.'},
    {t:'terms',terms:['Diversificação']}
   ]},

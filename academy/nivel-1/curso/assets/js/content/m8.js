@@ -71,6 +71,7 @@ AcademyContent.register({
    {t:'figure',svg:figCadeia,caption:'Do ativo à carteira. A blockchain cuida só da parte da direita.',alt:'Cinco elos: ativo, empresa dona, custódia, token e carteira. Uma linha tracejada separa o que está fora da blockchain do que está nela.'},
    {t:'data',text:'O ethereum.org define RWAs como tokens que representam formas de riqueza já existentes, como imóveis, ouro, ações, arte e máquinas. Tokenizar torna esses ativos divisíveis e mais fáceis de negociar.',source:'m8.eth-rwa',date:'2026-10-21'},
    {t:'p',text:'A pergunta central de qualquer RWA é: o que exatamente eu tenho direito de receber, de quem, e como cobro se não pagarem? O token não responde isso sozinho.'},
+   {t:'example',text:'Um prédio de R$ 10 milhões é dividido em 100.000 tokens de R$ 100. Você compra 10 tokens por R$ 1.000 e tem direito a 0,01% do aluguel. Se o aluguel líquido for R$ 50.000 por mês, sua parte é R$ 5 por mês. Quem cobra o inquilino, e o que acontece se ele não pagar, está num contrato fora da rede.'},
    {t:'summary',text:'RWA é um token que representa um direito sobre algo fora da rede; o valor depende de quem cumpre a parte de fora.'},
    {t:'terms',terms:['RWA','Tokenização']}
   ]},
@@ -86,6 +87,7 @@ AcademyContent.register({
    {t:'p',text:'Um RWA depende de uma cadeia de participantes. Cada um tem uma tarefa e cada um pode falhar. Conhecer essa cadeia é a maior parte da análise.'},
    {t:'interactive',kind:'papeisrwa',caption:'Seis participantes comuns num RWA. Clique para ver o que cada um faz e o que acontece se falhar.',alt:'Seis cartões: emissor, veículo jurídico, custodiante, administrador, auditor e oráculo. Clicar mostra a função e o risco de cada um.'},
    {t:'data',text:'O ethereum.org aponta como limitações a ligação entre o ativo físico e o token, a dúvida sobre se a lei reconhece a posse pelo token e se os contratos valem num tribunal, e a regulação desigual entre países.',source:'m8.eth-rwa',date:'2026-10-21'},
+   {t:'example',text:'Num token de ouro há o emissor, o cofre que guarda as barras, o auditor que as conta e a corretora onde você compra. Se cada um tiver 99% de chance de não falhar num ano (valor de exemplo), a chance de nenhum dos quatro falhar é 0,99 × 0,99 × 0,99 × 0,99 ≈ 96%. Cada participante a mais tira um pouco.'},
    {t:'summary',text:'Emissor, veículo jurídico, custodiante, administrador, auditor e oráculo: o token vale o que essa cadeia entregar.'},
    {t:'terms',terms:['Custodiante','Veículo jurídico']}
   ]},
@@ -94,6 +96,7 @@ AcademyContent.register({
    {t:'interactive',kind:'navrwa',caption:'Precisa sair no fim de semana? Compare vender no mercado com esperar o resgate. Valores de exemplo.',alt:'Controle do desconto pedido por quem compra no mercado. Um quadro compara vender agora, resgatar na segunda e a diferença.'},
    {t:'data',text:'Em 2021, a Franklin Templeton lançou como piloto o primeiro fundo mútuo americano tokenizado, que usa uma blockchain para processar transações e registrar a posse das cotas.',source:'m8.franklin',date:'2026-10-21'},
    {t:'p',text:'O token tem o **valor da cota** (quanto valem os títulos do fundo), mas o resgate tem horário e regras. Fora delas, o preço de saída depende de quem quer comprar.'},
+   {t:'example',text:'Você tem US$ 10.000 num fundo tokenizado de títulos curtos que rende 4% ao ano (valor de exemplo): uns US$ 400 por ano, ou US$ 33 por mês. Precisando sair num sábado, fora do horário de resgate, você vende para alguém na rede; se só pagarem 99,5% da cota, recebe US$ 9.950 e perde US$ 50, mais de um mês de juros.'},
    {t:'summary',text:'Fundos de títulos tokenizados rendem juros reais, mas resgate tem regra; fora dela, sair custa um desconto.'},
    {t:'terms',terms:['Valor da cota','Resgate']}
   ]},
@@ -110,6 +113,7 @@ AcademyContent.register({
    {t:'interactive',kind:'permissao',caption:'Tente enviar para cada carteira. Depois veja o que o emissor pode fazer com a sua.',alt:'Quatro carteiras de destino; clicar mostra se a transferência passa ou é bloqueada. Um botão simula o congelamento pelo emissor.'},
    {t:'data',text:'O padrão ERC-3643 restringe as transferências a participantes elegíveis, conferidos por um registro de identidades. O emissor pode congelar carteiras e nomear agentes que fazem transferências forçadas, inclusive para recuperar tokens de quem perdeu a carteira.',source:'m8.erc3643',date:'2026-10-21'},
    {t:'p',text:'Isso protege contra fraude e cumpre a lei, mas muda a natureza do ativo: ele não é "seu" como um bitcoin na sua carteira. O emissor mantém poder sobre ele.'},
+   {t:'example',text:'Você tem 500 tokens de um RWA restrito e manda 100 para um amigo que não fez cadastro. A transferência falha e você só perde o gas. Se você perder a chave, o emissor pode, depois de confirmar sua identidade, mover os 500 para uma carteira nova: algo impossível com um bitcoin.'},
    {t:'summary',text:'Tokens de RWA costumam exigir cadastro, e o emissor pode congelar ou mover tokens; é um ativo com dono no meio.'},
    {t:'terms',terms:['Lista de permitidos']}
   ]},
@@ -117,6 +121,7 @@ AcademyContent.register({
    {t:'p',text:'A blockchain é ótima para registrar quem tem quantos tokens e fazer pagamentos. Ela não tem olhos no mundo físico: não sabe se o imóvel existe, se o ouro está no cofre, se há dívidas escondidas.'},
    {t:'figure',svg:figVerifica,caption:'A parte da esquerda é garantida por criptografia; a da direita, por auditoria, custódia e lei.',alt:'Duas colunas. A blockchain confere quem tem os tokens, as transferências, os pagamentos na rede e o histórico. Não confere se o imóvel existe, se o ouro está no cofre, dívidas escondidas e se um juiz aceita o token.'},
    {t:'data',text:'Para o ethereum.org, uma prova de reservas que mostre a posse legal dos ativos por trás dos tokens é um bom sinal.',source:'m8.eth-rwa',date:'2026-10-21'},
+   {t:'example',text:'Um emissor diz guardar 1.000 kg de ouro e emitiu 1.000.000 de tokens de 1 grama. A rede confere com exatidão que existem 1.000.000 de tokens. Se no cofre houver só 800 kg, a rede não percebe: cada token teria, na prática, 0,8 grama. Só uma auditoria no cofre mostra isso.'},
    {t:'summary',text:'Transparência do token não é transparência do ativo; confira auditoria, custódia e base jurídica.'},
    {t:'terms',terms:['Tokenização','Custodiante']}
   ]},
@@ -131,6 +136,7 @@ AcademyContent.register({
   {id:'regulacao',title:'Regras pelo mundo',optional:true,sources:['m8.eth-rwa','m7.mica'],blocks:[
    {t:'p',text:'Tokenizar não tira o ativo da lei. Um token que representa uma ação continua sendo, para o regulador, um valor mobiliário.'},
    {t:'data',text:'O ethereum.org cita Singapura, Emirados Árabes, Hong Kong e Suíça entre os primeiros a regular RWAs, a União Europeia começando a regular, e os Estados Unidos ainda à espera de orientação da SEC.',source:'m8.eth-rwa',date:'2026-10-21'},
+   {t:'example',text:'O mesmo token de ação pode ser vendido a qualquer adulto num país e só a investidores qualificados em outro. No Brasil, por exemplo, a CVM considera investidor qualificado quem tem mais de R$ 1 milhão em aplicações financeiras. Quem tem R$ 50 mil fica de fora da oferta, com ou sem token.'},
    {t:'summary',text:'Cada país trata RWAs de um jeito; o token herda as regras do ativo que representa.'},
    {t:'terms',terms:['RWA']}
   ]},
@@ -144,6 +150,7 @@ AcademyContent.register({
     ['Como eu saio?','Resgate, prazo, desconto no mercado'],
     ['O que o emissor pode fazer com meu token?','Congelar, mover, mudar regras']
    ]},
+   {t:'example',text:'Um token promete 12% ao ano num imóvel, enquanto títulos do governo americano rendem perto de 4% (valor de exemplo). Os 8 pontos a mais pagam algum risco: inquilino, emissor, liquidez ou lei. Se as respostas não mostram qual, você não sabe o que está assumindo em troca desses 8%.'},
    {t:'summary',text:'Direito, titularidade, custódia, renda líquida, saída e poderes do emissor: seis respostas antes do número.'},
    {t:'terms',terms:['RWA','Custodiante']}
   ]},

@@ -72,6 +72,7 @@ AcademyContent.register({
    {t:'interactive',kind:'cofre',caption:'Um cofre simples: cada um saca só o que depositou. Tente quebrar a regra.',alt:'Painel com o estado do contrato (saldos de Ana e Bruno e total) e o registro de eventos. Botões para depositar, sacar e tentar sacar sem saldo.'},
    {t:'data',text:'O ethereum.org compara um smart contract a uma máquina de venda automática: com as entradas certas, a saída é garantida. Qualquer pessoa pode publicar um contrato, pagando o gas da publicação.',source:'contracts',date:'2026-10-21'},
    {t:'p',text:'"Smart" não quer dizer inteligente, e "contract" não quer dizer contrato jurídico. O programa faz exatamente o que o código manda, inclusive os erros.'},
+   {t:'example',text:'Um contrato de cofrinho diz: aceita depósitos e só libera a partir de 1º de janeiro de 2027. Você deposita 1 ETH em dezembro e tenta sacar no dia 15: a transação falha, para você e para quem criou o contrato. No dia 1º de janeiro, o saque funciona para cada depositante, sem ninguém precisar aprovar.'},
    {t:'summary',text:'Smart contract é um programa com regras e dados num endereço da blockchain; ele cumpre o código, certo ou errado.'},
    {t:'terms',terms:['Smart contract','EVM','Evento']}
   ]},
@@ -88,6 +89,7 @@ AcademyContent.register({
    {t:'interactive',kind:'gascalc',caption:'Escolha a operação e mexa na taxa base, na gorjeta e no preço do ETH. Só o gas da transferência simples é real; os outros são exemplos.',alt:'Seletor de operação e controles de taxa base, gorjeta e preço do ETH. Um quadro mostra o custo em ETH, em dólar, a parte queimada e a parte do validador.'},
    {t:'data',text:'Uma transferência simples de ETH usa 21.000 unidades de gas. A taxa base é queimada; a gorjeta vai para o validador.',source:'gas',date:'2026-10-21'},
    {t:'p',text:'A taxa base sobe quando a rede está cheia e cai quando está vazia. Nas redes de segunda camada o gas é muito mais barato, mas a lógica é a mesma.'},
+   {t:'example',text:'Uma transferência simples usa 21.000 de gas. Com preço de 10 gwei, a taxa é 21.000 × 10 = 210.000 gwei, ou 0,00021 ETH; com o ETH a US$ 3.000 (valor de exemplo), uns US$ 0,63. Uma troca numa DEX que use uns 150.000 de gas custaria uns US$ 4,50 no mesmo momento.'},
    {t:'summary',text:'Taxa = gas usado × (taxa base + gorjeta); a base é queimada e o valor enviado não muda a conta.'},
    {t:'terms',terms:['Gas','gwei']}
   ]},
@@ -104,6 +106,7 @@ AcademyContent.register({
    {t:'interactive',kind:'atomico',caption:'Uma troca que confere o preço mínimo no fim. Mexa no movimento do preço e na diferença aceita, e envie.',alt:'Controles do movimento do preço e da diferença aceita, quatro passos da troca e o saldo final.'},
    {t:'data',text:'O ethereum.org diz que a taxa é paga quer a transação dê certo, quer falhe: se a execução falhar, a rede desfaz as mudanças, mas o gas gasto no trabalho é consumido.',source:'gas',date:'2026-10-21'},
    {t:'p',text:'A **slippage** é a diferença máxima de preço que você aceita numa troca. Apertada demais, a troca reverte à toa; larga demais, você aceita um preço ruim.'},
+   {t:'example',text:'Você troca 1.000 USDC por ETH a US$ 3.000 com slippage de 0,5%: aceita receber no mínimo 0,3317 ETH. O preço sobe 1% antes da sua transação entrar, e a troca só daria 0,3300 ETH. Ela reverte: seus 1.000 USDC ficam onde estavam, mas o gas gasto, digamos US$ 2, não volta.'},
    {t:'summary',text:'Transação reverte inteira quando uma regra falha; o dinheiro volta, mas a taxa fica.'},
    {t:'terms',terms:['Revert','Slippage']}
   ]},
@@ -128,6 +131,7 @@ AcademyContent.register({
    {t:'interactive',kind:'reentrancia',caption:'O mesmo cofre em duas versões. Na com falha, ele envia antes de anotar o saque.',alt:'Dois botões para escolher a versão do cofre. O ataque mostra a pilha de chamadas e os saldos do cofre e do atacante.'},
    {t:'data',text:'A documentação do Solidity recomenda o padrão conferir, atualizar e só então interagir: a chamada a outros contratos deve ser o último passo da função.',source:'solidity',date:'2026-10-21'},
    {t:'data',text:'Em 17 de junho de 2016, um ataque explorando chamadas recursivas tirou 3,6 milhões de ETH do The DAO, cerca de um terço do que ele guardava.',source:'m5.dao',date:'2026-10-21'},
+   {t:'example',text:'Um cofre tem 100 ETH, e o atacante guardou 1 ETH nele. O contrato envia 1 ETH antes de zerar o saldo do atacante. Ao receber, o contrato atacante chama o saque de novo: o saldo ainda diz 1 ETH, e sai mais 1. Repetindo 99 vezes, leva o cofre inteiro. Zerando o saldo antes de enviar, a segunda chamada já veria zero.'},
    {t:'summary',text:'Reentrância acontece quando o contrato envia antes de atualizar; anote primeiro, envie por último.'},
    {t:'terms',terms:['Reentrância']}
   ]},
@@ -144,6 +148,7 @@ AcademyContent.register({
    {t:'interactive',kind:'proxy',caption:'O admin propõe uma versão nova que cobra 50% no saque. Compare com e sem prazo de espera.',alt:'O proxy de endereço fixo aponta para a implementação. Botões para propor a versão 2, passar o tempo e sacar; uma caixa liga e desliga o timelock.'},
    {t:'data',text:'Pela documentação da OpenZeppelin, o proxy guarda o estado e o endereço, executa o código da implementação com delegatecall, e uma atualização aponta o proxy para outra implementação. Quem controla isso pode ser uma multisig, um endereço simples ou uma DAO.',source:'m5.oz-proxy',date:'2026-10-21'},
    {t:'p',text:'O **timelock** é um prazo obrigatório entre anunciar e aplicar uma mudança. Ele dá tempo para os usuários lerem a proposta e saírem se não concordarem.'},
+   {t:'example',text:'Você tem US$ 5.000 num protocolo com proxy e timelock de 48 horas. Uma proposta troca a implementação para cobrar 2% em cada saque. Ela aparece agora e só vale daqui a 48 horas: dá tempo de sacar os US$ 5.000 sem pagar os US$ 100. Sem timelock, a mudança valeria na hora.'},
    {t:'summary',text:'Proxy permite trocar as regras no mesmo endereço; timelock e multisig limitam esse poder.'},
    {t:'terms',terms:['Proxy','Timelock','Multisig']}
   ]},
@@ -155,6 +160,7 @@ AcademyContent.register({
     ['Oráculo de uma única fonte','Preço manipulado num bloco','Empréstimos baratos com garantia falsa'],
     ['Empréstimo-relâmpago','Muito capital por uma transação','Amplifica qualquer falha de preço']
    ]},
+   {t:'example',text:'Um token X serve de garantia num protocolo de empréstimo, que lê o preço num oráculo, que olha uma DEX com só US$ 200.000 de liquidez. Alguém compra US$ 100.000 de X nessa DEX, o preço dispara no oráculo, e ele toma emprestado contra uma garantia que vale muito menos. Cada peça fez o que o código mandava; a combinação é que falhou.'},
    {t:'summary',text:'Contratos combinados herdam as falhas uns dos outros; o risco do conjunto é maior que o de cada peça.'},
    {t:'terms',terms:['Smart contract','Oráculo']}
   ]},
@@ -168,6 +174,7 @@ AcademyContent.register({
   {id:'web3',title:'O que a Web3 muda e o que não muda',optional:true,sources:['contracts','risks'],blocks:[
    {t:'p',text:'Na Web3, sua conta é sua chave, os dados ficam numa rede pública e os programas rodam sem um dono que possa desligá-los. Isso muda quem controla o dinheiro.'},
    {t:'p',text:'Não muda a necessidade de cuidado: sites continuam sendo servidores comuns, contratos podem ter falhas, e erros não têm central de atendimento para desfazer.'},
+   {t:'example',text:'Você manda 300 USDC para um endereço errado. No Pix, um golpe ainda pode ser contestado pelo Mecanismo Especial de Devolução do Banco Central. Na blockchain não há a quem pedir: os 300 USDC só voltam se o dono daquele endereço quiser devolver.'},
    {t:'summary',text:'A Web3 troca a confiança em empresas pela confiança em código e chaves; o cuidado continua com você.'},
    {t:'terms',terms:['Smart contract','Autocustódia']}
   ]}
