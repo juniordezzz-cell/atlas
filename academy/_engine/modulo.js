@@ -2,6 +2,9 @@
    ATLAS Academy · _engine/modulo.js — comportamento comum dos módulos
    (01/12/2026; módulos 2 a 5 do Curso 2 usam este arquivo — o módulo 1
    tem a mesma lógica dentro da própria página)
+   Versão: as páginas carregam o motor com ?v=motor-N (este arquivo e os
+   CSS artigo, ativo e tema-d). Ao mudar o motor, suba o N em todas as
+   páginas de academy/trilhas e academy/artigos (02/12/2026).
 
    O que faz:
      - logos: <span class="logo" data-img="caminho"> ganha a imagem por
