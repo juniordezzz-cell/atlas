@@ -148,6 +148,7 @@ AcademyContent.register({
    {t:'p',text:'Por anos, stablecoins funcionaram sem regra específica. Isso mudou na Europa e nos Estados Unidos, com exigências de reservas e de autorização para emitir.'},
    {t:'data',text:'Na União Europeia, as regras do MiCA para stablecoins passaram a valer em 30 de junho de 2024, e o restante do regulamento, em 30 de dezembro de 2024.',source:'m7.mica',date:'2026-10-21'},
    {t:'data',text:'Nos Estados Unidos, o GENIUS Act virou lei em 18 de julho de 2025 e exige lastro um para um em dólares ou outros ativos de baixo risco.',source:'m7.genius',date:'2026-10-21'},
+   {t:'p',text:'A lei foi assinada em 2025, mas só passa a valer em 18 de janeiro de 2027, junto com as regras finais do regulador americano. O que mudou, a moeda americana da Tether e as regras do Banco Central no Brasil estão no artigo **A lei GENIUS**, na aba Artigos do Academy.'},
    {t:'example',text:'Pelo GENIUS Act, um emissor com US$ 10 bilhões em circulação precisa guardar pelo menos US$ 10 bilhões em dólares ou ativos de baixo risco, como títulos curtos do Tesouro americano. A composição do Tether em maio de 2021, com metade em papéis comerciais, ficaria fora dessa regra.'},
    {t:'summary',text:'Europa (MiCA, 2024) e Estados Unidos (GENIUS Act, 2025) passaram a exigir reservas e autorização dos emissores.'},
    {t:'terms',terms:['Reservas','Emissor']}

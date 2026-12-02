@@ -191,3 +191,13 @@ a.pm-card { text-decoration:none; border-style:solid; } a.pm-card small { color:
   .fontes-art { padding:24px 16px 40px; } .fontes-art ol { columns:1; } .aviso-art { padding:0 16px 60px; }
   .cap-cabeca .cap-ico { width:44px; height:44px; }
 }
+
+/* Painel de texto do tamanho do conteúdo (02/12/2026). Antes cada painel
+   ocupava a altura toda da tela, com o glossário preso no rodapé: em tela
+   alta sobrava um vão de 230 a 360px no meio. Agora o painel acaba onde o
+   conteúdo acaba; se o conteúdo for maior que a tela, ele ainda encolhe
+   até a altura disponível. Painéis de gráfico (sem .viz-html) continuam
+   ocupando a altura toda. */
+.paineis .viz:has(> .viz-corpo.viz-html) { bottom:auto; max-height:100%; }
+.paineis .viz:has(> .viz-corpo.viz-html) > .viz-corpo { flex:0 1 auto; }
+.paineis .viz .viz-html > .mini { margin-top:4px; }

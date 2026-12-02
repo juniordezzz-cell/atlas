@@ -1,0 +1,452 @@
+<!doctype html>
+<html lang="pt-BR" data-module="academy">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Artigo do ATLAS Academy, 02/12/2026: a lei GENIUS, que regula as stablecoins nos EUA, passa a valer em 18/01/2027. O que ela exige, o que o regulador decidiu, o que muda para USDT e USDC e como fica no Brasil.">
+<title>A lei GENIUS · Artigo · ATLAS Academy</title>
+<link rel="icon" type="image/png" href="../../assets/iconeatlas.png">
+<link rel="stylesheet" href="../_engine/tema-d.css?v=motor-2">
+<link rel="stylesheet" href="../_engine/ativo.css?v=motor-2">
+<link rel="stylesheet" href="../_engine/artigo.css?v=motor-2">
+<style>:root{--acc:#5FB8A0;--acc-soft:#5FB8A01f}</style>
+<script src="../../core/atlas-storage.js"></script>
+<script src="../../core/settings.js"></script>
+<script src="../../core/atlas-demo.js"></script>
+<script src="../../core/i18n.js"></script>
+<script src="../../core/currency.js"></script>
+<script src="../../core/atlas-boot.js"></script>
+<script src="../../core/atlas-auth.js"></script>
+<script src="../../core/atlas-secure.js"></script>
+<!--
+  ATLAS Academy · Artigo · 02/12/2026 (segundo artigo da aba Artigos)
+  Conferido na web em 02/12/2026:
+    - lei assinada em 18/07/2025; passa a valer em 18/01/2027 (a regra final
+      do OCC, de 21/10/2026, saiu tarde para o gatilho de 120 dias);
+    - Tesouro americano: a maioria das regras ainda era proposta; nenhum país
+      tinha "regime comparável" aprovado (fontes secundárias, dito assim);
+    - USAT (Tether, emitida pela Anchorage) desde 27/01/2026; Circle com banco
+      fiduciário nacional aprovado em 10/07/2026;
+    - Brasil: Resoluções BCB 519, 520 e 521, em vigor desde 02/02/2026.
+  O limite de US$ 100 mil por operação citado por uma fonte brasileira NÃO
+  foi confirmado e ficou de fora.
+-->
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-resumo" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></symbol>
+  <symbol id="i-lei" viewBox="0 0 24 24"><path d="M12 3v18M5 7h14"/><path d="m5 7-3 6h6zM19 7l-3 6h6z"/><path d="M8 21h8"/></symbol>
+  <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></symbol>
+  <symbol id="i-regra" viewBox="0 0 24 24"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/></symbol>
+  <symbol id="i-moeda" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M15 9.5c-.5-1-1.6-1.5-3-1.5-1.7 0-3 .8-3 2s1.3 1.7 3 2 3 .8 3 2-1.3 2-3 2c-1.4 0-2.5-.5-3-1.5M12 6v12"/></symbol>
+  <symbol id="i-br" viewBox="0 0 24 24"><path d="M12 3 21 12 12 21 3 12z"/><circle cx="12" cy="12" r="3.5"/></symbol>
+  <symbol id="i-escudo" viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/><path d="M12 8v5M12 16.5v.5"/></symbol>
+  <symbol id="i-capelo" viewBox="0 0 24 24"><path d="m2 9 10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/></symbol>
+  <symbol id="i-livro" viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5"/></symbol>
+</svg>
+
+<header class="topo">
+  <a class="voltar" href="../#artigos">← Academy · Artigos</a>
+  <a class="ficha-estudo" href="../trilhas/tokenizacao/stablecoins-por-dentro.html" style="margin-right:22px">Relacionado: Curso 2, módulo 5 →</a>
+  <a class="ficha-estudo" href="#fontes" style="margin-left:0">Fontes →</a>
+</header>
+
+<section id="resumo" class="resumo">
+  <div class="resumo-cabeca">
+    <span class="resumo-logo ico-art"><svg class="ico"><use href="#i-lei"/></svg></span>
+    <div class="resumo-id">
+      <span class="eyebrow">Artigo · Escrito em 02/12/2026 · Regulação</span>
+      <h1>A lei GENIUS<span class="ticker">a regra das stablecoins nos EUA começa a valer em janeiro</span></h1>
+    </div>
+    <div class="resumo-notas">
+      <div class="nota"><span class="k">Leitura</span><b>11</b><small>min</small><span class="v">nível iniciante</span></div>
+    </div>
+  </div>
+
+  <div class="kpis">
+    <div class="kpi"><span class="k">Assinada em</span><b>18/07/2025</b><span class="d">primeira lei federal de stablecoins · <a href="#f-1">Congresso</a></span><span class="selo selo-ok">✓ verificado</span></div>
+    <div class="kpi"><span class="k">Passa a valer em</span><b>18/01/2027</b><span class="d">a lei e a regra do OCC · <a href="#f-3">OCC</a></span><span class="selo selo-ok">✓ verificado</span></div>
+    <div class="kpi"><span class="k">Regra final do OCC</span><b>21/10/2026</b><span class="d">o regulador dos bancos · <a href="#f-4">Skadden</a></span><span class="selo selo-ok">✓ verificado</span></div>
+    <div class="kpi"><span class="k">Prazo de resgate</span><b>2 dias úteis</b><span class="d">para devolver o dólar · <a href="#f-5">Mayer Brown</a></span><span class="selo selo-ok">✓ verificado</span></div>
+    <div class="kpi"><span class="k">Stablecoins no mundo</span><b>≈ US$ 279 bi</b><span class="d">29/11/2026 · <a href="#f-12">DefiLlama</a></span><span class="selo selo-ok">✓ verificado</span></div>
+    <div class="kpi"><span class="k">Juros ao dono da moeda</span><b class="kpi-texto">Proibido</b><span class="d">o emissor não pode pagar · <a href="#f-2">Paul Hastings</a></span><span class="selo selo-ok">✓ verificado</span></div>
+  </div>
+
+  <div class="resumo-colunas">
+    <div class="col"><h4>A história</h4>
+      <p>A lei GENIUS foi assinada em julho de 2025 e disse como uma stablecoin pode existir nos EUA: quem pode emitir, o que precisa ter guardado e o que precisa mostrar. Faltavam as regras detalhadas dos reguladores. O OCC publicou as dele em outubro de 2026, e tudo passa a valer em 18 de janeiro de 2027.</p></div>
+    <div class="col"><h4>Por que importa para você</h4><ul>
+      <li>USDT e USDC são quase 90% das stablecoins</li>
+      <li>Reserva e resgate passam a ter regra e fiscal</li>
+      <li>Stablecoin que paga juro direto fica proibida</li>
+      <li>No Brasil, as regras do Banco Central já valem</li></ul></div>
+    <div class="col"><h4>Linha do tempo</h4><ul>
+      <li><time>18/07/25</time>Lei assinada</li>
+      <li><time>27/01/26</time>Tether lança a USAT nos EUA</li>
+      <li><time>02/02/26</time>Regras do Banco Central valem no Brasil</li>
+      <li><time>21/10/26</time>OCC publica a regra final</li>
+      <li><time>18/01/27</time>Lei e regra passam a valer</li></ul></div>
+  </div>
+
+  <div class="tres-perguntas">
+    <h3>Em 3 perguntas<small>a resposta curta; os detalhes estão nos capítulos</small></h3>
+    <div class="tp-grade">
+      <div class="tp"><span class="tp-n">1</span><h4>O que a lei faz?</h4><p>Exige que cada stablecoin de dólar tenha US$ 1 guardado em dinheiro ou títulos curtos do governo americano, que o emissor seja autorizado e fiscalizado e que mostre as reservas todo mês.</p></div>
+      <div class="tp"><span class="tp-n">2</span><h4>Já está valendo?</h4><p>Ainda não. A lei foi assinada em 2025, mas só passa a valer em 18/01/2027, junto com a regra final do OCC. Parte das regras do Tesouro americano ainda está em discussão.</p></div>
+      <div class="tp"><span class="tp-n">3</span><h4>Muda algo no Brasil?</h4><p>A lei é americana. Aqui valem as regras do Banco Central desde fevereiro de 2026. Mas como quase toda stablecoin é de dólar, o que acontece nos EUA mexe com o que você usa.</p></div>
+    </div>
+  </div>
+</section>
+
+<nav id="nav-capitulos" class="nav-capitulos" aria-label="Capítulos">
+  <div class="nav-trilho">
+    <a href="#resumo" class="on"><svg class="ico"><use href="#i-resumo"/></svg>Resumo</a>
+    <a href="#cap-1"><svg class="ico"><use href="#i-lei"/></svg><span class="n">1</span>A lei</a>
+    <a href="#cap-2"><svg class="ico"><use href="#i-cal"/></svg><span class="n">2</span>A data</a>
+    <a href="#cap-3"><svg class="ico"><use href="#i-regra"/></svg><span class="n">3</span>O OCC</a>
+    <a href="#cap-4"><svg class="ico"><use href="#i-moeda"/></svg><span class="n">4</span>USDT e USDC</a>
+    <a href="#cap-5"><svg class="ico"><use href="#i-br"/></svg><span class="n">5</span>Brasil</a>
+    <a href="#cap-6"><svg class="ico"><use href="#i-escudo"/></svg><span class="n">6</span>Para você</a>
+    <a href="#cap-7"><svg class="ico"><use href="#i-capelo"/></svg><span class="n">7</span>Teste</a>
+    <a href="#fontes"><svg class="ico"><use href="#i-livro"/></svg>Fontes</a>
+  </div>
+  <div class="nav-progresso"><i id="progresso"></i></div>
+</nav>
+
+<main class="grade">
+<article id="leitura" class="leitura">
+
+<section class="capitulo" id="cap-1">
+  <header class="cap-cabeca"><span class="cap-ico"><svg class="ico"><use href="#i-lei"/></svg></span><span class="cap-num">Capítulo 1</span><h2>O que a lei exige</h2></header>
+  <div class="secao" id="s-oque" data-painel="oque">
+    <h3>Quem pode emitir</h3>
+    <p>A lei GENIUS (sigla, em inglês, de "Lei para Orientar e Estabelecer a Inovação Nacional em Stablecoins dos EUA") foi assinada em 18/07/2025<a class="ref" href="#f-1">[1]</a>. Ela trata das <strong>stablecoins de pagamento</strong>: moedas digitais que prometem valer US$ 1 e ser trocadas por US$ 1.</p>
+    <p>Só pode emitir quem for autorizado: subsidiárias de bancos, empresas aprovadas pelo governo federal ou, para quem tem até US$ 10 bilhões em circulação, empresas aprovadas por um estado com regras parecidas com as federais<a class="ref" href="#f-2">[2]</a>.</p>
+  </div>
+  <div class="secao" id="s-regras" data-painel="regras">
+    <h3>Reserva, relatório e juros</h3>
+    <p>Cada moeda precisa ter US$ 1 guardado, em dinheiro, depósitos ou títulos do Tesouro americano que vencem em até 93 dias, entre outros ativos de baixo risco<a class="ref" href="#f-1">[1]</a>. A composição da reserva tem de ser publicada todo mês, examinada por uma empresa de auditoria e assinada pelo presidente e pelo diretor financeiro do emissor<a class="ref" href="#f-2">[2]</a>.</p>
+    <p>O emissor não pode pagar juros a quem segura a moeda. E, se ele quebrar, as reservas ficam separadas para pagar primeiro os donos das moedas<a class="ref" href="#f-2">[2]</a>.</p>
+    <p class="destaque-txt"><strong>Exemplo com números:</strong> um emissor com 10 bilhões de moedas em circulação precisa ter pelo menos US$ 10 bilhões guardados. Em maio de 2021, o Tether tinha cerca de metade da reserva em papéis comerciais (dívidas curtas de empresas), um tipo de ativo que não está na lista da lei (<a href="../nivel-1/#m7/content">Curso 1, módulo 7</a>).</p>
+  </div>
+</section>
+
+<section class="capitulo" id="cap-2">
+  <header class="cap-cabeca"><span class="cap-ico"><svg class="ico"><use href="#i-cal"/></svg></span><span class="cap-num">Capítulo 2</span><h2>A data que importa: 18 de janeiro de 2027</h2></header>
+  <div class="secao" id="s-data" data-painel="data">
+    <h3>Assinada em 2025, valendo em 2027</h3>
+    <p>A lei não passou a valer no dia da assinatura. Ela começa a valer no que vier primeiro: 18 meses depois da assinatura, ou 120 dias depois de os reguladores publicarem as regras finais<a class="ref" href="#f-8">[8]</a>.</p>
+    <p>O OCC publicou a regra final em 21/10/2026. Contando 120 dias a partir daí, a data cairia depois de 18 meses. Por isso valem os 18 meses: <strong>18/01/2027</strong>, para a lei e para a regra do OCC<a class="ref" href="#f-3">[3]</a><a class="ref" href="#f-8">[8]</a>.</p>
+    <p>Quem já tiver um pedido de autorização bem encaminhado nessa data pode pedir um prazo extra de até 12 meses para se adaptar<a class="ref" href="#f-8">[8]</a>. No Tesouro americano, a maior parte das regras ainda estava em fase de proposta no fim de novembro, pelo que as fontes mostram<a class="ref" href="#f-8">[8]</a>.</p>
+    <p class="destaque-txt"><strong>Leitura:</strong> 18/01/2027 é o começo, não o fim. Emissores em adaptação e regras ainda em discussão continuam em 2027.</p>
+  </div>
+</section>
+
+<section class="capitulo" id="cap-3">
+  <header class="cap-cabeca"><span class="cap-ico"><svg class="ico"><use href="#i-regra"/></svg></span><span class="cap-num">Capítulo 3</span><h2>O que o regulador decidiu</h2></header>
+  <div class="secao" id="s-occ" data-painel="occ">
+    <h3>A regra final do OCC</h3>
+    <p>O <strong>OCC</strong> é o órgão americano que fiscaliza os bancos nacionais e, pela lei, boa parte dos emissores. A regra final dele, de 21/10/2026, detalha como a lei funciona na prática<a class="ref" href="#f-4">[4]</a>:</p>
+    <ul>
+      <li><strong>Resgate em até 2 dias úteis:</strong> pediu o dólar de volta, o emissor tem esse prazo<a class="ref" href="#f-5">[5]</a>.</li>
+      <li><strong>Corrida de saques:</strong> se os pedidos passarem de 10% das moedas em 24 horas, o emissor avisa o OCC em até 24 horas e pode pedir mais prazo<a class="ref" href="#f-5">[5]</a>.</li>
+      <li><strong>Dinheiro à mão:</strong> pelo menos 5% da reserva precisa estar disponível no mesmo dia (a proposta pedia 10%), e o emissor guarda à parte o equivalente a 12 meses de despesas<a class="ref" href="#f-6">[6]</a>.</li>
+    </ul>
+    <p class="destaque-txt"><strong>Exemplo com números:</strong> você tem 1.000 moedas de um emissor fiscalizado pelo OCC e pede o resgate numa segunda-feira. O emissor tem até quarta-feira para depositar US$ 1.000. Se ele tiver US$ 10 bilhões em circulação, precisa de pelo menos US$ 500 milhões disponíveis no mesmo dia.</p>
+  </div>
+  <div class="secao" id="s-juros" data-painel="juros">
+    <h3>A briga dos juros</h3>
+    <p>A lei proíbe o emissor de pagar juros. A dúvida era se uma empresa ligada a ele, como uma corretora parceira, poderia pagar um "prêmio" a quem guarda a moeda. A proposta do OCC presumia que isso violava a lei; a regra final tirou essa presunção e vai analisar caso a caso<a class="ref" href="#f-6">[6]</a><a class="ref" href="#f-7">[7]</a>.</p>
+    <p>Os bancos reclamaram. A associação americana de bancos diz que isso deixa emissores darem um rendimento equivalente, cumprindo a lei só no papel<a class="ref" href="#f-7">[7]</a>.</p>
+  </div>
+</section>
+
+<section class="capitulo" id="cap-4">
+  <header class="cap-cabeca"><span class="cap-ico"><svg class="ico"><use href="#i-moeda"/></svg></span><span class="cap-num">Capítulo 4</span><h2>USDT, USAT e USDC</h2></header>
+  <div class="secao" id="s-moedas" data-painel="moedas">
+    <h3 class="com-logo"><span class="logo" data-img="../_engine/logos/tether.png">T</span>Tether: duas moedas</h3>
+    <p>A USDT, a maior stablecoin, é emitida fora dos EUA. Para o mercado americano, a Tether lançou em 27/01/2026 a <strong>USAT</strong>, emitida pelo Anchorage Digital Bank, um banco com licença federal fiscalizado pelo OCC, com a Cantor Fitzgerald guardando a reserva<a class="ref" href="#f-9">[9]</a><a class="ref" href="#f-10">[10]</a>.</p>
+    <p>Pela lei, um emissor estrangeiro como a USDT só pode atender americanos se o país dele tiver regras consideradas comparáveis pelo Tesouro americano. Até novembro de 2026, as fontes não mostram nenhum país aprovado, e há leituras diferentes sobre o prazo dessa parte<a class="ref" href="#f-16">[16]</a>.</p>
+  </div>
+  <div class="secao" id="s-circle" data-painel="circle">
+    <h3 class="com-logo"><span class="logo" data-img="../_engine/logos/circle-internet-financial.svg">C</span>Circle e o USDC</h3>
+    <p>A Circle, emissora do USDC, recebeu do OCC em 10/07/2026 a aprovação final para abrir um banco fiduciário nacional, o First National Digital Currency Bank, que começa guardando ativos digitais<a class="ref" href="#f-11">[11]</a>.</p>
+    <p>No fim de novembro, havia cerca de US$ 279 bilhões em stablecoins. A USDT tinha cerca de US$ 173,5 bilhões (62%) e o USDC, cerca de US$ 69,6 bilhões (25%)<a class="ref" href="#f-12">[12]</a>. O total estava abaixo do pico de maio, que passou de US$ 300 bilhões<a class="ref" href="#f-13">[13]</a>.</p>
+    <p class="destaque-txt"><strong>Leitura:</strong> a lei separa as moedas pelo emissor, não pelo nome. A mesma empresa pode ter uma moeda americana regulada (USAT) e outra estrangeira (USDT).</p>
+  </div>
+</section>
+
+<section class="capitulo" id="cap-5">
+  <header class="cap-cabeca"><span class="cap-ico"><svg class="ico"><use href="#i-br"/></svg></span><span class="cap-num">Capítulo 5</span><h2>E no Brasil?</h2></header>
+  <div class="secao" id="s-brasil" data-painel="brasil">
+    <h3>As regras do Banco Central</h3>
+    <p>A lei GENIUS não vale aqui. No Brasil, o Banco Central publicou em 10/11/2025 as Resoluções 519, 520 e 521, que entraram em vigor em 02/02/2026<a class="ref" href="#f-14">[14]</a>:</p>
+    <ul>
+      <li><strong>519 e 520:</strong> quem pode prestar serviços de ativos virtuais, como corretoras e custodiantes, e como essas empresas precisam ser autorizadas e organizadas;</li>
+      <li><strong>521:</strong> pagamentos e transferências internacionais com ativos virtuais, inclusive stablecoins, passam a fazer parte do mercado de câmbio<a class="ref" href="#f-15">[15]</a>.</li>
+    </ul>
+    <p>A carteira própria (autocustódia) continua permitida, mas a transferência para ela exige identificar quem é o dono<a class="ref" href="#f-14">[14]</a>.</p>
+    <p class="destaque-txt"><strong>Exemplo com números:</strong> você compra 500 USDT numa corretora brasileira e manda para a sua carteira. A corretora precisa saber que a carteira é sua. Se você usar os 500 USDT para pagar alguém em outro país, a operação conta como câmbio, com as regras de câmbio.</p>
+  </div>
+</section>
+
+<section class="capitulo" id="cap-6">
+  <header class="cap-cabeca"><span class="cap-ico"><svg class="ico"><use href="#i-escudo"/></svg></span><span class="cap-num">Capítulo 6</span><h2>O que muda para você</h2></header>
+  <div class="secao" id="s-voce" data-painel="voce">
+    <h3>Mais regra, os mesmos cuidados</h3>
+    <p>Para quem usa stablecoin de um emissor americano regulado, a lei traz reserva conferida todo mês, prazo de resgate e prioridade se o emissor quebrar. São proteções que antes dependiam só da palavra da empresa.</p>
+    <p>Elas não cobrem tudo. A lei não protege a corretora onde você guarda a moeda, nem um envio para o endereço errado. E uma stablecoin que promete juros direto do emissor, nos EUA, está fora da lei.</p>
+    <p>Os cuidados de sempre continuam: saber quem emite, onde está a reserva e como você sai (<a href="../trilhas/tokenizacao/stablecoins-por-dentro.html">Curso 2, módulo 5</a>).</p>
+  </div>
+</section>
+
+<section class="capitulo" id="cap-7">
+  <header class="cap-cabeca"><span class="cap-ico"><svg class="ico"><use href="#i-capelo"/></svg></span><span class="cap-num">Capítulo 7</span><h2>Teste seu entendimento <span class="placar" id="placar">0/4</span></h2></header>
+  <div class="secao" id="s-quiz" data-painel="glossario">
+    <div class="quiz" id="quiz"></div>
+  </div>
+</section>
+
+</article>
+
+<aside id="trilho" class="trilho">
+<div id="paineis" class="paineis">
+
+  <figure id="viz-oque" class="viz on" data-tipo="fluxo">
+    <div class="viz-rotulo"><span>Passo a passo</span><span class="viz-secao">§1</span></div>
+    <h3 class="viz-titulo">Os três caminhos para emitir</h3>
+    <p class="viz-sub">Quem pode lançar uma stablecoin nos EUA</p>
+    <div class="viz-corpo viz-html">
+      <ol class="fluxo">
+        <li><b>Subsidiária de banco</b><span>um banco cria uma empresa só para emitir, sob o regulador do banco</span></li>
+        <li><b>Emissor federal</b><span>empresa que não é banco, aprovada e fiscalizada pelo OCC</span></li>
+        <li><b>Emissor estadual</b><span>até US$ 10 bi em circulação, num estado com regras parecidas</span></li>
+        <li><b>Estrangeiro</b><span>só se o país dele for aceito como comparável pelo Tesouro americano</span></li>
+      </ol>
+      <dl class="mini"><span class="mini-t">O que significa</span>
+        <div><dt>OCC</dt><dd>órgão federal que fiscaliza os bancos nacionais dos EUA.</dd></div>
+        <div><dt>Stablecoin de pagamento</dt><dd>moeda digital que promete valer e ser trocada por US$ 1.</dd></div>
+      </dl>
+    </div>
+    <figcaption class="viz-rodape"><span class="viz-fonte">Fonte: <a href="#f-2">[2]</a> <a href="#f-16">[16]</a></span><span class="selo selo-ok">✓ verificado</span></figcaption>
+  </figure>
+
+  <figure id="viz-regras" class="viz" data-tipo="ficha">
+    <div class="viz-rotulo"><span>Ficha</span><span class="viz-secao">§1</span></div>
+    <h3 class="viz-titulo">O que a lei exige</h3>
+    <p class="viz-sub">Os pontos principais</p>
+    <div class="viz-corpo viz-html">
+      <dl class="fatos">
+        <dt>Reserva</dt><dd>1 por 1, em dinheiro, depósitos e títulos do Tesouro de até 93 dias</dd>
+        <dt>Relatório</dt><dd>todo mês, examinado por auditoria</dd>
+        <dt>Assinatura</dt><dd>presidente e diretor financeiro respondem pelo relatório</dd>
+        <dt>Juros</dt><dd>o emissor não pode pagar a quem segura a moeda</dd>
+        <dt>Falência</dt><dd>reserva separada para pagar primeiro os donos das moedas</dd>
+        <dt>Limite estadual</dt><dd>até US$ 10 bi em circulação</dd>
+      </dl>
+      <dl class="mini"><span class="mini-t">O que significa</span>
+        <div><dt>Título de 93 dias</dt><dd>empréstimo ao governo americano que vence em até 3 meses.</dd></div>
+        <div><dt>Papel comercial</dt><dd>dívida curta de empresa; não entra na lista da lei.</dd></div>
+      </dl>
+    </div>
+    <figcaption class="viz-rodape"><span class="viz-fonte">Fonte: <a href="#f-1">Congresso dos EUA</a>, <a href="#f-2">Paul Hastings</a></span><span class="selo selo-ok">✓ verificado</span></figcaption>
+  </figure>
+
+  <figure id="viz-data" class="viz" data-tipo="ficha">
+    <div class="viz-rotulo"><span>Linha do tempo</span><span class="viz-secao">§2</span></div>
+    <h3 class="viz-titulo">Da assinatura à vigência</h3>
+    <p class="viz-sub">18 meses entre uma e outra</p>
+    <div class="viz-corpo viz-html">
+      <ol class="tl">
+        <li class="tl-item"><time>18/07/2025</time><p>A lei é assinada</p></li>
+        <li class="tl-item"><time>21/10/2026</time><p>O OCC publica a regra final</p></li>
+        <li class="tl-item"><time>23/10/2026</time><p>A regra sai no Diário Oficial americano</p></li>
+        <li class="tl-item"><time>18/01/2027</time><p>Lei e regra passam a valer (18 meses)</p></li>
+        <li class="tl-item neg"><time>até jan/2028</time><p>Prazo extra possível para quem já pediu autorização</p></li>
+      </ol>
+      <div class="caixa-p"><b>A conta:</b> 120 dias depois de 21/10/2026 dariam meados de fevereiro de 2027, depois dos 18 meses. Vale a data que vem primeiro.</div>
+      <dl class="mini"><span class="mini-t">O que significa</span>
+        <div><dt>Vigência</dt><dd>data em que a regra passa a ser obrigatória.</dd></div>
+      </dl>
+    </div>
+    <figcaption class="viz-rodape"><span class="viz-fonte">Fonte: <a href="#f-3">OCC</a>, <a href="#f-8">Astraea</a></span><span class="selo selo-ok">✓ verificado</span></figcaption>
+  </figure>
+
+  <figure id="viz-occ" class="viz" data-tipo="ficha">
+    <div class="viz-rotulo"><span>Ficha</span><span class="viz-secao">§3</span></div>
+    <h3 class="viz-titulo">A regra final do OCC</h3>
+    <p class="viz-sub">O que muda no dia a dia do emissor</p>
+    <div class="viz-corpo viz-html">
+      <dl class="fatos">
+        <dt>Publicada</dt><dd>21/10/2026</dd>
+        <dt>Resgate</dt><dd>até 2 dias úteis</dd>
+        <dt>Saques acima de 10% em 24 h</dt><dd>avisar o OCC em 24 h; pode pedir mais prazo</dd>
+        <dt>Liquidez no mesmo dia</dt><dd>5% da reserva (a proposta pedia 10%)</dd>
+        <dt>Reserva operacional</dt><dd>12 meses de despesas, fora da reserva das moedas</dd>
+      </dl>
+      <div class="caixa-p"><b>Com US$ 10 bi em circulação:</b> US$ 500 mi disponíveis no mesmo dia; uma corrida acima de US$ 1 bi em 24 h obriga o aviso ao OCC.</div>
+      <dl class="mini"><span class="mini-t">O que significa</span>
+        <div><dt>Resgate</dt><dd>devolver a moeda ao emissor e receber o dólar.</dd></div>
+        <div><dt>Liquidez</dt><dd>dinheiro que pode ser usado na hora.</dd></div>
+      </dl>
+    </div>
+    <figcaption class="viz-rodape"><span class="viz-fonte">Fonte: <a href="#f-4">Skadden</a>, <a href="#f-5">Mayer Brown</a>, <a href="#f-6">Davis Polk</a></span><span class="selo selo-ok">✓ verificado</span></figcaption>
+  </figure>
+
+  <figure id="viz-juros" class="viz" data-tipo="ficha">
+    <div class="viz-rotulo"><span>Comparação</span><span class="viz-secao">§3</span></div>
+    <h3 class="viz-titulo">Juros: proposta × regra final</h3>
+    <p class="viz-sub">E se uma empresa ligada pagar o prêmio?</p>
+    <div class="viz-corpo viz-html">
+      <div class="duas">
+        <div class="h"></div><div class="h">Proposta</div><div class="h">Regra final</div>
+        <div class="k">Emissor paga juro</div><div>Proibido</div><div><b>Proibido</b></div>
+        <div class="k">Empresa ligada paga</div><div>Presume-se proibido</div><div><b>Caso a caso</b></div>
+        <div class="k">Quem reclamou</div><div>—</div><div>Bancos</div>
+      </div>
+      <div class="caixa-p"><b>Por que importa:</b> se a moeda render algo, mesmo por um parceiro, ela compete com a conta de banco. É isso que os bancos temem.</div>
+      <dl class="mini"><span class="mini-t">O que significa</span>
+        <div><dt>Presunção</dt><dd>tratar como proibido até que se prove o contrário.</dd></div>
+        <div><dt>Empresa ligada</dt><dd>do mesmo grupo ou parceira do emissor.</dd></div>
+      </dl>
+    </div>
+    <figcaption class="viz-rodape"><span class="viz-fonte">Fonte: <a href="#f-6">Davis Polk</a>, <a href="#f-7">American Banker</a></span><span class="selo selo-ok">✓ verificado</span></figcaption>
+  </figure>
+
+  <figure id="viz-moedas" class="viz" data-tipo="ficha">
+    <div class="viz-rotulo"><span>Comparação</span><span class="viz-secao">§4</span></div>
+    <h3 class="viz-titulo">USDT × USAT</h3>
+    <p class="viz-sub">Duas moedas da mesma Tether</p>
+    <div class="viz-corpo viz-html">
+      <div class="duas">
+        <div class="h"></div><div class="h">USDT</div><div class="h">USAT</div>
+        <div class="k">Para quem</div><div>O mundo todo</div><div><b>Mercado americano</b></div>
+        <div class="k">Quem emite</div><div>Tether, fora dos EUA</div><div><b>Anchorage Digital Bank</b></div>
+        <div class="k">Fiscal</div><div>Fora dos EUA</div><div>OCC</div>
+        <div class="k">Desde</div><div>2014</div><div>27/01/2026</div>
+      </div>
+      <div class="caixa-p"><b>USAT no lançamento:</b> Bybit, Crypto.com, Kraken, OKX e MoonPay; reserva guardada pela Cantor Fitzgerald.</div>
+      <dl class="mini"><span class="mini-t">O que significa</span>
+        <div><dt>Regime comparável</dt><dd>regras de outro país aceitas pelo Tesouro americano.</dd></div>
+        <div><dt>Licença federal</dt><dd>autorização do governo dos EUA, não de um estado.</dd></div>
+      </dl>
+    </div>
+    <figcaption class="viz-rodape"><span class="viz-fonte">Fonte: <a href="#f-9">Fortune</a>, <a href="#f-10">The Block</a>, <a href="#f-16">Bitcoin.com</a></span><span class="selo selo-ok">✓ verificado</span></figcaption>
+  </figure>
+
+  <figure id="viz-circle" class="viz" data-tipo="ficha">
+    <div class="viz-rotulo"><span>Comparação</span><span class="viz-secao">§4</span></div>
+    <h3 class="viz-titulo">Quem domina as stablecoins</h3>
+    <p class="viz-sub">Valor em circulação, 29/11/2026</p>
+    <div class="viz-corpo viz-html">
+      <ul class="linhas">
+        <li class="on"><span class="logo p" data-img="../_engine/logos/tether.png">T</span><b>USDT · Tether</b><em>≈ US$ 173,5 bi</em></li>
+        <li class="on"><span class="logo p" data-img="../_engine/logos/circle-internet-financial.svg">C</span><b>USDC · Circle</b><em>≈ US$ 69,6 bi</em></li>
+        <li><span class="logo p">+</span><b>Todas as outras</b><em>≈ US$ 35,5 bi</em></li>
+        <li><span class="logo p">Σ</span><b>Total</b><em>≈ US$ 278,6 bi</em></li>
+      </ul>
+      <div class="caixa-p"><b>A conta:</b> USDT e USDC somam ≈ US$ 243 bi, 87% de tudo. Circle: banco fiduciário nacional aprovado em 10/07/2026.</div>
+      <dl class="mini"><span class="mini-t">O que significa</span>
+        <div><dt>Em circulação</dt><dd>moedas emitidas e ainda não devolvidas ao emissor.</dd></div>
+        <div><dt>Banco fiduciário</dt><dd>banco que guarda ativos de terceiros, sem dar crédito.</dd></div>
+      </dl>
+    </div>
+    <figcaption class="viz-rodape"><span class="viz-fonte">Fonte: <a href="#f-12">DefiLlama</a>, <a href="#f-11">The Block</a></span><span class="selo selo-ok">✓ verificado</span></figcaption>
+  </figure>
+
+  <figure id="viz-brasil" class="viz" data-tipo="ficha">
+    <div class="viz-rotulo"><span>Ficha</span><span class="viz-secao">§5</span></div>
+    <h3 class="viz-titulo">As regras do Banco Central</h3>
+    <p class="viz-sub">Em vigor desde 02/02/2026</p>
+    <div class="viz-corpo viz-html">
+      <dl class="fatos">
+        <dt>Publicadas</dt><dd>10/11/2025</dd>
+        <dt>Resolução 519</dt><dd>o que é serviço de ativo virtual e quem pode prestar</dd>
+        <dt>Resolução 520</dt><dd>autorização e organização dessas empresas</dd>
+        <dt>Resolução 521</dt><dd>pagamento e transferência internacional com cripto entra no câmbio</dd>
+        <dt>Autocustódia</dt><dd>permitida, com identificação do dono da carteira</dd>
+      </dl>
+      <dl class="mini"><span class="mini-t">O que significa</span>
+        <div><dt>SPSAV</dt><dd>sociedade prestadora de serviços de ativos virtuais, o novo nome legal das corretoras cripto.</dd></div>
+        <div><dt>Câmbio</dt><dd>troca entre moedas de países diferentes, com regras do Banco Central.</dd></div>
+      </dl>
+    </div>
+    <figcaption class="viz-rodape"><span class="viz-fonte">Fonte: <a href="#f-14">InfoMoney</a>, <a href="#f-15">Machado Meyer</a></span><span class="selo selo-ok">✓ verificado</span></figcaption>
+  </figure>
+
+  <figure id="viz-voce" class="viz" data-tipo="ficha">
+    <div class="viz-rotulo"><span>Antes de usar</span><span class="viz-secao">§6</span></div>
+    <h3 class="viz-titulo">Cinco perguntas sobre a sua stablecoin</h3>
+    <p class="viz-sub">Valem com ou sem lei</p>
+    <div class="viz-corpo viz-html">
+      <ol class="check">
+        <li>Quem emite e quem fiscaliza?<small>USAT e USDT são da mesma empresa, com regras diferentes</small></li>
+        <li>Qual a data do último relatório de reservas?<small>Pela lei americana, tem de sair todo mês</small></li>
+        <li>Onde a moeda está guardada?<small>A lei protege a reserva, não a corretora</small></li>
+        <li>Alguém promete juros?<small>Nos EUA, o emissor não pode pagar</small></li>
+        <li>Como eu saio para reais?<small>No Brasil, operação internacional conta como câmbio</small></li>
+      </ol>
+      <dl class="mini"><span class="mini-t">O que significa</span>
+        <div><dt>Relatório de reservas</dt><dd>lista do que o emissor tem guardado, com data.</dd></div>
+      </dl>
+    </div>
+    <figcaption class="viz-rodape"><span class="viz-fonte">Elaborado pelo ATLAS Academy</span><span class="selo selo-dos">dossiê</span></figcaption>
+  </figure>
+
+  <figure id="viz-glossario" class="viz" data-tipo="ficha">
+    <div class="viz-rotulo"><span>Glossário</span><span class="viz-secao">§7</span></div>
+    <h3 class="viz-titulo">Termos do artigo</h3>
+    <p class="viz-sub">Consulte enquanto responde</p>
+    <div class="viz-corpo viz-html"><dl class="gloss">
+      <div><dt>Lei GENIUS</dt><dd>Lei americana das stablecoins de pagamento, de 2025.</dd></div>
+      <div><dt>OCC</dt><dd>Órgão que fiscaliza os bancos nacionais dos EUA.</dd></div>
+      <div><dt>Resgate</dt><dd>Devolver a moeda e receber o dólar.</dd></div>
+      <div><dt>Reserva</dt><dd>O que o emissor guarda para pagar os resgates.</dd></div>
+      <div><dt>Vigência</dt><dd>Data em que a regra vira obrigatória.</dd></div>
+      <div><dt>Regime comparável</dt><dd>Regras de outro país aceitas pelos EUA.</dd></div>
+    </dl></div>
+    <figcaption class="viz-rodape"><span class="viz-fonte">ATLAS Academy</span><span class="selo selo-dos">dossiê</span></figcaption>
+  </figure>
+
+</div>
+</aside>
+</main>
+
+<section class="fontes-art" id="fontes">
+  <h2><svg class="ico"><use href="#i-livro"/></svg>Fontes</h2>
+  <ol>
+    <li id="f-1">Congresso dos EUA — <a href="https://www.congress.gov/bill/119th-congress/senate-bill/1582/text" target="_blank" rel="noopener">S.1582, GENIUS Act: texto da lei</a>.</li>
+    <li id="f-2">Paul Hastings, jul/2025 — <a href="https://www.paulhastings.com/insights/crypto-policy-tracker/the-genius-act-a-comprehensive-guide-to-us-stablecoin-regulation" target="_blank" rel="noopener">The GENIUS Act: a comprehensive guide to US stablecoin regulation</a>.</li>
+    <li id="f-3">OCC, Bulletin 2026-50 — <a href="https://www.occ.gov/news-issuances/bulletins/2026/bulletin-2026-50.html" target="_blank" rel="noopener">GENIUS Act Regulations: Final Rule</a>.</li>
+    <li id="f-4">Skadden, out/2026 — <a href="https://www.skadden.com/insights/publications/2026/10/occ-finalizes-genius-act-rule" target="_blank" rel="noopener">OCC Finalizes GENIUS Act Rule: What You Need to Know</a>.</li>
+    <li id="f-5">Mayer Brown, nov/2026 — <a href="https://www.mayerbrown.com/en/insights/publications/2026/11/occ-finalizes-genius-act-rulemaking" target="_blank" rel="noopener">OCC Finalizes GENIUS Act Rulemaking</a>.</li>
+    <li id="f-6">Davis Polk — <a href="https://www.davispolk.com/insights/client-update/occ-finalizes-regulatory-framework-implement-genius-act" target="_blank" rel="noopener">OCC finalizes regulatory framework to implement GENIUS Act</a>.</li>
+    <li id="f-7">American Banker — <a href="https://www.americanbanker.com/news/occ-leaves-room-for-stablecoin-yield-maneuvers-in-final-rule" target="_blank" rel="noopener">OCC leaves room for stablecoin yield maneuvers in final rule</a>.</li>
+    <li id="f-8">Astraea — <a href="https://astraea.law/insights/genius-act-effective-date-countdown" target="_blank" rel="noopener">When does the GENIUS Act actually take effect? The 120-day trigger and the January 18, 2027 backstop</a>.</li>
+    <li id="f-9">Fortune, 27/01/2026 — <a href="https://fortune.com/2026/01/27/crypto-giant-tether-pushes-into-the-u-s-with-usat-stablecoin-to-challenge-circle/" target="_blank" rel="noopener">Crypto giant Tether pushes into the U.S. with USAT stablecoin</a>.</li>
+    <li id="f-10">The Block — <a href="https://www.theblock.co/amp/post/387210/tether-officially-launches-made-in-america-usat-stablecoin-as-mass-tradfi-adoption-looms" target="_blank" rel="noopener">Tether officially launches 'Made in America' USAT stablecoin</a>.</li>
+    <li id="f-11">The Block, 10/07/2026 — <a href="https://www.theblock.co/news/regulation/2026-07-10-stablecoin-firm-circle-wins-final-occ-approval-to-open-national-trust-bank-407876" target="_blank" rel="noopener">Stablecoin firm Circle wins final OCC approval to open national trust bank</a>.</li>
+    <li id="f-12">DefiLlama — <a href="https://defillama.com/stablecoins" target="_blank" rel="noopener">Stablecoins: valor em circulação</a> (leitura de 29/11/2026).</li>
+    <li id="f-13">Crypto Briefing — <a href="https://cryptobriefing.com/stablecoin-market-cap-drops-21b-since-may/" target="_blank" rel="noopener">Stablecoin market cap drops since May 2026 peak</a>.</li>
+    <li id="f-14">InfoMoney — <a href="https://www.infomoney.com.br/onde-investir/bc-define-regras-para-o-mercado-de-criptomoedas-no-brasil-veja-o-que-muda/" target="_blank" rel="noopener">BC define regras para o mercado de criptomoedas no Brasil: veja o que muda</a>.</li>
+    <li id="f-15">Machado Meyer — <a href="https://www.machadomeyer.com.br/pt/inteligencia-juridica/publicacoes-ij/bancario-seguros-e-financeiro-ij/bcb-regulamenta-o-mercado-de-ativos-virtuais-no-brasil" target="_blank" rel="noopener">BCB regulamenta o mercado de ativos virtuais no Brasil</a>.</li>
+    <li id="f-16">Bitcoin.com News — <a href="https://news.bitcoin.com/regulation-and-legal/usdt-and-foreign-stablecoins-what-the-genius-act-means-for-u-s-market-access/" target="_blank" rel="noopener">USDT and foreign stablecoins: what the GENIUS Act means for US market access</a>.</li>
+  </ol>
+</section>
+<nav class="prox-modulo" aria-label="Relacionados">
+  <a class="pm-volta" href="../#artigos">← Todos os artigos</a>
+  <a class="pm-card" href="../trilhas/tokenizacao/stablecoins-por-dentro.html"><span class="eyebrow">Para ir além</span><b>Stablecoins por dentro</b><small>Curso 2, módulo 5: o que segura o US$ 1 →</small></a>
+</nav>
+<p class="aviso-art">Conteúdo educativo. Não é recomendação de investimento nem orientação jurídica. Artigo datado: números e regras de 02/12/2026 ou da data indicada em cada fonte, e podem ter mudado. ATLAS Academy.</p>
+
+<script>
+window.QUIZ_MODULO = [
+  ["Quando a lei GENIUS passa a valer?", ["Em 18/07/2025, quando foi assinada", "Em 18/01/2027, junto com a regra do OCC", "Só depois que o Brasil aprovar"], 1, "Vale o que vier primeiro: 18 meses depois da assinatura ou 120 dias depois da regra final. Os 18 meses vieram antes."],
+  ["O que a lei proíbe o emissor de fazer?", ["Guardar a reserva em títulos do Tesouro", "Pagar juros a quem segura a moeda", "Publicar a reserva todo mês"], 1, "A reserva em títulos curtos é permitida e o relatório mensal é obrigatório; o juro do emissor é proibido."],
+  ["Por que a Tether lançou a USAT?", ["Para substituir a USDT no mundo todo", "Para ter uma moeda emitida por um banco americano fiscalizado pelo OCC", "Porque a USDT foi proibida no Brasil"], 1, "A USAT é emitida pelo Anchorage Digital Bank para o mercado americano; a USDT continua emitida fora dos EUA."],
+  ["No Brasil, mandar stablecoin para pagar alguém no exterior é…", ["Proibido", "Uma operação de câmbio, pela Resolução 521", "Livre de qualquer regra"], 1, "Desde 02/02/2026, pagamentos e transferências internacionais com ativos virtuais fazem parte do mercado de câmbio."]
+];
+</script>
+<script src="../_engine/modulo.js?v=motor-2"></script>
+</body>
+</html>
