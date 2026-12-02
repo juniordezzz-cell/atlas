@@ -8,6 +8,11 @@
    O recuo da página de fora sai em academy/nivel-1/index.html.
    ============================================================ */
 
+/* O curso foca o título ao abrir o módulo (para o leitor de tela anunciar);
+   o contorno de foco virava um retângulo branco atravessando a tela. O
+   título não é clicável: sem contorno. Botões e links continuam com o deles. */
+.module-header h1:focus, h1[tabindex="-1"]:focus { outline: none; }
+
 /* conteúdo sem largura máxima: vai até a borda */
 #view-container { max-width: none !important; margin: 0 !important; padding-left: 20px !important; padding-right: 0 !important; }
 .course-bar { padding-left: 20px; padding-right: 20px; }
