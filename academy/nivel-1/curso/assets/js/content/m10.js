@@ -82,6 +82,7 @@ AcademyContent.register({
    {t:'figure',svg:figFuncoes,caption:'As três funções clássicas do dinheiro.',alt:'Três caixas: meio de troca, unidade de conta e reserva de valor.'},
    {t:'data',text:'As funções principais do dinheiro são meio de troca, unidade de conta e reserva de valor; alguns autores incluem ainda o padrão para pagamentos futuros.',source:'m10.money',date:'2026-10-21'},
    {t:'p',text:'Uma moeda muito volátil falha como unidade de conta: ninguém quer preços que mudam toda hora. É por isso que as stablecoins, e não o bitcoin, viraram o "dinheiro" do dia a dia dentro do mercado cripto.'},
+   {t:'example',text:'Uma loja cobra um café de R$ 10 e aceita bitcoin pelo valor do dia. Se ela fixa a etiqueta em bitcoin e o bitcoin cai 10%, passa a receber R$ 9 pelo mesmo café. Em reais, ou em dólar digital, a etiqueta fica parada. É na unidade de conta que a moeda volátil falha.'},
    {t:'summary',text:'Dinheiro é meio de troca, unidade de conta e reserva de valor; ativos voláteis falham principalmente na segunda.'},
    {t:'terms',terms:['Unidade de conta','Stablecoin']}
   ]},
@@ -90,6 +91,7 @@ AcademyContent.register({
    {t:'interactive',kind:'balanco',caption:'Um banco simples. Faça um empréstimo e depois uma corrida de saques. Valores de exemplo.',alt:'Balanço com o que o banco tem (reservas e empréstimos) e o que deve (depósitos e capital). Botões para emprestar, simular uma corrida e recomeçar.'},
    {t:'data',text:'Pelo Banco da Inglaterra, a maior parte do dinheiro da economia moderna é criada por bancos comerciais quando fazem empréstimos, e não ao repassar depósitos de poupadores.',source:'m10.boe',date:'2026-10-21'},
    {t:'p',text:'Por isso o depósito no banco é uma promessa do banco, e o banco guarda só uma parte em reservas. Se todos pedirem ao mesmo tempo, ele não tem como pagar sem ajuda. É a mesma corrida das stablecoins, com séculos de história.'},
+   {t:'example',text:'Você pega R$ 10.000 emprestados. O banco escreve R$ 10.000 na sua conta, e ninguém teve o saldo reduzido: é dinheiro novo. Se o banco guarda reservas de, por exemplo, 10% dos depósitos, uma corrida em que os clientes peçam 30% de uma vez passa do que ele tem, e ele precisa do banco central.'},
    {t:'summary',text:'Empréstimos criam depósitos; o saldo no banco é uma promessa, sustentada por reservas e pelo banco central.'},
    {t:'terms',terms:['Corrida de resgates','Reservas']}
   ]},
@@ -98,6 +100,7 @@ AcademyContent.register({
    {t:'figure',svg:figLiquidacao,caption:'Ordem, compensação e liquidação. Enquanto não liquida, alguém está exposto.',alt:'Três etapas em sequência: ordem, compensação e liquidação.'},
    {t:'data',text:'Em 26 de junho de 1974, o banco alemão Herstatt foi fechado no fim do dia. Bancos que já tinham pago marcos alemães esperando receber dólares em Nova York não receberam. O risco de liquidação em câmbio ganhou o nome do banco.',source:'m10.herstatt',date:'2026-10-21'},
    {t:'p',text:'Numa blockchain, ordem e liquidação acontecem na mesma transação. Mas isso só vale para o que existe na própria rede. Se a operação envolve real ou dólar de banco, as etapas antigas continuam do lado de fora.'},
+   {t:'example',text:'Uma loja vende R$ 1.000 no cartão. A compra é aprovada em segundos, mas o dinheiro chega à loja depois, já sem a taxa; com 3% de exemplo, chegam R$ 970. Se ela quiser receber antes, paga mais para antecipar. Até o dinheiro cair, a loja depende de bandeira e bancos honrarem o pagamento.'},
    {t:'summary',text:'Pagamento só termina na liquidação; blockchain encurta isso dentro da rede, não fora dela.'},
    {t:'terms',terms:['Liquidação financeira']}
   ]},
@@ -106,6 +109,7 @@ AcademyContent.register({
    {t:'interactive',kind:'remessa',caption:'Três caminhos para mandar US$ 500. Mexa no custo de converter a stablecoin na moeda do destino. Custos de exemplo.',alt:'Três barras com quanto chega pelo banco, pela empresa de remessa e pela stablecoin. Um controle muda o custo de saída da stablecoin.'},
    {t:'data',text:'Segundo o Banco Mundial, no terceiro trimestre de 2025 o custo médio de mandar US$ 200 para outro país foi de 6,36% do valor. A meta da ONU é ficar abaixo de 3% até 2030.',source:'m10.remessa',date:'2026-10-21'},
    {t:'p',text:'A taxa da rede costuma ser centavos. O custo de verdade está nas pontas: comprar a stablecoin e, principalmente, trocá-la pela moeda de quem recebe. Compare o valor que chega, não a taxa anunciada.'},
+   {t:'example',text:'Para mandar US$ 500: se o caminho tradicional custasse os mesmos 6,36% da média do Banco Mundial, chegariam uns US$ 468. Pela stablecoin, com 1% para comprar, US$ 0,05 de taxa da rede e 1,5% para trocar no destino (custos de exemplo), chegariam uns US$ 487. A diferença está nas pontas, não na rede.'},
    {t:'summary',text:'Remessa barata depende das pontas; compare o valor líquido recebido em cada caminho.'},
    {t:'terms',terms:['Remessa','Stablecoin']}
   ]},
@@ -114,6 +118,7 @@ AcademyContent.register({
    {t:'figure',svg:figTrilhos,caption:'Cinco trilhos e o que cada um oferece.',alt:'Cinco faixas: Pix, cartão, TED, transferência internacional e stablecoin numa blockchain, cada uma com sua característica principal.'},
    {t:'data',text:'O Pix, criado e administrado pelo Banco Central do Brasil, foi lançado em novembro de 2020 e permite transferências instantâneas e gratuitas entre pessoas, em reais, 24 horas por dia.',source:'m10.pix',date:'2026-10-21'},
    {t:'p',text:'Dentro do Brasil, em reais, o Pix já faz quase tudo o que uma stablecoin faria. A vantagem da blockchain aparece entre países, entre moedas e quando o dinheiro precisa ser programável.'},
+   {t:'example',text:'Mandar R$ 500 para um amigo no Brasil por Pix custa zero e chega em segundos, de dia ou de madrugada. Pela stablecoin, seria preciso comprar, enviar e o amigo vender, pagando nas duas pontas: sai mais caro. Para pagar alguém em outro país, a conta muda, e a blockchain passa a disputar.'},
    {t:'summary',text:'Cada trilho tem seu alcance; o Pix resolve o pagamento doméstico, e a blockchain disputa o internacional e o programável.'},
    {t:'terms',terms:['Trilho de pagamento']}
   ]},
@@ -122,6 +127,7 @@ AcademyContent.register({
    {t:'figure',svg:figTres,caption:'Quem emite e qual o risco principal de cada dinheiro digital.',alt:'Três caixas: depósito no banco, emitido pelo banco; stablecoin, emitida por uma empresa; e CBDC, emitida pelo banco central, cada uma com seu risco.'},
    {t:'data',text:'Em março de 2024, bancos centrais de 134 países, que somam 98% do PIB mundial, estavam avaliando uma moeda digital própria. Bahamas, Jamaica e Nigéria já lançaram as suas.',source:'m10.cbdc',date:'2026-10-21'},
    {t:'p',text:'A CBDC tem o emissor mais seguro, mas levanta perguntas sobre privacidade e controle: o banco central poderia ver ou limitar cada pagamento? O desenho de cada país decide isso.'},
+   {t:'example',text:'Você guarda o equivalente a R$ 10.000 em cada um. No banco, se ele quebrar, o FGC garante até R$ 250 mil por pessoa em cada instituição. Na stablecoin, você depende das reservas do emissor e das regras do país dele. Na CBDC, quem deve é o banco central, o emissor mais seguro, e é ele quem define as regras de privacidade.'},
    {t:'summary',text:'Depósito, stablecoin e CBDC parecem iguais na tela, mas têm emissores, riscos e regras diferentes.'},
    {t:'terms',terms:['CBDC','Emissor']}
   ]},
@@ -130,6 +136,7 @@ AcademyContent.register({
    {t:'interactive',kind:'dvp',caption:'Compare entrega e pagamento separados com DvP, com e sem a quebra do comprador.',alt:'Caixas de Ana, que vende, e Bruno, que compra. Botões escolhem o modo e fazem a operação, normal ou com a quebra do comprador.'},
    {t:'data',text:'DvP é a liquidação em que a entrega dos títulos e o pagamento acontecem ao mesmo tempo. Ela elimina o risco de um lado entregar o dinheiro e o outro não entregar os títulos.',source:'m10.dvp',date:'2026-10-21'},
    {t:'p',text:'Uma blockchain faz DvP naturalmente quando título e dinheiro estão na mesma rede: a troca é atômica, como você viu no Módulo 5. É um dos motivos de bancos e gestoras estudarem a tokenização.'},
+   {t:'example',text:'Ana vende R$ 100.000 em títulos para Bruno. Sem DvP, Ana entrega de manhã e Bruno paga à tarde; se Bruno quebrar ao meio-dia, Ana perde os R$ 100.000. Com DvP, títulos e dinheiro trocam de mão juntos, ou nada acontece: o pior caso é a venda não sair.'},
    {t:'summary',text:'DvP troca ativo e dinheiro juntos e elimina o risco de um lado; blockchain faz isso quando os dois estão na rede.'},
    {t:'terms',terms:['Entrega contra pagamento','Liquidação financeira']}
   ]},
@@ -158,12 +165,14 @@ AcademyContent.register({
   {id:'dolar-digital',title:'Dólar digital em países de moeda fraca',optional:true,sources:['stable','m7.usdc'],blocks:[
    {t:'p',text:'Em países com inflação alta ou controle de câmbio, stablecoins em dólar viraram um jeito de guardar valor e receber pagamentos do exterior. É talvez o uso mais concreto das criptomoedas hoje.'},
    {t:'p',text:'O outro lado: quem faz isso troca a moeda do próprio país pela promessa de uma empresa privada estrangeira, com riscos de emissor, de corretora e de regras locais.'},
+   {t:'example',text:'Numa moeda que perde 50% contra o dólar em um ano, quem guardou o equivalente a US$ 1.000 na moeda local termina com US$ 500. Quem guardou 1.000 USDC ainda tem US$ 1.000, menos as taxas de compra e venda, desde que o emissor e a corretora não falhem.'},
    {t:'summary',text:'Stablecoin em dólar protege da inflação local, mas troca esse risco pelo risco do emissor e das corretoras.'},
    {t:'terms',terms:['Stablecoin','Emissor']}
   ]},
   {id:'interoperabilidade',title:'Muitas redes, muitas moedas',optional:true,sources:['bridges','bis'],blocks:[
    {t:'p',text:'Hoje existem várias blockchains, várias stablecoins e vários sistemas de pagamento que não conversam entre si. Fazer o dinheiro passar de um para outro exige pontes, corretoras ou bancos.'},
    {t:'p',text:'Cada conexão é mais um ponto de confiança e de custo. A promessa de um "sistema financeiro na internet" depende de resolver essa fragmentação com segurança.'},
+   {t:'example',text:'Você quer levar 1.000 USDC da rede A para a rede B e trocar por reais. A ponte cobra 0,1%, a corretora 0,5% na troca e o saque custa R$ 5 (custos de exemplo). Cada etapa tira um pouco, e cada uma é uma empresa ou um contrato que precisa funcionar: três passos, três pontos de falha.'},
    {t:'summary',text:'Interoperabilidade é o desafio central: cada ponte entre sistemas soma custo e risco.'},
    {t:'terms',terms:['Ponte']}
   ]}

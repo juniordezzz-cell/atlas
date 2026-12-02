@@ -68,6 +68,7 @@ AcademyContent.register({
    {t:'p',text:'Por isso o nome não prova nada. O que identifica um token é a **rede** mais o **endereço do contrato**. Confira sempre no site oficial do emissor ou em mais de uma fonte confiável.'},
    {t:'data',text:'O endereço do USDC oficial na rede Ethereum, segundo a Circle, é 0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48. Em cada rede o endereço é outro.',source:'m3.circle',date:'2026-10-21'},
    {t:'p',text:'Há ainda as **representações**: tokens que dizem valer outro ativo, como um BTC "embrulhado" no Ethereum ou um USDC que atravessou uma ponte. Eles dependem de quem guarda o original e de a ponte funcionar.'},
+   {t:'example',text:'Você quer mandar 100 USDC pela rede Base, tem os 100 USDC e nenhum ETH. A transação não sai: a taxa da rede é paga na moeda nativa (ETH, na Base), não no token. Alguns centavos de dólar em ETH já destravam o envio.'},
    {t:'summary',text:'Moeda nativa vem da própria rede; token é um contrato que qualquer um cria. Identifique pelo par rede + endereço, nunca pelo nome.'},
    {t:'terms',terms:['Moeda nativa','Token','Stablecoin']}
   ]},
@@ -86,6 +87,7 @@ AcademyContent.register({
    {t:'p',text:'Nenhum dos dois é perfeito. A corretora protege contra o seu próprio erro, mas você depende dela. A autocustódia tira o intermediário, mas o erro é seu e não tem volta.'},
    {t:'data',text:'Em fevereiro de 2014, a corretora Mt. Gox pediu proteção contra credores e disse ter perdido quase 750 mil bitcoins de clientes.',source:'m3.mtgox',date:'2026-10-21'},
    {t:'data',text:'Em 11 de novembro de 2022, a FTX pediu falência, dois dias depois de parar os saques. Ela tinha emprestado dinheiro de clientes a outra empresa do grupo.',source:'m3.ftx',date:'2026-10-21'},
+   {t:'example',text:'Você tem R$ 10.000 em cripto: R$ 8.000 numa corretora e R$ 2.000 na sua própria carteira. Se a corretora parar os saques, como a FTX em 2022, os R$ 8.000 ficam presos e dependem do processo de falência; os R$ 2.000 continuam só com você. Se você perder a frase, a conta se inverte: some o que estava na sua carteira.'},
    {t:'summary',text:'Na corretora você confia na empresa; na autocustódia, em você mesmo. Escolha sabendo qual risco está assumindo.'},
    {t:'terms',terms:['Custódia','Autocustódia']}
   ]},
@@ -94,6 +96,7 @@ AcademyContent.register({
    {t:'figure',svg:figQuenteFria,caption:'Quanto mais longe da internet, mais segura e mais trabalhosa. Não são moedas diferentes: é onde a chave fica.',alt:'Uma linha do mais conectado ao mais isolado: corretora, app no celular, hardware wallet e papel ou metal.'},
    {t:'p',text:'A **carteira fria** mantém a chave longe da internet. O exemplo mais comum é a hardware wallet, um aparelho dedicado. A frase guardada em papel ou numa placa de metal também é "fria".'},
    {t:'analogy',text:'A carteira quente é o dinheiro no bolso: fácil de usar, ruim de perder. A fria é o cofre: dá trabalho abrir, mas é onde fica a reserva.'},
+   {t:'example',text:'Com R$ 20.000 em cripto, uma divisão comum é deixar R$ 1.000 na carteira quente, para pagar e testar aplicativos, e R$ 19.000 na fria. Se o celular for invadido, a perda máxima é de 5% (R$ 1.000), não do total.'},
    {t:'summary',text:'Quente é prática e exposta; fria é isolada e trabalhosa. Separe o dinheiro do dia a dia da reserva.'},
    {t:'terms',terms:['Carteira quente','Carteira fria','Hardware wallet']}
   ]},
@@ -102,6 +105,7 @@ AcademyContent.register({
    {t:'interactive',kind:'assinatura',caption:'Três situações. Em duas, o computador foi invadido e mostra uma coisa enquanto pede para assinar outra.',alt:'Duas telas lado a lado: a do computador e a da hardware wallet. Botões para confirmar, recusar e passar à próxima situação.'},
    {t:'p',text:'O aparelho não sabe se a operação é boa: ele assina o que você confirmar. Por isso a regra de ouro é ler a tela do aparelho. Se ela mostra outro endereço, outro valor ou uma permissão que você não pediu, recuse.'},
    {t:'data',text:'O ethereum.org considera a hardware wallet a forma mais segura de guardar chaves, porque a chave privada nunca toca a internet.',source:'safety',date:'2026-10-21'},
+   {t:'example',text:'Você vai enviar 0,5 ETH. O computador mostra o destino 0x71C7…976F, mas um vírus trocou o endereço, e a tela da hardware wallet mostra 0x4A9e…02bD. Os dois não batem: recuse no aparelho. Vale a tela do aparelho, nunca a do computador.'},
    {t:'summary',text:'A hardware wallet protege a chave, não o seu julgamento: vale o que aparece na tela do aparelho.'},
    {t:'terms',terms:['Hardware wallet','Chave privada']}
   ]},
@@ -118,6 +122,7 @@ AcademyContent.register({
    {t:'interactive',kind:'envenenado',caption:'Os endereços são inventados para o exercício. Depois de escolher, as diferenças em relação ao contato salvo aparecem marcadas.',alt:'O endereço salvo do Bruno e três endereços parecidos no histórico. Ao escolher um, os caracteres diferentes ficam destacados.'},
    {t:'p',text:'No **envenenamento de endereço**, o golpista cria um endereço com o mesmo começo e o mesmo fim de alguém com quem você negocia. Ele manda uma transferência de valor zero só para aparecer no seu histórico, esperando que você copie o endereço errado.'},
    {t:'data',text:'O suporte da MetaMask orienta a conferir o endereço inteiro, inclusive o meio, a não copiar endereços do histórico e a salvar os contatos frequentes depois de conferi-los.',source:'m3.envenenamento',date:'2026-10-21'},
+   {t:'example',text:'Você pagou 500 USDC para um endereço que começa com 0x7a3F e termina com 9c21. Minutos depois aparece no histórico uma transação de 0 USDC vinda de outro endereço, com o mesmo começo e o mesmo fim e o meio diferente. Se na próxima vez você copiar do histórico, os 500 USDC vão para o golpista. Conferir só 4 caracteres de cada ponta não basta.'},
    {t:'summary',text:'Nunca entregue a frase, não copie endereços do histórico e confira o endereço inteiro, não só o começo e o fim.'},
    {t:'terms',terms:['Envenenamento de endereço','Frase de recuperação']}
   ]},
@@ -127,6 +132,7 @@ AcademyContent.register({
    {t:'data',text:'No padrão ERC-20, proposto em 19 de novembro de 2015, a função approve deixa o contrato autorizado retirar várias vezes, até o valor aprovado.',source:'m3.eip20',date:'2026-10-21'},
    {t:'p',text:'Muitos sites pedem aprovação ilimitada para você não pagar taxa de novo na próxima vez. É cômodo, mas se aquele contrato for invadido, o invasor pode levar todo o saldo daquele token.'},
    {t:'data',text:'O ethereum.org recomenda não dar limite ilimitado e aprovar só o necessário para cada operação, porque um gasto ilimitado pode permitir esvaziar a carteira.',source:'safety',date:'2026-10-21'},
+   {t:'example',text:'Para trocar 100 USDC num site, a carteira pede uma aprovação. Se você aprova o limite ilimitado e tem 5.000 USDC, uma falha ou invasão naquele contrato pode levar os 5.000. Aprovando exatamente 100, o máximo em risco são os 100, e depois da troca o limite volta a zero.'},
    {t:'summary',text:'Aprovação é permissão para gastar depois; prefira o valor exato e revogue o que não usa mais.'},
    {t:'terms',terms:['Allowance','Revogação']}
   ]},
@@ -136,6 +142,7 @@ AcademyContent.register({
    {t:'data',text:'A CoinGecko calcula a capitalização como preço vezes oferta circulante. Para tokens de contrato, a oferta circulante é a oferta total menos os tokens travados.',source:'m3.cg-metodo',date:'2026-10-21'},
    {t:'p',text:'O **FDV** (valor totalmente diluído) imagina todos os tokens já em circulação. Quando o FDV é muito maior que a capitalização, há muitos tokens ainda por chegar ao mercado.'},
    {t:'data',text:'Num texto de estudo da CoinGecko, o FDV é o preço vezes a oferta total. O texto avisa que alguns tokens não têm FDV porque não têm oferta máxima.',source:'m3.cg-fdv',date:'2026-10-21'},
+   {t:'example',text:'Um token custa US$ 0,50, tem 100 milhões em circulação e 1 bilhão de oferta total. Capitalização = 0,50 × 100 milhões = US$ 50 milhões. FDV = 0,50 × 1 bilhão = US$ 500 milhões. Ainda faltam 900 milhões de tokens, 90% da oferta, para chegar ao mercado.'},
    {t:'summary',text:'Capitalização = preço × circulante; FDV = preço × oferta total. A distância entre os dois mostra quanta oferta ainda vem.'},
    {t:'terms',terms:['Capitalização de mercado','Oferta circulante','Oferta total','FDV']}
   ]},
@@ -152,6 +159,7 @@ AcademyContent.register({
    {t:'interactive',kind:'multisig',caption:'Escolha o limite, assine com os donos e veja o que acontece quando uma das chaves é roubada.',alt:'Três donos, Ana, Bia e Caio, que podem assinar uma transação pendente. Um seletor define quantas assinaturas são exigidas.'},
    {t:'data',text:'Na documentação da Safe, o limite (threshold) é o número de confirmações dos donos que uma transação precisa para poder ser executada.',source:'m3.safe',date:'2026-10-21'},
    {t:'p',text:'Com 2 de 3, perder uma chave não trava o dinheiro e roubar uma não basta. O custo é mais coordenação: cada dono precisa conferir e assinar. A conta é um contrato, então o código dele também precisa ser confiável.'},
+   {t:'example',text:'Numa conta 2 de 3 com US$ 30.000, um ladrão rouba a chave de Ana. Sozinho, ele não move nada: precisa de uma segunda assinatura. Bia e Caio assinam juntos, mandam os US$ 30.000 para uma conta nova e deixam a chave de Ana de fora. Numa carteira comum, a mesma chave roubada levaria tudo.'},
    {t:'summary',text:'Multisig divide o poder entre várias chaves: um roubo ou uma perda sozinha não decide.'},
    {t:'terms',terms:['Multisig','Smart contract']}
   ]},
@@ -164,6 +172,7 @@ AcademyContent.register({
     ['Quem recupera se eu não puder?','Instruções lacradas para uma pessoa de confiança, sem a frase escrita junto'],
     ['Quanto fica em cada carteira?','Dia a dia no app; reserva na carteira fria']
    ]},
+   {t:'example',text:'Você testa a recuperação com R$ 50: apaga o aplicativo, digita a frase num aparelho novo e confere se os R$ 50 aparecem. Custou alguns minutos. Descobrir uma palavra errada só depois, com R$ 50.000 dentro, seria perder tudo.'},
    {t:'summary',text:'Guarde a frase offline, teste a recuperação e deixe instruções para alguém de confiança.'},
    {t:'terms',terms:['Frase de recuperação','Autocustódia']}
   ]},
@@ -176,6 +185,7 @@ AcademyContent.register({
     ['Atualizar (proxy)','Trocar o código do contrato','As regras mudam depois da compra'],
     ['Taxa na transferência','Cobrar a cada envio','Venda devolve menos que o esperado']
    ]},
+   {t:'example',text:'Você tem 1.000 tokens de um total de 1 milhão: 0,1% do projeto. O dono do contrato pode criar tokens e cria mais 1 milhão. Você continua com 1.000, mas sua fatia cai para 0,05%, e o preço tende a acompanhar. Se o contrato também deixa pausar transferências, você nem consegue vender.'},
    {t:'summary',text:'Leia quem controla o contrato e o que ele pode fazer; promessa no site não substitui o código.'},
    {t:'terms',terms:['Token','Smart contract']}
   ]},
@@ -183,6 +193,7 @@ AcademyContent.register({
    {t:'p',text:'Para levar um ativo de uma rede para outra, uma ponte trava o original numa rede e emite um "recibo" na outra. Esse recibo é um **token embrulhado** (wrapped).'},
    {t:'figure',svg:figWrapped,caption:'O original fica travado na ponte; o token da outra rede vale enquanto a ponte guardar e devolver o original.',alt:'Rede A com 100 USDC travados, uma ponte no meio e rede B com 100 USDC.e emitidos pela ponte.'},
    {t:'data',text:'A documentação da Arbitrum chama o USDC.e de USDC do Ethereum que passou pela ponte da Arbitrum, que trava de um lado e emite do outro. O USDC nativo na Arbitrum é emitido direto pela Circle.',source:'m3.arbitrum',date:'2026-10-21'},
+   {t:'example',text:'Uma ponte guarda 100 ETH travados e emitiu 100 ETH embrulhados na outra rede. Um invasor tira 60 ETH da ponte. Os 100 embrulhados continuam existindo, mas só 40 têm o original por trás: na prática, cada um passa a valer uns 0,4 ETH, até alguém repor a diferença.'},
    {t:'summary',text:'Token embrulhado é um recibo de ponte: herda os riscos da ponte e de quem guarda o original.'},
    {t:'terms',terms:['Token embrulhado','Ponte']}
   ]}

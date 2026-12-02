@@ -84,6 +84,7 @@ AcademyContent.register({
    {t:'figure',svg:figCamadas,caption:'O DeFi é feito de camadas que se apoiam umas nas outras.',alt:'Cinco faixas empilhadas: interface, agregadores, protocolos, ativos e rede.'},
    {t:'p',text:'A ausência de banco tem dois lados. Ninguém bloqueia sua conta nem escolhe quem pode usar. Mas ninguém devolve dinheiro perdido por erro, golpe ou falha de contrato.'},
    {t:'data',text:'Em 2021, protocolos como MakerDAO, Compound, Aave e Uniswap levaram o valor total depositado em DeFi (TVL) a mais de US$ 180 bilhões.',source:'m6.wiki-defi',date:'2026-10-21'},
+   {t:'example',text:'Com 1.000 USDC, no mesmo dia você pode emprestá-los num protocolo, trocar metade por ETH num AMM e depositar esse ETH como garantia em outro, sem cadastro nem horário de banco. Mas se um desses três contratos falhar, os outros dois não protegem você: a pilha é tão forte quanto a peça mais fraca.'},
    {t:'summary',text:'DeFi são serviços financeiros abertos feitos de contratos empilhados; liberdade e responsabilidade vêm juntas.'},
    {t:'terms',terms:['DeFi','TVL']}
   ]},
@@ -100,6 +101,7 @@ AcademyContent.register({
    {t:'figure',svg:figLtv,caption:'O LTV limita quanto você pode tomar; o limiar de liquidação marca quando a posição pode ser liquidada.',alt:'Barra da garantia de US$ 10.000 com uma dívida de US$ 6.000, uma linha do limite para tomar e outra do limiar de liquidação de 80%. Embaixo, o cálculo HF = 1,33.'},
    {t:'data',text:'Na Aave, o LTV define a proporção máxima para abrir um empréstimo novo, e o limiar de liquidação (LT) define a proporção em que a posição pode ser liquidada.',source:'collateral',date:'2026-10-21'},
    {t:'p',text:'Os dois números não são o mesmo, e nenhum deles é uma meta. Tomar o máximo permitido deixa você a um passo da liquidação.'},
+   {t:'example',text:'Você deposita US$ 10.000 em ETH num mercado com LTV de 75% e limiar de 80% (valores de exemplo). Dá para tomar até US$ 7.500. Tomando tudo, a liquidação chega quando a garantia cair para 7.500 ÷ 0,80 = US$ 9.375: uma queda de só 6,25%. Tomando US$ 3.000, a garantia precisaria cair a US$ 3.750, uma queda de 62,5%.'},
    {t:'summary',text:'LTV é o teto para pegar; o limiar de liquidação é onde a posição pode ser vendida. Fique bem abaixo dos dois.'},
    {t:'terms',terms:['Colateral','LTV','Limiar de liquidação']}
   ]},
@@ -108,6 +110,7 @@ AcademyContent.register({
    {t:'interactive',kind:'hf',caption:'Mude a garantia, o preço do ETH e a dívida. Limiar de 80% e LTV de 75%, valores de exemplo.',alt:'Controles de ETH depositado, preço do ETH e dívida. Uma barra mostra o HF com a marca do 1; um quadro mostra o HF, quanto ainda dá para tomar e o preço de liquidação.'},
    {t:'data',text:'Pela Aave, HF = valor total da garantia × limiar de liquidação médio ÷ valor total da dívida. No exemplo dela, US$ 10.000 em ETH com limiar de 80% e US$ 6.000 de dívida dão HF de 1,333.',source:'health',date:'2026-10-21'},
    {t:'p',text:'O HF muda sozinho, sem você fazer nada: cai se a garantia desvaloriza, se o ativo da dívida valoriza ou se os juros fazem a dívida crescer.'},
+   {t:'example',text:'Com US$ 10.000 em ETH, limiar de 80% e dívida de US$ 6.000, o HF é 10.000 × 0,80 ÷ 6.000 = 1,33. Se o ETH cair 25%, a garantia vira US$ 7.500 e o HF, 7.500 × 0,80 ÷ 6.000 = 1,00: exatamente no limite. Qualquer queda a mais já abre a liquidação.'},
    {t:'summary',text:'HF = garantia × limiar ÷ dívida; abaixo de 1 a posição pode ser liquidada, e o número muda com o mercado.'},
    {t:'terms',terms:['Health factor']}
   ]},
@@ -116,6 +119,7 @@ AcademyContent.register({
    {t:'interactive',kind:'liquidacao',caption:'Derrube o preço do ETH até a liquidação, ou pague parte da dívida antes. Bônus de liquidação de exemplo: 5%.',alt:'Caixa da garantia e caixa da dívida com o HF. Botões para derrubar o preço do ETH em 5%, pagar parte da dívida e recomeçar.'},
    {t:'data',text:'Na Aave, a liquidação é aberta a qualquer pessoa e disputada por robôs. Com HF acima de 0,95 (e posições de pelo menos US$ 2.000), até 50% da dívida pode ser liquidada de uma vez; com HF de 0,95 ou menos, até 100%.',source:'health',date:'2026-10-21'},
    {t:'p',text:'Para se proteger, há dois caminhos antes da hora: depositar mais garantia ou pagar parte da dívida. Esperar o preço voltar é uma aposta.'},
+   {t:'example',text:'Sua dívida é de US$ 6.000 e o HF caiu para 0,98. Como está acima de 0,95, um robô pode pagar até metade: ele quita US$ 3.000 e leva US$ 3.150 da sua garantia em ETH (os US$ 3.000 mais um bônus de exemplo de 5%). Você perdeu US$ 150 além do que devia e ainda tem US$ 3.000 de dívida.'},
    {t:'summary',text:'Abaixo de HF 1, liquidantes pagam parte da dívida e levam garantia com desconto; reforce a garantia ou pague antes.'},
    {t:'terms',terms:['Liquidação','Health factor']}
   ]},
@@ -124,6 +128,7 @@ AcademyContent.register({
    {t:'figure',svg:figAaveCompound,caption:'Na Aave, vários ativos rendem; no Compound III, só o ativo base rende e é emprestado, e as garantias ficam paradas.',alt:'À esquerda, a Aave com quatro ativos que podem ser fornecidos e tomados. À direita, o Compound III com o USDC como base e três garantias que não rendem.'},
    {t:'data',text:'Na documentação do Compound III, as garantias depositadas não rendem juros; só o ativo base fornecido rende.',source:'m6.compound',date:'2026-10-21'},
    {t:'p',text:'Por isso fórmulas, telas e regras de liquidação de um não valem automaticamente para o outro. Antes de usar, leia os parâmetros daquele mercado específico.'},
+   {t:'example',text:'Você deposita US$ 10.000 em ETH como garantia. Na Aave, esse ETH também rende a taxa de quem fornece; com 2% ao ano de exemplo, seriam US$ 200 num ano. No Compound III, a garantia não rende: os mesmos US$ 10.000 rendem zero, e só quem fornece o ativo base ganha juros.'},
    {t:'summary',text:'Aave tem vários ativos por mercado; Compound III tem um ativo base e garantias que não rendem.'},
    {t:'terms',terms:['Ativo base','Colateral']}
   ]},
@@ -140,6 +145,7 @@ AcademyContent.register({
    {t:'figure',svg:figStaking,caption:'Três caminhos para o mesmo staking, com trocas diferentes entre trabalho, valor mínimo e risco.',alt:'Três caixas: solo, com 32 ETH e um computador ligado; em grupo, com qualquer valor e um operador; e staking líquido, que dá um token que pode ser vendido.'},
    {t:'data',text:'Pelo ethereum.org, o staking líquido entrega um token que representa o ETH em stake e suas recompensas. Entre os riscos: falhas de contrato, preço do token abaixo do ETH por trás dele, mudanças por governança e concentração de operadores.',source:'pooled',date:'2026-10-21'},
    {t:'p',text:'O **staking líquido** dá liquidez: você pode vender o token em vez de esperar a fila de saída. Mas o preço de mercado do token pode ficar abaixo do ETH que ele representa, justamente quando muita gente quer sair.'},
+   {t:'example',text:'Com 32 ETH e recompensa de exemplo de 3% ao ano, o staking rende cerca de 0,96 ETH por ano. Num staking líquido que fica com 10% das recompensas, sobram 0,864 ETH. Se você precisar vender o token líquido com 2% de desconto, perde 0,64 ETH: dois terços de um ano de recompensa.'},
    {t:'summary',text:'Staking solo exige 32 ETH e trabalho; em grupo e líquido facilitam, mas somam contratos, operadores e risco de descolamento.'},
    {t:'terms',terms:['Staking','Staking líquido']}
   ]},
@@ -148,6 +154,7 @@ AcademyContent.register({
    {t:'interactive',kind:'amm',caption:'Um pool de 10 ETH e 30.000 USDC. Aumente a compra e veja o preço médio e o impacto subirem.',alt:'Curva x vezes y igual a k, com o ponto do pool antes e depois da compra. Um controle define quanto ETH comprar; um quadro mostra o valor pago, o preço médio, o impacto e o pool depois.'},
    {t:'p',text:'Na fórmula clássica, x · y = k: o produto das duas reservas fica constante. Cada ETH que sai deixa o próximo mais caro. Esse é o **impacto no preço**: quanto maior a compra perto do tamanho do pool, pior o preço médio.'},
    {t:'data',text:'No Uniswap v2, 0,3% de todo o volume negociado é distribuído aos provedores de liquidez, na proporção da participação de cada um.',source:'amm',date:'2026-10-21'},
+   {t:'example',text:'Num pool de 10 ETH e 30.000 USDC, o preço é US$ 3.000. Comprar 0,1 ETH custa uns US$ 303 (US$ 3.030 por ETH, 1% acima). Comprar 1 ETH custa uns US$ 3.333, 11% acima, porque você tirou 10% do ETH do pool. Valores antes da taxa de 0,3%.'},
    {t:'summary',text:'AMM troca contra um pool com preço dado por fórmula; ordens grandes em pools rasos pagam caro pelo impacto.'},
    {t:'terms',terms:['AMM','Impacto no preço','Provedor de liquidez']}
   ]},
@@ -156,6 +163,7 @@ AcademyContent.register({
    {t:'interactive',kind:'il',caption:'Escolha quanto o preço do ETH mudou desde a entrada e compare ficar no pool com só guardar os dois ativos. Taxas não incluídas.',alt:'Duas barras: o valor de só guardar e o valor no pool, com a perda percentual entre elas. Um controle muda o preço do ETH de 0,2 a 5 vezes.'},
    {t:'data',text:'Pela Uniswap, se o preço dobra, a posição no pool vale 5,7% menos do que só guardar; se triplica, 13,4% menos; se quintuplica, 25,5% menos. A perda é a mesma para subida ou queda na mesma proporção.',source:'amm',date:'2026-10-21'},
    {t:'p',text:'Chama-se "impermanente" porque some se o preço voltar ao de entrada. Se você sair antes, ela vira permanente. As taxas podem compensar, mas não há garantia.'},
+   {t:'example',text:'Você põe US$ 1.000 num pool: US$ 500 em ETH e US$ 500 em USDC. O ETH dobra de preço. Só guardando, você teria US$ 1.500. No pool, pela conta da Uniswap, terá 5,7% menos: cerca de US$ 1.414. Para empatar com quem só guardou, as taxas precisam render uns US$ 86 no período.'},
    {t:'summary',text:'Em pool, você perde em relação a guardar quando os preços se afastam; as taxas precisam pagar essa diferença.'},
    {t:'terms',terms:['Impermanent loss','Provedor de liquidez']}
   ]},
@@ -173,12 +181,14 @@ AcademyContent.register({
    {t:'figure',svg:figRendimento,caption:'Quatro fontes de rendimento. Juros, taxas e recompensas de staking vêm de quem usa um serviço; emissão é token novo.',alt:'Quatro caixas: juros pagos por quem toma emprestado, taxas de troca, recompensas de staking e emissão de token.'},
    {t:'data',text:'Pela Wikipedia, quando o Compound passou a pagar quem empresta e quem toma com seu token COMP, outras plataformas copiaram, dando origem ao "yield farming".',source:'m6.wiki-defi',date:'2026-10-21'},
    {t:'p',text:'O **yield farming** empilha camadas: deposita, recebe um recibo, coloca o recibo em outro lugar, recebe recompensa e reinveste. Cada camada soma um contrato, um preço e uma saída que podem falhar.'},
+   {t:'example',text:'Um pool rende 20% ao ano: 4% vêm das taxas pagas por quem troca e 16% em tokens novos do protocolo. Se o token cair 75%, a parte de 16% vira 4%, e o rendimento total cai para cerca de 8%. Só os 4% das taxas são pagos por alguém usando o serviço.'},
    {t:'summary',text:'Rendimento sustentável vem de alguém pagando por um serviço; rendimento pago em emissão é diluição com outro nome.'},
    {t:'terms',terms:['Yield farming']}
   ]},
   {id:'loops',title:'Loops e alavancagem',optional:true,sources:['health','borrow'],blocks:[
    {t:'p',text:'Um **loop** deposita ETH, pega dólar emprestado, compra mais ETH, deposita de novo e repete. A exposição cresce a cada volta, e a margem até a liquidação encolhe.'},
    {t:'interactive',kind:'loop',caption:'Escolha quanto do limite usar e quantas voltas dar, partindo de US$ 1.000 em ETH. Limiar de exemplo: 80%; juros e taxas não incluídos.',alt:'Controles de LTV usado e número de voltas. Um quadro mostra a exposição, a dívida, o HF e a queda que liquida.'},
+   {t:'example',text:'Partindo de US$ 1.000 em ETH e tomando 70% do último depósito a cada volta: a 1ª volta toma US$ 700, a 2ª US$ 490 e a 3ª US$ 343. A exposição vira US$ 2.533 e a dívida, US$ 1.533. Com limiar de 80%, o HF fica em 2.533 × 0,80 ÷ 1.533 ≈ 1,32: uma queda de uns 24% no ETH já liquida.'},
    {t:'summary',text:'Loop multiplica a exposição e encurta a distância até a liquidação; usar o LTV máximo é pedir para ser liquidado.'},
    {t:'terms',terms:['Alavancagem','Health factor']}
   ]},
@@ -186,6 +196,7 @@ AcademyContent.register({
    {t:'p',text:'Um **flash loan** empresta qualquer valor, sem garantia, desde que seja devolvido dentro da mesma transação. Se não voltar, a transação inteira reverte, e é como se nada tivesse acontecido.'},
    {t:'interactive',kind:'flash',caption:'Arbitragem com 1 milhão emprestado por um instante. Diferença de preço e gas de exemplo; taxa de 0,05% da Aave.',alt:'Controle da diferença de preço entre duas corretoras e os quatro passos do flash loan. O resultado mostra lucro, prejuízo do gas ou reversão.'},
    {t:'data',text:'Na Aave V3, a taxa do flash loan começa em 0,05% e pode ser mudada por votação de governança. Se o tomador não devolver, a transação reverte.',source:'m6.aave-flash',date:'2026-10-21'},
+   {t:'example',text:'Alguém toma 1.000.000 USDC em flash loan, compra um token a US$ 1,00 numa DEX e vende a US$ 1,01 em outra, tudo na mesma transação. Ganho bruto: US$ 10.000. Taxa de 0,05%: US$ 500. Sobram US$ 9.500, menos o gás e o impacto no preço. Se a diferença sumir no meio, a transação inteira é desfeita e só se perde o gás.'},
    {t:'summary',text:'Flash loan é capital enorme por uma transação; serve para arbitragem e refinanciamento, e também amplifica falhas de preço.'},
    {t:'terms',terms:['Flash loan']}
   ]},
