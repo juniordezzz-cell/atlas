@@ -1,55 +1,103 @@
-/* ATLAS · core/ui/atlas-aprenda.js — "Aprenda no Academy" nas ferramentas
+/* ATLAS · core/ui/atlas-aprenda.js — links para páginas relacionadas
    (01/12/2026, pedido do dono: "o site está pouco linkável")
 
-   Em cada página de ferramenta, põe uma faixa discreta logo abaixo do
-   cabeçalho, com o link para a aula do Curso 1 que explica o assunto.
-   O mapa ferramenta → módulo mora em core/ui/atlas-listas.js (APRENDA);
-   o mesmo mapa dá o card "Pratique com as ferramentas" dentro do curso.
-   Carregado pelo atlas-shell.js, depois das listas. Página que não é
-   ferramenta do mapa: não faz nada. */
+   Duas faixas discretas, logo abaixo do cabeçalho da página:
+     - ferramentas: "Aprenda no Academy" → a aula do Curso 1 que explica
+       a ferramenta (mapa L.APRENDA);
+     - telas de investimento (Dashboard, Hold, Trade, DeFi, RWA, Carteiras):
+       "Relacionados" → aba do Mercado, aula do Academy e ferramentas
+       (mapa L.RELACIONADOS_TELAS).
+   Os mapas moram em core/ui/atlas-listas.js. Carregado pelo atlas-shell.js,
+   depois das listas. Página fora dos mapas: não faz nada. */
 (function () {
   "use strict";
   var L = window.AtlasListas;
-  if (!L || !L.APRENDA || document.querySelector(".atlas-aprenda")) return;
+  if (!L || document.querySelector(".atlas-aprenda")) return;
 
   // raiz do site a partir do próprio endereço deste script
   var eu = document.currentScript && document.currentScript.src || "";
   var RAIZ = eu.replace(/core\/ui\/atlas-aprenda\.js.*$/, "");
-  var caminho = location.pathname.replace(/index\.html$/, "");
-  var ferramenta = (L.FERRAMENTAS || []).filter(function (f) {
-    return caminho.slice(-(f.href.replace(/index\.html$/, "").length)) === f.href.replace(/index\.html$/, "");
-  })[0];
-  var info = ferramenta && L.APRENDA[ferramenta.slug];
-  if (!info) return;
+  var caminho = location.pathname;
+  function ehEsta(href) {
+    var semIndex = href.replace(/index\.html$/, "");
+    return caminho.slice(-href.length) === href || caminho.slice(-semIndex.length) === semIndex && /\/$/.test(caminho);
+  }
 
-  var nomeModulo = (L.MODULOS_CURSO1 || {})[info.modulo] || "";
-  var n = info.modulo.slice(1);
+  function el(tag, cls, txt) { var e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; }
 
   var css = document.createElement("style");
   css.textContent =
-    ".atlas-aprenda{display:flex;align-items:center;gap:10px 14px;flex-wrap:wrap;margin:10px 0 14px;padding:9px 16px;" +
+    ".atlas-aprenda{display:flex;align-items:center;gap:8px 14px;flex-wrap:wrap;margin:10px 0 14px;padding:9px 16px;" +
     "border-radius:var(--atlas-r-md,14px);background:var(--sereno-fill,rgba(148,170,215,.045));border:1px solid rgba(148,170,215,.10);" +
     "color:var(--texto-fraco,#8C9AB0);font:500 13.5px/1.4 var(--fonte-corpo,'Inter',system-ui,sans-serif);text-decoration:none}" +
-    ".atlas-aprenda:hover{color:var(--texto,#E6ECF5);border-color:rgba(0,191,255,.35)}" +
+    "a.atlas-aprenda:hover{color:var(--texto,#E6ECF5);border-color:rgba(0,191,255,.35)}" +
     ".atlas-aprenda__k{font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--atlas-acao,#00BFFF)}" +
-    ".atlas-aprenda b{margin-left:auto;font-weight:600;color:var(--atlas-acao,#00BFFF);white-space:nowrap}" +
+    "a.atlas-aprenda b{margin-left:auto;font-weight:600;color:var(--atlas-acao,#00BFFF);white-space:nowrap}" +
+    ".atlas-aprenda__lista{display:flex;flex-wrap:wrap;gap:8px}" +
+    ".atlas-aprenda__lista a{display:inline-flex;align-items:center;gap:7px;padding:4px 11px;border-radius:999px;" +
+    "border:1px solid rgba(148,170,215,.16);color:var(--texto,#E6ECF5);text-decoration:none;font-size:13px}" +
+    ".atlas-aprenda__lista a:hover{border-color:rgba(0,191,255,.45)}" +
+    ".atlas-aprenda__lista small{font-size:10.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--texto-fraco,#8C9AB0)}" +
     "@media print{.atlas-aprenda{display:none}}";
+
+  var faixa = null;
+
+  /* 1) ferramenta → aula do Academy */
+  var ferramenta = (L.FERRAMENTAS || []).filter(function (f) { return ehEsta(f.href); })[0];
+  var info = ferramenta && L.APRENDA && L.APRENDA[ferramenta.slug];
+  if (info) {
+    var nomeModulo = (L.MODULOS_CURSO1 || {})[info.modulo] || "";
+    faixa = el("a", "atlas-aprenda");
+    faixa.href = RAIZ + "academy/nivel-1/#" + info.modulo + "/content";
+    faixa.appendChild(el("span", "atlas-aprenda__k", "Aprenda no Academy"));
+    faixa.appendChild(el("span", null, "Entenda " + info.aula));
+    faixa.appendChild(el("b", null, "Curso 1 · módulo " + info.modulo.slice(1) + (nomeModulo ? " · " + nomeModulo : "") + " →"));
+  }
+
+  /* 2) tela de investimento → relacionados */
+  if (!faixa && L.RELACIONADOS_TELAS) {
+    var chave = Object.keys(L.RELACIONADOS_TELAS).filter(ehEsta)[0];
+    if (chave) {
+      var ROTULO = { mercado: "Mercado", curso: "Academy", ferramenta: "Ferramenta" };
+      faixa = el("nav", "atlas-aprenda");
+      faixa.setAttribute("aria-label", "Páginas relacionadas");
+      faixa.appendChild(el("span", "atlas-aprenda__k", "Relacionados"));
+      var lista = el("div", "atlas-aprenda__lista");
+      L.RELACIONADOS_TELAS[chave].forEach(function (r) {
+        var a = el("a"); a.href = RAIZ + r.href;
+        a.appendChild(el("small", null, ROTULO[r.tipo] || ""));
+        a.appendChild(el("span", null, r.nome));
+        lista.appendChild(a);
+      });
+      faixa.appendChild(lista);
+    }
+  }
+  if (!faixa) return;
   document.head.appendChild(css);
 
-  var a = document.createElement("a");
-  a.className = "atlas-aprenda";
-  a.href = RAIZ + "academy/nivel-1/#" + info.modulo + "/content";
-  var k = document.createElement("span"); k.className = "atlas-aprenda__k"; k.textContent = "Aprenda no Academy";
-  var t = document.createElement("span"); t.textContent = "Entenda " + info.aula;
-  var b = document.createElement("b"); b.textContent = "Curso 1 · módulo " + n + (nomeModulo ? " · " + nomeModulo : "") + " →";
-  a.appendChild(k); a.appendChild(t); a.appendChild(b);
-
-  // logo abaixo do cabeçalho da ferramenta (cada uma monta o seu de um jeito)
+  // logo abaixo do cabeçalho da página (cada uma monta o seu de um jeito)
   function coloca() {
+    if (faixa.isConnected) return;
     var cab = document.querySelector("header.topbar") || document.querySelector("main header, .wrap > header, body > header") ||
               (document.querySelector("h1") && document.querySelector("h1").closest("header, section, .hero, .cab, div"));
-    if (cab && cab.parentNode) cab.parentNode.insertBefore(a, cab.nextSibling);
-    else (document.querySelector("main") || document.body).insertBefore(a, (document.querySelector("main") || document.body).firstChild);
+    if (cab && cab.parentNode) {
+      var ps = getComputedStyle(cab.parentNode);
+      /* pai em grade com áreas nomeadas (ex.: Trade, "topbar" "view"): uma
+         filha a mais cai numa linha nova no FIM da página; então a faixa
+         entra no começo do bloco que vem depois do cabeçalho */
+      var bloco = cab.parentNode.querySelector(":scope > main");
+      if (ps.display === "grid" && ps.gridTemplateAreas && ps.gridTemplateAreas !== "none" && bloco) {
+        bloco.insertBefore(faixa, bloco.firstChild);
+      } else cab.parentNode.insertBefore(faixa, cab.nextSibling);
+    }
+    else { var m = document.querySelector("main") || document.body; m.insertBefore(faixa, m.firstChild); }
+    /* páginas que dão o recuo aos blocos de dentro, e não ao pai (ex.: Hold),
+       deixavam a faixa colada na borda: ela copia o recuo do cabeçalho */
+    var pai = faixa.parentNode, ref = cab && cab.parentNode === pai ? cab : faixa.nextElementSibling;
+    if (pai && ref && parseFloat(getComputedStyle(pai).paddingLeft) === 0) {
+      var recuo = parseFloat(getComputedStyle(ref).paddingLeft) || 0;
+      if (recuo > 0) { faixa.style.marginLeft = recuo + "px"; faixa.style.marginRight = recuo + "px"; }
+    }
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", coloca); else coloca();
 })();

@@ -889,6 +889,13 @@
     // sempre abre em Tokens (pedido do dono, 01/12/2026; antes era DeFi);
     // a aba escolhida só vale enquanto a página está aberta
     var atual = TABS.indexOf(window.__academyTab) > -1 ? window.__academyTab : "Tokens";
+    /* ?aba=defi|tokens|rwa|rendimentos (01/12/2026): links de outras telas
+       abrem direto na aba certa; sem o parâmetro, segue a regra acima */
+    if (!window.__academyTab) {
+      var pedida = (location.search.match(/[?&]aba=([a-z]+)/) || [])[1];
+      var ABA_URL = { defi: "DeFi", tokens: "Tokens", rwa: "RWA", rendimentos: "Rendimentos" };
+      if (pedida && ABA_URL[pedida]) atual = ABA_URL[pedida];
+    }
     var root = h("div", "mk");
     var conteudo = h("div", "mk-conteudo");
     var nav = h("nav", "mk-abas"); nav.setAttribute("aria-label", "Mercados");

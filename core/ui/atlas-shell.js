@@ -2015,7 +2015,7 @@
          nos dois mantém a ordem de execução */
       var listas = document.createElement('script');
       listas.async = false;
-      listas.src = RAIZ + 'core/ui/atlas-listas.js?v=3';
+      listas.src = RAIZ + 'core/ui/atlas-listas.js?v=4';
       document.head.appendChild(listas);
       var mold = document.createElement('script');
       mold.async = false;
@@ -2025,7 +2025,7 @@
       /* "Aprenda no Academy" nas ferramentas (01/12/2026); usa as listas */
       var aprenda = document.createElement('script');
       aprenda.async = false;
-      aprenda.src = RAIZ + 'core/ui/atlas-aprenda.js?v=1';
+      aprenda.src = RAIZ + 'core/ui/atlas-aprenda.js?v=5';
       document.head.appendChild(aprenda);
     }
     if (!document.querySelector('script[data-atlas-voz]')) {

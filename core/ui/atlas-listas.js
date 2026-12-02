@@ -88,6 +88,49 @@
     "conversor":              { modulo: "m10", aula: "mandar dinheiro para outro país" }
   };
 
+  /* Telas de investimento → páginas relacionadas (01/12/2026). Cada tela
+     ganha uma faixa "Relacionados" (core/ui/atlas-aprenda.js) com a aba
+     do Mercado, a aula do Academy e as ferramentas que combinam com ela.
+     Chave = endereço da tela a partir da raiz; href idem.
+     tipo: mercado | curso | ferramenta (muda só o rótulo pequeno). */
+  L.RELACIONADOS_TELAS = {
+    "pages/dashboard.html": [
+      { tipo: "mercado", nome: "Mercado · Tokens", href: "mercado/index.html?aba=tokens" },
+      { tipo: "curso", nome: "Diversificar e rebalancear · Curso 1, módulo 9", href: "academy/nivel-1/#m9/content" },
+      { tipo: "ferramenta", nome: "Comparador de Ativos", href: "Ferramentas/comparador-de-ativos/index.html" }
+    ],
+    "hold/index.html": [
+      { tipo: "mercado", nome: "Mercado · Tokens", href: "mercado/index.html?aba=tokens" },
+      { tipo: "curso", nome: "Capitalização, oferta e FDV · Curso 1, módulo 3", href: "academy/nivel-1/#m3/content" },
+      { tipo: "ferramenta", nome: "Market Cap", href: "Ferramentas/calculadora-market-cap/index.html" },
+      { tipo: "ferramenta", nome: "DCA · Preço Médio", href: "Ferramentas/escada-dca/index.html" },
+      { tipo: "ferramenta", nome: "Medo e Ganância", href: "Ferramentas/medo-e-ganancia/index.html" }
+    ],
+    "trade/index.html": [
+      { tipo: "curso", nome: "O tamanho da posição · Curso 1, módulo 9", href: "academy/nivel-1/#m9/content" },
+      { tipo: "ferramenta", nome: "Simulador de Trade", href: "Ferramentas/simulador-de-trade/index.html" },
+      { tipo: "ferramenta", nome: "Lucro Cripto", href: "Ferramentas/lucro-cripto/index.html" },
+      { tipo: "ferramenta", nome: "Medo e Ganância", href: "Ferramentas/medo-e-ganancia/index.html" }
+    ],
+    "defi/index.html": [
+      { tipo: "mercado", nome: "Mercado · DeFi", href: "mercado/index.html?aba=defi" },
+      { tipo: "curso", nome: "AMM, liquidez e perda impermanente · Curso 1, módulo 6", href: "academy/nivel-1/#m6/content" },
+      { tipo: "ferramenta", nome: "Scanner de Pools", href: "Ferramentas/scanner-pools/index.html" },
+      { tipo: "ferramenta", nome: "Simulador de Pools", href: "Ferramentas/simulador-de-pool/index.html" },
+      { tipo: "ferramenta", nome: "Staking", href: "Ferramentas/staking/index.html" }
+    ],
+    "RWA/index.html": [
+      { tipo: "mercado", nome: "Mercado · RWA", href: "mercado/index.html?aba=rwa" },
+      { tipo: "curso", nome: "Curso 2 · Tokenização", href: "academy/trilhas/tokenizacao/" },
+      { tipo: "curso", nome: "RWA e tokenização · Curso 1, módulo 8", href: "academy/nivel-1/#m8/content" }
+    ],
+    "pages/carteiras.html": [
+      { tipo: "curso", nome: "Corretora ou autocustódia · Curso 1, módulo 3", href: "academy/nivel-1/#m3/content" },
+      { tipo: "ferramenta", nome: "Conversor e Câmbio", href: "Ferramentas/conversor/index.html" },
+      { tipo: "ferramenta", nome: "Lucro Cripto", href: "Ferramentas/lucro-cripto/index.html" }
+    ]
+  };
+
   if (typeof module !== 'undefined' && module.exports) module.exports = L;
   raiz.AtlasListas = L;
 })(typeof globalThis !== 'undefined' ? globalThis : this);
