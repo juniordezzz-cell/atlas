@@ -2015,7 +2015,7 @@
          nos dois mantém a ordem de execução */
       var listas = document.createElement('script');
       listas.async = false;
-      listas.src = RAIZ + 'core/ui/atlas-listas.js?v=4';
+      listas.src = RAIZ + 'core/ui/atlas-listas.js?v=5';
       document.head.appendChild(listas);
       var mold = document.createElement('script');
       mold.async = false;

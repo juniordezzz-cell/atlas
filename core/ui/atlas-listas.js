@@ -122,6 +122,7 @@
     "RWA/index.html": [
       { tipo: "mercado", nome: "Mercado · RWA", href: "mercado/index.html?aba=rwa" },
       { tipo: "curso", nome: "Curso 2 · Tokenização", href: "academy/trilhas/tokenizacao/" },
+      { tipo: "curso", nome: "Tesouro tokenizado · Curso 2, módulo 2", href: "academy/trilhas/tokenizacao/tesouro-americano-na-blockchain.html" },
       { tipo: "curso", nome: "RWA e tokenização · Curso 1, módulo 8", href: "academy/nivel-1/#m8/content" }
     ],
     "pages/carteiras.html": [

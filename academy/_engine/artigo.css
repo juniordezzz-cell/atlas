@@ -170,6 +170,7 @@ a.mod:focus-visible { outline:2px solid var(--acc); outline-offset:2px; }
 .pm-card { display:flex; flex-direction:column; gap:2px; padding:14px 18px; border-radius:12px; background:var(--painel); border:1px dashed var(--linha-forte); min-width:260px; }
 .pm-card b { font:600 18px var(--f-serif); color:var(--tinta); }
 .pm-card small { font:500 12.5px var(--f-sans); color:var(--alerta); }
+a.pm-card { text-decoration:none; border-style:solid; } a.pm-card small { color:var(--acc-texto); } a.pm-card:hover { border-color:var(--acc); }
 @media (max-width:900px) { .prox-modulo { padding:8px 16px 24px; } }
 
 /* fontes */

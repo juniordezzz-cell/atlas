@@ -31,6 +31,9 @@
     m7: { curto: "Continua no Curso 2", titulo: "Curso 2 · Tokenização",
           texto: "O Curso 2 tem um módulo só sobre stablecoins por dentro (em produção) e mostra como elas pagam a compra de ações tokenizadas.",
           href: C2, botao: "Abrir o Curso 2 →" },
+    m10: { curto: "Na prática: Curso 2, módulo 2", titulo: "Curso 2 · Módulo 2 · Tesouro americano na blockchain",
+          texto: "Os títulos do governo dos EUA viraram tokens: BUIDL da BlackRock, USYC da Circle, OUSG e USDY da Ondo. Como funcionam, quanto rendem e quem pode comprar.",
+          href: C2 + "tesouro-americano-na-blockchain.html", botao: "Ler o módulo 2 →" },
     m8: { curto: "Aprofunde: Curso 2, módulo 1", titulo: "Curso 2 · Módulo 1 · Wall Street na blockchain",
           texto: "Ações tokenizadas na prática: os 8 emissores (Ondo, xStocks, bStocks, Robinhood, Coinbase…), as 20 empresas mais tokenizadas e os riscos.",
           href: C2 + "wall-street-na-blockchain.html", botao: "Ler o módulo 1 →" }

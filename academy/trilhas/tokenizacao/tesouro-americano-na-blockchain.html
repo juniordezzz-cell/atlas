@@ -1,0 +1,552 @@
+<!doctype html>
+<html lang="pt-BR" data-module="academy">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Curso 2 · Tokenização, módulo 2: como títulos do Tesouro americano viram tokens (BUIDL, USYC, BENJI, OUSG, USDY), quanto rendem e quem pode comprar.">
+<title>Tesouro americano na blockchain · Curso 2 · ATLAS Academy</title>
+<link rel="icon" type="image/png" href="../../../assets/iconeatlas.png">
+<link rel="stylesheet" href="../../_engine/tema-d.css">
+<link rel="stylesheet" href="../../_engine/ativo.css">
+<link rel="stylesheet" href="../../_engine/artigo.css">
+<script src="../../../core/atlas-storage.js"></script>
+<script src="../../../core/settings.js"></script>
+<script src="../../../core/atlas-demo.js"></script>
+<script src="../../../core/i18n.js"></script>
+<script src="../../../core/currency.js"></script>
+<script src="../../../core/atlas-boot.js"></script>
+<script src="../../../core/atlas-auth.js"></script>
+<script src="../../../core/atlas-secure.js"></script>
+<!--
+  ATLAS Academy · Curso 2 · Tokenização · Módulo 2 · 01/12/2026
+  Visual: academy/_engine (ativo.css + tema D + artigo.css); comportamento
+  comum em _engine/modulo.js. Só fato com fonte; números de mercado do
+  rwa.xyz (via guia de out/2026) e do Mercado do ATLAS (CoinGecko).
+-->
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-resumo" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></symbol>
+  <symbol id="i-banco" viewBox="0 0 24 24"><path d="M3 10h18L12 4z"/><path d="M5 10v8M9 10v8M15 10v8M19 10v8M3 20h18"/></symbol>
+  <symbol id="i-fluxo" viewBox="0 0 24 24"><circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="M8.5 6H15a3 3 0 0 1 0 6H9a3 3 0 0 0 0 6h6.5"/></symbol>
+  <symbol id="i-grade" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></symbol>
+  <symbol id="i-chave" viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="m11 12 9-9M17 6l3 3M15 8l2 2"/></symbol>
+  <symbol id="i-elo" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></symbol>
+  <symbol id="i-escudo" viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/><path d="M12 8v5M12 16.5v.5"/></symbol>
+  <symbol id="i-capelo" viewBox="0 0 24 24"><path d="m2 9 10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/></symbol>
+  <symbol id="i-livro" viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5"/></symbol>
+</svg>
+
+<header class="topo">
+  <a class="voltar" href="./">← Curso 2 · Tokenização</a>
+  <a class="ficha-estudo" href="../../nivel-1/#m10/content" style="margin-right:22px">Base: Curso 1, módulo 10 →</a>
+  <a class="ficha-estudo" href="#fontes" style="margin-left:0">Fontes →</a>
+</header>
+
+<section id="resumo" class="resumo">
+  <div class="resumo-cabeca">
+    <span class="resumo-logo ico-art"><svg class="ico"><use href="#i-banco"/></svg></span>
+    <div class="resumo-id">
+      <span class="eyebrow">Curso 2 · Tokenização · Módulo 2 de 5 · Dados de 01/12/2026</span>
+      <h1>Tesouro americano na blockchain<span class="ticker">títulos do governo dos EUA em token</span></h1>
+    </div>
+    <div class="resumo-notas">
+      <div class="nota"><span class="k">Leitura</span><b>15</b><small>min</small><span class="v">nível intermediário</span></div>
+    </div>
+  </div>
+
+  <div class="kpis">
+    <div class="kpi"><span class="k">Tesouro tokenizado</span><b>≈ US$ 14,7 bi</b><span class="d">25 produtos · <a href="#f-11">rwa.xyz</a> · 02/10/2026</span><span class="selo selo-ok">✓ verificado</span></div>
+    <div class="kpi"><span class="k">No Mercado do ATLAS</span><b>US$ 8,0 bi</b><span class="d">só tokens com cotação · <a href="#f-13">CoinGecko</a> · 01/12/2026</span><span class="selo selo-ok">✓ verificado</span></div>
+    <div class="kpi"><span class="k">Rendimento médio</span><b>≈ 3,6% a.a.</b><span class="d">média de 7 dias · <a href="#f-11">rwa.xyz</a> · 02/10/2026</span><span class="selo selo-ok">✓ verificado</span></div>
+    <div class="kpi"><span class="k">Maior produto</span><b>USYC</b><span class="d">da Circle, ≈ US$ 2,4 bi · <a href="#f-11">rwa.xyz</a></span><span class="selo selo-ok">✓ verificado</span></div>
+    <div class="kpi"><span class="k">Carteiras com token</span><b>≈ 85,7 mil</b><span class="d">somando os produtos · <a href="#f-11">rwa.xyz</a></span><span class="selo selo-ok">✓ verificado</span></div>
+    <div class="kpi"><span class="k">Mínimo do BUIDL</span><b>US$ 5 mi</b><span class="d">só investidor qualificado · <a href="#f-2">rwa.xyz</a></span><span class="selo selo-ok">✓ verificado</span></div>
+  </div>
+
+  <div class="resumo-colunas">
+    <div class="col"><h4>A ideia</h4>
+      <p>O governo americano pega dinheiro emprestado vendendo títulos de curto prazo. Fundos compram esses títulos e registram as cotas como tokens. Quem tem o token recebe o juro do título, e a cota circula na blockchain 24 horas por dia.</p></div>
+    <div class="col"><h4>Riscos</h4><ul>
+      <li>O rendimento cai quando os juros dos EUA caem</li>
+      <li>Os maiores fundos só aceitam investidor muito rico</li>
+      <li>Resgate tem mínimo, horário e regras do fundo</li>
+      <li>Risco do emissor, da custódia e do contrato inteligente</li></ul></div>
+    <div class="col"><h4>Datas-chave</h4><ul>
+      <li><time>2021</time>BENJI, da Franklin Templeton</li>
+      <li><time>jan/2023</time>OUSG, da Ondo</li>
+      <li><time>20/03/2024</time>BUIDL, da BlackRock</li>
+      <li><time>21/01/2025</time>Circle compra a Hashnote (USYC)</li>
+      <li><time>out/2026</time>Mercado passa de US$ 14 bi</li></ul></div>
+  </div>
+
+  <div class="tres-perguntas">
+    <h3>Em 3 perguntas<small>a resposta curta; os detalhes estão nos capítulos</small></h3>
+    <div class="tp-grade">
+      <div class="tp"><span class="tp-n">1</span><h4>O que é um título do Tesouro?</h4><p>Um empréstimo ao governo dos EUA. Você empresta, ele devolve com juros. É considerado o investimento mais seguro em dólar e serve de base para todo o sistema financeiro.</p></div>
+      <div class="tp"><span class="tp-n">2</span><h4>Por que colocar na blockchain?</h4><p>A cota passa a circular 24 horas, pode ser resgatada em stablecoin e serve de garantia em corretoras cripto, rendendo juros enquanto isso.</p></div>
+      <div class="tp"><span class="tp-n">3</span><h4>Eu posso comprar?</h4><p>Os maiores (BUIDL, OUSG) são só para investidor qualificado, com pelo menos US$ 5 milhões investidos. O USDY, da Ondo, é aberto a pessoas de fora dos EUA, conforme o país.</p></div>
+    </div>
+  </div>
+</section>
+
+<nav id="nav-capitulos" class="nav-capitulos" aria-label="Capítulos">
+  <div class="nav-trilho">
+    <a href="#resumo" class="on"><svg class="ico"><use href="#i-resumo"/></svg>Resumo</a>
+    <a href="#cap-1"><svg class="ico"><use href="#i-banco"/></svg><span class="n">1</span>O que é</a>
+    <a href="#cap-2"><svg class="ico"><use href="#i-fluxo"/></svg><span class="n">2</span>Como funciona</a>
+    <a href="#cap-3"><svg class="ico"><use href="#i-grade"/></svg><span class="n">3</span>Os produtos</a>
+    <a href="#cap-4"><svg class="ico"><use href="#i-chave"/></svg><span class="n">4</span>Quem pode comprar</a>
+    <a href="#cap-5"><svg class="ico"><use href="#i-elo"/></svg><span class="n">5</span>No mundo cripto</a>
+    <a href="#cap-6"><svg class="ico"><use href="#i-escudo"/></svg><span class="n">6</span>Riscos</a>
+    <a href="#cap-7"><svg class="ico"><use href="#i-capelo"/></svg><span class="n">7</span>Teste</a>
+    <a href="#fontes"><svg class="ico"><use href="#i-livro"/></svg>Fontes</a>
+  </div>
+  <div class="nav-progresso"><i id="progresso"></i></div>
+</nav>
+
+<main class="grade">
+<article id="leitura" class="leitura">
+
+<section class="capitulo" id="cap-1">
+  <header class="cap-cabeca"><span class="cap-ico"><svg class="ico"><use href="#i-banco"/></svg></span><span class="cap-num">Capítulo 1</span><h2>O que é o Tesouro americano</h2></header>
+  <div class="secao" id="s-titulo" data-painel="titulo">
+    <h3>Um empréstimo ao governo dos EUA</h3>
+    <p>Quando o governo americano precisa de dinheiro, ele vende títulos. Os de prazo curto, até um ano, se chamam <strong>T-bills</strong>. Quem compra empresta ao governo e recebe o valor de volta com juros. É a mesma lógica do Tesouro Direto no Brasil, só que em dólar e com o governo dos EUA como devedor.</p>
+    <p>Pouca gente compra T-bill direto. O caminho comum é um <strong>fundo de curto prazo</strong> (money market), que junta o dinheiro de muitos investidores e compra títulos e operações compromissadas. O BUIDL, da BlackRock, investe em caixa, títulos do Tesouro e acordos de recompra<a class="ref" href="#f-1">[1]</a>.</p>
+    <p class="destaque-txt"><strong>Leitura:</strong> o token não muda o que está por baixo. Continua sendo um fundo de títulos do governo; só a cota passou a viver na blockchain.</p>
+    <p class="destaque-txt"><strong>Novo no assunto?</strong> Como o dinheiro nasce e circula, e onde entram bancos e governos, está no <a href="../../nivel-1/#m10/content">Curso 1, módulo 10</a>. O que é um token de ativo real, no <a href="../../nivel-1/#m8/content">módulo 8</a>.</p>
+  </div>
+  <div class="secao" id="s-porque" data-painel="porque">
+    <h3>Por que colocar na blockchain</h3>
+    <p>Com a cota em token, três coisas mudam. A cota pode <strong>circular a qualquer hora</strong>, inclusive entre carteiras. O resgate pode sair em <strong>stablecoin</strong>: no OUSG, da Ondo, a pessoa investe e resgata em USDC na hora, a partir de US$ 5 mil<a class="ref" href="#f-7">[7]</a>. E o token pode servir de <strong>garantia</strong> em corretoras cripto, rendendo juros enquanto isso; foi esse o plano anunciado pela Circle para o USYC<a class="ref" href="#f-5">[5]</a>.</p>
+  </div>
+</section>
+
+<section class="capitulo" id="cap-2">
+  <header class="cap-cabeca"><span class="cap-ico"><svg class="ico"><use href="#i-fluxo"/></svg></span><span class="cap-num">Capítulo 2</span><h2>Como funciona por dentro</h2></header>
+  <div class="secao" id="s-caminho" data-painel="caminho">
+    <h3>O caminho do dinheiro</h3>
+    <p>Usando o BUIDL como exemplo, que a BlackRock descreveu no lançamento<a class="ref" href="#f-1">[1]</a>:</p>
+    <ul>
+      <li>o investidor passa pela verificação de identidade na <strong>Securitize</strong>, que cuida da tokenização e do registro das cotas;</li>
+      <li>envia dólares, e a <strong>BlackRock</strong> aplica em títulos, caixa e compromissadas;</li>
+      <li>o <strong>BNY Mellon</strong> guarda os ativos e faz a administração do fundo;</li>
+      <li>a Securitize cria os tokens na carteira do investidor;</li>
+      <li>o rendimento é calculado todo dia e pago <strong>todo mês em tokens novos</strong>.</li>
+    </ul>
+  </div>
+  <div class="secao" id="s-rendimento" data-painel="rendimento">
+    <h3>Como o juro chega até você</h3>
+    <p>Cada produto entrega o rendimento de um jeito. No BUIDL, chegam <strong>tokens novos</strong> todo mês<a class="ref" href="#f-1">[1]</a>. No OUSG, o <strong>preço do token</strong> sobe, porque ele acompanha o valor das cotas do fundo<a class="ref" href="#f-7">[7]</a>. No USDY, a Ondo define todo mês uma taxa de rendimento um pouco abaixo da que as garantias rendem, e fica com a diferença<a class="ref" href="#f-10">[10]</a>.</p>
+  </div>
+  <div class="secao" id="s-juros" data-painel="juros">
+    <h3>Quanto rende, e por que muda</h3>
+    <p>O rendimento acompanha os juros que o governo americano paga, que sobem e descem conforme as decisões do banco central dos EUA (o Fed). Em 02/10/2026, a média dos fundos tokenizados de Tesouro era de cerca de <strong>3,6% ao ano</strong>, pela média de 7 dias do rwa.xyz<a class="ref" href="#f-11">[11]</a>. Desse valor sai a taxa de administração: no OUSG, 0,15% ao ano, segundo a documentação da Ondo<a class="ref" href="#f-7">[7]</a>.</p>
+    <p class="destaque-txt"><strong>Leitura:</strong> não é rendimento fixo. Se o Fed cortar os juros, o token passa a render menos.</p>
+  </div>
+</section>
+
+<section class="capitulo" id="cap-3">
+  <header class="cap-cabeca"><span class="cap-ico"><svg class="ico"><use href="#i-grade"/></svg></span><span class="cap-num">Capítulo 3</span><h2>Os produtos</h2></header>
+  <div class="secao" id="s-buidl" data-painel="buidl">
+    <h3 class="com-logo"><span class="logo" data-img="../../_engine/logos/blackrock-buidl.ico">BL</span>BUIDL · BlackRock <span class="marca-tk">desde 20/03/2024</span></h3>
+    <p>O fundo tokenizado da <strong>BlackRock</strong>, maior gestora do mundo, lançado em 20/03/2024 na rede Ethereum<a class="ref" href="#f-1">[1]</a>. É usado como base por outros produtos: o OUSG, da Ondo, aplica a maior parte do dinheiro nele<a class="ref" href="#f-8">[8]</a>. Em outubro de 2026 tinha cerca de US$ 2,25 bilhões<a class="ref" href="#f-11">[11]</a>.</p>
+  </div>
+  <div class="secao" id="s-usyc" data-painel="usyc">
+    <h3 class="com-logo"><span class="logo" data-img="../../_engine/logos/circle-internet-financial.svg">US</span>USYC · Circle <span class="marca-tk">comprado em jan/2025</span></h3>
+    <p>Criado pela <strong>Hashnote</strong>. Em 21/01/2025, a <strong>Circle</strong>, emissora da stablecoin USDC, anunciou a compra da Hashnote e do USYC<a class="ref" href="#f-5">[5]</a>. Na época o USYC tinha acabado de passar o BUIDL em tamanho<a class="ref" href="#f-6">[6]</a>, e em outubro de 2026 era o maior do mercado, com cerca de US$ 2,4 bilhões<a class="ref" href="#f-11">[11]</a>.</p>
+  </div>
+  <div class="secao" id="s-benji" data-painel="benji">
+    <h3 class="com-logo"><span class="logo" data-img="../../_engine/logos/franklin-templeton.png">FT</span>BENJI · Franklin Templeton <span class="marca-tk">o pioneiro</span></h3>
+    <p>O fundo FOBXX, da <strong>Franklin Templeton</strong>, foi o primeiro fundo registrado nos EUA a usar blockchain para registrar quem é dono de cada cota: cada cota é um token BENJI<a class="ref" href="#f-4">[4]</a>. Em 2026 a empresa celebrou cinco anos do BENJI<a class="ref" href="#f-3">[3]</a>, e desde 2024 as cotas podem passar de uma carteira para outra entre investidores institucionais<a class="ref" href="#f-16">[16]</a>.</p>
+  </div>
+  <div class="secao" id="s-ousg" data-painel="ousg">
+    <h3 class="com-logo"><span class="logo" data-img="../../_engine/logos/ondo-finance.ico">ON</span>OUSG · Ondo <span class="marca-tk">desde jan/2023</span></h3>
+    <p>Lançado em janeiro de 2023, foi o primeiro jeito de ter exposição a títulos do Tesouro americano dentro da blockchain<a class="ref" href="#f-8">[8]</a>. Funciona como um fundo de fundos: aplica em fundos de BlackRock, Franklin Templeton, WisdomTree e Fidelity, mais depósitos e USDC para dar liquidez<a class="ref" href="#f-7">[7]</a>. Em outubro de 2026 tinha cerca de US$ 320 milhões<a class="ref" href="#f-11">[11]</a>.</p>
+  </div>
+  <div class="secao" id="s-usdy" data-painel="usdy">
+    <h3 class="com-logo"><span class="logo" data-img="../../_engine/logos/ondo-finance.ico">ON</span>USDY · Ondo <span class="marca-tk">aberto a quem é de fora dos EUA</span></h3>
+    <p>Diferente dos outros, o USDY não é cota de fundo: é uma <strong>nota tokenizada</strong>, garantida por títulos curtos do Tesouro e depósitos em bancos<a class="ref" href="#f-9">[9]</a>. É aberto a pessoas e instituições de fora dos EUA<a class="ref" href="#f-9">[9]</a>, o que faz dele a porta mais comum para quem mora no Brasil, desde que o país esteja na lista aceita pela Ondo.</p>
+  </div>
+</section>
+
+<section class="capitulo" id="cap-4">
+  <header class="cap-cabeca"><span class="cap-ico"><svg class="ico"><use href="#i-chave"/></svg></span><span class="cap-num">Capítulo 4</span><h2>Quem pode comprar</h2></header>
+  <div class="secao" id="s-acesso" data-painel="acesso">
+    <h3>A porta é estreita</h3>
+    <p>Os fundos maiores são só para <strong>investidor qualificado</strong>, uma regra americana: pessoa física com pelo menos <strong>US$ 5 milhões</strong> em investimentos, ou instituição com US$ 25 milhões<a class="ref" href="#f-7">[7]</a>. É o caso do OUSG e do BUIDL, que ainda pede aplicação mínima de US$ 5 milhões<a class="ref" href="#f-2">[2]</a>.</p>
+    <p>Para a pessoa comum de fora dos EUA, a opção é o <strong>USDY</strong>: compra com USDC depois do cadastro, e o resgate é pago em dólar por transferência para uma conta bancária fora dos EUA<a class="ref" href="#f-9">[9]</a>.</p>
+    <p class="destaque-txt"><strong>Leitura:</strong> para quem mora no Brasil e quer só "juro em dólar", os caminhos tradicionais continuam valendo: fundos de títulos americanos por uma corretora com conta nos EUA, ou o próprio Tesouro Direto, em reais.</p>
+  </div>
+</section>
+
+<section class="capitulo" id="cap-5">
+  <header class="cap-cabeca"><span class="cap-ico"><svg class="ico"><use href="#i-elo"/></svg></span><span class="cap-num">Capítulo 5</span><h2>Para que serve no mundo cripto</h2></header>
+  <div class="secao" id="s-garantia" data-painel="garantia">
+    <h3>Dinheiro parado que rende</h3>
+    <p>Quem opera cripto precisa deixar dinheiro como <strong>garantia</strong> em corretoras e protocolos. Em stablecoin, esse dinheiro não rende nada para quem deixou. Com um token de Tesouro, ele continua rendendo juros. Por isso esses tokens viraram uma camada de garantia do mundo cripto<a class="ref" href="#f-12">[12]</a>, e a Circle comprou o USYC justamente para ligá-lo ao USDC como garantia com rendimento<a class="ref" href="#f-5">[5]</a>.</p>
+    <p>Eles também viram matéria-prima de outros produtos: o OUSG aplica no BUIDL<a class="ref" href="#f-8">[8]</a>, e o USDY usa títulos do Tesouro como garantia<a class="ref" href="#f-9">[9]</a>.</p>
+  </div>
+</section>
+
+<section class="capitulo" id="cap-6">
+  <header class="cap-cabeca"><span class="cap-ico"><svg class="ico"><use href="#i-escudo"/></svg></span><span class="cap-num">Capítulo 6</span><h2>Riscos</h2></header>
+  <div class="secao" id="s-r-juros" data-painel="checklist">
+    <h3>Juros e acesso</h3>
+    <p>O rendimento depende dos juros americanos e cai quando eles caem. E o acesso é restrito: quem não é investidor qualificado fica de fora da maioria dos produtos.</p>
+  </div>
+  <div class="secao" id="s-r-estrutura" data-painel="checklist">
+    <h3>Estrutura e emissor</h3>
+    <p>Cota de fundo e nota tokenizada não são a mesma coisa. Numa nota, como o USDY, você tem um direito contra a empresa que emitiu, garantido pelos títulos. E como qualquer fundo, nenhum desses produtos tem seguro do governo; a Franklin avisa isso na própria página do BENJI<a class="ref" href="#f-4">[4]</a>.</p>
+  </div>
+  <div class="secao" id="s-r-resgate" data-painel="checklist">
+    <h3>Resgate e tecnologia</h3>
+    <p>Cada produto tem mínimo, horário e forma de resgate diferentes. Tudo depende de contratos inteligentes e de quem guarda os títulos: uma falha em qualquer peça trava o dinheiro.</p>
+    <p class="destaque-txt"><strong>Leitura:</strong> é o investimento mais seguro do mundo em dólar, embalado em camadas novas de risco.</p>
+  </div>
+</section>
+
+<section class="capitulo" id="cap-7">
+  <header class="cap-cabeca"><span class="cap-ico"><svg class="ico"><use href="#i-capelo"/></svg></span><span class="cap-num">Capítulo 7</span><h2>Teste seu entendimento <span class="placar" id="placar">0/4</span></h2></header>
+  <div class="secao" id="s-quiz" data-painel="glossario">
+    <div class="quiz" id="quiz"></div>
+  </div>
+</section>
+
+</article>
+
+<aside id="trilho" class="trilho">
+<div id="paineis" class="paineis">
+
+  <figure id="viz-titulo" class="viz on" data-tipo="ficha">
+    <div class="viz-rotulo"><span>Comparação</span><span class="viz-secao">§1</span></div>
+    <h3 class="viz-titulo">Três jeitos de emprestar a um governo</h3>
+    <p class="viz-sub">Do Tesouro Direto ao token</p>
+    <div class="viz-corpo viz-html">
+      <div class="duas" style="grid-template-columns:86px 1fr 1fr 1fr">
+        <div class="h"></div><div class="h">Tesouro Direto</div><div class="h">T-bill (EUA)</div><div class="h">Fundo tokenizado</div>
+        <div class="k">Quem deve</div><div>Governo do Brasil</div><div>Governo dos EUA</div><div><b>Fundo</b><small>que compra T-bills</small></div>
+        <div class="k">Moeda</div><div>Real</div><div>Dólar</div><div>Dólar ou stablecoin</div>
+        <div class="k">Onde</div><div>Corretora brasileira</div><div>Corretora com conta nos EUA</div><div><b>Plataforma do fundo</b><small>Securitize, Ondo, Circle, Franklin</small></div>
+        <div class="k">Horário</div><div>Dias úteis</div><div>Dias úteis</div><div><b>24 horas</b><small>para transferir; resgate conforme o fundo</small></div>
+        <div class="k">Para quem</div><div>Qualquer pessoa no Brasil</div><div>Quem tem conta nos EUA</div><div><b>Quase sempre investidor qualificado</b><small>o USDY é exceção</small></div>
+      </div>
+      <dl class="mini"><span class="mini-t">O que significa</span>
+        <div><dt>T-bill</dt><dd>título do governo dos EUA com prazo de até um ano.</dd></div>
+        <div><dt>Money market</dt><dd>fundo que aplica em títulos de prazo curto e baixo risco.</dd></div>
+        <div><dt>Compromissada</dt><dd>empréstimo de um dia garantido por títulos (em inglês, repo).</dd></div>
+        <div><dt>Tesouro Direto</dt><dd>programa do governo brasileiro para vender títulos a pessoas físicas.</dd></div>
+      </dl>
+    </div>
+    <figcaption class="viz-rodape"><span class="viz-fonte">Fonte: <a href="#f-1">BlackRock</a>, <a href="#f-15">Tesouro Direto</a>; capítulo 4</span><span class="selo selo-ok">✓ verificado</span></figcaption>
+  </figure>
+
+  <figure id="viz-porque" class="viz" data-tipo="ficha">
+    <div class="viz-rotulo"><span>O que muda</span><span class="viz-secao">§1</span></div>
+    <h3 class="viz-titulo">O que o token acrescenta</h3>
+    <p class="viz-sub">Com exemplos reais de cada produto</p>
+    <div class="viz-corpo viz-html">
+      <dl class="ficha">
+        <div class="ficha-item"><dt>Transferência</dt><dd>24 horas</dd></div>
+        <div class="ficha-item"><dt>Resgate (OUSG)</dt><dd>Em USDC, na hora</dd></div>
+        <div class="ficha-item"><dt>Garantia (USYC)</dt><dd>Em corretoras</dd></div>
+        <div class="ficha-item"><dt>Juro (BUIDL)</dt><dd>Tokens novos todo mês</dd></div>
+      </dl>
+      <div class="caixa-p"><b>Em resumo:</b> o fundo é o mesmo de sempre; o token deixa a cota mais rápida de mover e útil dentro do mundo cripto.</div>
+      <dl class="mini"><span class="mini-t">O que significa</span>
+        <div><dt>USDC</dt><dd>stablecoin da Circle, que vale cerca de US$ 1.</dd></div>
+        <div><dt>Garantia</dt><dd>valor deixado como segurança para operar ou pegar empréstimo.</dd></div>
+        <div><dt>Resgate</dt><dd>devolver a cota e receber o dinheiro de volta.</dd></div>
+      </dl>
+    </div>
+    <figcaption class="viz-rodape"><span class="viz-fonte">Fonte: <a href="#f-7">Ondo</a>, <a href="#f-5">Circle</a>, <a href="#f-1">BlackRock</a></span><span class="selo selo-ok">✓ verificado</span></figcaption>
+  </figure>
+
+  <figure id="viz-caminho" class="viz" data-tipo="fluxo">
+    <div class="viz-rotulo"><span>Passo a passo</span><span class="viz-secao">§2</span></div>
+    <h3 class="viz-titulo">Do dólar ao token, no BUIDL</h3>
+    <p class="viz-sub">Quem faz o quê</p>
+    <div class="viz-corpo viz-html">
+      <ol class="fluxo">
+        <li><b>Cadastro</b><span>verificação de identidade na Securitize</span></li>
+        <li><b>Aplicação</b><span>o investidor envia dólares ao fundo</span></li>
+        <li><b>Gestão</b><span>a BlackRock compra títulos, caixa e compromissadas</span></li>
+        <li><b>Custódia</b><span>o BNY Mellon guarda os ativos e administra o fundo</span></li>
+        <li><b>Token</b><span>a Securitize cria as cotas na carteira do investidor</span></li>
+        <li><b>Rendimento</b><span>calculado todo dia, pago todo mês em tokens novos</span></li>
+      </ol>
+      <dl class="mini"><span class="mini-t">O que significa</span>
+        <div><dt>Securitize</dt><dd>empresa que tokeniza fundos e registra quem é dono de cada cota.</dd></div>
+        <div><dt>BNY Mellon</dt><dd>um dos maiores bancos custodiantes do mundo.</dd></div>
+        <div><dt>Custódia</dt><dd>guarda dos ativos de verdade.</dd></div>
+      </dl>
+    </div>
+    <figcaption class="viz-rodape"><span class="viz-fonte">Fonte: <a href="#f-1">BlackRock</a></span><span class="selo selo-ok">✓ verificado</span></figcaption>
+  </figure>
+
+  <figure id="viz-rendimento" class="viz" data-tipo="ficha">
+    <div class="viz-rotulo"><span>Rendimento</span><span class="viz-secao">§2</span></div>
+    <h3 class="viz-titulo">Três jeitos de pagar o juro</h3>
+    <p class="viz-sub">O resultado é o mesmo; a forma muda</p>
+    <div class="viz-corpo viz-html">
+      <ul class="linhas">
+        <li><span class="logo p" data-img="../../_engine/logos/blackrock-buidl.ico">BL</span><b>BUIDL</b><em>tokens novos todo mês</em></li>
+        <li><span class="logo p" data-img="../../_engine/logos/ondo-finance.ico">ON</span><b>OUSG</b><em>o preço do token sobe</em></li>
+        <li><span class="logo p" data-img="../../_engine/logos/ondo-finance.ico">ON</span><b>USDY</b><em>taxa mensal definida pela Ondo</em></li>
+      </ul>
+      <div class="caixa-p"><b>Exemplo:</b> no OUSG, se a cota vale US$ 100, quem aplica US$ 100 mil recebe 1.000 tokens. Com o tempo, cada token passa a valer mais que US$ 100.</div>
+      <dl class="mini"><span class="mini-t">O que significa</span>
+        <div><dt>NAV</dt><dd>valor de cada cota do fundo, calculado pelos ativos que ele tem.</dd></div>
+        <div><dt>Rendimento acumulado</dt><dd>o juro fica dentro do preço, sem pagamento separado.</dd></div>
+      </dl>
+    </div>
+    <figcaption class="viz-rodape"><span class="viz-fonte">Fonte: <a href="#f-1">BlackRock</a>, <a href="#f-7">Ondo</a>, <a href="#f-10">rwa.xyz</a></span><span class="selo selo-ok">✓ verificado</span></figcaption>
+  </figure>
+
+  <figure id="viz-juros" class="viz" data-tipo="ficha">
+    <div class="viz-rotulo"><span>Quanto rende</span><span class="viz-secao">§2</span></div>
+    <h3 class="viz-titulo">Rendimento que segue o Fed</h3>
+    <p class="viz-sub">Média do mercado em 02/10/2026</p>
+    <div class="viz-corpo viz-html">
+      <dl class="ficha">
+        <div class="ficha-item"><dt>Média de 7 dias</dt><dd>≈ 3,6% ao ano</dd></div>
+        <div class="ficha-item"><dt>Taxa do OUSG</dt><dd>0,15% ao ano</dd></div>
+        <div class="ficha-item"><dt>Rendimento fixo?</dt><dd>Não</dd></div>
+        <div class="ficha-item"><dt>Quem decide</dt><dd>Os juros dos EUA</dd></div>
+      </dl>
+      <div class="caixa-p"><b>Por que muda:</b> o fundo compra títulos novos o tempo todo. Se o Fed baixa os juros, os títulos novos pagam menos, e o token passa a render menos.</div>
+      <dl class="mini"><span class="mini-t">O que significa</span>
+        <div><dt>Fed</dt><dd>banco central dos EUA, que define a taxa básica de juros de lá.</dd></div>
+        <div><dt>Taxa de administração</dt><dd>o que o gestor cobra por ano para cuidar do fundo.</dd></div>
+        <div><dt>Média de 7 dias</dt><dd>rendimento dos últimos 7 dias, convertido para o ano.</dd></div>
+      </dl>
+    </div>
+    <figcaption class="viz-rodape"><span class="viz-fonte">Fonte: <a href="#f-11">rwa.xyz (via JewelSwap)</a>, <a href="#f-7">Ondo</a></span><span class="selo selo-ok">✓ verificado</span></figcaption>
+  </figure>
+
+  <figure id="viz-buidl" class="viz" data-tipo="ficha">
+    <div class="viz-rotulo"><span>Produto</span><span class="viz-secao">§3</span></div>
+    <h3 class="viz-titulo">BUIDL · BlackRock</h3>
+    <p class="viz-sub">BlackRock USD Institutional Digital Liquidity Fund</p>
+    <div class="viz-corpo viz-html">
+      <dl class="fatos">
+        <dt>Lançamento</dt><dd>20/03/2024, na rede Ethereum</dd>
+        <dt>Gestora</dt><dd>BlackRock</dd>
+        <dt>Tokenização</dt><dd>Securitize<small>também registra quem é dono de cada cota</small></dd>
+        <dt>Custódia</dt><dd>BNY Mellon</dd>
+        <dt>Aplica em</dt><dd>Caixa, títulos do Tesouro e compromissadas</dd>
+        <dt>Rendimento</dt><dd>Tokens novos todo mês</dd>
+        <dt>Para quem</dt><dd>Investidor qualificado<small>mínimo de US$ 5 milhões</small></dd>
+        <dt>Tamanho</dt><dd>≈ US$ 2,25 bi em out/2026</dd>
+      </dl>
+      <dl class="mini"><span class="mini-t">O que significa</span>
+        <div><dt>BlackRock</dt><dd>a maior gestora de investimentos do mundo.</dd></div>
+        <div><dt>Ethereum</dt><dd>blockchain onde roda a maior parte dos tokens.</dd></div>
+      </dl>
+    </div>
+    <figcaption class="viz-rodape"><span class="viz-fonte">Fonte: <a href="#f-1">BlackRock</a>, <a href="#f-2">rwa.xyz</a>, <a href="#f-11">[11]</a></span><span class="selo selo-ok">✓ verificado</span></figcaption>
+  </figure>
+
+  <figure id="viz-usyc" class="viz" data-tipo="ficha">
+    <div class="viz-rotulo"><span>Produto</span><span class="viz-secao">§3</span></div>
+    <h3 class="viz-titulo">USYC · Circle</h3>
+    <p class="viz-sub">Criado pela Hashnote</p>
+    <div class="viz-corpo viz-html">
+      <dl class="fatos">
+        <dt>Criador</dt><dd>Hashnote</dd>
+        <dt>Dono hoje</dt><dd>Circle, emissora do USDC<small>compra anunciada em 21/01/2025</small></dd>
+        <dt>Marco</dt><dd>Passou o BUIDL em tamanho em jan/2025</dd>
+        <dt>Plano</dt><dd>Garantia com rendimento ligada ao USDC, em corretoras</dd>
+        <dt>Tamanho</dt><dd>≈ US$ 2,4 bi em out/2026<small>o maior do mercado</small></dd>
+      </dl>
+      <div class="caixa-p"><b>Em resumo:</b> a dona do USDC agora tem também o maior fundo tokenizado de Tesouro, e quer usar um como ponte para o outro.</div>
+      <dl class="mini"><span class="mini-t">O que significa</span>
+        <div><dt>Circle</dt><dd>empresa americana que emite o USDC.</dd></div>
+        <div><dt>Hashnote</dt><dd>gestora cripto que criou o USYC.</dd></div>
+      </dl>
+    </div>
+    <figcaption class="viz-rodape"><span class="viz-fonte">Fonte: <a href="#f-5">Circle</a>, <a href="#f-6">Fortune</a>, <a href="#f-11">[11]</a></span><span class="selo selo-ok">✓ verificado</span></figcaption>
+  </figure>
+
+  <figure id="viz-benji" class="viz" data-tipo="ficha">
+    <div class="viz-rotulo"><span>Produto</span><span class="viz-secao">§3</span></div>
+    <h3 class="viz-titulo">BENJI · Franklin Templeton</h3>
+    <p class="viz-sub">Franklin OnChain U.S. Government Money Fund (FOBXX)</p>
+    <div class="viz-corpo viz-html">
+      <dl class="fatos">
+        <dt>Pioneirismo</dt><dd>Primeiro fundo registrado nos EUA a registrar cotas em blockchain</dd>
+        <dt>Token</dt><dd>1 cota do FOBXX = 1 token BENJI</dd>
+        <dt>Rede</dt><dd>Stellar, entre outras</dd>
+        <dt>Transferência</dt><dd>Entre carteiras, para institucionais, desde 2024</dd>
+        <dt>Seguro</dt><dd>Não tem seguro do governo (aviso da própria Franklin)</dd>
+      </dl>
+      <dl class="mini"><span class="mini-t">O que significa</span>
+        <div><dt>Franklin Templeton</dt><dd>gestora americana fundada em 1947.</dd></div>
+        <div><dt>Stellar</dt><dd>blockchain voltada para pagamentos e ativos tokenizados.</dd></div>
+        <div><dt>Fundo registrado</dt><dd>fundo aprovado para oferta pública pelo regulador dos EUA.</dd></div>
+      </dl>
+    </div>
+    <figcaption class="viz-rodape"><span class="viz-fonte">Fonte: <a href="#f-3">[3]</a> <a href="#f-4">[4]</a> <a href="#f-16">[16]</a> (Franklin Templeton)</span><span class="selo selo-ok">✓ verificado</span></figcaption>
+  </figure>
+
+  <figure id="viz-ousg" class="viz" data-tipo="ficha">
+    <div class="viz-rotulo"><span>Produto</span><span class="viz-secao">§3</span></div>
+    <h3 class="viz-titulo">OUSG · Ondo</h3>
+    <p class="viz-sub">Fundo de fundos de Tesouro</p>
+    <div class="viz-corpo viz-html">
+      <dl class="fatos">
+        <dt>Lançamento</dt><dd>Janeiro de 2023</dd>
+        <dt>Aplica em</dt><dd>Fundos de BlackRock, Franklin, WisdomTree e Fidelity<small>mais depósitos e USDC para liquidez</small></dd>
+        <dt>Na hora</dt><dd>Investe e resgata em USDC a partir de US$ 5 mil</dd>
+        <dt>Taxa</dt><dd>0,15% ao ano</dd>
+        <dt>Para quem</dt><dd>Investidor qualificado</dd>
+        <dt>Tamanho</dt><dd>≈ US$ 320 mi em out/2026</dd>
+      </dl>
+      <dl class="mini"><span class="mini-t">O que significa</span>
+        <div><dt>Fundo de fundos</dt><dd>fundo que aplica em cotas de outros fundos.</dd></div>
+        <div><dt>Liquidez</dt><dd>dinheiro à mão para pagar resgates na hora.</dd></div>
+      </dl>
+    </div>
+    <figcaption class="viz-rodape"><span class="viz-fonte">Fonte: <a href="#f-7">Ondo</a>, <a href="#f-8">[8]</a>, <a href="#f-11">[11]</a></span><span class="selo selo-ok">✓ verificado</span></figcaption>
+  </figure>
+
+  <figure id="viz-usdy" class="viz" data-tipo="ficha">
+    <div class="viz-rotulo"><span>Produto</span><span class="viz-secao">§3</span></div>
+    <h3 class="viz-titulo">USDY · Ondo</h3>
+    <p class="viz-sub">Nota tokenizada com rendimento</p>
+    <div class="viz-corpo viz-html">
+      <dl class="fatos">
+        <dt>O que é</dt><dd>Nota tokenizada, não cota de fundo</dd>
+        <dt>Garantia</dt><dd>Títulos curtos do Tesouro e depósitos em bancos</dd>
+        <dt>Para quem</dt><dd>Pessoas e instituições de fora dos EUA</dd>
+        <dt>Compra</dt><dd>Com USDC, depois do cadastro</dd>
+        <dt>Resgate</dt><dd>Em dólar, para conta bancária fora dos EUA</dd>
+        <dt>Rendimento</dt><dd>Taxa mensal um pouco abaixo da das garantias</dd>
+      </dl>
+      <dl class="mini"><span class="mini-t">O que significa</span>
+        <div><dt>Nota</dt><dd>título de dívida: o emissor te deve, com garantia.</dd></div>
+        <div><dt>Agente de garantia</dt><dd>quem guarda os ativos que garantem a nota.</dd></div>
+      </dl>
+    </div>
+    <figcaption class="viz-rodape"><span class="viz-fonte">Fonte: <a href="#f-9">Ondo</a>, <a href="#f-10">rwa.xyz</a></span><span class="selo selo-ok">✓ verificado</span></figcaption>
+  </figure>
+
+  <figure id="viz-acesso" class="viz" data-tipo="ficha">
+    <div class="viz-rotulo"><span>Acesso</span><span class="viz-secao">§4</span></div>
+    <h3 class="viz-titulo">Quem pode comprar cada um</h3>
+    <p class="viz-sub">Só o que os emissores publicam</p>
+    <div class="viz-corpo viz-html">
+      <ul class="linhas">
+        <li><span class="logo p" data-img="../../_engine/logos/blackrock-buidl.ico">BL</span><b>BUIDL</b><em>qualificado · mínimo US$ 5 mi</em></li>
+        <li><span class="logo p" data-img="../../_engine/logos/ondo-finance.ico">ON</span><b>OUSG</b><em>qualificado · US$ 5 mil na hora</em></li>
+        <li class="on"><span class="logo p" data-img="../../_engine/logos/ondo-finance.ico">ON</span><b>USDY</b><em>pessoas de fora dos EUA</em></li>
+      </ul>
+      <div class="caixa-p"><b>Investidor qualificado</b> é uma regra dos EUA: pessoa com pelo menos US$ 5 milhões investidos, ou empresa com US$ 25 milhões.</div>
+      <dl class="mini"><span class="mini-t">O que significa</span>
+        <div><dt>KYC</dt><dd>cadastro com verificação de identidade.</dd></div>
+        <div><dt>Lista de países</dt><dd>onde o emissor aceita clientes.</dd></div>
+      </dl>
+    </div>
+    <figcaption class="viz-rodape"><span class="viz-fonte">Fonte: <a href="#f-2">rwa.xyz</a>, <a href="#f-7">Ondo</a>, <a href="#f-9">Ondo</a></span><span class="selo selo-ok">✓ verificado</span></figcaption>
+  </figure>
+
+  <figure id="viz-garantia" class="viz" data-tipo="ficha">
+    <div class="viz-rotulo"><span>Uso</span><span class="viz-secao">§5</span></div>
+    <h3 class="viz-titulo">Onde esses tokens trabalham</h3>
+    <p class="viz-sub">Por que o mundo cripto quer Tesouro em token</p>
+    <div class="viz-corpo viz-html">
+      <ul class="linhas">
+        <li><span class="logo p">CO</span><b>Corretoras</b><em>garantia que rende juros</em></li>
+        <li><span class="logo p">DF</span><b>DeFi</b><em>garantia em empréstimos</em></li>
+        <li><span class="logo p" data-img="../../_engine/logos/ondo-finance.ico">ON</span><b>Outros produtos</b><em>OUSG aplica no BUIDL</em></li>
+        <li><span class="logo p" data-img="../../_engine/logos/circle-internet-financial.svg">US</span><b>Stablecoins</b><em>USYC ligado ao USDC</em></li>
+      </ul>
+      <div class="caixa-p"><b>Em resumo:</b> é o "dinheiro parado que rende" do mundo cripto. Em vez de deixar stablecoin sem render como garantia, deixa-se um título do governo.</div>
+      <dl class="mini"><span class="mini-t">O que significa</span>
+        <div><dt>DeFi</dt><dd>serviços financeiros feitos de contratos inteligentes (<a href="../../nivel-1/#m6/content">Curso 1, módulo 6</a>).</dd></div>
+        <div><dt>Colateral</dt><dd>outro nome para garantia.</dd></div>
+      </dl>
+    </div>
+    <figcaption class="viz-rodape"><span class="viz-fonte">Fonte: <a href="#f-12">FinanceFeeds</a>, <a href="#f-5">Circle</a>, <a href="#f-8">Ondo</a></span><span class="selo selo-ok">✓ verificado</span></figcaption>
+  </figure>
+
+  <figure id="viz-checklist" class="viz" data-tipo="ficha">
+    <div class="viz-rotulo"><span>Antes de comprar</span><span class="viz-secao">§6</span></div>
+    <h3 class="viz-titulo">Cinco perguntas para o produto</h3>
+    <p class="viz-sub">Se não achar a resposta, é sinal de alerta</p>
+    <div class="viz-corpo viz-html">
+      <ol class="check">
+        <li>É cota de fundo ou nota do emissor?<small>BUIDL e OUSG são fundos; USDY é nota</small></li>
+        <li>Quem guarda os títulos?<small>Ex.: BNY Mellon no BUIDL</small></li>
+        <li>Como chega o rendimento?<small>Tokens novos, preço que sobe ou taxa mensal</small></li>
+        <li>Qual o mínimo e o prazo do resgate?<small>E em que moeda ele sai</small></li>
+        <li>Eu posso comprar?<small>Qualificado? Meu país está na lista?</small></li>
+      </ol>
+      <dl class="mini"><span class="mini-t">O que significa</span>
+        <div><dt>Seguro do governo</dt><dd>garantia pública de depósitos, que fundos não têm.</dd></div>
+        <div><dt>Smart contract</dt><dd>programa que cria e move os tokens (<a href="../../nivel-1/#m5/content">Curso 1, módulo 5</a>).</dd></div>
+      </dl>
+    </div>
+    <figcaption class="viz-rodape"><span class="viz-fonte">Elaborado pelo ATLAS Academy a partir dos capítulos 2 a 4</span><span class="selo selo-dos">dossiê</span></figcaption>
+  </figure>
+
+  <figure id="viz-glossario" class="viz" data-tipo="ficha">
+    <div class="viz-rotulo"><span>Glossário</span><span class="viz-secao">§7</span></div>
+    <h3 class="viz-titulo">Termos do módulo</h3>
+    <p class="viz-sub">Consulte enquanto responde</p>
+    <div class="viz-corpo viz-html"><dl class="gloss">
+      <div><dt>T-bill</dt><dd>Título do governo dos EUA com prazo de até um ano.</dd></div>
+      <div><dt>Money market</dt><dd>Fundo de títulos de prazo curto e baixo risco.</dd></div>
+      <div><dt>NAV</dt><dd>Valor de cada cota, calculado pelos ativos do fundo.</dd></div>
+      <div><dt>Investidor qualificado</dt><dd>Nos EUA, quem tem ao menos US$ 5 milhões investidos.</dd></div>
+      <div><dt>Nota tokenizada</dt><dd>Título de dívida do emissor, em token, com garantia.</dd></div>
+      <div><dt>Fed</dt><dd>Banco central dos EUA.</dd></div>
+      <div><dt>Garantia (colateral)</dt><dd>Valor deixado como segurança para operar.</dd></div>
+      <div><dt>Stablecoin</dt><dd>Token que vale cerca de US$ 1 (<a href="../../nivel-1/#m7/content">Curso 1, módulo 7</a>).</dd></div>
+    </dl></div>
+    <figcaption class="viz-rodape"><span class="viz-fonte">ATLAS Academy</span><span class="selo selo-dos">dossiê</span></figcaption>
+  </figure>
+
+</div>
+</aside>
+</main>
+
+<section class="fontes-art" id="fontes">
+  <h2><svg class="ico"><use href="#i-livro"/></svg>Fontes</h2>
+  <ol>
+    <li id="f-1">BlackRock (via Nasdaq), 20/03/2024 — <a href="https://www.nasdaq.com/press-release/blackrock-launches-its-first-tokenized-fund-buidl-on-the-ethereum-network-2024-03-20" target="_blank" rel="noopener">BlackRock launches its first tokenized fund, BUIDL, on the Ethereum network</a>.</li>
+    <li id="f-2">rwa.xyz — <a href="https://rwa.xyz/assets/BUIDL" target="_blank" rel="noopener">BUIDL</a> (ficha do ativo).</li>
+    <li id="f-3">Franklin Templeton, 2026 — <a href="https://www.franklintempleton.com/press-releases/news-room/2026/franklin-templeton-stellar-development-foundation-mark-five-years-of-benji-the-first-u.s.-registered-tokenized-money-market-fund" target="_blank" rel="noopener">Franklin Templeton and Stellar mark five years of BENJI</a>.</li>
+    <li id="f-4">Franklin Templeton — <a href="https://digitalassets.franklintempleton.com/benji/" target="_blank" rel="noopener">Benji Investments</a>.</li>
+    <li id="f-5">Circle (via Business Wire), 21/01/2025 — <a href="https://www.businesswire.com/news/home/20250121703032/en" target="_blank" rel="noopener">Circle announces acquisition of Hashnote and USYC</a>.</li>
+    <li id="f-6">Fortune, 21/01/2025 — <a href="https://fortune.com/crypto/2025/01/21/circle-acquires-hashnote-which-just-overtook-blackrock-in-tokenized-money-market-funds/" target="_blank" rel="noopener">Circle acquires Hashnote, which just overtook BlackRock in tokenized money market funds</a>.</li>
+    <li id="f-7">Ondo — <a href="https://docs.ondo.finance/qualified-access-products/ousg" target="_blank" rel="noopener">OUSG</a> (documentação).</li>
+    <li id="f-8">Ondo — <a href="https://blog.ondo.finance/building-on-buidl-how-ondo-leverages-blackrocks-tokenized-treasuries" target="_blank" rel="noopener">Building on BUIDL</a>.</li>
+    <li id="f-9">Ondo — <a href="https://docs.ondo.finance/general-access-products/usdy/basics" target="_blank" rel="noopener">USDY Basics</a> (documentação).</li>
+    <li id="f-10">rwa.xyz — <a href="https://app.rwa.xyz/assets/USDY" target="_blank" rel="noopener">USDY</a> (ficha do ativo).</li>
+    <li id="f-11">JewelSwap, citando rwa.xyz em 02/10/2026 — <a href="https://www.jewelswap.io/blog/tokenized-treasuries-explained" target="_blank" rel="noopener">Tokenized Treasuries Explained: BUIDL, BENJI, USYC and OUSG</a>.</li>
+    <li id="f-12">FinanceFeeds, 2026 — <a href="https://financefeeds.com/tokenized-treasuries-defi-collateral-layer-2026/" target="_blank" rel="noopener">Tokenized treasuries are becoming DeFi's collateral layer</a>.</li>
+    <li id="f-13">CoinGecko — <a href="https://www.coingecko.com/en/categories/tokenized-treasuries" target="_blank" rel="noopener">categoria Tokenized Treasuries</a>, lida pelo Mercado do ATLAS em 01/12/2026.</li>
+    <li id="f-14">rwa.xyz — <a href="https://app.rwa.xyz/treasuries" target="_blank" rel="noopener">painel de Tesouro tokenizado</a> (para conferir o número atual).</li>
+    <li id="f-15">Tesouro Direto — <a href="https://www.tesourodireto.com.br/" target="_blank" rel="noopener">site oficial</a>.</li>
+    <li id="f-16">Franklin Templeton, abr/2024 — <a href="https://www.franklintempleton.com/press-releases/news-room/2024/franklin-templeton-announces-availability-of-peer-to-peer-transfers-for-franklin-onchain-u.s.-government-money-fund" target="_blank" rel="noopener">Peer-to-peer transfers for the Franklin OnChain U.S. Government Money Fund</a>.</li>
+  </ol>
+</section>
+<nav class="prox-modulo" aria-label="Módulos vizinhos">
+  <a class="pm-volta" href="wall-street-na-blockchain.html">← Módulo 1 · Wall Street na blockchain</a>
+  <div class="pm-card"><span class="eyebrow">Próximo · Módulo 3</span><b>Ouro e commodities tokenizados</b><small>Em produção</small></div>
+</nav>
+<p class="aviso-art">Conteúdo educativo. Não é recomendação de investimento nem oferta de compra ou venda. Rendimentos passados não garantem os futuros. Fontes acessadas em 01/12/2026. ATLAS Academy.</p>
+
+<script>
+window.QUIZ_MODULO = [
+  ["Como o BUIDL entrega o rendimento?", ["Pagamento em dólar na conta", "Tokens novos todo mês", "Não paga rendimento"], 1, "O rendimento é calculado todo dia e pago todo mês em tokens novos na carteira."],
+  ["Quem pode comprar o OUSG?", ["Qualquer pessoa", "Só investidor qualificado", "Só bancos"], 1, "O OUSG é restrito a investidor qualificado: pessoa com pelo menos US$ 5 milhões investidos."],
+  ["Por que o rendimento desses tokens muda?", ["Porque segue os juros dos EUA", "Porque depende do preço do bitcoin", "Ele nunca muda"], 0, "O fundo compra títulos novos o tempo todo; se o Fed corta os juros, os títulos novos rendem menos."],
+  ["Qual produto da Ondo é aberto a pessoas de fora dos EUA?", ["OUSG", "USDY", "BUIDL"], 1, "O USDY é uma nota tokenizada aberta a pessoas e instituições de fora dos EUA, conforme o país."]
+];
+</script>
+<script src="../../_engine/modulo.js"></script>
+</body>
+</html>

@@ -302,3 +302,7 @@ body.mk-sem-topbar .topbar { display: none; }
 .mk-busca-topo { display: flex; justify-content: flex-start; margin-top: -8px; }
 .mk-busca-topo .searchbox { width: 340px; max-width: 100%; min-width: 0; }
 @media (max-width: 720px) { .mk-busca-topo .searchbox { width: 100%; } }
+/* 01/12: número do topo que leva à aula do Academy */
+a.mk-kpi-link { text-decoration: none; color: inherit; }
+a.mk-kpi-link span { color: var(--atlas-acao, #00BFFF); }
+a.mk-kpi-link:hover { background: color-mix(in srgb, var(--atlas-acao, #00BFFF) 8%, var(--mk-sup)); }

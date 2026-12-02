@@ -257,8 +257,12 @@
     var hero = h("div", "mk-hero");
     var faixa = h("div", "mk-kpis");
     var cel = rotulos.map(function (r) {
-      var d = h("div", "mk-kpi"); var v = h("b", null, "…"); var s = h("small", null, " ");
-      add(d, h("span", null, r), v, s); faixa.appendChild(d);
+      /* rótulo pode ser [texto, link] (01/12/2026): o número vira atalho
+         para a aula que explica aquilo (ex.: Tesouro tokenizado → Curso 2) */
+      var link = Array.isArray(r) ? r[1] : null; if (link) r = r[0];
+      var d = h(link ? "a" : "div", "mk-kpi" + (link ? " mk-kpi-link" : "")); if (link) { d.href = link; d.title = "Aprenda no Academy"; }
+      var v = h("b", null, "…"); var s = h("small", null, " ");
+      add(d, h("span", null, r + (link ? " ↗" : "")), v, s); faixa.appendChild(d);
       return { set: function (valor, sub, classe) { v.textContent = valor == null ? "—" : valor; s.textContent = sub || " "; s.className = classe || ""; },
                medidor: function (val) { medidorFG(d, val); } };
     });
@@ -602,7 +606,7 @@
     ["tokenized-gold", "Ouro"], ["tokenized-silver", "Prata"]];
 
   function abaRwa(mount) {
-    var T = topo(["Ativos tokenizados", "Crédito privado", "Tesouro tokenizado", "Ouro tokenizado", "Ações tokenizadas"], ["Como ações, Tesouro e ouro viram tokens, e quem está por trás", "Curso 2 · Tokenização", "../academy/trilhas/tokenizacao/"]);
+    var T = topo(["Ativos tokenizados", "Crédito privado", ["Tesouro tokenizado", "../academy/trilhas/tokenizacao/tesouro-americano-na-blockchain.html"], "Ouro tokenizado", ["Ações tokenizadas", "../academy/trilhas/tokenizacao/wall-street-na-blockchain.html"]], ["Como ações, Tesouro e ouro viram tokens, e quem está por trás", "Curso 2 · Tokenização", "../academy/trilhas/tokenizacao/"]);
     mount.appendChild(T.el);
     // 28/11: só o mapa na faixa central; ações em alta e em queda viraram filtro do mapa
     var grade = h("div", "mk-miolo mk-miolo-so");
