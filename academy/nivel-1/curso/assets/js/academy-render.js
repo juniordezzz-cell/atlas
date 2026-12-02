@@ -53,9 +53,31 @@ const AcademyRender = {
   /* Figura, cena e interativo vão juntos para a coluna da direita (palco),
      no lugar onde aparece o primeiro deles; no celular ficam no meio do texto. */
   let body='',visual='',slot=false;
-  for(const b of lesson.blocks){if(this.VISUAL.includes(b.t)){visual+=this.block(b,m);if(!slot){body+='\u0000';slot=true;}}else body+=this.block(b,m);}
+  /* Aula sem figura/cena/interativo: o quadro de content/quadros.js ocupa a
+     coluna da direita (02/12/2026, regra dos quadros completos: nada de
+     metade da tela vazia). Com tabela:true, a tabela da aula sobe para o
+     quadro, com o mini glossário embaixo. */
+  const q=!lesson.blocks.some(b=>this.VISUAL.includes(b.t))&&typeof AcademyQuadros!=='undefined'&&AcademyQuadros[m.id+':'+lesson.id];
+  for(const b of lesson.blocks){
+   const vai=this.VISUAL.includes(b.t)||(q&&q.tabela&&b.t==='table');
+   if(vai){visual+=this.block(b,m);if(!slot){body+='\u0000';slot=true;}}else body+=this.block(b,m);
+  }
+  if(q){visual=this.quadro(q,visual);if(!slot){body=body.replace(/(<\/p>)/,'$1\u0000');if(!body.includes('\u0000'))body='\u0000'+body;}}
   body=body.replace('\u0000',`<div class="aula-visual">${visual}</div>`);
   return `<article id="lesson-${m.id}-${this.esc(lesson.id)}" class="lesson${visual?' tem-visual':''}"><h2>${String(i+1).padStart(2,'0')}. ${this.esc(lesson.title)}</h2>${body}<div class="lesson-foot"><div class="source-inline">${srcs.map(k=>`<a href="${this.esc(SOURCES[k][1])}" target="_blank" rel="noopener noreferrer">${this.esc(SOURCES[k][0])} ↗</a>`).join('')}</div><button class="btn small" aria-pressed="${saved}" onclick="academy.bookmark('${key}',this)">${saved?'★ Salvo':'☆ Salvar'}</button></div></article>`;
+ },
+ /* Quadro em HTML (02/12/2026): rótulo, título, fatos (k/v) ou lista de
+    checagem, caixa de destaque e mini glossário. Texto escapado; **negrito**. */
+ quadro(q,tabela){
+  const I=t=>this.inline(t);
+  let h=`<figure class="aula-quadro"><span class="aq-rotulo">${I(q.rotulo||'Quadro')}</span><h3 class="aq-titulo">${I(q.titulo||'')}</h3>`;
+  if(q.sub)h+=`<p class="aq-sub">${I(q.sub)}</p>`;
+  if(tabela)h+=tabela;
+  if(q.fatos)h+=`<dl class="aq-fatos">${q.fatos.map(f=>`<div><dt>${I(f[0])}</dt><dd>${I(f[1])}</dd></div>`).join('')}</dl>`;
+  if(q.check)h+=`<ol class="aq-check">${q.check.map(c=>`<li>${I(c[0])}${c[1]?`<small>${I(c[1])}</small>`:''}</li>`).join('')}</ol>`;
+  if(q.caixa)h+=`<p class="aq-caixa">${I(q.caixa)}</p>`;
+  if(q.mini)h+=`<dl class="aq-mini"><span>O que significa</span>${q.mini.map(t=>`<div><dt>${I(t[0])}</dt><dd>${I(t[1])}</dd></div>`).join('')}</dl>`;
+  return h+`<figcaption>${I(q.fonte||'Resumo do ATLAS Academy a partir desta aula')}</figcaption></figure>`;
  },
  history(m){
   const h=m.history||{intro:'',timeline:[]};

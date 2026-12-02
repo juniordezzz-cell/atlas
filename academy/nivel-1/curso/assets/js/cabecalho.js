@@ -62,7 +62,10 @@
       var ic = document.createElementNS("http://www.w3.org/2000/svg", "svg");
       ic.setAttribute("viewBox", "0 0 24 24"); ic.setAttribute("aria-hidden", "true");
       // ícone vem da lista do próprio site (atlas-listas.js), não de fora
-      ic.appendChild(document.createRange().createContextualFragment('<g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">' + f.icon + "</g>"));
+      // range dentro do <svg>: o trecho é lido como SVG (lido como HTML, os
+      // <path/> viravam um dentro do outro e o ícone saía vazio — 02/12/2026)
+      var rg = document.createRange(); rg.selectNodeContents(ic);
+      ic.appendChild(rg.createContextualFragment('<g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">' + f.icon + "</g>"));
       a.appendChild(ic);
       var txt = el("span", null); txt.appendChild(el("b", null, f.nome)); txt.appendChild(el("small", null, L.APRENDA[f.slug].aula));
       a.appendChild(txt);
