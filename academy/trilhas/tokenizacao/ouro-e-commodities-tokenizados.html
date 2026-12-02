@@ -1,0 +1,514 @@
+<!doctype html>
+<html lang="pt-BR" data-module="academy">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Curso 2 · Tokenização, módulo 3: como o ouro físico vira token (XAUT, PAXG, KAU), onde fica o cofre, como resgatar e como se compara com um fundo de ouro.">
+<title>Ouro e commodities tokenizados · Curso 2 · ATLAS Academy</title>
+<link rel="icon" type="image/png" href="../../../assets/iconeatlas.png">
+<link rel="stylesheet" href="../../_engine/tema-d.css">
+<link rel="stylesheet" href="../../_engine/ativo.css">
+<link rel="stylesheet" href="../../_engine/artigo.css">
+<style>:root{--acc:#E3B341;--acc-soft:#E3B3411f}</style>
+<script src="../../../core/atlas-storage.js"></script>
+<script src="../../../core/settings.js"></script>
+<script src="../../../core/atlas-demo.js"></script>
+<script src="../../../core/i18n.js"></script>
+<script src="../../../core/currency.js"></script>
+<script src="../../../core/atlas-boot.js"></script>
+<script src="../../../core/atlas-auth.js"></script>
+<script src="../../../core/atlas-secure.js"></script>
+<!--
+  ATLAS Academy · Curso 2 · Tokenização · Módulo 3 · 01/12/2026
+  Visual: academy/_engine; comportamento em _engine/modulo.js. Cor de
+  destaque dourada só neste módulo (tema do ouro). Números de mercado:
+  Mercado do ATLAS (CoinGecko) em 01/12/2026.
+-->
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-resumo" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></symbol>
+  <symbol id="i-barra" viewBox="0 0 24 24"><path d="M6 9h12l3 8H3z"/><path d="M8 9l1-4h6l1 4"/></symbol>
+  <symbol id="i-fluxo" viewBox="0 0 24 24"><circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="M8.5 6H15a3 3 0 0 1 0 6H9a3 3 0 0 0 0 6h6.5"/></symbol>
+  <symbol id="i-grade" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></symbol>
+  <symbol id="i-balanca" viewBox="0 0 24 24"><path d="M12 3v18M5 21h14M5 7h14"/><path d="m5 7-3 7h6zM19 7l-3 7h6z"/></symbol>
+  <symbol id="i-grafico" viewBox="0 0 24 24"><path d="M3 20h18"/><path d="m4 15 5-5 4 3 7-7"/></symbol>
+  <symbol id="i-escudo" viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/><path d="M12 8v5M12 16.5v.5"/></symbol>
+  <symbol id="i-capelo" viewBox="0 0 24 24"><path d="m2 9 10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/></symbol>
+  <symbol id="i-livro" viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5"/></symbol>
+</svg>
+
+<header class="topo">
+  <a class="voltar" href="./">← Curso 2 · Tokenização</a>
+  <a class="ficha-estudo" href="../../nivel-1/#m8/content" style="margin-right:22px">Base: Curso 1, módulo 8 →</a>
+  <a class="ficha-estudo" href="#fontes" style="margin-left:0">Fontes →</a>
+</header>
+
+<section id="resumo" class="resumo">
+  <div class="resumo-cabeca">
+    <span class="resumo-logo ico-art"><svg class="ico"><use href="#i-barra"/></svg></span>
+    <div class="resumo-id">
+      <span class="eyebrow">Curso 2 · Tokenização · Módulo 3 de 5 · Dados de 01/12/2026</span>
+      <h1>Ouro e commodities tokenizados<span class="ticker">metal no cofre, token na carteira</span></h1>
+    </div>
+    <div class="resumo-notas">
+      <div class="nota"><span class="k">Leitura</span><b>14</b><small>min</small><span class="v">nível intermediário</span></div>
+    </div>
+  </div>
+
+  <div class="kpis">
+    <div class="kpi"><span class="k">Ouro tokenizado</span><b>US$ 4,97 bi</b><span class="d">todas as versões · <a href="#f-13">CoinGecko</a> · 01/12/2026</span><span class="selo selo-ok">✓ verificado</span></div>
+    <div class="kpi"><span class="k">Maior token</span><b>XAUT</b><span class="d">da Tether, US$ 2,89 bi · <a href="#f-13">CoinGecko</a></span><span class="selo selo-ok">✓ verificado</span></div>
+    <div class="kpi"><span class="k">Segundo maior</span><b>PAXG</b><span class="d">da Paxos, US$ 1,60 bi · <a href="#f-13">CoinGecko</a></span><span class="selo selo-ok">✓ verificado</span></div>
+    <div class="kpi"><span class="k">1 token XAUT ou PAXG</span><b>≈ US$ 3.571</b><span class="d">= 1 onça de ouro · 01/12/2026</span><span class="selo selo-ok">✓ verificado</span></div>
+    <div class="kpi"><span class="k">Negociação recorde</span><b>US$ 90,7 bi</b><span class="d">no 1º tri de 2026 · <a href="#f-8">Crypto Times</a></span><span class="selo selo-ok">✓ verificado</span></div>
+    <div class="kpi"><span class="k">Prata tokenizada</span><b>US$ 160 mi</b><span class="d">ainda pequena · <a href="#f-14">CoinGecko</a></span><span class="selo selo-ok">✓ verificado</span></div>
+  </div>
+
+  <div class="resumo-colunas">
+    <div class="col"><h4>A ideia</h4>
+      <p>Uma empresa compra barras de ouro, guarda num cofre e emite um token para cada onça. O token segue o preço do ouro, circula 24 horas e pode ser trocado por ouro de verdade, desde que você tenha o suficiente para uma barra inteira.</p></div>
+    <div class="col"><h4>Riscos</h4><ul>
+      <li>Ouro oscila e não paga juros</li>
+      <li>Você confia no emissor e no cofre</li>
+      <li>Resgate físico só a partir de uma barra (430 onças)</li>
+      <li>Retirada só no país do cofre (Reino Unido ou Suíça)</li></ul></div>
+    <div class="col"><h4>Datas-chave</h4><ul>
+      <li><time>dez/2020</time>GOLD11, primeiro fundo de ouro da B3</li>
+      <li><time>jan/2026</time>PAXG recebe entrada recorde de US$ 248 mi</li>
+      <li><time>1º tri 2026</time>US$ 90,7 bi negociados, mais que 2025 inteiro</li>
+      <li><time>01/12/2026</time>US$ 4,97 bi em ouro tokenizado</li></ul></div>
+  </div>
+
+  <div class="tres-perguntas">
+    <h3>Em 3 perguntas<small>a resposta curta; os detalhes estão nos capítulos</small></h3>
+    <div class="tp-grade">
+      <div class="tp"><span class="tp-n">1</span><h4>Existe ouro de verdade por trás?</h4><p>Nos dois maiores, sim: cada token corresponde a uma onça de uma barra específica, com número de série, guardada em cofre. Dá para consultar qual barra é a sua pelo endereço da carteira.</p></div>
+      <div class="tp"><span class="tp-n">2</span><h4>Posso pegar o ouro na mão?</h4><p>Só a partir de uma barra inteira, cerca de 430 onças (perto de US$ 1,5 milhão), e a entrega é no país do cofre. Abaixo disso, o resgate é em dinheiro.</p></div>
+      <div class="tp"><span class="tp-n">3</span><h4>É melhor que um fundo de ouro?</h4><p>Nem melhor nem pior: o token negocia 24 horas e fica na carteira cripto; o fundo (como o GOLD11 na B3) é em reais e pela corretora. Os riscos são diferentes.</p></div>
+    </div>
+  </div>
+</section>
+
+<nav id="nav-capitulos" class="nav-capitulos" aria-label="Capítulos">
+  <div class="nav-trilho">
+    <a href="#resumo" class="on"><svg class="ico"><use href="#i-resumo"/></svg>Resumo</a>
+    <a href="#cap-1"><svg class="ico"><use href="#i-barra"/></svg><span class="n">1</span>O que é</a>
+    <a href="#cap-2"><svg class="ico"><use href="#i-fluxo"/></svg><span class="n">2</span>Como funciona</a>
+    <a href="#cap-3"><svg class="ico"><use href="#i-grade"/></svg><span class="n">3</span>Os tokens</a>
+    <a href="#cap-4"><svg class="ico"><use href="#i-balanca"/></svg><span class="n">4</span>Token × fundo</a>
+    <a href="#cap-5"><svg class="ico"><use href="#i-grafico"/></svg><span class="n">5</span>O mercado</a>
+    <a href="#cap-6"><svg class="ico"><use href="#i-escudo"/></svg><span class="n">6</span>Riscos</a>
+    <a href="#cap-7"><svg class="ico"><use href="#i-capelo"/></svg><span class="n">7</span>Teste</a>
+    <a href="#fontes"><svg class="ico"><use href="#i-livro"/></svg>Fontes</a>
+  </div>
+  <div class="nav-progresso"><i id="progresso"></i></div>
+</nav>
+
+<main class="grade">
+<article id="leitura" class="leitura">
+
+<section class="capitulo" id="cap-1">
+  <header class="cap-cabeca"><span class="cap-ico"><svg class="ico"><use href="#i-barra"/></svg></span><span class="cap-num">Capítulo 1</span><h2>O que é ouro tokenizado</h2></header>
+  <div class="secao" id="s-ouro" data-painel="ouro">
+    <h3>Barra no cofre, token na carteira</h3>
+    <p>Ouro é a reserva de valor mais antiga que existe. Investir nele sempre teve três caminhos: comprar a <strong>barra física</strong>, comprar um <strong>fundo de ouro</strong> na bolsa ou, agora, comprar um <strong>token</strong> que representa ouro guardado num cofre.</p>
+    <p>No token, uma empresa compra barras, guarda num cofre e cria um token para cada unidade de ouro. Quem tem o token tem direito àquele ouro, e pode vender a qualquer hora, inclusive no fim de semana.</p>
+    <p class="destaque-txt"><strong>Novo no assunto?</strong> O que é um token de ativo real e o que fica fora da blockchain está no <a href="../../nivel-1/#m8/content">Curso 1, módulo 8</a>.</p>
+  </div>
+  <div class="secao" id="s-onca" data-painel="onca">
+    <h3>A unidade: a onça</h3>
+    <p>O ouro é medido em <strong>onça troy</strong>, que tem cerca de 31,1 gramas. Nos dois maiores tokens, XAUT e PAXG, <strong>1 token = 1 onça</strong>, por isso cada um valia perto de US$ 3.571 em 01/12/2026, o preço de uma onça. O KAU, da Kinesis, usa outra unidade: <strong>1 token = 1 grama</strong>, e por isso custa cerca de US$ 115.</p>
+    <p class="destaque-txt"><strong>Leitura:</strong> dá para comprar frações. Ninguém precisa pagar US$ 3.571 de uma vez; pode comprar 0,01 PAXG, por exemplo.</p>
+  </div>
+</section>
+
+<section class="capitulo" id="cap-2">
+  <header class="cap-cabeca"><span class="cap-ico"><svg class="ico"><use href="#i-fluxo"/></svg></span><span class="cap-num">Capítulo 2</span><h2>Como funciona por dentro</h2></header>
+  <div class="secao" id="s-caminho" data-painel="caminho">
+    <h3>Da mina ao token</h3>
+    <p>A Paxos descreve o caminho do PAXG<a class="ref" href="#f-1">[1]</a><a class="ref" href="#f-2">[2]</a>:</p>
+    <ul>
+      <li>compra barras de fornecedores aprovados pela LBMA, a associação que define o padrão do mercado de ouro de Londres, com pelo menos 99,5% de pureza;</li>
+      <li>guarda em cofres credenciados pela LBMA em Londres, separadas, em nome dos donos dos tokens;</li>
+      <li>cria um token para cada onça; só a Paxos Trust Company pode criar e destruir PAXG<a class="ref" href="#f-3">[3]</a>;</li>
+      <li>cada token fica ligado a uma barra com número de série.</li>
+    </ul>
+  </div>
+  <div class="secao" id="s-conferir" data-painel="conferir">
+    <h3>Como saber se o ouro existe</h3>
+    <p>Os dois maiores deixam o dono conferir. Na Paxos, basta digitar o endereço da carteira para ver o número de série, o peso e o cofre da barra por trás dos seus tokens<a class="ref" href="#f-2">[2]</a>. A Tether também oferece uma consulta pública das barras do XAUT<a class="ref" href="#f-4">[4]</a> e publicou atestação de que o token tem lastro físico completo<a class="ref" href="#f-5">[5]</a>.</p>
+  </div>
+  <div class="secao" id="s-resgate" data-painel="resgate">
+    <h3>Trocar o token por ouro</h3>
+    <p>É possível, mas a porta é alta. Na Paxos, quem tem 430 onças ou mais pode receber barras inteiras, entregues em cofres no Reino Unido; abaixo disso, o resgate é em ouro não alocado em Londres ou em dólar<a class="ref" href="#f-1">[1]</a><a class="ref" href="#f-9">[9]</a>. No XAUT, o mínimo também é de 430 tokens, com taxa de 0,25%, e a entrega é na Suíça; a alternativa é a Tether vender o ouro e devolver dólares<a class="ref" href="#f-4">[4]</a>.</p>
+    <p class="destaque-txt"><strong>Leitura:</strong> para quem tem pouco, o token funciona como ouro "de papel" muito bem lastreado: a saída real é vender no mercado.</p>
+  </div>
+</section>
+
+<section class="capitulo" id="cap-3">
+  <header class="cap-cabeca"><span class="cap-ico"><svg class="ico"><use href="#i-grade"/></svg></span><span class="cap-num">Capítulo 3</span><h2>Os tokens</h2></header>
+  <div class="secao" id="s-xaut" data-painel="xaut">
+    <h3 class="com-logo"><span class="logo" data-img="../../_engine/logos/tether.png">TG</span>XAUT · Tether Gold <span class="marca-tk">o maior</span></h3>
+    <p>Da <strong>Tether</strong>, a mesma empresa da stablecoin USDT. Cada token é uma onça de uma barra no padrão de Londres, guardada na <strong>Suíça</strong><a class="ref" href="#f-4">[4]</a>. Segundo reportagem da Fortune, a Tether guarda seu ouro num antigo abrigo nuclear suíço<a class="ref" href="#f-6">[6]</a>. Em 01/12/2026, o XAUT somava US$ 2,89 bilhões<a class="ref" href="#f-13">[13]</a>.</p>
+  </div>
+  <div class="secao" id="s-paxg" data-painel="paxg">
+    <h3 class="com-logo"><span class="logo" data-img="../../_engine/logos/paxos.png">PX</span>PAXG · Pax Gold <span class="marca-tk">cofres em Londres</span></h3>
+    <p>Da <strong>Paxos</strong>, empresa americana de tokenização. Ouro em cofres credenciados pela LBMA em Londres<a class="ref" href="#f-2">[2]</a>. Em janeiro de 2026 recebeu uma entrada recorde de US$ 248 milhões, quando investidores cripto correram para o ouro<a class="ref" href="#f-7">[7]</a>. Em 01/12/2026 somava US$ 1,60 bilhão<a class="ref" href="#f-13">[13]</a>.</p>
+  </div>
+  <div class="secao" id="s-kau" data-painel="kau">
+    <h3 class="com-logo"><span class="logo">KI</span>KAU · Kinesis Gold <span class="marca-tk">1 token = 1 grama</span></h3>
+    <p>Da <strong>Kinesis</strong>. Cada token é um grama de ouro guardado em cofre. O diferencial é uma espécie de rendimento: parte das taxas que a plataforma cobra é distribuída todo mês a quem guarda o KAU dentro da própria Kinesis<a class="ref" href="#f-10">[10]</a>. Em 01/12/2026 somava US$ 313 milhões<a class="ref" href="#f-13">[13]</a>.</p>
+  </div>
+  <div class="secao" id="s-prata" data-painel="prata">
+    <h3>E as outras commodities?</h3>
+    <p>Fora o ouro, o mercado ainda é pequeno. A prata tokenizada somava US$ 160 milhões em 01/12/2026, cerca de 3% do ouro<a class="ref" href="#f-14">[14]</a>. Petróleo, cobre e grãos quase não têm versão tokenizada relevante. Por enquanto, "commodity tokenizada" é, na prática, ouro.</p>
+  </div>
+</section>
+
+<section class="capitulo" id="cap-4">
+  <header class="cap-cabeca"><span class="cap-ico"><svg class="ico"><use href="#i-balanca"/></svg></span><span class="cap-num">Capítulo 4</span><h2>Token, fundo ou barra?</h2></header>
+  <div class="secao" id="s-comparar" data-painel="comparar">
+    <h3>Três jeitos de ter ouro</h3>
+    <p>No Brasil, o caminho tradicional é um fundo de índice (ETF) na B3. O <strong>GOLD11</strong>, lançado em dezembro de 2020, foi o primeiro ETF de ouro da B3. Ele não compra ouro direto: investe no iShares Gold Trust (IAU), da BlackRock, e por isso também sobe e desce com o dólar<a class="ref" href="#f-11">[11]</a><a class="ref" href="#f-12">[12]</a>.</p>
+    <p>O token troca a corretora pela carteira cripto e o pregão pelas 24 horas. A barra física elimina o intermediário, mas traz custo de guarda, seguro e dificuldade para vender.</p>
+    <p class="destaque-txt"><strong>Leitura:</strong> a escolha é menos sobre o ouro e mais sobre onde você quer guardar e com quem quer correr risco.</p>
+  </div>
+</section>
+
+<section class="capitulo" id="cap-5">
+  <header class="cap-cabeca"><span class="cap-ico"><svg class="ico"><use href="#i-grafico"/></svg></span><span class="cap-num">Capítulo 5</span><h2>O mercado</h2></header>
+  <div class="secao" id="s-mercado" data-painel="mercado">
+    <h3>Pequeno, mas acelerando</h3>
+    <p>Somando todos os tokens, o ouro tokenizado tinha US$ 4,97 bilhões em 01/12/2026<a class="ref" href="#f-13">[13]</a>. É pouco perto do mercado de ouro, mas o volume negociado explodiu: US$ 90,7 bilhões só no primeiro trimestre de 2026, mais que os US$ 84,6 bilhões de 2025 inteiro<a class="ref" href="#f-8">[8]</a>.</p>
+    <p>O motivo apontado é o mesmo do ouro tradicional: em momentos de medo, investidores procuram proteção. A diferença é que, no token, quem já está no mundo cripto troca uma moeda por ouro sem sair dele, a qualquer hora.</p>
+  </div>
+</section>
+
+<section class="capitulo" id="cap-6">
+  <header class="cap-cabeca"><span class="cap-ico"><svg class="ico"><use href="#i-escudo"/></svg></span><span class="cap-num">Capítulo 6</span><h2>Riscos</h2></header>
+  <div class="secao" id="s-r-preco" data-painel="checklist">
+    <h3>Preço e rendimento</h3>
+    <p>O token segue o ouro, para cima e para baixo. E ouro não paga juros: o ganho vem só da valorização. A exceção é o KAU, cujo "rendimento" vem das taxas da plataforma e muda com o volume de negócios dela.</p>
+  </div>
+  <div class="secao" id="s-r-emissor" data-painel="checklist">
+    <h3>Emissor e cofre</h3>
+    <p>Você confia que o emissor tem o ouro e que o cofre guarda direito. As consultas de barra e as atestações ajudam, mas não eliminam esse risco. Se o emissor tiver problema jurídico, resgatar pode demorar.</p>
+  </div>
+  <div class="secao" id="s-r-resgate" data-painel="checklist">
+    <h3>Resgate e acesso</h3>
+    <p>Pegar o ouro físico exige uma barra inteira e retirada no país do cofre. Para quantias menores, a única saída é vender o token no mercado, pelo preço do momento.</p>
+    <p class="destaque-txt"><strong>Leitura:</strong> o token resolve a guarda e a negociação; não resolve a confiança no emissor.</p>
+  </div>
+</section>
+
+<section class="capitulo" id="cap-7">
+  <header class="cap-cabeca"><span class="cap-ico"><svg class="ico"><use href="#i-capelo"/></svg></span><span class="cap-num">Capítulo 7</span><h2>Teste seu entendimento <span class="placar" id="placar">0/4</span></h2></header>
+  <div class="secao" id="s-quiz" data-painel="glossario">
+    <div class="quiz" id="quiz"></div>
+  </div>
+</section>
+
+</article>
+
+<aside id="trilho" class="trilho">
+<div id="paineis" class="paineis">
+
+  <figure id="viz-ouro" class="viz on" data-tipo="ficha">
+    <div class="viz-rotulo"><span>Comparação</span><span class="viz-secao">§1</span></div>
+    <h3 class="viz-titulo">Barra, fundo ou token</h3>
+    <p class="viz-sub">Três jeitos de ter o mesmo ouro</p>
+    <div class="viz-corpo viz-html">
+      <div class="duas" style="grid-template-columns:86px 1fr 1fr 1fr">
+        <div class="h"></div><div class="h">Barra física</div><div class="h">Fundo (ETF)</div><div class="h">Token</div>
+        <div class="k">Onde</div><div>Joalheria, banco ou cofre</div><div><b>Corretora</b><small>ex.: GOLD11 na B3</small></div><div><b>Corretora cripto ou carteira</b><small>XAUT, PAXG, KAU</small></div>
+        <div class="k">Horário</div><div>Horário comercial</div><div>Pregão da bolsa</div><div><b>24 horas, todo dia</b></div>
+        <div class="k">Fração</div><div>Não; peso mínimo da peça</div><div>Por cota</div><div><b>Sim</b><small>0,01 token, por exemplo</small></div>
+        <div class="k">Guarda</div><div>Você paga cofre e seguro</div><div>A gestora</div><div>O emissor, em cofre</div>
+        <div class="k">Risco extra</div><div>Roubo e autenticidade</div><div>Gestora e dólar</div><div>Emissor e contrato inteligente</div>
+      </div>
+      <dl class="mini"><span class="mini-t">O que significa</span>
+        <div><dt>ETF</dt><dd>fundo de índice negociado na bolsa como uma ação.</dd></div>
+        <div><dt>Reserva de valor</dt><dd>bem que guarda poder de compra com o tempo.</dd></div>
+        <div><dt>Emissor</dt><dd>empresa que cria o token e guarda o ouro.</dd></div>
+      </dl>
+    </div>
+    <figcaption class="viz-rodape"><span class="viz-fonte">Fonte: <a href="#f-2">Paxos</a>, <a href="#f-11">Suno</a>; capítulo 4</span><span class="selo selo-ok">✓ verificado</span></figcaption>
+  </figure>
+
+  <figure id="viz-onca" class="viz" data-tipo="ficha">
+    <div class="viz-rotulo"><span>Unidades</span><span class="viz-secao">§1</span></div>
+    <h3 class="viz-titulo">Quanto ouro cada token vale</h3>
+    <p class="viz-sub">Preços de 01/12/2026</p>
+    <div class="viz-corpo viz-html">
+      <dl class="ficha">
+        <div class="ficha-item"><dt>1 onça troy</dt><dd>≈ 31,1 gramas</dd></div>
+        <div class="ficha-item"><dt>1 XAUT ou 1 PAXG</dt><dd>1 onça · ≈ US$ 3.571</dd></div>
+        <div class="ficha-item"><dt>1 KAU</dt><dd>1 grama · ≈ US$ 115</dd></div>
+        <div class="ficha-item"><dt>1 barra de Londres</dt><dd>≈ 400 onças</dd></div>
+      </dl>
+      <div class="caixa-p"><b>Conta rápida:</b> 31,1 gramas × US$ 115 por grama ≈ US$ 3.576, praticamente o preço de 1 PAXG. Os tokens acompanham o mesmo ouro.</div>
+      <dl class="mini"><span class="mini-t">O que significa</span>
+        <div><dt>Onça troy</dt><dd>unidade de peso do ouro e da prata, com 31,1 g.</dd></div>
+        <div><dt>London Good Delivery</dt><dd>padrão de barra aceito no mercado de Londres (cerca de 350 a 430 onças).</dd></div>
+      </dl>
+    </div>
+    <figcaption class="viz-rodape"><span class="viz-fonte">Preços: Mercado do ATLAS / <a href="#f-13">CoinGecko</a>; barra: <a href="#f-9">CoinJar</a></span><span class="selo selo-ok">✓ verificado</span></figcaption>
+  </figure>
+
+  <figure id="viz-caminho" class="viz" data-tipo="fluxo">
+    <div class="viz-rotulo"><span>Passo a passo</span><span class="viz-secao">§2</span></div>
+    <h3 class="viz-titulo">Do fornecedor ao token, no PAXG</h3>
+    <p class="viz-sub">Como a Paxos descreve o processo</p>
+    <div class="viz-corpo viz-html">
+      <ol class="fluxo">
+        <li><b>Compra</b><span>barras de fornecedores aprovados pela LBMA, com 99,5% de pureza ou mais</span></li>
+        <li><b>Cofre</b><span>guardadas em cofres credenciados em Londres, separadas para os donos dos tokens</span></li>
+        <li><b>Token</b><span>só a Paxos Trust Company cria e destrói PAXG</span></li>
+        <li><b>Barra com número</b><span>cada token fica ligado a uma barra com número de série</span></li>
+        <li><b>Consulta</b><span>o dono confere a barra pelo endereço da carteira</span></li>
+      </ol>
+      <dl class="mini"><span class="mini-t">O que significa</span>
+        <div><dt>LBMA</dt><dd>associação que define o padrão do mercado de ouro de Londres.</dd></div>
+        <div><dt>Segregado</dt><dd>guardado separado, em nome dos clientes, não da empresa.</dd></div>
+      </dl>
+    </div>
+    <figcaption class="viz-rodape"><span class="viz-fonte">Fonte: <a href="#f-1">[1]</a> <a href="#f-2">[2]</a> <a href="#f-3">[3]</a> (Paxos)</span><span class="selo selo-ok">✓ verificado</span></figcaption>
+  </figure>
+
+  <figure id="viz-conferir" class="viz" data-tipo="ficha">
+    <div class="viz-rotulo"><span>Conferência</span><span class="viz-secao">§2</span></div>
+    <h3 class="viz-titulo">Como provar que o ouro existe</h3>
+    <p class="viz-sub">O que cada emissor oferece</p>
+    <div class="viz-corpo viz-html">
+      <ul class="linhas">
+        <li><span class="logo p" data-img="../../_engine/logos/paxos.png">PX</span><b>PAXG</b><em>consulta da barra pela carteira</em></li>
+        <li><span class="logo p" data-img="../../_engine/logos/tether.png">TG</span><b>XAUT</b><em>consulta pública das barras</em></li>
+        <li><span class="logo p" data-img="../../_engine/logos/tether.png">TG</span><b>XAUT</b><em>atestação de lastro completo</em></li>
+      </ul>
+      <div class="caixa-p"><b>O que a consulta mostra:</b> número de série, peso e cofre da barra que corresponde aos seus tokens. É o equivalente digital a ver o certificado da barra.</div>
+      <dl class="mini"><span class="mini-t">O que significa</span>
+        <div><dt>Atestação</dt><dd>conferência de terceiro de que o lastro existe.</dd></div>
+        <div><dt>Número de série</dt><dd>código gravado em cada barra, único.</dd></div>
+      </dl>
+    </div>
+    <figcaption class="viz-rodape"><span class="viz-fonte">Fonte: <a href="#f-2">Paxos</a>, <a href="#f-4">rwa.xyz</a>, <a href="#f-5">The Block</a></span><span class="selo selo-ok">✓ verificado</span></figcaption>
+  </figure>
+
+  <figure id="viz-resgate" class="viz" data-tipo="ficha">
+    <div class="viz-rotulo"><span>Resgate</span><span class="viz-secao">§2</span></div>
+    <h3 class="viz-titulo">Trocar token por ouro</h3>
+    <p class="viz-sub">Regras dos dois maiores</p>
+    <div class="viz-corpo viz-html">
+      <div class="duas">
+        <div class="h"></div><div class="h">PAXG</div><div class="h">XAUT</div>
+        <div class="k">Barra inteira</div><div>A partir de 430 onças</div><div>A partir de 430 tokens</div>
+        <div class="k">Entrega</div><div>Cofres no Reino Unido</div><div>Na Suíça</div>
+        <div class="k">Sem barra</div><div>Ouro não alocado em Londres ou dólar</div><div>Tether vende e devolve dólar</div>
+        <div class="k">Taxa</div><div>Conforme a Paxos</div><div>0,25%</div>
+      </div>
+      <div class="caixa-p"><b>Na prática:</b> 430 onças × US$ 3.571 ≈ US$ 1,5 milhão. Abaixo disso, a saída é vender o token no mercado.</div>
+      <dl class="mini"><span class="mini-t">O que significa</span>
+        <div><dt>Ouro não alocado</dt><dd>direito a uma quantidade de ouro, sem barra específica.</dd></div>
+        <div><dt>Resgate</dt><dd>devolver o token e receber o ouro ou o dinheiro.</dd></div>
+      </dl>
+    </div>
+    <figcaption class="viz-rodape"><span class="viz-fonte">Fonte: <a href="#f-1">Paxos</a>, <a href="#f-9">CoinJar</a>, <a href="#f-4">rwa.xyz</a></span><span class="selo selo-ok">✓ verificado</span></figcaption>
+  </figure>
+
+  <figure id="viz-xaut" class="viz" data-tipo="ficha">
+    <div class="viz-rotulo"><span>Token</span><span class="viz-secao">§3</span></div>
+    <h3 class="viz-titulo">XAUT · Tether Gold</h3>
+    <p class="viz-sub">O maior token de ouro</p>
+    <div class="viz-corpo viz-html">
+      <dl class="fatos">
+        <dt>Emissor</dt><dd>Tether<small>a mesma empresa do USDT</small></dd>
+        <dt>Unidade</dt><dd>1 token = 1 onça</dd>
+        <dt>Cofre</dt><dd>Suíça</dd>
+        <dt>Padrão</dt><dd>Barras London Good Delivery</dd>
+        <dt>Conferência</dt><dd>Consulta pública das barras e atestação</dd>
+        <dt>Tamanho</dt><dd>US$ 2,89 bi em 01/12/2026</dd>
+      </dl>
+      <dl class="mini"><span class="mini-t">O que significa</span>
+        <div><dt>Tether</dt><dd>empresa que emite a USDT, a maior stablecoin do mundo.</dd></div>
+        <div><dt>USDT</dt><dd>stablecoin que vale cerca de US$ 1 (<a href="../../nivel-1/#m7/content">Curso 1, módulo 7</a>).</dd></div>
+      </dl>
+    </div>
+    <figcaption class="viz-rodape"><span class="viz-fonte">Fonte: <a href="#f-4">rwa.xyz</a>, <a href="#f-6">Fortune</a>, <a href="#f-13">CoinGecko</a></span><span class="selo selo-ok">✓ verificado</span></figcaption>
+  </figure>
+
+  <figure id="viz-paxg" class="viz" data-tipo="ficha">
+    <div class="viz-rotulo"><span>Token</span><span class="viz-secao">§3</span></div>
+    <h3 class="viz-titulo">PAXG · Pax Gold</h3>
+    <p class="viz-sub">Ouro em Londres</p>
+    <div class="viz-corpo viz-html">
+      <dl class="fatos">
+        <dt>Emissor</dt><dd>Paxos Trust Company</dd>
+        <dt>Unidade</dt><dd>1 token = 1 onça</dd>
+        <dt>Cofre</dt><dd>Cofres credenciados pela LBMA em Londres</dd>
+        <dt>Pureza</dt><dd>99,5% ou mais</dd>
+        <dt>Marco</dt><dd>Entrada recorde de US$ 248 mi em jan/2026</dd>
+        <dt>Tamanho</dt><dd>US$ 1,60 bi em 01/12/2026</dd>
+      </dl>
+      <dl class="mini"><span class="mini-t">O que significa</span>
+        <div><dt>Paxos</dt><dd>empresa americana de tokenização de ativos.</dd></div>
+        <div><dt>Entrada</dt><dd>dinheiro novo aplicado no token num período.</dd></div>
+      </dl>
+    </div>
+    <figcaption class="viz-rodape"><span class="viz-fonte">Fonte: <a href="#f-2">Paxos</a>, <a href="#f-7">CoinDesk</a>, <a href="#f-13">CoinGecko</a></span><span class="selo selo-ok">✓ verificado</span></figcaption>
+  </figure>
+
+  <figure id="viz-kau" class="viz" data-tipo="ficha">
+    <div class="viz-rotulo"><span>Token</span><span class="viz-secao">§3</span></div>
+    <h3 class="viz-titulo">KAU · Kinesis Gold</h3>
+    <p class="viz-sub">Ouro em gramas, com divisão de taxas</p>
+    <div class="viz-corpo viz-html">
+      <dl class="fatos">
+        <dt>Emissor</dt><dd>Kinesis</dd>
+        <dt>Unidade</dt><dd>1 token = 1 grama</dd>
+        <dt>Diferencial</dt><dd>Parte das taxas da plataforma volta todo mês<small>só para quem guarda o KAU dentro da Kinesis</small></dd>
+        <dt>Tamanho</dt><dd>US$ 313 mi em 01/12/2026</dd>
+      </dl>
+      <div class="caixa-p"><b>Atenção:</b> esse "rendimento" não vem do ouro. Vem das taxas que a Kinesis cobra, e cai se o volume da plataforma cair.</div>
+      <dl class="mini"><span class="mini-t">O que significa</span>
+        <div><dt>Divisão de taxas</dt><dd>parte do que a empresa cobra é repassada a clientes.</dd></div>
+      </dl>
+    </div>
+    <figcaption class="viz-rodape"><span class="viz-fonte">Fonte: <a href="#f-10">Coinbase (Kinesis Gold)</a>, <a href="#f-13">CoinGecko</a></span><span class="selo selo-ok">✓ verificado</span></figcaption>
+  </figure>
+
+  <figure id="viz-prata" class="viz" data-tipo="ficha">
+    <div class="viz-rotulo"><span>Outras commodities</span><span class="viz-secao">§3</span></div>
+    <h3 class="viz-titulo">O ouro domina</h3>
+    <p class="viz-sub">Tamanho por metal em 01/12/2026</p>
+    <div class="viz-corpo viz-html">
+      <ul class="linhas">
+        <li class="on"><span class="logo p">Au</span><b>Ouro</b><em>US$ 4,97 bi</em></li>
+        <li><span class="logo p">Ag</span><b>Prata</b><em>US$ 160 mi</em></li>
+        <li><span class="logo p">—</span><b>Petróleo, cobre, grãos</b><em>sem versão relevante</em></li>
+      </ul>
+      <div class="caixa-p"><b>Proporção:</b> a prata tokenizada é cerca de 3% do ouro tokenizado.</div>
+      <dl class="mini"><span class="mini-t">O que significa</span>
+        <div><dt>Commodity</dt><dd>matéria-prima negociada em grande volume (metais, petróleo, grãos).</dd></div>
+      </dl>
+    </div>
+    <figcaption class="viz-rodape"><span class="viz-fonte">Fonte: <a href="#f-13">[13]</a> <a href="#f-14">[14]</a> (CoinGecko, via Mercado do ATLAS)</span><span class="selo selo-ok">✓ verificado</span></figcaption>
+  </figure>
+
+  <figure id="viz-comparar" class="viz" data-tipo="ficha">
+    <div class="viz-rotulo"><span>Comparação</span><span class="viz-secao">§4</span></div>
+    <h3 class="viz-titulo">GOLD11 × PAXG</h3>
+    <p class="viz-sub">Fundo da B3 contra token</p>
+    <div class="viz-corpo viz-html">
+      <div class="duas">
+        <div class="h"></div><div class="h">GOLD11 (B3)</div><div class="h">PAXG (token)</div>
+        <div class="k">O que tem</div><div>Cotas do iShares Gold Trust (IAU)</div><div>Ouro em cofre, por barra</div>
+        <div class="k">Moeda</div><div>Real (segue o dólar)</div><div>Dólar ou stablecoin</div>
+        <div class="k">Onde</div><div>Corretora brasileira</div><div>Corretora cripto ou carteira</div>
+        <div class="k">Horário</div><div>Pregão da B3</div><div>24 horas</div>
+        <div class="k">Desde</div><div>Dezembro de 2020</div><div>2019</div>
+      </div>
+      <dl class="mini"><span class="mini-t">O que significa</span>
+        <div><dt>IAU</dt><dd>fundo de ouro da BlackRock negociado nos EUA.</dd></div>
+        <div><dt>Variação cambial</dt><dd>o fundo em reais sobe quando o dólar sobe.</dd></div>
+      </dl>
+    </div>
+    <figcaption class="viz-rodape"><span class="viz-fonte">Fonte: <a href="#f-11">Suno</a>, <a href="#f-12">B3</a>, <a href="#f-2">Paxos</a></span><span class="selo selo-ok">✓ verificado</span></figcaption>
+  </figure>
+
+  <figure id="viz-mercado" class="viz" data-tipo="ficha">
+    <div class="viz-rotulo"><span>Tamanho</span><span class="viz-secao">§5</span></div>
+    <h3 class="viz-titulo">Quem tem quanto</h3>
+    <p class="viz-sub">Valor em 01/12/2026</p>
+    <div class="viz-corpo viz-html">
+      <ul class="linhas">
+        <li class="on"><span class="logo p" data-img="../../_engine/logos/tether.png">TG</span><b>XAUT</b><em>US$ 2,89 bi · 58%</em></li>
+        <li><span class="logo p" data-img="../../_engine/logos/paxos.png">PX</span><b>PAXG</b><em>US$ 1,60 bi · 32%</em></li>
+        <li><span class="logo p">KI</span><b>KAU</b><em>US$ 313 mi · 6%</em></li>
+        <li><span class="logo p">+</span><b>Outros</b><em>≈ US$ 170 mi</em></li>
+      </ul>
+      <div class="caixa-p"><b>Volume:</b> US$ 90,7 bi negociados no 1º trimestre de 2026, mais que os US$ 84,6 bi de 2025 inteiro.</div>
+      <dl class="mini"><span class="mini-t">O que significa</span>
+        <div><dt>Valor de mercado</dt><dd>quantidade de tokens × preço de cada um.</dd></div>
+        <div><dt>Volume</dt><dd>quanto foi comprado e vendido no período.</dd></div>
+      </dl>
+    </div>
+    <figcaption class="viz-rodape"><span class="viz-fonte">Fonte: <a href="#f-13">CoinGecko</a>, <a href="#f-8">Crypto Times</a></span><span class="selo selo-dos">dossiê</span></figcaption>
+  </figure>
+
+  <figure id="viz-checklist" class="viz" data-tipo="ficha">
+    <div class="viz-rotulo"><span>Antes de comprar</span><span class="viz-secao">§6</span></div>
+    <h3 class="viz-titulo">Cinco perguntas para o token</h3>
+    <p class="viz-sub">Se não achar a resposta, é sinal de alerta</p>
+    <div class="viz-corpo viz-html">
+      <ol class="check">
+        <li>Quanto ouro cada token vale?<small>Uma onça (XAUT, PAXG) ou um grama (KAU)</small></li>
+        <li>Onde fica o cofre?<small>Londres, Suíça…</small></li>
+        <li>Dá para conferir a minha barra?<small>Consulta pelo endereço da carteira</small></li>
+        <li>Qual o mínimo para resgatar em ouro?<small>Normalmente uma barra, 430 onças</small></li>
+        <li>Onde vou vender quando quiser sair?<small>Liquidez nas corretoras</small></li>
+      </ol>
+      <dl class="mini"><span class="mini-t">O que significa</span>
+        <div><dt>Liquidez</dt><dd>facilidade de vender sem derrubar o preço.</dd></div>
+        <div><dt>Smart contract</dt><dd>programa que cria e move os tokens (<a href="../../nivel-1/#m5/content">Curso 1, módulo 5</a>).</dd></div>
+      </dl>
+    </div>
+    <figcaption class="viz-rodape"><span class="viz-fonte">Elaborado pelo ATLAS Academy a partir dos capítulos 2 e 3</span><span class="selo selo-dos">dossiê</span></figcaption>
+  </figure>
+
+  <figure id="viz-glossario" class="viz" data-tipo="ficha">
+    <div class="viz-rotulo"><span>Glossário</span><span class="viz-secao">§7</span></div>
+    <h3 class="viz-titulo">Termos do módulo</h3>
+    <p class="viz-sub">Consulte enquanto responde</p>
+    <div class="viz-corpo viz-html"><dl class="gloss">
+      <div><dt>Onça troy</dt><dd>Unidade de peso do ouro, com cerca de 31,1 gramas.</dd></div>
+      <div><dt>LBMA</dt><dd>Associação que define o padrão do mercado de ouro de Londres.</dd></div>
+      <div><dt>London Good Delivery</dt><dd>Padrão de barra aceito em Londres (350 a 430 onças).</dd></div>
+      <div><dt>Ouro alocado</dt><dd>Barra específica, com número de série, em seu nome.</dd></div>
+      <div><dt>Ouro não alocado</dt><dd>Direito a uma quantidade de ouro, sem barra definida.</dd></div>
+      <div><dt>ETF</dt><dd>Fundo negociado na bolsa, como o GOLD11.</dd></div>
+      <div><dt>Atestação</dt><dd>Conferência de terceiro de que o lastro existe.</dd></div>
+    </dl></div>
+    <figcaption class="viz-rodape"><span class="viz-fonte">ATLAS Academy</span><span class="selo selo-dos">dossiê</span></figcaption>
+  </figure>
+
+</div>
+</aside>
+</main>
+
+<section class="fontes-art" id="fontes">
+  <h2><svg class="ico"><use href="#i-livro"/></svg>Fontes</h2>
+  <ol>
+    <li id="f-1">Paxos — <a href="https://www.paxos.com/blog/how-gold-becomes-tokenized-paxg" target="_blank" rel="noopener">How gold becomes tokenized: PAXG</a>.</li>
+    <li id="f-2">Paxos — <a href="https://paxos.com/paxg" target="_blank" rel="noopener">Pax Gold (PAXG)</a>.</li>
+    <li id="f-3">Paxos — <a href="https://docs.paxos.com/guides/stablecoin/paxg" target="_blank" rel="noopener">PAXG</a> (documentação).</li>
+    <li id="f-4">rwa.xyz — <a href="https://rwa.xyz/assets/XAUT" target="_blank" rel="noopener">XAUT</a> (ficha do ativo).</li>
+    <li id="f-5">The Block — <a href="https://www.theblock.co/amp/post/376585/tether-attests-full-physical-backing-gold-based-token-market-value-tops-2-billion" target="_blank" rel="noopener">Tether attests to full physical backing for its gold-based token</a>.</li>
+    <li id="f-6">Fortune, 30/01/2026 — <a href="https://fortune.com/2026/01/30/the-crypto-industry-used-to-store-bitcoin-in-swiss-vaults-now-one-firm-is-using-vaults-to-hold-gold-instead/" target="_blank" rel="noopener">The crypto industry used to store bitcoin in Swiss vaults; now one firm is using vaults to hold gold</a>.</li>
+    <li id="f-7">CoinDesk, 28/01/2026 — <a href="https://www.coindesk.com/markets/2026/01/28/paxos-gold-token-rakes-in-record-inflows-as-crypto-investors-turn-to-the-yellow-metal" target="_blank" rel="noopener">Paxos Gold token rakes in record inflows</a>.</li>
+    <li id="f-8">Crypto Times, 11/05/2026 — <a href="https://www.cryptotimes.io/2026/05/11/tokenized-gold-trading-hits-record-90-7b-in-2026/" target="_blank" rel="noopener">Tokenized gold trading hits record $90.7B in 2026</a>.</li>
+    <li id="f-9">CoinJar — <a href="https://www.coinjar.com/au/buy/pax-gold" target="_blank" rel="noopener">Pax Gold</a> (resgate e barras).</li>
+    <li id="f-10">Coinbase — <a href="https://www.coinbase.com/price/kinesis-gold" target="_blank" rel="noopener">Kinesis Gold</a>.</li>
+    <li id="f-11">Suno — <a href="https://www.suno.com.br/artigos/gold11" target="_blank" rel="noopener">GOLD11: conheça o primeiro ETF de ouro negociado na B3</a>.</li>
+    <li id="f-12">B3 — <a href="https://www.b3.com.br/pt_br/noticias/negociacao-8AE490C97640023D01766C932F6A4000.htm" target="_blank" rel="noopener">B3 passa a negociar o primeiro ETF de ouro</a>.</li>
+    <li id="f-13">CoinGecko — <a href="https://www.coingecko.com/en/categories/tokenized-gold" target="_blank" rel="noopener">categoria Tokenized Gold</a>, lida pelo Mercado do ATLAS em 01/12/2026.</li>
+    <li id="f-14">CoinGecko — <a href="https://www.coingecko.com/en/categories/tokenized-silver" target="_blank" rel="noopener">categoria Tokenized Silver</a>, lida pelo Mercado do ATLAS em 01/12/2026.</li>
+  </ol>
+</section>
+<nav class="prox-modulo" aria-label="Módulos vizinhos">
+  <a class="pm-volta" href="tesouro-americano-na-blockchain.html">← Módulo 2 · Tesouro americano na blockchain</a>
+  <div class="pm-card"><span class="eyebrow">Próximo · Módulo 4</span><b>Crédito privado tokenizado</b><small>Em produção</small></div>
+</nav>
+<p class="aviso-art">Conteúdo educativo. Não é recomendação de investimento nem oferta de compra ou venda. Fontes acessadas em 01/12/2026. ATLAS Academy.</p>
+
+<script>
+window.QUIZ_MODULO = [
+  ["Quanto ouro corresponde a 1 PAXG?", ["1 grama", "1 onça troy (≈ 31,1 g)", "1 barra inteira"], 1, "XAUT e PAXG valem 1 onça cada; o KAU, da Kinesis, vale 1 grama."],
+  ["Onde fica o ouro do XAUT?", ["Em Londres", "Na Suíça", "Nos EUA"], 1, "O XAUT, da Tether, guarda o ouro na Suíça; o PAXG, da Paxos, em Londres."],
+  ["Quem tem 2 PAXG consegue trocar por ouro físico?", ["Sim, recebe 2 onças em casa", "Não: a barra inteira exige cerca de 430 onças", "Sim, mas só no Brasil"], 1, "A entrega física é por barra inteira, a partir de 430 onças; abaixo disso, a saída é vender o token."],
+  ["Por que o GOLD11 sobe quando o dólar sobe?", ["Porque compra ouro no Brasil", "Porque investe num fundo de ouro em dólar (o IAU)", "Porque paga juros em dólar"], 1, "O GOLD11 investe no iShares Gold Trust, negociado em dólar, então sente o câmbio."]
+];
+</script>
+<script src="../../_engine/modulo.js"></script>
+</body>
+</html>
