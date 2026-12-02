@@ -26,24 +26,51 @@
     i.src = el.getAttribute("data-img"); el.appendChild(i);
   });
 
-  /* quiz */
-  var QUIZ = window.QUIZ_MODULO || [], quiz = document.getElementById("quiz"), acertos = 0;
-  if (quiz) QUIZ.forEach(function (q, n) {
-    var box = txt("div", "q"); box.appendChild(txt("b", null, (n + 1) + ". " + q[0]));
-    var exp = txt("div", "exp", q[3]); exp.hidden = true;
-    q[1].forEach(function (op, j) {
-      var b = txt("button", null, op); b.type = "button";
-      b.addEventListener("click", function () {
-        box.querySelectorAll("button").forEach(function (x, k) { x.disabled = true; if (k === q[2]) x.classList.add("certa"); });
-        if (j !== q[2]) b.classList.add("errada"); else acertos++;
-        exp.hidden = false;
-        var p = document.getElementById("placar"); if (p) p.textContent = acertos + "/" + QUIZ.length;
-      });
-      box.appendChild(b);
-    });
-    box.appendChild(exp); quiz.appendChild(box);
+  /* quiz — um bloco (#quiz + QUIZ_MODULO) ou vários (teste final do curso:
+     .quiz[data-grupo="x"] + QUIZ_GRUPOS.x). Placar único em #placar (e em
+     .placar-grupo do bloco); ao responder tudo, #resultado mostra a nota. */
+  var blocos = [], total = 0, acertos = 0, respondidas = 0;
+  var unico = document.getElementById("quiz");
+  if (unico && window.QUIZ_MODULO) blocos.push([unico, window.QUIZ_MODULO]);
+  document.querySelectorAll(".quiz[data-grupo]").forEach(function (el) {
+    var g = (window.QUIZ_GRUPOS || {})[el.getAttribute("data-grupo")]; if (g) blocos.push([el, g]);
   });
-  var placar = document.getElementById("placar"); if (placar) placar.textContent = "0/" + QUIZ.length;
+  blocos.forEach(function (b) { total += b[1].length; });
+  function mostraPlacar() {
+    var p = document.getElementById("placar"); if (p) p.textContent = acertos + "/" + total;
+    var r = document.getElementById("resultado");
+    if (r && respondidas === total && total) {
+      var pct = acertos / total;
+      r.querySelector("b").textContent = acertos + " de " + total + " · " + Math.round(pct * 100) + "%";
+      r.querySelector("p").textContent = pct >= 0.8 ? "Excelente: você domina o curso. Vale guardar os checklists de cada módulo para consultar antes de investir."
+        : pct >= 0.6 ? "Bom resultado. Reveja os módulos das perguntas que errou: a explicação abaixo de cada uma diz onde está a resposta."
+        : "Vale revisar. Abra os módulos das perguntas que errou e refaça o teste depois; a página recomeça do zero ao recarregar.";
+      r.hidden = false;
+    }
+  }
+  var n = 0;
+  blocos.forEach(function (bl) {
+    var el = bl[0], certasBloco = 0, cap = el.closest(".capitulo"), placarG = cap && cap.querySelector(".placar-grupo");
+    if (placarG) placarG.textContent = "0/" + bl[1].length;
+    bl[1].forEach(function (q) {
+      n++;
+      var box = txt("div", "q"); box.appendChild(txt("b", null, n + ". " + q[0]));
+      var exp = txt("div", "exp", q[3]); exp.hidden = true;
+      q[1].forEach(function (op, j) {
+        var b = txt("button", null, op); b.type = "button";
+        b.addEventListener("click", function () {
+          box.querySelectorAll("button").forEach(function (x, k) { x.disabled = true; if (k === q[2]) x.classList.add("certa"); });
+          if (j !== q[2]) b.classList.add("errada"); else { acertos++; certasBloco++; }
+          respondidas++; exp.hidden = false;
+          if (placarG) placarG.textContent = certasBloco + "/" + bl[1].length;
+          mostraPlacar();
+        });
+        box.appendChild(b);
+      });
+      box.appendChild(exp); el.appendChild(box);
+    });
+  });
+  mostraPlacar();
 
   /* painel + modo celular */
   var secoes = Array.prototype.slice.call(document.querySelectorAll(".secao[data-painel]"));

@@ -1,0 +1,312 @@
+<!doctype html>
+<html lang="pt-BR" data-module="academy">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Teste final do Curso 2 · Tokenização: 15 perguntas sobre ações, Tesouro, ouro, crédito privado e stablecoins na blockchain, com explicação e revisão de cada módulo.">
+<title>Teste final · Curso 2 · ATLAS Academy</title>
+<link rel="icon" type="image/png" href="../../../assets/iconeatlas.png">
+<link rel="stylesheet" href="../../_engine/tema-d.css">
+<link rel="stylesheet" href="../../_engine/ativo.css">
+<link rel="stylesheet" href="../../_engine/artigo.css">
+<style>
+  .placar-grupo { font:600 14px var(--f-mono); color:var(--acc-texto); margin-left:10px; }
+  .resultado { margin-top:18px; padding:20px 22px; border-radius:var(--atlas-r-md, 14px); background:var(--acc-soft); border:1px solid var(--acc); }
+  .resultado span { display:block; font:600 12px var(--f-sans); letter-spacing:.08em; text-transform:uppercase; color:var(--acc-texto); }
+  .resultado b { display:block; font:600 28px var(--f-serif); color:var(--tinta); margin:4px 0 6px; }
+  .resultado p { margin:0; font:400 15px/1.5 var(--f-sans); color:var(--tinta-fraca); }
+  .rever { display:inline-block; margin-top:10px; font:600 14px var(--f-sans); color:var(--acc-texto); text-decoration:none; }
+  .rever:hover { text-decoration:underline; }
+</style>
+<script src="../../../core/atlas-storage.js"></script>
+<script src="../../../core/settings.js"></script>
+<script src="../../../core/atlas-demo.js"></script>
+<script src="../../../core/i18n.js"></script>
+<script src="../../../core/currency.js"></script>
+<script src="../../../core/atlas-boot.js"></script>
+<script src="../../../core/atlas-auth.js"></script>
+<script src="../../../core/atlas-secure.js"></script>
+<!--
+  ATLAS Academy · Curso 2 · Tokenização · Teste final · 02/12/2026
+  15 perguntas, 3 por módulo, diferentes das do fim de cada módulo.
+  Todos os fatos vêm dos módulos (fontes lá). Quiz em blocos:
+  .quiz[data-grupo] + window.QUIZ_GRUPOS, desenhado por _engine/modulo.js.
+-->
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-resumo" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></symbol>
+  <symbol id="i-capelo" viewBox="0 0 24 24"><path d="m2 9 10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/></symbol>
+  <symbol id="i-acao" viewBox="0 0 24 24"><path d="M3 20h18"/><path d="m4 15 5-5 4 3 7-7"/></symbol>
+  <symbol id="i-predio" viewBox="0 0 24 24"><path d="M3 21h18M5 21V10M19 21V10M9 21V10M15 21V10M2 10l10-6 10 6z"/></symbol>
+  <symbol id="i-barra" viewBox="0 0 24 24"><path d="M4 18h16l-2-6H6z"/><path d="M8 12l1.5-5h5L16 12"/></symbol>
+  <symbol id="i-mao" viewBox="0 0 24 24"><path d="M3 13h4l4 3h4a2 2 0 0 0 0-4h-3"/><path d="M7 17l4 3h5l5-5"/><circle cx="16" cy="6" r="3"/></symbol>
+  <symbol id="i-moeda" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M15 9.5c-.5-1-1.6-1.5-3-1.5-1.7 0-3 .8-3 2s1.3 1.7 3 2 3 .8 3 2-1.3 2-3 2c-1.4 0-2.5-.5-3-1.5M12 6v2M12 16v2"/></symbol>
+  <symbol id="i-seta" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+</svg>
+
+<header class="topo">
+  <a class="voltar" href="./">← Curso 2 · Tokenização</a>
+  <a class="ficha-estudo" href="../../nivel-1/">Curso 1 →</a>
+</header>
+
+<section id="resumo" class="resumo">
+  <div class="resumo-cabeca">
+    <span class="resumo-logo ico-art"><svg class="ico"><use href="#i-capelo"/></svg></span>
+    <div class="resumo-id">
+      <span class="eyebrow">Curso 2 · Tokenização · Teste final · Conteúdo de 01/12/2026</span>
+      <h1>Teste final<span class="ticker">o curso inteiro em 15 perguntas</span></h1>
+    </div>
+    <div class="resumo-notas">
+      <div class="nota"><span class="k">Tempo</span><b>8</b><small>min</small><span class="v">3 perguntas por módulo</span></div>
+    </div>
+  </div>
+
+  <div class="kpis">
+    <div class="kpi"><span class="k">Perguntas</span><b>15</b><span class="d">novas, diferentes das do fim de cada módulo</span></div>
+    <div class="kpi"><span class="k">Seu placar</span><b class="placar" id="placar">0/15</b><span class="d">atualiza a cada resposta</span></div>
+    <div class="kpi"><span class="k">Para passar bem</span><b>12</b><span class="d">acertos, 80% ou mais</span></div>
+    <div class="kpi"><span class="k">Explicação</span><b class="kpi-texto">Em toda pergunta</b><span class="d">aparece depois que você responde</span></div>
+    <div class="kpi"><span class="k">Revisão</span><b class="kpi-texto">Em cada bloco</b><span class="d">um quadro resume o módulo</span></div>
+    <div class="kpi"><span class="k">Recomeçar</span><b class="kpi-texto">Recarregue</b><span class="d">nada fica guardado</span></div>
+  </div>
+
+  <div class="resumo-colunas">
+    <div class="col"><h4>Como funciona</h4>
+      <p>São cinco blocos, um por módulo. Escolha uma resposta: a certa fica verde, a errada vermelha, e aparece a explicação. Cada bloco tem um quadro com os pontos principais do módulo, para revisar enquanto responde.</p></div>
+    <div class="col"><h4>O que cai</h4><ul>
+      <li>Ações tokenizadas e seus emissores</li>
+      <li>Tesouro americano e ouro em token</li>
+      <li>Crédito privado e calote</li>
+      <li>Stablecoins, reservas e paridade</li></ul></div>
+    <div class="col"><h4>Os módulos</h4><ul>
+      <li><a href="wall-street-na-blockchain.html">1 · Wall Street na blockchain</a></li>
+      <li><a href="tesouro-americano-na-blockchain.html">2 · Tesouro americano</a></li>
+      <li><a href="ouro-e-commodities-tokenizados.html">3 · Ouro e commodities</a></li>
+      <li><a href="credito-privado-tokenizado.html">4 · Crédito privado</a></li>
+      <li><a href="stablecoins-por-dentro.html">5 · Stablecoins por dentro</a></li></ul></div>
+  </div>
+</section>
+
+<nav id="nav-capitulos" class="nav-capitulos" aria-label="Blocos">
+  <div class="nav-trilho">
+    <a href="#resumo" class="on"><svg class="ico"><use href="#i-resumo"/></svg>Início</a>
+    <a href="#cap-1"><svg class="ico"><use href="#i-acao"/></svg><span class="n">1</span>Ações</a>
+    <a href="#cap-2"><svg class="ico"><use href="#i-predio"/></svg><span class="n">2</span>Tesouro</a>
+    <a href="#cap-3"><svg class="ico"><use href="#i-barra"/></svg><span class="n">3</span>Ouro</a>
+    <a href="#cap-4"><svg class="ico"><use href="#i-mao"/></svg><span class="n">4</span>Crédito</a>
+    <a href="#cap-5"><svg class="ico"><use href="#i-moeda"/></svg><span class="n">5</span>Stablecoins</a>
+    <a href="#cap-fim"><svg class="ico"><use href="#i-capelo"/></svg>Resultado</a>
+  </div>
+  <div class="nav-progresso"><i id="progresso"></i></div>
+</nav>
+
+<main class="grade">
+<article id="leitura" class="leitura">
+
+<section class="capitulo" id="cap-1">
+  <header class="cap-cabeca"><span class="cap-ico"><svg class="ico"><use href="#i-acao"/></svg></span><span class="cap-num">Bloco 1</span><h2>Wall Street na blockchain <span class="placar-grupo"></span></h2></header>
+  <div class="secao" id="s-m1" data-painel="m1"><div class="quiz" data-grupo="m1"></div></div>
+</section>
+
+<section class="capitulo" id="cap-2">
+  <header class="cap-cabeca"><span class="cap-ico"><svg class="ico"><use href="#i-predio"/></svg></span><span class="cap-num">Bloco 2</span><h2>Tesouro americano <span class="placar-grupo"></span></h2></header>
+  <div class="secao" id="s-m2" data-painel="m2"><div class="quiz" data-grupo="m2"></div></div>
+</section>
+
+<section class="capitulo" id="cap-3">
+  <header class="cap-cabeca"><span class="cap-ico"><svg class="ico"><use href="#i-barra"/></svg></span><span class="cap-num">Bloco 3</span><h2>Ouro e commodities <span class="placar-grupo"></span></h2></header>
+  <div class="secao" id="s-m3" data-painel="m3"><div class="quiz" data-grupo="m3"></div></div>
+</section>
+
+<section class="capitulo" id="cap-4">
+  <header class="cap-cabeca"><span class="cap-ico"><svg class="ico"><use href="#i-mao"/></svg></span><span class="cap-num">Bloco 4</span><h2>Crédito privado <span class="placar-grupo"></span></h2></header>
+  <div class="secao" id="s-m4" data-painel="m4"><div class="quiz" data-grupo="m4"></div></div>
+</section>
+
+<section class="capitulo" id="cap-5">
+  <header class="cap-cabeca"><span class="cap-ico"><svg class="ico"><use href="#i-moeda"/></svg></span><span class="cap-num">Bloco 5</span><h2>Stablecoins por dentro <span class="placar-grupo"></span></h2></header>
+  <div class="secao" id="s-m5" data-painel="m5"><div class="quiz" data-grupo="m5"></div></div>
+</section>
+
+<section class="capitulo" id="cap-fim">
+  <header class="cap-cabeca"><span class="cap-ico"><svg class="ico"><use href="#i-capelo"/></svg></span><span class="cap-num">Fim</span><h2>Seu resultado</h2></header>
+  <div class="secao" id="s-fim" data-painel="depois">
+    <p>Responda as 15 perguntas e a nota aparece aqui.</p>
+    <div class="resultado" id="resultado" hidden><span>Resultado</span><b></b><p></p></div>
+    <p class="destaque-txt"><strong>Lembrete:</strong> o curso é educativo. Antes de comprar qualquer token, use os checklists de cada módulo: quem emite, onde está o ativo, quem pode resgatar e o que acontece se der errado.</p>
+  </div>
+</section>
+
+</article>
+
+<aside id="trilho" class="trilho">
+<div id="paineis" class="paineis">
+
+  <figure id="viz-m1" class="viz on" data-tipo="ficha">
+    <div class="viz-rotulo"><span>Para lembrar</span><span class="viz-secao">Módulo 1</span></div>
+    <h3 class="viz-titulo">Ações tokenizadas</h3>
+    <p class="viz-sub">Wall Street na blockchain</p>
+    <div class="viz-corpo viz-html">
+      <dl class="fatos">
+        <dt>Tamanho</dt><dd>US$ 2,9 bi em todas as versões (01/12/2026)</dd>
+        <dt>Emissores</dt><dd>8: Ondo, xStocks, bStocks, Robinhood, Coinbase e outros</dd>
+        <dt>O que você tem</dt><dd>Exposição ao preço, quase sempre sem voto</dd>
+        <dt>Quem guarda</dt><dd>Alpaca, em 5 dos 8 emissores</dd>
+        <dt>Mais tokenizada</dt><dd>NVIDIA, em 6 versões</dd>
+      </dl>
+      <a class="rever" href="wall-street-na-blockchain.html">Rever o módulo 1 →</a>
+      <dl class="mini"><span class="mini-t">O que significa</span>
+        <div><dt>Emissor</dt><dd>empresa que cria o token e promete o lastro.</dd></div>
+        <div><dt>Custodiante</dt><dd>quem guarda o ativo de verdade.</dd></div>
+      </dl>
+    </div>
+    <figcaption class="viz-rodape"><span class="viz-fonte">Fontes no <a href="wall-street-na-blockchain.html#fontes">módulo 1</a></span><span class="selo selo-ok">✓ verificado</span></figcaption>
+  </figure>
+
+  <figure id="viz-m2" class="viz" data-tipo="ficha">
+    <div class="viz-rotulo"><span>Para lembrar</span><span class="viz-secao">Módulo 2</span></div>
+    <h3 class="viz-titulo">Tesouro tokenizado</h3>
+    <p class="viz-sub">Emprestar ao governo dos EUA, em token</p>
+    <div class="viz-corpo viz-html">
+      <dl class="fatos">
+        <dt>Tamanho</dt><dd>≈ US$ 14,7 bi em 25 produtos (out/2026)</dd>
+        <dt>Rendimento</dt><dd>≈ 3,6% ao ano, segue os juros dos EUA</dd>
+        <dt>Maior produto</dt><dd>USYC, da Circle</dd>
+        <dt>BUIDL e OUSG</dt><dd>Só investidor qualificado (US$ 5 mi+)</dd>
+        <dt>Aberto a estrangeiros</dt><dd>USDY, da Ondo, conforme o país</dd>
+      </dl>
+      <a class="rever" href="tesouro-americano-na-blockchain.html">Rever o módulo 2 →</a>
+      <dl class="mini"><span class="mini-t">O que significa</span>
+        <div><dt>Título do Tesouro</dt><dd>empréstimo ao governo dos EUA.</dd></div>
+        <div><dt>Investidor qualificado</dt><dd>quem tem muito dinheiro investido; nos EUA, US$ 5 mi+.</dd></div>
+      </dl>
+    </div>
+    <figcaption class="viz-rodape"><span class="viz-fonte">Fontes no <a href="tesouro-americano-na-blockchain.html#fontes">módulo 2</a></span><span class="selo selo-ok">✓ verificado</span></figcaption>
+  </figure>
+
+  <figure id="viz-m3" class="viz" data-tipo="ficha">
+    <div class="viz-rotulo"><span>Para lembrar</span><span class="viz-secao">Módulo 3</span></div>
+    <h3 class="viz-titulo">Ouro tokenizado</h3>
+    <p class="viz-sub">Uma barra no cofre, um token na carteira</p>
+    <div class="viz-corpo viz-html">
+      <dl class="fatos">
+        <dt>Tamanho</dt><dd>US$ 4,97 bi em todas as versões</dd>
+        <dt>Os dois maiores</dt><dd>XAUT (Tether, Suíça) e PAXG (Paxos, Londres)</dd>
+        <dt>1 token</dt><dd>1 onça troy, ≈ 31,1 g</dd>
+        <dt>Ouro na mão</dt><dd>Só barra inteira, ≈ 430 onças</dd>
+        <dt>Na B3</dt><dd>GOLD11, fundo em reais que sente o dólar</dd>
+      </dl>
+      <a class="rever" href="ouro-e-commodities-tokenizados.html">Rever o módulo 3 →</a>
+      <dl class="mini"><span class="mini-t">O que significa</span>
+        <div><dt>Onça troy</dt><dd>medida de metal precioso, ≈ 31,1 gramas.</dd></div>
+        <div><dt>Número de série</dt><dd>identifica a barra que lastreia seu token.</dd></div>
+      </dl>
+    </div>
+    <figcaption class="viz-rodape"><span class="viz-fonte">Fontes no <a href="ouro-e-commodities-tokenizados.html#fontes">módulo 3</a></span><span class="selo selo-ok">✓ verificado</span></figcaption>
+  </figure>
+
+  <figure id="viz-m4" class="viz" data-tipo="ficha">
+    <div class="viz-rotulo"><span>Para lembrar</span><span class="viz-secao">Módulo 4</span></div>
+    <h3 class="viz-titulo">Crédito privado</h3>
+    <p class="viz-sub">Empréstimos que viram token</p>
+    <div class="viz-corpo viz-html">
+      <dl class="fatos">
+        <dt>De onde vem o juro</dt><dd>De quem pegou o dinheiro emprestado</dd>
+        <dt>Rendimento</dt><dd>syrupUSDC ≈ 4,8% a.a. (ago/2026)</dd>
+        <dt>Garantia</dt><dd>Maple: 173,9% em cripto · Figure: a casa</dd>
+        <dt>Fatias</dt><dd>Júnior perde primeiro e ganha mais</dd>
+        <dt>Calote</dt><dd>Maple, dez/2022: US$ 36 mi da Orthogonal</dd>
+      </dl>
+      <a class="rever" href="credito-privado-tokenizado.html">Rever o módulo 4 →</a>
+      <dl class="mini"><span class="mini-t">O que significa</span>
+        <div><dt>Sobrecolateralizado</dt><dd>garantia maior que o empréstimo.</dd></div>
+        <div><dt>Pool</dt><dd>dinheiro de vários investidores juntado para emprestar.</dd></div>
+      </dl>
+    </div>
+    <figcaption class="viz-rodape"><span class="viz-fonte">Fontes no <a href="credito-privado-tokenizado.html#fontes">módulo 4</a></span><span class="selo selo-ok">✓ verificado</span></figcaption>
+  </figure>
+
+  <figure id="viz-m5" class="viz" data-tipo="ficha">
+    <div class="viz-rotulo"><span>Para lembrar</span><span class="viz-secao">Módulo 5</span></div>
+    <h3 class="viz-titulo">Stablecoins</h3>
+    <p class="viz-sub">O dólar que virou token</p>
+    <div class="viz-corpo viz-html">
+      <dl class="fatos">
+        <dt>As maiores</dt><dd>USDT US$ 173,2 bi · USDC US$ 68,8 bi</dd>
+        <dt>Quatro tipos</dt><dd>Dólar, cripto, sintética e algorítmica</dd>
+        <dt>Paridade</dt><dd>Resgate no emissor + arbitragem</dd>
+        <dt>Sustos</dt><dd>USDC a US$ 0,88 (2023) · UST a zero (2022)</dd>
+        <dt>Lei GENIUS</dt><dd>Reserva 1 por 1 e sem juro ao detentor</dd>
+      </dl>
+      <a class="rever" href="stablecoins-por-dentro.html">Rever o módulo 5 →</a>
+      <dl class="mini"><span class="mini-t">O que significa</span>
+        <div><dt>Lastro</dt><dd>o que existe por trás do token.</dd></div>
+        <div><dt>Atestado</dt><dd>conferência dos números num dia; não é auditoria.</dd></div>
+      </dl>
+    </div>
+    <figcaption class="viz-rodape"><span class="viz-fonte">Fontes no <a href="stablecoins-por-dentro.html#fontes">módulo 5</a></span><span class="selo selo-ok">✓ verificado</span></figcaption>
+  </figure>
+
+  <figure id="viz-depois" class="viz" data-tipo="ficha">
+    <div class="viz-rotulo"><span>Depois do curso</span><span class="viz-secao">Fim</span></div>
+    <h3 class="viz-titulo">Para onde ir agora</h3>
+    <p class="viz-sub">Use o que aprendeu com dados reais</p>
+    <div class="viz-corpo viz-html">
+      <ul class="linhas">
+        <li><span class="logo p">M</span><b><a href="../../../mercado/index.html?aba=rwa">Mercado · RWA</a></b><em>ativos tokenizados ao vivo</em></li>
+        <li><span class="logo p">D</span><b><a href="../../../mercado/index.html?aba=defi">Mercado · DeFi</a></b><em>total em stablecoins</em></li>
+        <li><span class="logo p">R</span><b><a href="../../../mercado/index.html?aba=rendimentos">Mercado · Rendimentos</a></b><em>Tesouro × crédito × DeFi</em></li>
+        <li><span class="logo p">C1</span><b><a href="../../nivel-1/">Curso 1 · Criptoeconomia</a></b><em>a base: blockchain, DeFi, custódia</em></li>
+      </ul>
+      <div class="caixa-p"><b>Dica:</b> abra a aba RWA do Mercado e tente dizer, para cada classe, quem emite, onde está o ativo e quem pode comprar. Se conseguir, o curso cumpriu o papel.</div>
+      <dl class="mini"><span class="mini-t">O que significa</span>
+        <div><dt>RWA</dt><dd>ativos do mundo real levados para a blockchain.</dd></div>
+        <div><dt>Tokenização</dt><dd>transformar a posse de um ativo em token.</dd></div>
+      </dl>
+    </div>
+    <figcaption class="viz-rodape"><span class="viz-fonte">ATLAS Academy</span><span class="selo selo-dos">dossiê</span></figcaption>
+  </figure>
+
+</div>
+</aside>
+</main>
+
+<nav class="prox-modulo" aria-label="Navegação do curso">
+  <a class="pm-volta" href="stablecoins-por-dentro.html">← Módulo 5 · Stablecoins por dentro</a>
+  <a class="pm-card" href="./"><span class="eyebrow">Curso 2 · Tokenização</span><b>Voltar ao índice do curso</b><small>5 módulos e o teste final</small></a>
+</nav>
+<p class="aviso-art">Conteúdo educativo. Não é recomendação de investimento nem oferta de compra ou venda. Fatos conferidos nos módulos, com fontes acessadas em 01/12/2026. ATLAS Academy.</p>
+
+<script>
+window.QUIZ_GRUPOS = {
+  m1: [
+    ["Na maioria dos casos, o que o token de uma ação tokenizada dá a quem compra?", ["Voto na assembleia da empresa", "Exposição ao preço da ação, por contrato com o emissor", "Nome no livro de acionistas"], 1, "Na maioria dos emissores é um certificado, nota ou derivativo: acompanha o preço, sem voto. Módulo 1."],
+    ["Por que a NVIDIA aparece em seis tokens diferentes?", ["Porque tem seis classes de ação", "Porque cada emissor lança a sua versão da mesma ação", "Porque cada token é de uma bolsa"], 1, "A ação por trás é a mesma; muda quem emite e o ticker (X, B, ON…). Módulo 1."],
+    ["Qual corretora americana guarda as ações para 5 dos 8 emissores?", ["Alpaca", "Charles Schwab", "Interactive Brokers"], 0, "A Alpaca é a custodiante mais citada no módulo 1."]
+  ],
+  m2: [
+    ["Comprar um token de Tesouro é, na prática…", ["Comprar uma ação do governo", "Emprestar dinheiro ao governo dos EUA, por meio de um fundo", "Apostar no dólar"], 1, "O título é um empréstimo ao governo; o token representa cota de um fundo que compra esses títulos. Módulo 2."],
+    ["Se o Fed corta os juros, o rendimento desses tokens…", ["Sobe", "Cai, porque os títulos novos rendem menos", "Não muda"], 1, "O fundo compra títulos novos o tempo todo; juro menor no Fed é rendimento menor no token. Módulo 2."],
+    ["Qual era o maior produto de Tesouro tokenizado no rwa.xyz?", ["BUIDL, da BlackRock", "USYC, da Circle", "BENJI, da Franklin"], 1, "O USYC, da Circle, tinha cerca de US$ 2,4 bi. Módulo 2."]
+  ],
+  m3: [
+    ["O que existe por trás de cada XAUT ou PAXG?", ["Um fundo de mineradoras", "Uma onça de uma barra específica, com número de série, em cofre", "Um contrato futuro de ouro"], 1, "Dá para consultar a barra pelo endereço da carteira. Módulo 3."],
+    ["Quem tem 10 PAXG e quer sair do investimento, na prática…", ["Recebe 10 onças em casa", "Vende o token ou resgata em dinheiro", "Troca por GOLD11"], 1, "Ouro físico só a partir de uma barra inteira, perto de 430 onças. Módulo 3."],
+    ["Qual é a diferença básica entre PAXG e GOLD11?", ["Nenhuma", "O token negocia 24 h na carteira cripto; o GOLD11 é em reais, pela corretora", "O GOLD11 é token na blockchain"], 1, "Os dois seguem o ouro, com riscos e acessos diferentes. Módulo 3."]
+  ],
+  m4: [
+    ["Por que o crédito privado rende mais que o Tesouro tokenizado?", ["Porque é mais novo", "Porque o devedor pode não pagar: é o prêmio pelo risco", "Porque é garantido pelo governo"], 1, "A diferença (≈ 4,8% contra ≈ 3,6% em 2026) paga o risco de calote. Módulo 4, capítulo 4."],
+    ["Na Maple, em fev/2026, a garantia era de 173,9%. O que isso quer dizer?", ["Para cada US$ 100 emprestados, US$ 174 de garantia", "O pool rendeu 173,9%", "A perda máxima é 73,9%"], 0, "US$ 1,44 bi em garantias para US$ 831 mi emprestados. Módulo 4, capítulo 2."],
+    ["Num calote, qual fatia de um pool dividido perde primeiro?", ["A sênior", "A júnior", "As duas igualmente"], 1, "A júnior absorve as primeiras perdas e, em troca, ganha juro maior. Módulo 4."]
+  ],
+  m5: [
+    ["Um USDC vale US$ 0,99 numa corretora. O que faz o preço voltar a US$ 1?", ["O governo compra os tokens", "Arbitragem: comprar a 0,99 e resgatar por 1 no emissor", "Nada, o preço fica ali"], 1, "A compra barata para resgatar empurra o preço de volta. Módulo 5, capítulo 3."],
+    ["De onde vem a estabilidade do USDe, da Ethena?", ["Dólar guardado em banco", "Ether em staking + posição vendida no mercado futuro", "Troca automática por outro token"], 1, "É uma stablecoin sintética: uma posição anula a outra. Módulo 5, capítulo 4."],
+    ["O atestado trimestral da Tether é o mesmo que uma auditoria completa?", ["Sim", "Não: o atestado confere os números de um dia", "Só no Brasil"], 1, "A auditoria examina a empresa inteira ao longo do ano. Módulo 5, capítulo 4."]
+  ]
+};
+</script>
+<script src="../../_engine/modulo.js"></script>
+</body>
+</html>
