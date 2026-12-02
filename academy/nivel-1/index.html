@@ -81,9 +81,9 @@
     <script>
       (function () {
         var rota = /^#[a-z0-9]+(\/[a-z]+)?$/.test(location.hash) ? location.hash : "";
-        /* protótipos do cabeçalho (01/12/2026): ?cabecalho=a|b|c passa para o curso */
-        var cab = location.search.match(/[?&]cabecalho=([abc])\b/);
-        document.getElementById("ac-frame").src = "curso/index.html" + (cab ? "?cabecalho=" + cab[1] : "") + rota;
+        /* ?v= muda quando o index do curso muda: sem isso o navegador
+           reaproveita da memória a página antiga do iframe (01/12/2026) */
+        document.getElementById("ac-frame").src = "curso/index.html?v=cab-1" + rota;
       })();
     </script>
     <style>
