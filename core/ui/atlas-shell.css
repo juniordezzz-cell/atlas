@@ -1448,7 +1448,13 @@ html.atlas-moldura {
 html.atlas-moldura[data-moldura="aberta"] { --atm-w: var(--atm-aberto); }
 
 /* a página anda para o lado do trilho */
-html.atlas-moldura body { padding-left: var(--atm-w); transition: padding-left .22s ease; }
+html.atlas-moldura body { padding-left: var(--atm-w); }
+/* Transições só depois da montagem (atm-pronta, posta pelo
+   atlas-moldura.js dois quadros depois de ligar). Sem isso, toda página
+   abria com o conteúdo deslizando 68 px para a direita (o trilho entra
+   depois da primeira pintura) e, com o menu guardado aberto, o trilho
+   crescia na frente da pessoa. Abrir/recolher continua animado. */
+html.atlas-moldura.atm-pronta body { transition: padding-left .22s ease; }
 
 /* ---------- o trilho ---------- */
 .atm-trilho {
@@ -1469,7 +1475,7 @@ html.atlas-moldura body { padding-left: var(--atm-w); transition: padding-left .
   overflow-y: auto;
   scrollbar-width: none;
   font-family: "Inter", "Segoe UI", system-ui, sans-serif;
-  transition: width .22s ease, transform .22s ease;
+  /* transição: só com .atm-pronta (ver o bloco do body acima) */
 }
 .atm-trilho::-webkit-scrollbar { display: none; }
 .atm-ic { width: 19px; height: 19px; flex: none; }
@@ -1481,7 +1487,9 @@ html.atlas-moldura body { padding-left: var(--atm-w); transition: padding-left .
    o alinhamento no Mercado e no Dashboard. */
 .atm-topo { display: flex; align-items: center; justify-content: space-between; gap: 6px; height: 60px; margin-bottom: 8px; flex: none; }
 .atm-marca { display: flex; align-items: center; gap: 10px; padding: 0 2px; color: var(--atm-texto); text-decoration: none; min-width: 0; }
-.atm-marca img { width: 42px; height: 42px; flex: none; object-fit: contain; transition: width .22s ease, height .22s ease; }
+.atm-marca img { width: 42px; height: 42px; flex: none; object-fit: contain; }
+html.atm-pronta .atm-trilho { transition: width .22s ease, transform .22s ease; }
+html.atm-pronta .atm-marca img { transition: width .22s ease, height .22s ease; }
 .atm-marca__txt { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
 .atm-marca__txt b { font-size: 21px; font-weight: 700; letter-spacing: .16em; line-height: 1; }
 .atm-marca__txt small { font: 500 10px/1.2 "Inter", "Segoe UI", system-ui, sans-serif; color: var(--atm-apagado); letter-spacing: .01em; white-space: nowrap; }
@@ -1648,7 +1656,7 @@ html.atlas-moldura body { padding-left: var(--atm-w); transition: padding-left .
   html.atlas-moldura .atm-menu-cel { display: grid; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .atm-trilho, .atm-rot, .atm-seta, .atm-veu, html.atlas-moldura body { transition: none; }
+  .atm-trilho, html.atm-pronta .atm-trilho, .atm-rot, .atm-seta, .atm-veu, html.atlas-moldura body, html.atlas-moldura.atm-pronta body { transition: none; }
 }
 
 /* ===================================================================
@@ -1690,7 +1698,8 @@ html.atlas-moldura[data-moldura-mod="trade"] .app > .brand-cell,
 html.atlas-moldura[data-moldura-mod="trade"] .app > nav.nav { display: none !important; }
 
 /* DeFi: a barra de topo é fixa e já tem o submenu; perde só a marca */
-html.atlas-moldura[data-moldura-mod="defi"] header.topnav { left: var(--atm-w); transition: left .22s ease; }
+html.atlas-moldura[data-moldura-mod="defi"] header.topnav { left: var(--atm-w); }
+html.atlas-moldura.atm-pronta[data-moldura-mod="defi"] header.topnav { transition: left .22s ease; }
 html.atlas-moldura[data-moldura-mod="defi"] header.topnav .brand { display: none !important; }
 
 /* Mercado: a volta e a marca próprias saem (o trilho faz esse papel) */

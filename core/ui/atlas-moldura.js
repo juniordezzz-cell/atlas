@@ -414,6 +414,9 @@
     montarBotaoCel();
     definir(celular() ? false : ler(CHAVE_ABERTA) === "1");
     sincronizar();
+    /* liga as transições só depois da primeira pintura já no lugar
+       (atlas-shell.css: html.atm-pronta). Página abre sem deslizar. */
+    requestAnimationFrame(function () { requestAnimationFrame(function () { html.classList.add("atm-pronta"); }); });
 
     /* módulos que redesenham o próprio topo ou as abas (Trade, Mercado)
        tiram o submenu do lugar: um observador o devolve */

@@ -200,7 +200,9 @@
    Mercado trocando de aba sem apagar a tela. */
 /* v111 = ferramenta Radar de Baleias (Ferramentas/radar-de-baleias/): baleias
    da Hyperliquid, movimentos, carteiras acompanhadas e ficha com gráfico. */
-var VERSAO = "atlas-v111";
+/* v112 = moldura sem deslizar ao abrir a página: as transições do trilho e
+   do padding só ligam depois da montagem (html.atm-pronta). */
+var VERSAO = "atlas-v112";
 var CACHE = VERSAO;
 
 /* A casca: o que precisa existir para o ATLAS abrir sem rede. Não é o
