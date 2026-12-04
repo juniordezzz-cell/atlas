@@ -1,0 +1,65 @@
+name: Radar de Baleias · coleta (30 min)
+
+# Coleta as ~2.000 maiores carteiras da Hyperliquid, tira a foto das posições e
+# gera os movimentos. Publica 3 JSON na branch radar-dados (um commit órfão só,
+# com --force, para não encher o histórico). O site lê por raw.githubusercontent.
+# Desenho: docs/superpowers/specs/2026-12-03-radar-de-baleias-design.md
+# Registro: docs/radar-de-baleias-2026-12-04.md
+#
+# O cron do GitHub atrasa (às vezes horas). Aceitável: a ficha da carteira no
+# site é sempre ao vivo; só o Panorama e os Movimentos dependem desta coleta.
+on:
+  schedule:
+    - cron: "*/30 * * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["Ferramentas/radar-de-baleias/**", ".github/workflows/radar-baleias.yml"]
+
+concurrency:
+  group: radar-baleias
+  cancel-in-progress: false
+
+jobs:
+  testes:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '24'
+      - run: node --test Ferramentas/radar-de-baleias/*.test.cjs
+
+  coleta:
+    needs: testes
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '24'
+      - name: Foto anterior
+        run: |
+          mkdir -p /tmp/anterior
+          if git fetch --depth=1 origin radar-dados 2>/dev/null; then
+            for f in posicoes.json movimentos.json; do
+              git show FETCH_HEAD:$f > /tmp/anterior/$f 2>/dev/null || rm -f /tmp/anterior/$f
+            done
+          fi
+          ls -la /tmp/anterior
+      - name: Coletar
+        run: node Ferramentas/radar-de-baleias/coletor/coletar.mjs /tmp/saida /tmp/anterior
+      - name: Publicar na branch radar-dados
+        run: |
+          cd /tmp/saida
+          git init -q -b radar-dados
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add baleias.json posicoes.json movimentos.json
+          git commit -q -m "Radar de Baleias: coleta $(date -u +%Y-%m-%dT%H:%MZ)"
+          git push -q --force "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" radar-dados

@@ -171,7 +171,30 @@
       .sort(function (a, b) { return b.t - a.t; });
   }
 
+  /* Foto compacta para o arquivo: endereços numa lista só, cada
+     posição numa linha curta, números com 6 algarismos. Cabe no
+     celular mesmo com dezenas de milhares de posições. */
+  var COLS = ["e", "coin", "lado", "tam", "valor", "entrada", "liq", "pnl", "roe", "alav", "funding"];
+  function curto(v) { return typeof v === "number" ? Number(v.toPrecision(6)) : v; }
+  function compactarFoto(posicoes) {
+    var ends = [], idx = {};
+    var linhas = (posicoes || []).map(function (p) {
+      if (idx[p.end] == null) { idx[p.end] = ends.length; ends.push(p.end); }
+      return [idx[p.end], p.coin, p.lado === "long" ? 1 : -1, curto(p.tam), curto(p.valor), curto(p.entrada),
+              p.liq == null ? null : curto(p.liq), curto(p.pnl), curto(p.roe), p.alav, curto(p.funding)];
+    });
+    return { cols: COLS, ends: ends, linhas: linhas };
+  }
+  function expandirFoto(c) {
+    if (!c || !Array.isArray(c.linhas) || !Array.isArray(c.ends)) return [];
+    return c.linhas.map(function (l) {
+      return { end: c.ends[l[0]], coin: l[1], lado: l[2] === 1 ? "long" : "short", tam: l[3], valor: l[4], entrada: l[5],
+               liq: l[6], pnl: l[7], roe: l[8], alav: l[9], funding: l[10] };
+    });
+  }
+
   return {
+    compactarFoto: compactarFoto, expandirFoto: expandirFoto,
     normalizarEndereco: normalizarEndereco, ehXyz: ehXyz, rotuloMoeda: rotuloMoeda,
     escolherBaleias: escolherBaleias, posicoesDe: posicoesDe, resumoMercado: resumoMercado, resumoTodos: resumoTodos,
     diferencas: diferencas, juntarFills: juntarFills, notaBot: notaBot, marcadores: marcadores, porDia: porDia

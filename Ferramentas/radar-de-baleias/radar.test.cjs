@@ -132,3 +132,17 @@ test("porDia agrupa por dia, moeda e direção com preço médio ponderado", () 
   assert.equal(abre.pnl, 5);
   assert.equal(abre.n, 2);
 });
+
+test("compactarFoto e expandirFoto vão e voltam; arquivo vazio vira lista vazia", () => {
+  const ps = [...R.posicoesDe(estado([{ coin: "BTC", szi: -2, liq: 150.123456789 }]), A), ...R.posicoesDe(estado([{ coin: "ETH", szi: 1, liq: null }]), B), ...R.posicoesDe(estado([{ coin: "SOL", szi: 3 }]), A)];
+  const c = R.compactarFoto(ps);
+  assert.deepEqual(c.ends, [A, B]);
+  const v = R.expandirFoto(JSON.parse(JSON.stringify(c)));
+  assert.equal(v.length, 3);
+  assert.equal(v[0].end, A);
+  assert.equal(v[0].lado, "short");
+  assert.equal(v[0].liq, 150.123);
+  assert.equal(v[1].liq, null);
+  assert.equal(v[2].coin, "SOL");
+  assert.deepEqual(R.expandirFoto(null), []);
+});
