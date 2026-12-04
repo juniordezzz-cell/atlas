@@ -18,6 +18,9 @@ test("rotuloMoeda e ehXyz tiram o prefixo da dex xyz", () => {
   assert.equal(R.rotuloMoeda("BTC"), "BTC");
   assert.equal(R.ehXyz("xyz:SP500"), true);
   assert.equal(R.ehXyz("BTC"), false);
+  assert.equal(R.rotuloMoeda("io:ANTH"), "ANTH");
+  assert.equal(R.dexDe("io:ANTH"), "io");
+  assert.equal(R.dexDe("BTC"), null);
 });
 
 function linha(end, saldo, vlmMes, pnlMes) {
@@ -120,6 +123,11 @@ test("marcadores: compra verde embaixo, venda vermelha em cima, só da moeda ped
   assert.equal(m[0].time, 60);
   assert.equal(m[0].position, "belowBar");
   assert.equal(m[1].position, "aboveBar");
+  const v = R.marcadores([fill({ time: 3600000 + 1000 }), fill({ time: 3600000 + 5000, sz: "2" }), fill({ time: 3600000 + 9000, side: "A" })], "BTC", 3600);
+  assert.equal(v.length, 2, "uma seta por vela e por lado");
+  assert.equal(v[0].time, 3600);
+  assert.equal(v.find(x => x.position === "belowBar").n, 2);
+  assert.equal(v.find(x => x.position === "belowBar").usd, 300);
 });
 
 test("porDia agrupa por dia, moeda e direção com preço médio ponderado", () => {

@@ -27,3 +27,4 @@ Forma suave (escala única de cantos em `core/ui/atlas-shell.css`, superfícies 
 Mercado · Rendimentos como vitrine de pools (top 10 por nota/razão, busca por ativo, tabela com filtros): [registro de 29/11](docs/rendimentos-pools-2026-11-29.md).
 Fundamentos de Protocolo (ferramenta nova: volume, taxas, receita do token e anos de receita, 7/30/90 dias e 1 ano): [registro de 28/11](docs/fundamentos-2026-11-28.md).
 Hub de Ferramentas (pages/ferramentas.html virou um quadro com as 4 seções lado a lado e cards compactos com busca; menu lateral em ordem alfabética): [registro de 30/11](docs/ferramentas-hub-2026-11-30.md).
+Radar de Baleias (Hyperliquid: Panorama long×short, Movimentos, Minhas, Do Claude em `claude.json`, ficha com compras/vendas no gráfico; coletor de 30 min no GitHub Actions grava na branch `radar-dados`): [registro de 04/12](docs/radar-de-baleias-2026-12-04.md).

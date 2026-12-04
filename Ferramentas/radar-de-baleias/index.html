@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-module="tools">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Radar de Baleias do ATLAS: as maiores posições da Hyperliquid, o que mudou nelas e a ficha de cada carteira com as compras e vendas no gráfico.">
+<title>Radar de Baleias — ATLAS</title>
+<link rel="icon" type="image/png" href="../../assets/iconeatlas.png">
+<link rel="stylesheet" href="../../themes/atlas-fonts.css">
+<link rel="stylesheet" href="../../core/ui/atlas-shell.css">
+<link rel="stylesheet" href="../_comum/ferramenta.css?v=3">
+<link rel="stylesheet" href="estilo.css?v=1">
+<!-- Trava de login do ATLAS: sem sessão autorizada, vai para pages/login.html. -->
+<script src="../../core/atlas-auth.js"></script>
+<script src="../../core/atlas-secure.js"></script>
+<!-- Cenário de fundo do ATLAS (piloto 15/10/2026). Registro: docs/visual-ferramentas-2026-10-15.md -->
+<link rel="stylesheet" href="../../core/ui/atlas-cenario.css?v=5">
+<script type="module" src="../../core/ui/atlas-cenario.js?v=3"></script>
+</head>
+<body>
+<!-- Radar de Baleias (04/12/2026). Registro: docs/radar-de-baleias-2026-12-04.md
+     Foto das baleias: coletor no GitHub Actions → branch radar-dados.
+     Ficha da carteira: ao vivo pela API pública da Hyperliquid.
+     Contas: radar.js · Abas: app.js · Ficha: ficha.js -->
+<div class="wrap wrap--larga">
+
+  <header class="top rb-top">
+    <div>
+      <a class="voltar" href="../../pages/ferramentas.html">← Ferramentas</a>
+      <h1>Radar de <span>Baleias</span></h1>
+      <p class="sub">As maiores posições da Hyperliquid, o que mudou nelas e onde cada carteira comprou e vendeu.</p>
+      <p class="estudo">Ferramenta de estudo. Mostra o que as carteiras fazem, não o que você deve fazer.</p>
+    </div>
+    <form class="rb-busca" id="rb-busca" autocomplete="off">
+      <input id="rb-busca-end" type="search" placeholder="Colar endereço 0x… para abrir a ficha" aria-label="Endereço da carteira">
+      <button class="btn btn--principal" type="submit">Abrir</button>
+    </form>
+  </header>
+
+  <div class="rb-barra">
+    <div class="toggle" role="tablist" aria-label="Seções do radar" id="rb-abas">
+      <button type="button" role="tab" data-aba="panorama" aria-selected="true">Panorama</button>
+      <button type="button" role="tab" data-aba="movimentos" aria-selected="false">Movimentos</button>
+      <button type="button" role="tab" data-aba="minhas" aria-selected="false">Minhas<span class="rb-cont" id="rb-cont-minhas"></span></button>
+      <button type="button" role="tab" data-aba="claude" aria-selected="false">Do Claude<span class="rb-cont" id="rb-cont-claude"></span></button>
+    </div>
+    <p class="status rb-foto" id="rb-foto" role="status">Carregando a foto das baleias…</p>
+  </div>
+
+  <!-- ============ PANORAMA ============ -->
+  <section id="aba-panorama" class="rb-aba">
+    <div class="rb-mercados" id="rb-mercados" role="group" aria-label="Mercado"></div>
+    <div class="resultados rb-resumo" id="rb-resumo"></div>
+    <div class="rb-filtros">
+      <div class="toggle" role="group" aria-label="Lado" id="rb-lado">
+        <button type="button" data-v="todos" aria-selected="true">Todos</button>
+        <button type="button" data-v="long" aria-selected="false">Long</button>
+        <button type="button" data-v="short" aria-selected="false">Short</button>
+      </div>
+      <div class="toggle" role="group" aria-label="Tamanho mínimo" id="rb-min">
+        <button type="button" data-v="10000" aria-selected="false">US$ 10 mil+</button>
+        <button type="button" data-v="100000" aria-selected="true">US$ 100 mil+</button>
+        <button type="button" data-v="1000000" aria-selected="false">US$ 1 mi+</button>
+      </div>
+    </div>
+    <div class="tabela rb-tabela">
+      <table>
+        <thead><tr id="rb-cab"></tr></thead>
+        <tbody id="rb-linhas"></tbody>
+      </table>
+    </div>
+    <div class="acoes"><button class="btn" type="button" id="rb-mais" hidden>Mostrar mais</button><p class="status" id="rb-nota-tabela"></p></div>
+  </section>
+
+  <!-- ============ MOVIMENTOS ============ -->
+  <section id="aba-movimentos" class="rb-aba" hidden>
+    <div class="rb-filtros">
+      <select class="rb-select" id="mv-mercado" aria-label="Mercado"><option value="">Todos os mercados</option></select>
+      <div class="toggle" role="group" aria-label="Tipo de movimento" id="mv-tipo">
+        <button type="button" data-v="" aria-selected="true">Todos</button>
+        <button type="button" data-v="abriu" aria-selected="false">Abriu</button>
+        <button type="button" data-v="aumentou" aria-selected="false">Aumentou</button>
+        <button type="button" data-v="reduziu" aria-selected="false">Reduziu</button>
+        <button type="button" data-v="fechou" aria-selected="false">Fechou</button>
+        <button type="button" data-v="virou" aria-selected="false">Virou</button>
+        <button type="button" data-v="liquidada" aria-selected="false">Liquidada</button>
+      </div>
+      <div class="toggle" role="group" aria-label="Tamanho mínimo" id="mv-min">
+        <button type="button" data-v="50000" aria-selected="false">US$ 50 mil+</button>
+        <button type="button" data-v="500000" aria-selected="true">US$ 500 mil+</button>
+        <button type="button" data-v="5000000" aria-selected="false">US$ 5 mi+</button>
+      </div>
+      <label class="rb-chk"><input type="checkbox" id="mv-acomp">Só as que acompanho</label>
+    </div>
+    <div class="bloco rb-feed" id="mv-lista"></div>
+  </section>
+
+  <!-- ============ MINHAS ============ -->
+  <section id="aba-minhas" class="rb-aba" hidden>
+    <form class="bloco rb-add" id="mi-form" autocomplete="off">
+      <div class="campo"><label for="mi-end">Endereço da carteira</label><input id="mi-end" placeholder="0x…" required></div>
+      <div class="campo"><label for="mi-apelido">Apelido (opcional)</label><input id="mi-apelido" placeholder="Ex.: short gigante de BTC" maxlength="40"></div>
+      <button class="btn btn--principal" type="submit">Acompanhar</button>
+      <p class="campo__nota" id="mi-erro" role="alert"></p>
+    </form>
+    <div class="rb-avisos-cfg"><button class="btn" type="button" id="rb-notif">Avisar também pelo navegador</button><span class="status">Com esta aba aberta, o radar confere suas carteiras a cada minuto e avisa quando elas abrem, fecham ou mudam uma posição.</span></div>
+    <div class="rb-cartoes" id="mi-lista"></div>
+  </section>
+
+  <!-- ============ DO CLAUDE ============ -->
+  <section id="aba-claude" class="rb-aba" hidden>
+    <p class="aviso">Carteiras que o Claude escolheu para acompanhar, cada uma com o motivo. A lista muda quando você pede no chat ("Claude, acrescenta esta carteira ao Radar"). Escolha por dados públicos, não por saber quem é o dono.</p>
+    <p class="status" id="cl-atualizada"></p>
+    <div class="rb-cartoes" id="cl-lista"></div>
+  </section>
+
+  <!-- ============ FICHA DA CARTEIRA ============ -->
+  <section id="ficha" class="rb-ficha" hidden aria-labelledby="fi-titulo">
+    <div class="rb-ficha__topo">
+      <button class="btn btn--link" type="button" id="fi-voltar">← Voltar</button>
+      <div class="rb-ficha__id">
+        <h2 id="fi-titulo">Carteira</h2>
+        <div class="rb-ficha__sub"><code id="fi-end"></code><button class="btn btn--link" type="button" id="fi-copiar">Copiar</button><a id="fi-explorer" target="_blank" rel="noopener noreferrer">Ver na Hyperliquid ↗</a><span id="fi-selos"></span></div>
+      </div>
+      <button class="btn" type="button" id="fi-estrela">☆ Acompanhar</button>
+    </div>
+    <p class="status" id="fi-status" role="status"></p>
+    <div class="resultados" id="fi-kpis"></div>
+
+    <div class="bloco">
+      <div class="rb-graf-barra">
+        <div class="rb-mercados" id="fi-moedas" role="group" aria-label="Moeda do gráfico"></div>
+        <div class="toggle" role="group" aria-label="Tempo gráfico" id="fi-tf">
+          <button type="button" data-v="15m" aria-selected="false">15m</button>
+          <button type="button" data-v="1h" aria-selected="false">1h</button>
+          <button type="button" data-v="4h" aria-selected="true">4h</button>
+          <button type="button" data-v="1d" aria-selected="false">D</button>
+        </div>
+      </div>
+      <div class="rb-grafico" id="fi-grafico"><p class="status rb-grafico__vazio" id="fi-grafico-vazio">Carregando o gráfico…</p></div>
+      <div class="rb-legenda">
+        <span><i class="seta seta--c"></i>Comprou</span><span><i class="seta seta--v"></i>Vendeu</span>
+        <span><i class="linha linha--e"></i>Entrada</span><span><i class="linha linha--l"></i>Liquidação</span><span><i class="linha linha--o"></i>Ordem aberta</span>
+        <span class="status" id="fi-graf-nota"></span>
+      </div>
+    </div>
+
+    <h3 class="secao-titulo">Posições abertas</h3>
+    <div class="rb-posicoes" id="fi-posicoes"></div>
+
+    <div class="rb-barra">
+      <div class="toggle" role="tablist" aria-label="Detalhes da carteira" id="fi-abas">
+        <button type="button" role="tab" data-v="historico" aria-selected="true">Histórico</button>
+        <button type="button" role="tab" data-v="ordens" aria-selected="false">Ordens abertas</button>
+        <button type="button" role="tab" data-v="resumo" aria-selected="false">Bot ou humano</button>
+      </div>
+      <div class="toggle" role="group" aria-label="Agrupar histórico" id="fi-agrupar">
+        <button type="button" data-v="dia" aria-selected="true">Por dia</button>
+        <button type="button" data-v="individual" aria-selected="false">Individual</button>
+      </div>
+    </div>
+    <div id="fi-detalhe"></div>
+    <div class="acoes"><button class="btn" type="button" id="fi-antigos" hidden>Carregar 7 dias mais antigos</button><span class="status" id="fi-hist-nota"></span></div>
+  </section>
+
+  <details class="explica">
+    <summary><h2>Como ler</h2></summary>
+    <h3>De onde vêm os números</h3>
+    <p>A Hyperliquid é uma corretora de perpétuos em que toda posição é pública. A cada 30 minutos o ATLAS lê as cerca de 2.000 maiores contas que operaram no mês e guarda uma foto das posições acima de US$ 10 mil: é ela que alimenta o <strong>Panorama</strong> e os <strong>Movimentos</strong>. A ficha de uma carteira é sempre lida ao vivo.</p>
+    <h3>Movimentos</h3>
+    <p>Comparando uma foto com a anterior: <strong>abriu</strong> (posição nova), <strong>aumentou</strong> ou <strong>reduziu</strong> (mudou 5% ou mais), <strong>fechou</strong>, <strong>virou</strong> (trocou de long para short ou o contrário) e <strong>liquidada</strong> (sumiu com o preço a até 2% da liquidação). Entre duas fotos a carteira pode ter feito vários trades: o movimento é o saldo.</p>
+    <h3>Bot ou humano</h3>
+    <p>Um selo, não um veredito. Soma sinais nos trades recentes: mais de 200 trades por dia, atividade em quase todas as horas do dia, ordens sempre do mesmo tamanho e intervalos de poucos segundos. Cada sinal aparece escrito. Para uma análise mais funda, pergunte ao Claude no chat.</p>
+    <h3>Glossário</h3>
+    <p><strong>Long</strong>: ganha se o preço sobe. <strong>Short</strong>: ganha se o preço cai. <strong>Alavancagem</strong>: quantas vezes a posição é maior que a margem. <strong>Liquidação</strong>: preço em que a corretora fecha a posição à força. <strong>ROE</strong>: lucro aberto sobre a margem. <strong>Funding</strong>: taxa paga ou recebida a cada hora por manter a posição; positivo aqui é o que a carteira recebeu. Mercados <strong>XYZ</strong> são ações, índices e commodities negociados na Hyperliquid.</p>
+  </details>
+
+  <footer><p class="status">Fontes: API pública da Hyperliquid (api.hyperliquid.xyz) e o leaderboard público (stats-data.hyperliquid.xyz). Sem chave, sem custo.</p></footer>
+</div>
+
+<div class="rb-toasts" id="rb-toasts" aria-live="polite"></div>
+
+<script src="../../core/providers/registry.js?v=radar-1"></script>
+<script src="../../core/providers/hyperliquid.js?v=radar-1"></script>
+<script src="../../core/atlas-token-icons.js"></script>
+<script src="../../assets/vendor/lightweight-charts-4.2.0/lightweight-charts.standalone.production.js"></script>
+<script src="radar.js?v=2"></script>
+<script src="ficha.js?v=2"></script>
+<script src="app.js?v=2"></script>
+<script src="../../core/ui/atlas-shell.js"></script>
+</body>
+</html>

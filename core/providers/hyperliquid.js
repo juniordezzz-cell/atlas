@@ -29,28 +29,41 @@
   }
 
   /* ---- Radar de Baleias (04/12/2026): leitura de uma carteira ----
-     Tudo nas duas dex de perpétuos: a principal e a "xyz" (ações,
-     índices e commodities, coin com prefixo "xyz:"). Sem cache: a
-     ficha da carteira é sempre ao vivo. */
-  var DEXES = [null, "xyz"];
-  function nasDuas(corpo) {
-    return Promise.all(DEXES.map(function (dex) {
-      var c = Object.assign({}, corpo); if (dex) c.dex = dex;
-      return postar(c, 15000).catch(function () { return null; });
-    }));
+     Tudo em todas as dex de perpétuos: a principal e as de terceiros
+     (ações, índices e commodities; coin com prefixo, ex.: "xyz:SP500").
+     Sem cache: a ficha da carteira é sempre ao vivo. */
+  /* Dex principal + as dex de perpétuos de terceiros (HIP-3: xyz, io,
+     km…), lidas uma vez por sessão. Medido em 04/12/2026: 10 dex. */
+  var dexesMemo = null;
+  function dexes() {
+    if (!dexesMemo) {
+      dexesMemo = postar({ type: "perpDexs" }, 10000).then(function (l) {
+        var nomes = (Array.isArray(l) ? l : []).filter(function (d) { return d && d.name; }).map(function (d) { return d.name; });
+        return [null].concat(nomes.length ? nomes : ["xyz"]);
+      }, function () { dexesMemo = null; return [null, "xyz"]; });
+    }
+    return dexesMemo;
+  }
+  function emTodas(corpo) {
+    return dexes().then(function (lista) {
+      return Promise.all(lista.map(function (dex) {
+        var c = Object.assign({}, corpo); if (dex) c.dex = dex;
+        return postar(c, 15000).catch(function () { return null; });
+      }));
+    });
   }
   var INTERVALO_MS = { "15m": 900000, "1h": 3600000, "4h": 14400000, "1d": 86400000 };
 
   var Hyperliquid = {
     capabilities: ["volumePerps", "posicoes", "ordens", "fills", "velas", "marcas"],
 
-    /* [estadoPrincipal, estadoXyz] do clearinghouseState (null se falhou). */
-    posicoes: function (end) { return nasDuas({ type: "clearinghouseState", user: end }); },
+    /* Um clearinghouseState por dex (principal primeiro; null se falhou). */
+    posicoes: function (end) { return emTodas({ type: "clearinghouseState", user: end }); },
 
-    /* Ordens abertas das duas dex, juntas. */
+    /* Ordens abertas de todas as dex, juntas. */
     ordens: function (end) {
-      return nasDuas({ type: "frontendOpenOrders", user: end }).then(function (r) {
-        return [].concat(r[0] || [], r[1] || []);
+      return emTodas({ type: "frontendOpenOrders", user: end }).then(function (r) {
+        return [].concat.apply([], r.map(function (x) { return x || []; }));
       });
     },
 
@@ -89,11 +102,11 @@
       });
     },
 
-    /* Preço de marca de todos os mercados das duas dex. */
+    /* Preço de marca de todos os mercados de todas as dex. */
     marcas: function () {
-      return nasDuas({ type: "allMids" }).then(function (r) {
+      return emTodas({ type: "allMids" }).then(function (r) {
         var m = {};
-        [r[0] || {}, r[1] || {}].forEach(function (o) { Object.keys(o).forEach(function (k) { if (k.charAt(0) !== "@") m[k] = +o[k]; }); });
+        r.forEach(function (o) { o = o || {}; Object.keys(o).forEach(function (k) { if (k.charAt(0) !== "@") m[k] = +o[k]; }); });
         return m;
       });
     },

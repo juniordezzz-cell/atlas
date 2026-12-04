@@ -198,7 +198,9 @@
 /* v110 = forma suave: escala única de cantos (core/ui/atlas-shell.css),
    superfícies no lugar das seções abertas, uma animação de entrada só e
    Mercado trocando de aba sem apagar a tela. */
-var VERSAO = "atlas-v110";
+/* v111 = ferramenta Radar de Baleias (Ferramentas/radar-de-baleias/): baleias
+   da Hyperliquid, movimentos, carteiras acompanhadas e ficha com gráfico. */
+var VERSAO = "atlas-v111";
 var CACHE = VERSAO;
 
 /* A casca: o que precisa existir para o ATLAS abrir sem rede. Não é o

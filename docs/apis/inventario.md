@@ -86,6 +86,27 @@ Resumo de quanto cada uma aparecia no código da página em 08/11, antes do rote
   cache de 5 min em memória. Entrou porque o volume de perpétuos da DefiLlama
   ficou pago.
 
+- **Radar de Baleias (04/12/2026):** o mesmo provedor ganhou `posicoes`
+  (`clearinghouseState`), `ordens` (`frontendOpenOrders`), `fills`
+  (`userFills`), `fillsAntes` (`userFillsByTime`), `velas` (`candleSnapshot`)
+  e `marcas` (`allMids`), em todas as dex de perpétuos (`perpDexs`). Sem
+  cache: a ficha da carteira é ao vivo. Pesos: 1.200 por minuto por IP.
+  Não passa pelo `AtlasDados` porque é POST (o roteador só faz GET).
+
+## Hyperliquid leaderboard — `stats-data.hyperliquid.xyz/Mainnet/leaderboard`
+
+- **Entrega:** todas as contas (~47 mil) com saldo e PnL/volume de dia,
+  semana, mês e sempre. **39 MB sem compressão.** **Chave:** não. **CORS:** aberto.
+- **Quem usa:** só o coletor do Radar de Baleias no GitHub Actions
+  (`Ferramentas/radar-de-baleias/coletor/coletar.mjs`). Nunca no navegador.
+  Endpoint não documentado (é o que o site da Hyperliquid usa).
+
+## Radar de Baleias — `raw.githubusercontent.com/juniordezzz-cell/atlas/radar-dados/*.json`
+
+- **Entrega:** a foto das baleias que o coletor publica a cada 30 min
+  (`baleias.json`, `posicoes.json`, `movimentos.json`). **CORS:** aberto.
+  Cache da CDN do GitHub ~5 min.
+
 ## Coinbase — `api.coinbase.com/v2/exchange-rates`
 
 - **Entrega:** câmbio a partir do dólar (`?currency=USD` → `data.rates.BRL`,

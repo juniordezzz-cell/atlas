@@ -1,0 +1,48 @@
+{
+  "comoAtualizar": "Lista mantida pelo Claude a pedido do dono. Cada carteira: end, apelido, motivo (com os números do dia da escolha) e desde (AAAA-MM-DD). Escolha só por dados públicos da Hyperliquid.",
+  "atualizadoEm": "2026-12-04",
+  "carteiras": [
+    {
+      "end": "0x7fdafde5cfb5465924316eced2d3715494c517d1",
+      "apelido": "BobbyBigSize",
+      "motivo": "Maior short de BTC entre as baleias em 04/12: US$ 69 mi com 30x, entrada a 53.299. Já lucrou US$ 196 mi desde que começou e US$ 38 mi nos últimos 30 dias. Se ele fechar ou virar, é sinal forte.",
+      "desde": "2026-12-04"
+    },
+    {
+      "end": "0x87f9cd15f5050a9283b8896300f7c8cf69ece2cf",
+      "apelido": "Maior lucro do mês",
+      "motivo": "Maior lucro em 30 dias entre as 2.000 maiores contas (+US$ 55 mi), positivo no dia, na semana e no mês, com a maior conta das baleias ativas (US$ 127 mi). Consistência, não um tiro só.",
+      "desde": "2026-12-04"
+    },
+    {
+      "end": "0x45d26f28196d226497130c4bac709d808fed4029",
+      "apelido": "Top trader do print",
+      "motivo": "+US$ 46,7 mi em 30 dias e +US$ 110 mi desde sempre. É a carteira marcada como top trader no print do Yield Lab que você mandou.",
+      "desde": "2026-12-04"
+    },
+    {
+      "end": "0xecb63caa47c7c4e77f60f1ce858cf28dc2b82b00",
+      "apelido": "Maior lucro da história",
+      "motivo": "Maior lucro acumulado entre as baleias ativas: +US$ 240 mi desde sempre, +US$ 30 mi nos últimos 30 dias. Vale ver o que ela segura nas viradas.",
+      "desde": "2026-12-04"
+    },
+    {
+      "end": "0x218a65e21eddeece7a9df38c6bbdd89f692b7da2",
+      "apelido": "Short desde 78 mil",
+      "motivo": "Short de BTC de US$ 42 mi aberto a 78.440, com só 8x: pegou a queda inteira (+US$ 25,7 mi aberto em 04/12). Quando uma posição assim realiza, costuma marcar fim de movimento.",
+      "desde": "2026-12-04"
+    },
+    {
+      "end": "0x64b766b07362405a9cc19c2226490f3015929da9",
+      "apelido": "Maior long de BTC (contraponto)",
+      "motivo": "O outro lado: maior long de BTC em 04/12 (US$ 58 mi com 39x, entrada a 52.436) e −US$ 24,8 mi em 30 dias. Alavancagem alta perto do preço: acompanhar risco de liquidação, não para copiar.",
+      "desde": "2026-12-04"
+    },
+    {
+      "end": "0x8af700ba841f30e0a3fcb0ee4c4a9d223e1efa05",
+      "apelido": "Termômetro do S&P 500",
+      "motivo": "Long de US$ 41 mi no SP500 (mercado XYZ) com histórico de +US$ 73 mi desde sempre. Ajuda a ler se o dinheiro grande está apostando em ações junto ou contra o cripto.",
+      "desde": "2026-12-04"
+    }
+  ]
+}

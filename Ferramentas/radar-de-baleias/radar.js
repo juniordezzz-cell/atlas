@@ -21,8 +21,10 @@
     return /^0x[0-9a-f]{40}$/.test(t) ? t : null;
   }
 
-  function ehXyz(coin) { return typeof coin === "string" && coin.indexOf("xyz:") === 0; }
-  function rotuloMoeda(coin) { return ehXyz(coin) ? coin.slice(4) : String(coin || ""); }
+  /* Mercados de dex de terceiros (HIP-3) vêm com prefixo: "xyz:SP500". */
+  function dexDe(coin) { var m = /^([a-z0-9]+):/i.exec(coin || ""); return m ? m[1] : null; }
+  function ehXyz(coin) { return dexDe(coin) === "xyz"; }
+  function rotuloMoeda(coin) { var d = dexDe(coin); return d ? coin.slice(d.length + 1) : String(coin || ""); }
 
   function janelas(linha) {
     var w = {};
@@ -123,9 +125,12 @@
     var f = (fills || []).slice().sort(function (a, b) { return a.time - b.time; });
     var nota = 0, motivos = [];
     if (f.length < 2) return { nota: 0, faixa: "parece humano", motivos: ["Poucos trades para julgar."] };
-    var dias = Math.max(1, (f[f.length - 1].time - f[0].time) / 86400000);
+    var vao = f[f.length - 1].time - f[0].time, dias = Math.max(1, vao / 86400000);
     var porDiaN = f.length / dias;
-    if (porDiaN > 200) { nota += 30; motivos.push(Math.round(porDiaN) + " trades por dia em média."); }
+    if (porDiaN > 200) {
+      nota += 30;
+      motivos.push(vao < 86400000 ? f.length + " trades em " + Math.max(1, Math.round(vao / 3600000)) + " h." : Math.round(porDiaN) + " trades por dia em média.");
+    }
     var horas = {};
     f.forEach(function (x) { horas[new Date(x.time).getUTCHours()] = 1; });
     var nh = Object.keys(horas).length;
@@ -148,12 +153,17 @@
 
   function ehCompra(f) { return f.side === "B"; }
 
-  function marcadores(fills, coin) {
-    return (fills || []).filter(function (f) { return f.coin === coin; }).map(function (f) {
-      var c = ehCompra(f);
-      return { time: Math.floor(f.time / 1000), position: c ? "belowBar" : "aboveBar", color: c ? "#2ec785" : "#ef5b5b",
-               shape: c ? "arrowUp" : "arrowDown", text: "" };
-    }).sort(function (a, b) { return a.time - b.time; });
+  /* Uma seta por vela e por lado (o Lightweight Charts só desenha a
+     marca no início de uma vela existente). Compra embaixo, venda em cima. */
+  function marcadores(fills, coin, passoSeg) {
+    var passo = passoSeg || 60, g = {};
+    (fills || []).forEach(function (f) {
+      if (f.coin !== coin) return;
+      var c = ehCompra(f), t = Math.floor(f.time / 1000 / passo) * passo, k = t + (c ? "c" : "v");
+      if (!g[k]) g[k] = { time: t, position: c ? "belowBar" : "aboveBar", color: c ? "#2ec785" : "#ef5b5b", shape: c ? "arrowUp" : "arrowDown", text: "", n: 0, usd: 0 };
+      g[k].n++; g[k].usd += num(f.sz) * num(f.px);
+    });
+    return Object.keys(g).map(function (k) { return g[k]; }).sort(function (a, b) { return a.time - b.time || (a.position < b.position ? -1 : 1); });
   }
 
   function diaDe(ms) { return new Date(ms).toISOString().slice(0, 10); }
@@ -195,7 +205,7 @@
 
   return {
     compactarFoto: compactarFoto, expandirFoto: expandirFoto,
-    normalizarEndereco: normalizarEndereco, ehXyz: ehXyz, rotuloMoeda: rotuloMoeda,
+    normalizarEndereco: normalizarEndereco, dexDe: dexDe, ehXyz: ehXyz, rotuloMoeda: rotuloMoeda,
     escolherBaleias: escolherBaleias, posicoesDe: posicoesDe, resumoMercado: resumoMercado, resumoTodos: resumoTodos,
     diferencas: diferencas, juntarFills: juntarFills, notaBot: notaBot, marcadores: marcadores, porDia: porDia
   };

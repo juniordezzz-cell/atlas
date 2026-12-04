@@ -53,6 +53,8 @@
       icon: '<circle cx="12" cy="12" r="9"/><path d="M12 3v9h9"/>' },
     { slug: "medo-e-ganancia", nome: "Medo e Ganância", href: "Ferramentas/medo-e-ganancia/index.html",
       icon: '<path d="M4 16a8 8 0 0 1 16 0"/><path d="m12 16 4-5"/><circle cx="12" cy="16" r="1"/>' },
+    { slug: "radar-de-baleias", nome: "Radar de Baleias", href: "Ferramentas/radar-de-baleias/index.html",
+      icon: '<path d="M3 13c2-4 6-6 10-5 3 .7 5 3 8 2-1 4-5 7-10 7-4 0-7-2-8-4z"/><path d="M21 6v4M19 4l2 2 2-2"/><circle cx="8" cy="12" r=".6"/>' },
     { slug: "scanner-pools", nome: "Scanner de Pools", href: "Ferramentas/scanner-pools/index.html",
       icon: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><path d="m12 12 6-6"/>' },
     { slug: "simulador-de-pool", nome: "Simulador de Pools", href: "Ferramentas/simulador-de-pool/index.html",
@@ -83,6 +85,7 @@
     "juros-compostos":        { modulo: "m9",  aula: "aportes regulares e simulação não é previsão" },
     "comparador-de-ativos":   { modulo: "m9",  aula: "diversificar de verdade e correlação" },
     "medo-e-ganancia":        { modulo: "m9",  aula: "quedas e a matemática da recuperação" },
+    "radar-de-baleias":       { modulo: "m9",  aula: "o tamanho da posição e o mapa de risco" },
     "simulador-de-trade":     { modulo: "m9",  aula: "o tamanho da posição e o mapa de risco" },
     "lucro-cripto":           { modulo: "m9",  aula: "o tamanho da posição e o mapa de risco" },
     "conversor":              { modulo: "m10", aula: "mandar dinheiro para outro país" }
@@ -110,7 +113,8 @@
       { tipo: "curso", nome: "O tamanho da posição · Curso 1, módulo 9", href: "academy/nivel-1/#m9/content" },
       { tipo: "ferramenta", nome: "Simulador de Trade", href: "Ferramentas/simulador-de-trade/index.html" },
       { tipo: "ferramenta", nome: "Lucro Cripto", href: "Ferramentas/lucro-cripto/index.html" },
-      { tipo: "ferramenta", nome: "Medo e Ganância", href: "Ferramentas/medo-e-ganancia/index.html" }
+      { tipo: "ferramenta", nome: "Medo e Ganância", href: "Ferramentas/medo-e-ganancia/index.html" },
+      { tipo: "ferramenta", nome: "Radar de Baleias", href: "Ferramentas/radar-de-baleias/index.html" }
     ],
     "defi/index.html": [
       { tipo: "mercado", nome: "Mercado · DeFi", href: "mercado/index.html?aba=defi" },
