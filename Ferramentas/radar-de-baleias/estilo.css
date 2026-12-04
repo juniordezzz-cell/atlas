@@ -129,3 +129,12 @@
   .rb-mov__val{grid-column:2;text-align:left}
   .rb-pos dl{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
+
+/* 04/12: a página usa a largura inteira da tela (a tabela do Panorama tem 15 colunas). */
+.wrap.wrap--larga{max-width:none;padding-left:clamp(16px,2vw,32px);padding-right:clamp(16px,2vw,32px)}
+/* Nome comprido da carteira quebra em duas linhas em vez de empurrar as outras colunas. */
+.rb-tabela td:nth-child(2){white-space:normal;max-width:250px;line-height:1.35}
+.rb-tabela th,.rb-tabela td{padding-left:10px;padding-right:10px}
+/* Posição em duas linhas: lado e tamanho em cima; alavancagem @ entrada embaixo. */
+#aba-panorama .rb-tabela td:nth-child(3){line-height:1.35}
+#aba-panorama .rb-tabela td:nth-child(3) .rb-mut{display:block}

@@ -56,3 +56,10 @@ mesmo tamanho (com ≥ 20 trades); +25 se a mediana entre trades < 5 s. < 35 "pa
 - "Liquidada" é inferência: posição sumiu com o preço a ≤ 2% da liquidação.
 - Avisos só com a página aberta (sem push).
 - Arte do card provisória (`assets/ferramentas/card-radar-provisoria.svg`).
+
+## Largura (04/12/2026, noite)
+
+A página usa a largura inteira da tela (`.wrap--larga` sem teto, só no `estilo.css` do radar),
+porque a tabela do Panorama aparecia cortada. Fonte igual; a carteira (nome comprido) e a
+posição (alavancagem @ entrada) quebram em duas linhas. Medido: cabe inteira a partir de
+~1380 px de janela; abaixo disso a tabela rola para o lado.

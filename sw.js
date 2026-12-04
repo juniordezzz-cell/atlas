@@ -202,7 +202,9 @@
    da Hyperliquid, movimentos, carteiras acompanhadas e ficha com gráfico. */
 /* v112 = moldura sem deslizar ao abrir a página: as transições do trilho e
    do padding só ligam depois da montagem (html.atm-pronta). */
-var VERSAO = "atlas-v112";
+/* v113 = Radar de Baleias na largura inteira da tela (tabela do Panorama
+   sem corte). */
+var VERSAO = "atlas-v113";
 var CACHE = VERSAO;
 
 /* A casca: o que precisa existir para o ATLAS abrir sem rede. Não é o
