@@ -203,7 +203,36 @@
     });
   }
 
+  /* ---------- Minhas em vários aparelhos (04/12/2026) ----------
+     Junta a lista deste aparelho com a da nuvem: nunca "a mais nova apaga
+     a outra" (um celular vazio não pode apagar o PC). Cada item tem t (ms
+     da última mudança) e cada remoção fica em removidos[end] = ms; para
+     cada carteira vale o que aconteceu por último. */
+  function juntarMinhas(a, b) {
+    var porEnd = {}, ordem = [], removidos = {};
+    [a, b].forEach(function (lado) {
+      if (!lado) return;
+      var rem = lado.removidos || {};
+      Object.keys(rem).forEach(function (k) {
+        var e = normalizarEndereco(k), t = +rem[k] || 0;
+        if (e && t > (removidos[e] || 0)) removidos[e] = t;
+      });
+      (Array.isArray(lado.itens) ? lado.itens : []).forEach(function (m) {
+        var e = m && normalizarEndereco(m.end);
+        if (!e) return;
+        var item = { end: e, apelido: String(m.apelido || "").slice(0, 40), desde: m.desde || "", t: +m.t || 0 };
+        if (!porEnd[e]) { porEnd[e] = item; ordem.push(e); }
+        else if (item.t > porEnd[e].t) porEnd[e] = item;
+      });
+    });
+    return {
+      itens: ordem.filter(function (e) { return porEnd[e].t > (removidos[e] || 0) || !removidos[e]; }).map(function (e) { return porEnd[e]; }),
+      removidos: removidos
+    };
+  }
+
   return {
+    juntarMinhas: juntarMinhas,
     compactarFoto: compactarFoto, expandirFoto: expandirFoto,
     normalizarEndereco: normalizarEndereco, dexDe: dexDe, ehXyz: ehXyz, rotuloMoeda: rotuloMoeda,
     escolherBaleias: escolherBaleias, posicoesDe: posicoesDe, resumoMercado: resumoMercado, resumoTodos: resumoTodos,

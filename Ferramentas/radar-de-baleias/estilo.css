@@ -52,7 +52,7 @@
 /* movimentos */
 .rb-feed{padding:6px 18px}
 .rb-feed__dia{margin:16px 0 4px;font-size:11.5px;color:var(--mut);text-transform:uppercase;letter-spacing:.05em;font-weight:600}
-.rb-mov{display:grid;grid-template-columns:52px 1fr auto;gap:12px;align-items:center;padding:9px 0;border-bottom:1px solid #161d2b;font-size:13.5px}
+.rb-mov{display:grid;grid-template-columns:52px 1fr auto 26px;gap:12px;align-items:center;padding:9px 0;border-bottom:1px solid #161d2b;font-size:13.5px}
 .rb-mov:last-child{border-bottom:0}
 .rb-mov__hora{font-family:var(--mono);color:var(--mut);font-size:12.5px}
 .rb-mov__val{text-align:right;white-space:nowrap}
@@ -125,7 +125,8 @@
 @media (max-width:760px){
   .rb-add{grid-template-columns:1fr}
   .rb-grafico{height:340px}
-  .rb-mov{grid-template-columns:44px 1fr;row-gap:2px}
+  .rb-mov{grid-template-columns:44px 1fr 26px;row-gap:2px}
+  .rb-mov .rb-estrela{grid-column:3;grid-row:1}
   .rb-mov__val{grid-column:2;text-align:left}
   .rb-pos dl{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
@@ -138,3 +139,8 @@
 /* Posição em duas linhas: lado e tamanho em cima; alavancagem @ entrada embaixo. */
 #aba-panorama .rb-tabela td:nth-child(3){line-height:1.35}
 #aba-panorama .rb-tabela td:nth-child(3) .rb-mut{display:block}
+/* Estrela também em Movimentos e nos cartões Do Claude; linha da nuvem em Minhas. */
+.rb-cartao header .rb-estrela{margin-left:auto;padding:2px 4px}
+.rb-nuvem{margin:6px 0 0;font-size:12.5px}
+.rb-nuvem[data-situacao="ok"]::before{content:"✓ ";color:var(--green,#2ec785)}
+.rb-nuvem[data-situacao="erro"]{color:var(--amber)}

@@ -11,6 +11,7 @@
   var H = window.AtlasProviders && window.AtlasProviders.get("hyperliquid");
   var RAW = "https://raw.githubusercontent.com/juniordezzz-cell/atlas/radar-dados/";
   var CHAVE_MINHAS = "atlas.radar.minhas.v1";
+  var CHAVE_REMOVIDAS = "atlas.radar.minhas.removidas.v1"; /* end → ms em que tirou (para a junção entre aparelhos) */
   var LINHAS_POR_VEZ = 100;
 
   /* ---------------- utilidades (também usadas pela ficha) ---------------- */
@@ -65,7 +66,7 @@
   /* ---------------- estado ---------------- */
   var S = {
     baleias: {}, posicoes: [], resumo: [], marcas: {}, eventos: [], geradoEm: null, fotoOk: false,
-    claude: [], claudeEm: null, minhas: lerMinhas(),
+    claude: [], claudeEm: null, minhas: lerMinhas(), removidas: lerRemovidas(),
     aba: "panorama", mercado: "BTC", lado: "todos", min: 100000, ordem: { col: "valor", dir: -1 }, mostrar: LINHAS_POR_VEZ,
     mv: { mercado: "", tipo: "", min: 500000, acomp: false },
     vivo: {} /* end → {posicoes, t} lido ao vivo nas abas Minhas/Do Claude */
@@ -75,7 +76,23 @@
     try { var l = JSON.parse(localStorage.getItem(CHAVE_MINHAS) || "[]"); return Array.isArray(l) ? l.filter(function (m) { return m && R.normalizarEndereco(m.end); }) : []; }
     catch (e) { return []; }
   }
-  function gravarMinhas() { try { localStorage.setItem(CHAVE_MINHAS, JSON.stringify(S.minhas)); } catch (e) { /* cheio */ } contadores(); }
+  function lerRemovidas() {
+    try { var o = JSON.parse(localStorage.getItem(CHAVE_REMOVIDAS) || "{}"); return o && typeof o === "object" ? o : {}; }
+    catch (e) { return {}; }
+  }
+  function gravarMinhas(daNuvem) {
+    try {
+      localStorage.setItem(CHAVE_MINHAS, JSON.stringify(S.minhas));
+      localStorage.setItem(CHAVE_REMOVIDAS, JSON.stringify(S.removidas));
+    } catch (e) { /* cheio */ }
+    contadores();
+    if (!daNuvem) Nuvem.mudouAqui();
+  }
+  function botaoEstrela(end) {
+    var m = ehMinha(end);
+    return '<button type="button" class="rb-estrela" data-estrela="' + esc(end) + '" aria-label="' + (m ? "Deixar de acompanhar" : "Acompanhar esta carteira") +
+      '" title="' + (m ? "Tirar das Minhas" : "Pôr nas Minhas") + '" aria-pressed="' + m + '">' + (m ? "★" : "☆") + "</button>";
+  }
   function ehMinha(end) { return S.minhas.some(function (m) { return m.end === end; }); }
   function doClaude(end) { return S.claude.find(function (c) { return c.end === end; }) || null; }
   function apelido(end) {
@@ -85,8 +102,8 @@
     var b = S.baleias[end]; return b && b.nome ? b.nome : null;
   }
   function alternarMinha(end) {
-    if (ehMinha(end)) S.minhas = S.minhas.filter(function (m) { return m.end !== end; });
-    else S.minhas.push({ end: end, apelido: "", desde: new Date().toISOString().slice(0, 10) });
+    if (ehMinha(end)) { S.minhas = S.minhas.filter(function (m) { return m.end !== end; }); S.removidas[end] = Date.now(); }
+    else S.minhas.push({ end: end, apelido: "", desde: new Date().toISOString().slice(0, 10), t: Date.now() });
     gravarMinhas();
     desenhar();
     if (window.RadarFicha && !$("ficha").hidden) window.RadarFicha.atualizarEstrela();
@@ -225,7 +242,7 @@
         "<td>" + (p.liq ? preco(p.liq) + ' <span class="rb-mut">' + pct(p.liqDist) + "</span>" : '<span class="rb-mut">sem risco</span>') + "</td>" +
         "<td>" + usd(p.saldo) + "</td>" +
         '<td class="' + classe(p.pnlMes) + '">' + usd(p.pnlMes, true) + "</td>" +
-        '<td><button type="button" class="rb-estrela" data-estrela="' + esc(p.end) + '" aria-label="Acompanhar esta carteira" aria-pressed="' + ehMinha(p.end) + '">' + (ehMinha(p.end) ? "★" : "☆") + "</button></td>" +
+        "<td>" + botaoEstrela(p.end) + "</td>" +
         "</tr>";
     }).join("");
     $("rb-mais").hidden = linhas.length <= S.mostrar;
@@ -263,7 +280,8 @@
       return cab + '<div class="rb-mov rb-mov--' + esc(e.tipo) + '">' +
         '<span class="rb-mov__hora">' + new Date(e.t).toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" }) + "</span>" +
         '<span class="rb-mov__txt">' + nomeCarteira(e.end) + " " + esc(frase(e)) + "</span>" +
-        '<span class="rb-mov__val num">' + usd(e.valor) + (e.preco ? ' <span class="rb-mut">a ' + preco(e.preco) + "</span>" : "") + "</span></div>";
+        '<span class="rb-mov__val num">' + usd(e.valor) + (e.preco ? ' <span class="rb-mut">a ' + preco(e.preco) + "</span>" : "") + "</span>" +
+        botaoEstrela(e.end) + "</div>";
     }).join("");
   }
 
@@ -273,7 +291,7 @@
     if (qual === "claude") $("cl-atualizada").textContent = S.claudeEm ? "Lista atualizada em " + S.claudeEm.split("-").reverse().join("/") + "." : "";
     if (!lista.length) {
       alvo.innerHTML = '<div class="calc-vazio">' + (qual === "minhas" ?
-        "<b>Primeiros passos.</b> Marque a estrela de uma carteira no Panorama ou cole um endereço acima. O radar passa a conferir essa carteira a cada minuto enquanto esta aba estiver aberta." :
+        "<b>Primeiros passos.</b> Marque a estrela ☆ de uma carteira (no Panorama, em Movimentos, no Do Claude ou na ficha) ou cole um endereço acima. O radar passa a conferir essa carteira a cada minuto enquanto esta aba estiver aberta." :
         "A lista do Claude ainda está vazia.") + "</div>";
       return;
     }
@@ -286,7 +304,7 @@
             '</span> <span class="num ' + classe(p.pnl) + '">' + usd(p.pnl, true) + "</span></li>";
         }).join("") + (ps.length > 6 ? '<li class="rb-mut">+ ' + (ps.length - 6) + " posições</li>" : "") + "</ul>";
       return '<article class="rb-cartao">' +
-        "<header>" + nomeCarteira(c.end) + (qual === "minhas" ? '<button type="button" class="btn btn--link" data-tirar="' + esc(c.end) + '">Tirar</button>' : "") + "</header>" +
+        "<header>" + nomeCarteira(c.end) + (qual === "minhas" ? '<button type="button" class="btn btn--link" data-tirar="' + esc(c.end) + '">Tirar</button>' : botaoEstrela(c.end)) + "</header>" +
         (c.motivo ? '<p class="rb-motivo">' + esc(c.motivo) + "</p>" : "") +
         corpo +
         '<footer class="rb-mut">' + (b ? "Saldo " + usd(b.saldo) + " · 30 dias " + usd(b.pnl.mes, true) : "Fora das 2.000 maiores") +
@@ -407,7 +425,7 @@
     if (!end) { $("mi-erro").textContent = "Endereço inválido: precisa ser 0x seguido de 40 letras e números."; return; }
     if (ehMinha(end)) { $("mi-erro").textContent = "Você já acompanha esta carteira."; return; }
     $("mi-erro").textContent = "";
-    S.minhas.push({ end: end, apelido: $("mi-apelido").value.trim().slice(0, 40), desde: new Date().toISOString().slice(0, 10) });
+    S.minhas.push({ end: end, apelido: $("mi-apelido").value.trim().slice(0, 40), desde: new Date().toISOString().slice(0, 10), t: Date.now() });
     gravarMinhas();
     $("mi-end").value = ""; $("mi-apelido").value = "";
     desenhar(); conferirAoVivo(false);
@@ -417,6 +435,73 @@
     Notification.requestPermission().then(function (p) { toast(p === "granted" ? "Pronto: com o site aberto em outra aba, os avisos chegam pelo navegador." : "Avisos do navegador recusados. Os avisos dentro da página continuam."); });
   });
   $("fi-voltar").addEventListener("click", function () { fecharFicha(); });
+
+  /* ---------------- Minhas na nuvem (04/12/2026) ----------------
+     As estrelas também ficam em atlas_users/{uid}/radar/minhas (a regra do
+     Firestore só deixa o próprio usuário ler e gravar a subárvore dele,
+     docs/firestore-atlas-rules.txt), para aparecerem no PC e no celular.
+     Como no Finanças, nunca "a mais nova apaga a outra": a versão da nuvem é
+     JUNTADA com a local (Radar.juntarMinhas) e a junção volta para a nuvem.
+     Sem login (modo dev) nada disto roda e as estrelas ficam só no navegador. */
+  var Nuvem = (function () {
+    var ref = null, remoto = null, timer = null, desligar = null;
+    var TEXTO = {
+      local: "As estrelas ficam salvas neste navegador.",
+      conectando: "Conectando à sua conta…",
+      ok: "Estrelas salvas na sua conta: aparecem no PC e no celular.",
+      erro: "Não deu para salvar na sua conta agora. As estrelas seguem salvas neste navegador e sobem quando a conexão voltar."
+    };
+    function avisar(sit) { var el = $("mi-nuvem"); if (el) { el.textContent = TEXTO[sit] || ""; el.dataset.situacao = sit; } }
+    function daqui() { return R.juntarMinhas({ itens: S.minhas, removidos: S.removidas }, null); }
+    function igual(a, b) { return JSON.stringify(a) === JSON.stringify(b); }
+    function aplicar(junto) {
+      S.minhas = junto.itens; S.removidas = junto.removidos;
+      gravarMinhas(true); desenhar();
+      if (window.RadarFicha && !$("ficha").hidden) window.RadarFicha.atualizarEstrela();
+    }
+    function enviar(m) {
+      if (!ref) return;
+      ref.set({ json: JSON.stringify(m), updatedAt: window.firebase.firestore.FieldValue.serverTimestamp() })
+        .then(function () { avisar("ok"); }, function () { avisar("erro"); });
+    }
+    function receber(snap) {
+      var daNuvem = null;
+      if (snap.exists) { try { daNuvem = JSON.parse(snap.data().json); } catch (e) { avisar("erro"); return; } } // não sobrescreve o que não conseguiu ler
+      remoto = daNuvem;
+      var local = daqui(), junto = R.juntarMinhas(local, daNuvem);
+      if (!igual(junto, local)) aplicar(junto);
+      if (!daNuvem ? (junto.itens.length || Object.keys(junto.removidos).length) : !igual(junto, R.juntarMinhas(daNuvem, null))) enviar(junto);
+      else avisar("ok");
+    }
+    function mudouAqui() {
+      if (!ref) return;
+      clearTimeout(timer);
+      timer = setTimeout(function () {
+        var local = daqui(), junto = remoto ? R.juntarMinhas(local, remoto) : local;
+        if (!igual(junto, local)) aplicar(junto);
+        remoto = junto;
+        enviar(junto);
+      }, 800);
+    }
+    /* O Firebase chega depois: atlas-secure.js carrega os arquivos em fila. */
+    function esperar(cb, vezes) {
+      var fb = window.firebase;
+      if (fb && fb.firestore && fb.auth && fb.apps && fb.apps.length) { cb(fb); return; }
+      if (window.ATLAS_DEV_SEM_LOGIN || vezes > 120) return; // ~30 s
+      setTimeout(function () { esperar(cb, vezes + 1); }, 250);
+    }
+    avisar("local");
+    esperar(function (fb) {
+      fb.auth().onAuthStateChanged(function (u) {
+        if (desligar) { desligar(); desligar = null; }
+        if (!u) { ref = null; remoto = null; avisar("local"); return; }
+        avisar("conectando");
+        ref = fb.firestore().collection("atlas_users").doc(u.uid).collection("radar").doc("minhas");
+        desligar = ref.onSnapshot(receber, function () { avisar("erro"); });
+      });
+    }, 0);
+    return { mudouAqui: mudouAqui };
+  })();
 
   /* ---------------- exposto para a ficha ---------------- */
   window.RB = {

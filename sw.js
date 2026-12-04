@@ -204,7 +204,9 @@
    do padding só ligam depois da montagem (html.atm-pronta). */
 /* v113 = Radar de Baleias na largura inteira da tela (tabela do Panorama
    sem corte). */
-var VERSAO = "atlas-v113";
+/* v114 = Radar: estrela em Movimentos e Do Claude; Minhas na nuvem
+   (atlas_users/{uid}/radar/minhas, junção entre aparelhos). */
+var VERSAO = "atlas-v114";
 var CACHE = VERSAO;
 
 /* A casca: o que precisa existir para o ATLAS abrir sem rede. Não é o

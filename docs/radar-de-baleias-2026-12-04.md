@@ -12,7 +12,7 @@ plano: [04/12](superpowers/plans/2026-12-04-radar-de-baleias.md).
 - **Movimentos**: o que mudou entre uma coleta e a anterior (abriu, aumentou, reduziu, fechou,
   virou, liquidada), só eventos ≥ US$ 50 mil, últimos 7 dias.
 - **Minhas**: carteiras com estrela ou coladas, em `localStorage` `atlas.radar.minhas.v1`
-  (`[{end, apelido, desde}]`). Com a aba aberta, confere a cada 60 s e avisa (balão e, se
+  (`[{end, apelido, desde, t}]`) e, com login, na nuvem (ver "Minhas na nuvem"). Com a aba aberta, confere a cada 60 s e avisa (balão e, se
   permitido, notificação do navegador). Mais de 3 mudanças de uma carteira viram um aviso só.
 - **Do Claude**: `Ferramentas/radar-de-baleias/claude.json`, editado pelo Claude quando o dono
   pede no chat. Cada carteira com apelido, motivo (números do dia) e data.
@@ -63,3 +63,14 @@ A página usa a largura inteira da tela (`.wrap--larga` sem teto, só no `estilo
 porque a tabela do Panorama aparecia cortada. Fonte igual; a carteira (nome comprido) e a
 posição (alavancagem @ entrada) quebram em duas linhas. Medido: cabe inteira a partir de
 ~1380 px de janela; abaixo disso a tabela rola para o lado.
+
+## Estrela em todo lugar e Minhas na nuvem (04/12/2026, noite)
+
+- A ☆ (`botaoEstrela` em `app.js`) aparece no Panorama, em Movimentos, nos cartões Do Claude e na
+  ficha. Em Minhas o cartão tem "Tirar".
+- **Nuvem**: `atlas_users/{uid}/radar/minhas`, campo `json` = `{itens, removidos}` (regra já existente
+  de `atlas_users/{uid}/**`). Igual ao Finanças, **junção** e nunca "o mais novo vence":
+  `Radar.juntarMinhas` une os dois lados; cada item tem `t` (ms) e cada remoção fica em
+  `removidos[end]` (localStorage `atlas.radar.minhas.removidas.v1`); por carteira vale o que
+  aconteceu por último. Celular vazio não apaga o PC. `onSnapshot`: o outro aparelho atualiza
+  sozinho com a página aberta. Sem login (modo dev) fica só local. Linha `#mi-nuvem` diz a situação.

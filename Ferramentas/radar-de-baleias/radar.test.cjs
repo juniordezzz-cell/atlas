@@ -154,3 +154,22 @@ test("compactarFoto e expandirFoto vão e voltam; arquivo vazio vira lista vazia
   assert.equal(v[2].coin, "SOL");
   assert.deepEqual(R.expandirFoto(null), []);
 });
+
+test("juntarMinhas: une os dois aparelhos, remoção mais nova vence, vazio não apaga", () => {
+  const C = "0x" + "c".repeat(40);
+  const pc = { itens: [{ end: A, apelido: "a", desde: "2026-12-01", t: 100 }, { end: B, apelido: "", desde: "2026-12-02", t: 200 }], removidos: {} };
+  const cel = { itens: [{ end: C, apelido: "c", desde: "2026-12-03", t: 300 }], removidos: { [B]: 250 } };
+  const j = R.juntarMinhas(pc, cel);
+  assert.deepEqual(j.itens.map((m) => m.end), [A, C]);          // B foi tirada no celular depois de marcada no PC
+  assert.equal(j.removidos[B], 250);
+  // celular vazio não apaga o PC
+  assert.deepEqual(R.juntarMinhas(pc, { itens: [], removidos: {} }).itens.map((m) => m.end), [A, B]);
+  // marcar de novo depois de tirar volta a valer
+  const devolta = R.juntarMinhas(j, { itens: [{ end: B, apelido: "", desde: "2026-12-04", t: 400 }], removidos: {} });
+  assert.deepEqual(devolta.itens.map((m) => m.end), [A, C, B]);
+  // apelido editado mais tarde vence; lixo e endereço inválido são ignorados
+  const ap = R.juntarMinhas({ itens: [{ end: A, apelido: "velho", t: 1 }] }, { itens: [{ end: A.toUpperCase().replace("0X", "0x"), apelido: "novo", t: 2 }, { end: "0x12" }, null] });
+  assert.equal(ap.itens.length, 1);
+  assert.equal(ap.itens[0].apelido, "novo");
+  assert.deepEqual(R.juntarMinhas(null, undefined), { itens: [], removidos: {} });
+});
