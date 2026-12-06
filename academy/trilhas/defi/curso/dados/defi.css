@@ -1,0 +1,6 @@
+/* Curso 3 · DeFi: estilos dos interativos próprios (06/12/2026) */
+.aula-interativo .md-detalhe{margin-top:6px}
+.aula-interativo .md-detalhe p{margin:4px 0;font-size:14px;line-height:1.6}
+.aula-interativo .md-nomes{color:#e2e8f0}
+.aula-interativo .md-mod{color:#67e8f9;font-weight:600}
+.aula-interativo button[aria-pressed="true"]{border-color:#67e8f9;color:#67e8f9}

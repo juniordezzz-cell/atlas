@@ -289,3 +289,9 @@
 .camada-titulo{margin:36px 0 14px;padding-top:14px;border-top:1px solid var(--atlas-border);font-size:22px;scroll-margin-top:24px}
 .camada-titulo small{display:block;margin-top:2px;font-size:14px;font-weight:400;color:var(--atlas-muted)}
 .lesson-toc .toc-camada{display:block;margin:14px 0 4px;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#67e8f9}
+/* bloco "links" (06/12/2026): aulas e ferramentas relacionadas, abrem na janela inteira */
+.aula-links{list-style:none;margin:14px 0 18px;padding:0;display:grid;gap:8px;max-width:76ch}
+.aula-links li{padding:10px 14px;border:1px solid var(--atlas-border);border-radius:var(--atlas-r-xs, 8px);background:#151e32}
+.aula-links a{font-weight:700;color:#67e8f9;text-decoration:none}
+.aula-links a:hover,.aula-links a:focus-visible{text-decoration:underline}
+.aula-links span{display:block;margin-top:2px;font-size:14px;color:var(--atlas-muted)}

@@ -45,6 +45,9 @@ const AcademyRender = {
    case 'interactive':if(b.kind!=='hash')return `<figure class="aula-interativo" data-interativo="${this.esc(b.kind)}" role="group" aria-label="${this.esc(b.alt||'')}">${typeof AcademyInterativos!=='undefined'&&AcademyInterativos.html[b.kind]?AcademyInterativos.html[b.kind]():''}<figcaption>${this.inline(b.caption||'')}</figcaption></figure>`;
     return `<figure class="aula-interativo" data-interativo="${this.esc(b.kind)}"><label class="interativo-rotulo">${this.inline(b.label||'Digite um texto')}<input class="hash-entrada" type="text" maxlength="200" value="${this.esc(b.value||'')}" autocomplete="off" spellcheck="false"></label><p class="interativo-sub">SHA-256 desse texto</p><output class="hash-saida" aria-live="polite">…</output><p class="hash-mudou">Troque uma letra e veja quantos caracteres do resumo mudam.</p><figcaption>${this.inline(b.caption||'')}</figcaption></figure>`;
    case 'terms':return `<p class="aula-termos"><span>Termos desta aula:</span> ${b.terms.map(t=>`<button class="btn small" type="button" data-term="${this.esc(t)}" aria-expanded="false" onclick="academy.term(this.dataset.term,this)">${this.esc(t)}</button>`).join(' ')}</p>`;
+   /* links para outras aulas e ferramentas (06/12/2026, Curso 3): abrem na
+      janela inteira; o endereço é relativo à página do curso. */
+   case 'links':return `<ul class="aula-links">${b.items.map(([t,href,d])=>`<li><a href="${this.esc(href)}" target="_top">${this.esc(t)} →</a>${d?`<span>${this.inline(d)}</span>`:''}</li>`).join('')}</ul>`;
    default:return '';
   }
  },
