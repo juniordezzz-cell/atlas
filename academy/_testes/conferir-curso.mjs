@@ -70,7 +70,12 @@ function conferir(pasta) {
       for (const s of (l.sources || [])) if (!R.SOURCES[s]) falhas.push(k + ': fonte inexistente ' + s);
       for (const b of l.blocks) if (b.t === 'data' && b.source && !R.SOURCES[b.source]) falhas.push(k + ': fonte inexistente ' + b.source);
       if (temCamada && l.camada && !CAMADAS.includes(l.camada)) falhas.push(k + ': camada inválida ' + l.camada);
+      // escrita destacada (06/12/2026): nada de *itálico* solto, que o motor não desenha
+      const textos = JSON.stringify(l.blocks.filter(b => b.t !== 'figure' && b.t !== 'interactive'));
+      if (/(^|[^*])\*[^*\s][^*]*\*(?!\*)/.test(textos.replace(/\*\*[^*]+\*\*/g, ''))) falhas.push(k + ': asterisco solto (só **negrito** funciona)');
     }
+    // curso em camadas: pelo menos uma caixa "Base no Curso 1" por módulo
+    if (temCamada && !mod.lessons.some(l => l.blocks.some(b => b.t === 'base'))) falhas.push(mod.id + ': sem caixa "Base no Curso 1"');
   }
   return { falhas, aulas };
 }
@@ -88,9 +93,20 @@ function conferirHtml() {
      {id:'a2',title:'Aula Fazer',camada:'fazer',sources:[],blocks:${JSON.stringify(bloco('B'))}}]};
    const S={...T,id:'t8',lessons:T.lessons.map(l=>{const c={...l};delete c.camada;return c;})};
    academy.query='zzzz';
-   globalThis.__H={com:academy.lessons(T),sem:academy.lessons(S),busca:academy.searchResults(),glos:academy.glossary()};`;
+   const R=AcademyRender, blocos={
+     lista:R.block({t:'list',tom:'bom',items:[['Acesso','qualquer **carteira** usa']]}),
+     base:R.block({t:'base',text:'O que é smart contract?',href:'../../../nivel-1/#m5/content',rotulo:'Curso 1 · Módulo 5'}),
+     link:R.inline('veja [o módulo 5](../../../nivel-1/#m5/content) e [a fonte](https://defillama.com/)'),
+     ruim:R.inline('[x](javascript:alert(1))')};
+   globalThis.__H={com:academy.lessons(T),sem:academy.lessons(S),busca:academy.searchResults(),glos:academy.glossary(),blocos};`;
   const { ctx } = carregar(arqs, teste);
-  const { com, sem, busca, glos } = ctx.__H, falhas = [];
+  const { com, sem, busca, glos, blocos } = ctx.__H, falhas = [];
+  // blocos de escrita destacada (06/12/2026): lista, caixa de base, link no texto
+  if (!/<ul class="aula-lista aula-lista-bom">[\s\S]*<strong>Acesso<\/strong>[\s\S]*<strong>carteira<\/strong>/.test(blocos.lista)) falhas.push('bloco list não desenha rótulo e negrito');
+  if (!/class="aula-base"[\s\S]*href="\.\.\/\.\.\/\.\.\/nivel-1\/#m5\/content"[\s\S]*target="_top"/.test(blocos.base)) falhas.push('bloco base sem link para o Curso 1');
+  if (!/<a href="\.\.\/\.\.\/\.\.\/nivel-1\/#m5\/content" target="_top">o módulo 5<\/a>/.test(blocos.link)) falhas.push('link interno no texto não vira <a>');
+  if (!/<a href="https:\/\/defillama\.com\/" target="_blank" rel="noopener noreferrer">a fonte<\/a>/.test(blocos.link)) falhas.push('link externo no texto não abre em nova aba');
+  if (/<a /.test(blocos.ruim)) falhas.push('link javascript: virou <a>');
   // busca sem resultado e glossário: nada de modelo cru (${…}) na tela, textos do curso certo
   if (/\$\{/.test(busca)) falhas.push('busca vazia mostra ${…} cru');
   if (!busca.includes('Experimente')) falhas.push('busca vazia sem sugestão');

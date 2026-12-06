@@ -64,28 +64,43 @@ AcademyContent.register({
  lessons:[
   /* ---------- ENTENDER ---------- */
   {id:'o-que-resolve',camada:'entender',title:'O que o DeFi resolve, e o que ele não resolve',sources:['d0.llama'],blocks:[
-   {t:'p',text:'O DeFi faz com contratos na blockchain o que bancos e corretoras fazem: emprestar, trocar, render e proteger. A diferença é quem manda. Não há gerente, horário nem cadastro: o contrato segue a regra escrita nele.'},
-   {t:'p',text:'Isso resolve três coisas. **Acesso:** qualquer carteira usa, de qualquer país. **Transparência:** todo saldo e toda regra podem ser conferidos. **Encaixe:** um protocolo usa o outro como peça, e uma operação pode juntar três serviços de uma vez.'},
-   {t:'p',text:'E não resolve outras três. Não protege de erro seu, não devolve dinheiro de golpe e não impede que um contrato tenha falha. O risco não some, ele muda de lugar: sai do banco e vai para o código, para o preço e para você.'},
+   {t:'p',text:'**DeFi** quer dizer finanças descentralizadas (do inglês decentralized finance). Ele faz o que bancos e corretoras fazem (emprestar, trocar, render e proteger), mas quem executa são **contratos inteligentes**, os **smart contracts**: programas guardados na blockchain que seguem sozinhos a regra escrita neles. Ninguém consegue mudar a regra no meio do caminho, e não há gerente, horário nem cadastro.'},
+   {t:'base',text:'Ainda não sabe bem o que é um smart contract, ou como ele roda na blockchain? O Curso 1 explica do zero, com exemplos.',href:L+'#m5/content',rotulo:'Curso 1 · Módulo 5 · Smart contracts e Web3'},
+   {t:'list',tom:'bom',title:'O que o DeFi resolve',items:[
+    ['Acesso.','Qualquer pessoa com uma [carteira](../../../nivel-1/#m3/content) usa, de qualquer país, às 3 da manhã de um domingo, sem enviar documento nem pedir aprovação.'],
+    ['Transparência.','Todo saldo e toda regra ficam na blockchain. Qualquer um pode conferir quanto um protocolo tem depositado e o que o contrato faz.'],
+    ['Encaixe.','Um protocolo usa o outro como peça. O recibo de um depósito pode virar garantia em outro protocolo, e uma operação junta três serviços de uma vez.']]},
+   {t:'list',tom:'ruim',title:'O que o DeFi não resolve',items:[
+    ['Não protege de erro seu.','Se você assina uma transação errada, ou manda dinheiro para o endereço de carteira errado, ninguém desfaz. Não existe "estornar".'],
+    ['Não devolve dinheiro de golpe.','Se você cai num site falso ou aprova um contrato de golpista, o dinheiro vai embora. Não há banco nem central de atendimento para recorrer.'],
+    ['Não impede que um contrato inteligente falhe.','Um contrato pode ter um erro de programação. Se alguém achar e explorar essa falha, os depósitos podem ser roubados, mesmo que você não tenha feito nada de errado.']]},
+   {t:'p',text:'O risco não some, ele **muda de lugar**: sai do banco e vai para o código do contrato, para o preço dos ativos e para você, que passa a ser o único responsável pelas suas assinaturas.'},
    {t:'analogy',text:'O banco é um restaurante: você pede e alguém cozinha, com garantia de quem responde se der errado. O DeFi é uma cozinha aberta com todos os ingredientes à mão. Dá para fazer pratos que nenhum restaurante serve, mas quem cozinha é você.'},
    {t:'example',text:'Ana deposita 1.000 USDC num protocolo de empréstimo às 3 da manhã de um domingo, sem enviar documento. Dez minutos depois usa o recibo desse depósito como garantia em outro protocolo. Nenhum banco faria as duas coisas nesse horário, mas se o primeiro contrato tiver uma falha, os dois depósitos ficam em risco.'},
    {t:'summary',text:'O DeFi troca a confiança no banco pela confiança no código: ganha acesso, transparência e encaixe, e passa a responsabilidade para quem usa.'},
    {t:'terms',terms:['Sem permissão','Composabilidade']}
   ]},
   {id:'camadas',camada:'entender',title:'As cinco camadas, com nomes de verdade',sources:['d0.llama'],blocks:[
-   {t:'p',text:'Todo uso de DeFi passa por cinco camadas, uma em cima da outra. Embaixo fica a **rede**, que registra tudo. Em cima dela, os **ativos**: as moedas e tokens. Depois, os **protocolos**, que fazem o serviço. Os **agregadores** escolhem o melhor protocolo para você. No topo, a **interface**: o site e a carteira que você vê.'},
+   {t:'p',text:'Todo uso de DeFi passa por **cinco camadas**, uma em cima da outra, de baixo para cima:'},
+   {t:'list',items:[
+    ['Rede.','A [blockchain](../../../nivel-1/#m2/content) que registra tudo: Ethereum, Solana, Base.'],
+    ['Ativos.','As moedas e tokens que você deposita, empresta e troca: ETH, SOL, USDC.'],
+    ['Protocolos.','Os contratos inteligentes que fazem o serviço: emprestar, trocar, fazer staking.'],
+    ['Agregadores.','Serviços que escolhem, entre vários protocolos, o melhor caminho para você.'],
+    ['Interface.','O site e a carteira que você vê e clica. Ela só monta a transação; quem executa é o contrato.']]},
    {t:'interactive',kind:'mapa-defi',caption:'Clique numa camada para ver o que ela faz, nomes reais e o módulo do curso que a aprofunda.',alt:'Cinco faixas empilhadas: interface, agregadores, protocolos, ativos e rede. Ao escolher uma, aparecem a explicação, exemplos e o módulo do curso.'},
-   {t:'p',text:'Cada camada depende das de baixo. Se a rede para, nada funciona em cima dela. Se uma stablecoin perde o US$ 1, todo protocolo que a aceita como garantia sente. Por isso o curso começa pela base e sobe.'},
+   {t:'p',text:'**Cada camada depende das de baixo.** Se a rede para, nada funciona em cima dela. Se uma [stablecoin](../../../nivel-1/#m7/content) perde o US$ 1, todo protocolo que a aceita como garantia sente. Por isso o curso começa pela base e sobe.'},
    {t:'example',text:'Você troca 500 USDC por SOL pelo site do Jupiter. Interface: o site e a carteira Phantom. Agregador: o Jupiter, que divide a troca entre duas pools para pagar menos. Protocolos: as duas pools, uma na Orca e outra na Raydium. Ativos: USDC e SOL. Rede: Solana. Cinco camadas numa troca de poucos segundos.'},
    {t:'summary',text:'Interface, agregador, protocolo, ativo e rede: saber em que camada está um problema diz quem ele atinge.'},
    {t:'terms',terms:['Interface','Agregador','Protocolo']}
   ]},
   {id:'ja-sabe',camada:'entender',title:'O que você já sabe do Curso 1, e o que vem agora',sources:[],blocks:[
-   {t:'p',text:'Este curso não repete o Curso 1. Lá estão a carteira, a blockchain, o empréstimo com health factor, a pool x·y=k e as stablecoins. Aqui você usa tudo isso para comparar protocolos reais, montar operações e medir riscos.'},
-   {t:'p',text:'Se algum assunto abaixo ainda parece estranho, vale abrir a aula do Curso 1 antes de seguir. Cada link abre a aula na tela inteira.'},
+   {t:'p',text:'**Este curso não repete o Curso 1.** Lá estão a carteira, a blockchain, os smart contracts, o empréstimo com health factor, a pool x·y=k e as stablecoins. Aqui você usa tudo isso para comparar protocolos reais, montar operações e medir riscos.'},
+   {t:'p',text:'**Se algum assunto abaixo ainda parece estranho, abra a aula do Curso 1 antes de seguir.** Pular a base é o jeito mais comum de perder dinheiro no DeFi: quem não entende health factor não vê a liquidação chegando. Cada link abre a aula na tela inteira.'},
    {t:'links',items:[
     ['Curso 1 · Módulo 2 · Blockchain',L+'#m2/content','blocos, consenso, rollups e pontes'],
     ['Curso 1 · Módulo 3 · Criptomoedas e carteiras',L+'#m3/content','chave privada, autocustódia e permissões'],
+    ['Curso 1 · Módulo 5 · Smart contracts e Web3',L+'#m5/content','o que é um contrato inteligente e como ele roda'],
     ['Curso 1 · Módulo 6 · DeFi',L+'#m6/content','juros por utilização, health factor, AMM e impermanent loss'],
     ['Curso 1 · Módulo 7 · Stablecoins',L+'#m7/content','paridade, reservas e depeg'],
     ['Curso 2 · Módulo 5 · Stablecoins por dentro',C2+'stablecoins-por-dentro.html','USDT, USDC, USDe e a lei GENIUS']
@@ -98,7 +113,12 @@ AcademyContent.register({
 
   /* ---------- FAZER ---------- */
   {id:'caminho',camada:'fazer',title:'O caminho do curso, em quatro trechos',sources:[],blocks:[
-   {t:'p',text:'Os 13 módulos seguintes formam quatro trechos. **A base:** redes, carteiras, corretoras e tokens embrulhados. **Os ativos:** staking, stablecoins e os oráculos que dão preço a eles. **Crédito e pools:** empréstimo, alavancagem e pools de liquidez. **Avançado:** derivativos, ações na blockchain e segurança.'},
+   {t:'p',text:'Os 13 módulos seguintes formam **quatro trechos**, e cada um usa o anterior:'},
+   {t:'list',items:[
+    ['A base (módulos 1 a 4).','Redes, carteiras, corretoras e tokens embrulhados: onde e com o que você opera. Comece por aqui se o DeFi é novo para você.'],
+    ['Os ativos (5 a 7).','Staking, stablecoins e os oráculos que dão preço a eles: o que você deposita e o risco de cada um.'],
+    ['Crédito e pools (8 a 10).','Empréstimo, alavancagem e pools de liquidez: onde o rendimento é gerado.'],
+    ['Avançado (11 a 13).','Derivativos, ações na blockchain e segurança: proteger posições e avaliar um protocolo antes de depositar.']]},
    {t:'figure',svg:figCaminho,caption:'Os quatro trechos do curso. O último módulo, Segurança, junta o que você viu para avaliar um protocolo antes de depositar.',alt:'Quatro linhas: a base com os módulos 1 a 4, os ativos com 5 a 7, crédito e pools com 8 a 10, e avançado com 11 a 13.'},
    {t:'p',text:'Dentro de cada módulo, as aulas seguem a mesma ordem deste: **Entender**, **Fazer** e **Aprofundar**. Use os atalhos no topo do módulo para pular direto à parte que você precisa.'},
    {t:'example',text:'O curso inteiro soma cerca de 825 minutos de estudo, perto de 14 horas. Com 30 minutos por dia, são umas quatro semanas. Quem já usa Aave e Uniswap pode começar no trecho 3 e economizar mais ou menos 6 horas.'},
@@ -120,7 +140,13 @@ AcademyContent.register({
    {t:'terms',terms:['Taxas geradas','Receita do protocolo']}
   ]},
   {id:'ler-protocolo',camada:'fazer',title:'Primeira leitura de um protocolo, em cinco minutos',sources:['d0.llama','d0.llama-protocolos'],blocks:[
-   {t:'p',text:'Antes de depositar em qualquer lugar, cinco perguntas. **O que ele faz?** A categoria: empréstimo, troca, staking. **Onde roda?** As redes. **Quanto tem depositado?** O tamanho. **De onde vem o rendimento?** Juros, taxas de troca ou emissão de token. **Há quanto tempo existe, e já foi atacado?**'},
+   {t:'p',text:'Antes de depositar em qualquer lugar, responda **cinco perguntas**:'},
+   {t:'list',items:[
+    ['O que ele faz?','A categoria: empréstimo, troca, staking. Diz que tipo de risco você corre.'],
+    ['Onde roda?','As redes em que o protocolo existe. O mesmo nome pode ter contratos diferentes em cada rede.'],
+    ['Quanto tem depositado?','O tamanho. Protocolo com pouco dinheiro costuma ter menos gente conferindo o código.'],
+    ['De onde vem o rendimento?','Juros de quem toma emprestado, taxas de troca ou emissão do próprio token. Se ninguém paga, o rendimento não se sustenta.'],
+    ['Há quanto tempo existe, e já foi atacado?','Busque o nome com a palavra exploit, que é um ataque que usa uma falha do contrato para tirar dinheiro.']]},
    {t:'p',text:'As quatro primeiras respostas estão na DefiLlama e no Fundamentos de Protocolo do ATLAS. A quinta pede uma busca pelo nome do protocolo com a palavra "exploit". O módulo 13 transforma essas perguntas num checklist completo.'},
    {t:'data',text:'A Aave V3 tinha US$ 12,72 bilhões depositados, o maior protocolo de empréstimo do DeFi. O Morpho Blue vinha em seguida, com US$ 7,89 bilhões.',source:'d0.llama-protocolos',date:'2026-12-06'},
    {t:'example',text:'Leitura da Aave V3 em cinco minutos: categoria empréstimo; roda no Ethereum e em várias L2; US$ 12,72 bilhões depositados; o rendimento vem dos juros de quem toma emprestado; a V3 existe desde 2022, e a Aave começou em 2017, ainda com o nome ETHLend. Agora compare com um protocolo de três meses que promete 80% ao ano em token próprio.'},
@@ -130,19 +156,19 @@ AcademyContent.register({
 
   /* ---------- APROFUNDAR ---------- */
   {id:'numeros-hoje',camada:'aprofundar',title:'O DeFi em números, em dezembro de 2026',sources:['d0.llama-redes'],blocks:[
-   {t:'p',text:'O tamanho do DeFi costuma ser medido pelo **valor depositado** nos contratos, o TVL. Em 6 de dezembro de 2026, a DefiLlama somava US$ 57,9 bilhões. Mais da metade está numa rede só.'},
+   {t:'p',text:'O tamanho do DeFi costuma ser medido pelo **valor depositado** nos contratos inteligentes, o **TVL** (do inglês total value locked, valor total travado). Em 6 de dezembro de 2026, a DefiLlama somava **US$ 57,9 bilhões**. Mais da metade está numa rede só.'},
    {t:'figure',svg:figRedes,caption:'Valor depositado por rede. O Ethereum concentra mais da metade; Solana, Tron, Base e BNB Chain vêm depois, quase empatadas.',alt:'Barras horizontais: Ethereum 31,8 bilhões (54,9%), Solana 4,1, Tron 3,7, Base 3,6, BNB Chain 3,6, Hyperliquid 2,2, Arbitrum 1,0 e outras 8,0.'},
    {t:'data',text:'O Ethereum tinha US$ 31,77 bilhões depositados, 54,9% do total. A Solana tinha US$ 4,12 bilhões (7,1%) e a Base US$ 3,57 bilhões (6,2%).',source:'d0.llama-redes',date:'2026-12-06'},
-   {t:'p',text:'Concentração tem dois lados. O Ethereum é a rede mais testada e com mais protocolos grandes. Mas taxas mais baixas puxam o uso para L2 como Base e Arbitrum e para redes como a Solana. O módulo 1 compara essas redes na prática.'},
+   {t:'p',text:'Concentração tem dois lados. O Ethereum é a rede mais testada e com mais protocolos grandes. Mas taxas mais baixas puxam o uso para L2 como Base e Arbitrum e para redes como a Solana. O [módulo 1, Redes](../#d1/content), compara essas redes na prática.'},
    {t:'example',text:'De cada US$ 100 depositados no DeFi, cerca de US$ 55 estão no Ethereum, US$ 7 na Solana, US$ 6 na Tron, US$ 6 na Base e US$ 6 na BNB Chain. Os US$ 20 restantes se espalham por dezenas de outras redes.'},
    {t:'summary',text:'O DeFi tinha US$ 57,9 bilhões em dezembro de 2026, e mais da metade no Ethereum.'},
    {t:'terms',terms:['Participação de mercado','Contagem dupla']}
   ]},
   {id:'sobe-e-desce',camada:'aprofundar',title:'De US$ 0,6 bilhão a US$ 177 bilhões, e as quedas',sources:['d0.llama','d0.terra','d0.ftx'],blocks:[
-   {t:'p',text:'O valor depositado mistura duas coisas: **quanto as pessoas depositam** e **quanto vale o que foi depositado**. Quando o preço do ETH cai pela metade, o TVL de um protocolo cheio de ETH cai quase pela metade, mesmo que ninguém tenha sacado.'},
+   {t:'p',text:'**O TVL não mede só confiança.** Ele mistura duas coisas: **quanto as pessoas depositam** e **quanto vale o que foi depositado**. Quando o preço do ETH cai pela metade, o TVL de um protocolo cheio de ETH cai quase pela metade, mesmo que ninguém tenha sacado.'},
    {t:'figure',svg:figSerie,caption:'O valor depositado no DeFi desde 2020. Os picos e vales acompanham o preço das criptomoedas e as crises de confiança.',alt:'Linha que sobe de 0,6 bilhão em 2020 para 177,3 bilhões em novembro de 2021, cai para 38,2 no fim de 2022, sobe para 166,8 em outubro de 2025 e cai para 57,9 em dezembro de 2026.'},
    {t:'data',text:'O pico foi de US$ 177,3 bilhões em 9 de novembro de 2021. No fim de 2022 eram US$ 38,2 bilhões; em 7 de outubro de 2025, US$ 166,8 bilhões; em 6 de dezembro de 2026, US$ 57,9 bilhões.',source:'d0.llama',date:'2026-12-06'},
-   {t:'p',text:'Em 2022 a queda veio também de confiança: a stablecoin UST, da Terra, quebrou em maio, e a corretora FTX faliu em novembro. Muita gente sacou com medo, além da queda dos preços.'},
+   {t:'p',text:'**Em 2022 a queda veio também de confiança.** A stablecoin UST, da Terra, quebrou em maio, e a corretora FTX faliu em novembro. Muita gente sacou com medo, além da queda dos preços. O Curso 1 conta a quebra da UST no [módulo 7, Stablecoins](../../../nivel-1/#m7/content).'},
    {t:'example',text:'Um protocolo tem 10.000 ETH depositados com o ETH a US$ 4.000: TVL de US$ 40 milhões. O ETH cai para US$ 2.000 e ninguém saca. O TVL vira US$ 20 milhões. Para saber se as pessoas saíram, olhe a quantidade de ETH, não o valor em dólar.'},
    {t:'summary',text:'TVL em dólar sobe e cai com o preço; para medir confiança, compare a quantidade depositada, não só o valor.'},
    {t:'terms',terms:['Efeito preço','Depósito líquido']}
@@ -150,7 +176,7 @@ AcademyContent.register({
   {id:'onde-mora',camada:'aprofundar',title:'Onde o dinheiro está, e a armadilha da contagem dupla',sources:['d0.llama-categorias','d0.llama-protocolos'],blocks:[
    {t:'p',text:'Somando por categoria, o maior pedaço está em **empréstimo**, seguido de **pontes** e **staking líquido**. As corretoras descentralizadas (DEX), que muita gente pensa ser o centro do DeFi, têm bem menos dinheiro parado.'},
    {t:'table',caption:'Valor depositado por categoria, em 06/12/2026 (DefiLlama)',headers:['Categoria','US$ bilhões','Exemplo'],rows:[['Empréstimo','37,7','Aave, Morpho, Kamino'],['Pontes','36,4','LayerZero, WBTC, Coinbase Bridge'],['Staking líquido','32,3','Lido, ether.fi'],['DEX','9,4','Uniswap, Raydium, Aerodrome']]},
-   {t:'p',text:'Repare: só essas quatro categorias somam mais de US$ 115 bilhões, o dobro dos US$ 57,9 bilhões do total. Não é erro. O mesmo dinheiro aparece em mais de um lugar. Quem deposita ETH na Lido recebe stETH; se depositar o stETH na Aave, o mesmo ETH conta na Lido e na Aave.'},
+   {t:'p',text:'Repare: só essas quatro categorias somam mais de US$ 115 bilhões, o dobro dos US$ 57,9 bilhões do total. **Não é erro: é contagem dupla.** O mesmo dinheiro aparece em mais de um lugar. Quem deposita ETH na Lido recebe stETH; se depositar o stETH na Aave, o mesmo ETH conta na Lido e na Aave.'},
    {t:'data',text:'Os maiores protocolos eram a Lido (staking líquido, US$ 13,61 bilhões), a Aave V3 (US$ 12,72 bilhões) e o Morpho Blue (US$ 7,89 bilhões).',source:'d0.llama-protocolos',date:'2026-12-06'},
    {t:'example',text:'Você deposita 10 ETH na Lido e recebe cerca de 10 stETH. Deposita os 10 stETH na Aave como garantia e toma 10.000 USDC (com o ETH a US$ 3.000, um terço da garantia, longe da liquidação). Esses mesmos 10 ETH aparecem no TVL da Lido e no da Aave. Somar os dois daria 20 ETH, mas só existem 10. Por isso a DefiLlama tira, no número principal, o que é contado duas vezes.'},
    {t:'summary',text:'Empréstimo, pontes e staking líquido concentram o dinheiro; somar categorias conta duas vezes o mesmo depósito.'},

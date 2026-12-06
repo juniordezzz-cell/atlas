@@ -295,3 +295,16 @@
 .aula-links a{font-weight:700;color:#67e8f9;text-decoration:none}
 .aula-links a:hover,.aula-links a:focus-visible{text-decoration:underline}
 .aula-links span{display:block;margin-top:2px;font-size:14px;color:var(--atlas-muted)}
+/* Escrita destacada (06/12/2026): lista com rótulo, caixa de base e link no texto */
+.aula-lista-titulo{max-width:76ch;margin:14px 0 4px;font-weight:700;color:#e2e8f0}
+.aula-lista{max-width:76ch;margin:6px 0 16px;padding:0;list-style:none;display:grid;gap:8px}
+.aula-lista li{position:relative;padding:10px 14px 10px 34px;border-radius:var(--atlas-r-xs, 8px);background:#151e32;line-height:1.6;color:#d5deeb}
+.aula-lista li::before{content:"•";position:absolute;left:14px;top:9px;font-weight:700;color:#67e8f9}
+.aula-lista li strong{color:#e2e8f0}
+.aula-lista-bom li::before{content:"✓";color:#6ee7b7}
+.aula-lista-ruim li::before{content:"✕";color:#f87171}
+.aula-base{max-width:76ch;margin:14px 0 18px;padding:12px 16px;border:1px solid #fcd34d55;border-radius:var(--atlas-r-xs, 8px);background:#fcd34d0f}
+.aula-base-olho{display:block;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#fcd34d}
+.aula-base p{margin:4px 0 6px;line-height:1.6;color:#e2e8f0}
+.aula-base a,.lesson p a,.aula-lista a,.example a,.aula-analogia a{font-weight:700;color:#67e8f9}
+.lesson.tem-visual>.aula-lista,.lesson.tem-visual>.aula-base,.lesson.tem-visual>.aula-lista-titulo{max-width:none}

@@ -54,9 +54,19 @@ AcademyContent.register({
  lessons:[
   /* ---------- ENTENDER ---------- */
   {id:'o-que-e-rede',camada:'entender',title:'O que a rede faz por você',sources:['d1.eth-pos','d1.llama-redes'],blocks:[
-   {t:'p',text:'Toda operação de DeFi acontece numa **rede**: a blockchain onde o contrato está. Ela faz três coisas por você. **Registra** a operação num livro que ninguém apaga. **Cobra uma taxa** para isso, paga na moeda da própria rede. E **confirma**: depois de um tempo, a operação não volta mais atrás.'},
-   {t:'p',text:'Quem faz esse trabalho são os **validadores**: computadores que conferem as transações, montam os blocos e votam se eles valem. Quanto mais validadores independentes, mais difícil alguém travar ou mudar a rede.'},
-   {t:'p',text:'As redes diferem em quatro pontos: **quanto custa** usar, **quanto demora** para confirmar, **quem valida** e **quanto dinheiro e quantos protocolos** já estão lá. Não existe rede melhor em tudo, e este módulo mostra o que cada uma troca pelo quê.'},
+   {t:'p',text:'Toda operação de DeFi acontece numa **rede**: a [blockchain](../../../nivel-1/#m2/content) onde está o contrato inteligente que você usa. Ela faz **três coisas** por você:'},
+   {t:'list',items:[
+    ['Registra.','Grava a operação num livro público que ninguém apaga nem altera.'],
+    ['Cobra uma taxa.','Para registrar, cobra uma taxa paga na moeda da própria rede: ETH, SOL ou BNB.'],
+    ['Confirma.','Depois de um tempo, a operação fica definitiva e não volta mais atrás. Esse momento se chama finalidade.']]},
+   {t:'p',text:'Quem faz esse trabalho são os **validadores**: computadores que conferem as transações, montam os blocos e votam se eles valem. **Quanto mais validadores independentes, mais difícil alguém travar ou mudar a rede.**'},
+   {t:'base',text:'Blocos, validadores e consenso são explicados do zero no Curso 1, com uma cadeia de blocos que você mesmo pode quebrar.',href:'../../../nivel-1/#m2/content',rotulo:'Curso 1 · Módulo 2 · Blockchain'},
+   {t:'list',title:'As redes diferem em quatro pontos',items:[
+    ['Quanto custa.','A taxa de cada operação.'],
+    ['Quanto demora.','O tempo até a operação ficar definitiva.'],
+    ['Quem valida.','Quantos validadores existem e quem são.'],
+    ['Quanto DeFi já existe lá.','Quanto dinheiro está depositado e quantos protocolos rodam na rede.']]},
+   {t:'p',text:'**Não existe rede melhor em tudo.** Este módulo mostra o que cada uma troca pelo quê.'},
    {t:'analogy',text:'A rede é o cartório. Ela registra o contrato, cobra o selo e, depois de carimbado, ninguém desfaz. Há cartórios caros e muito conferidos, e cartórios baratos e rápidos com menos gente conferindo.'},
    {t:'example',text:'Você deposita 500 USDC na Aave pela rede Base. A Base registra o depósito, cobra uma fração de centavo em ETH e confirma em segundos. Se você fizesse o mesmo depósito pela rede Ethereum, o contrato da Aave seria outro, a taxa seria maior e a confirmação final levaria uns 13 minutos.'},
    {t:'summary',text:'A rede registra, cobra e confirma; as redes diferem em custo, tempo, quem valida e quanto DeFi já existe nelas.'},
@@ -66,7 +76,8 @@ AcademyContent.register({
    {t:'p',text:'Uma **L1** (camada 1) é uma rede independente, com os próprios validadores: Ethereum, Solana e BNB Chain são L1. Uma **L2** (camada 2) roda por cima de uma L1 e usa a segurança dela: Base e Arbitrum são L2 do Ethereum.'},
    {t:'p',text:'A L2 recebe as transações, coloca em ordem e manda para o Ethereum **um lote só**, com os dados de todas elas. A taxa do Ethereum é dividida entre milhares de pessoas, e por isso cada uma paga uma fração de centavo. Esse tipo de L2 se chama **rollup**.'},
    {t:'figure',svg:figL2,caption:'Muitas trocas na L2 viram um lote publicado no Ethereum. O Ethereum guarda os dados e serve de juiz se alguém contestar.',alt:'Cinco trocas entram no sequenciador da L2, que as junta e envia um único lote para o Ethereum.'},
-   {t:'p',text:'O preço disso é confiar em quem ordena as transações, o **sequenciador**. Na Base e na Arbitrum há um sequenciador só. Se ele mentir sobre um saldo, qualquer pessoa pode provar o erro no Ethereum durante a **janela de contestação**, que dura dias. Por isso sair de uma L2 pela ponte oficial demora.'},
+   {t:'base',text:'Rollups, sidechains e pontes aparecem pela primeira vez no Curso 1, com um desenho das camadas.',href:'../../../nivel-1/#m2/content',rotulo:'Curso 1 · Módulo 2 · Blockchain'},
+   {t:'p',text:'**O preço disso é confiar em quem ordena as transações**, o **sequenciador**. Na Base e na Arbitrum há um sequenciador só. Se ele mentir sobre um saldo, qualquer pessoa pode provar o erro no Ethereum durante a **janela de contestação**, que dura dias. Por isso sair de uma L2 pela ponte oficial demora.'},
    {t:'example',text:'Mil pessoas fazem uma troca na Base no mesmo minuto. Em vez de mil registros no Ethereum, a Base publica um lote com as mil. Se publicar esse lote custa US$ 1 no Ethereum, cada pessoa paga perto de US$ 0,001, que é exatamente o custo de uma troca na Base em 06/12/2026.'},
    {t:'summary',text:'A L1 tem segurança própria; a L2 empresta a do Ethereum e divide a taxa dele entre muita gente, em troca de confiar no sequenciador.'},
    {t:'terms',terms:['L1','L2','Rollup']}
@@ -83,22 +94,36 @@ AcademyContent.register({
 
   /* ---------- FAZER ---------- */
   {id:'escolher-rede',camada:'fazer',title:'Escolher a rede de uma operação',sources:['d1.llama-redes','d1.etherscan'],blocks:[
-   {t:'p',text:'Quatro perguntas, nesta ordem. **O protocolo que eu quero existe nessa rede?** A Kamino só existe na Solana; a Aave existe no Ethereum, na Base, na Arbitrum e em outras. **Tem liquidez?** Pool rasa cobra caro no preço, não na taxa. **Quanto a taxa pesa?** Divida a taxa pelo valor da operação. **Como eu saio?** A corretora que você usa precisa aceitar saques nessa rede.'},
-   {t:'p',text:'A taxa costuma ser a última pergunta, não a primeira. Uma rede barata sem o protocolo certo, ou com pouco dinheiro na pool, sai mais cara no fim.'},
+   {t:'p',text:'Antes de escolher a rede, responda **quatro perguntas, nesta ordem**:'},
+   {t:'list',items:[
+    ['1. O protocolo que eu quero existe nessa rede?','A Kamino só existe na Solana; a Aave existe no Ethereum, na Base, na Arbitrum e em outras.'],
+    ['2. Tem liquidez?','Liquidez é quanto dinheiro há na pool. Pool rasa cobra caro no preço da troca, não na taxa.'],
+    ['3. Quanto a taxa pesa?','Divida a taxa pelo valor da operação. US$ 0,12 em US$ 20 é 0,6%; em US$ 2.000, quase nada.'],
+    ['4. Como eu saio?','A corretora que você usa precisa aceitar saques e depósitos nessa rede. Sem isso, sair fica caro e lento.']]},
+   {t:'p',text:'**A taxa costuma ser a última pergunta, não a primeira.** Uma rede barata sem o protocolo certo, ou com pouco dinheiro na pool, sai mais cara no fim.'},
    {t:'example',text:'Bruno tem US$ 300 e quer render em USDC na Aave. Pelo Ethereum, depósito e aprovação custariam uns US$ 0,20 de taxa hoje (0,07%), mas num dia cheio poderiam custar vários dólares. Pela Base, menos de 1 centavo, e a corretora dele saca USDC direto na Base. Ele escolhe a Base. Com US$ 50.000, a taxa deixaria de pesar, e o Ethereum, onde a Aave tem mais dinheiro, voltaria a ser opção.'},
    {t:'summary',text:'Primeiro o protocolo e a liquidez, depois a taxa em relação ao valor, e sempre o caminho de saída.'},
    {t:'terms',terms:['Liquidez','Gás']}
   ]},
   {id:'gas-na-pratica',camada:'fazer',title:'Pagar a taxa: a moeda de cada rede',sources:['d1.solana-taxas','d1.etherscan'],blocks:[
-   {t:'p',text:'Toda rede cobra a taxa na **moeda dela**, não no token que você está movendo. No Ethereum, na Base e na Arbitrum, a taxa é paga em **ETH**. Na Solana, em **SOL**. Na BNB Chain, em **BNB**. Sem um pouco dessa moeda na carteira, nada sai do lugar.'},
+   {t:'p',text:'**Toda rede cobra a taxa na moeda dela**, não no token que você está movendo. Essa taxa se chama **gás**:'},
+   {t:'list',items:[
+    ['Ethereum, Base e Arbitrum:','a taxa é paga em ETH.'],
+    ['Solana:','a taxa é paga em SOL.'],
+    ['BNB Chain:','a taxa é paga em BNB.']]},
+   {t:'p',text:'**Sem um pouco dessa moeda na carteira, nada sai do lugar**, nem os seus USDC.'},
    {t:'p',text:'A taxa tem duas partes. A **taxa base** é o preço mínimo do momento. A **taxa de prioridade** é uma gorjeta para passar na frente quando a rede está cheia; a carteira sugere um valor, e você raramente precisa mexer.'},
-   {t:'p',text:'Regra prática: ao mandar tokens para uma rede nova, mande junto uma pequena quantia da moeda da rede. Na Solana, guarde também um pouco de SOL a mais, porque cada token novo na carteira pede uma pequena reserva.'},
+   {t:'p',text:'**Regra prática:** ao mandar tokens para uma rede nova, mande junto uma pequena quantia da moeda da rede. Na Solana, guarde também um pouco de SOL a mais, porque cada token novo na carteira pede uma pequena reserva.'},
    {t:'example',text:'Carla saca 1.000 USDC da corretora para a Base e tenta depositar na Aave. A carteira avisa: "saldo de ETH insuficiente". Os USDC estão lá, mas ela não tem como pagar a taxa. Ela volta à corretora, saca US$ 5 em ETH na Base e faz o depósito. Esses US$ 5 pagam centenas de operações na Base.'},
    {t:'summary',text:'Leve sempre um pouco da moeda da rede: ETH no Ethereum, na Base e na Arbitrum, SOL na Solana, BNB na BNB Chain.'},
    {t:'terms',terms:['Gás','Taxa de prioridade']}
   ]},
   {id:'sair-da-l2',camada:'fazer',title:'Como sair de uma L2',sources:['d1.l2beat-base','d1.l2beat-arb'],blocks:[
-   {t:'p',text:'Há três caminhos. **Ponte oficial:** a própria L2 devolve seus fundos no Ethereum, mas só depois da janela de contestação: cerca de 5 dias na Base e 6 dias e 8 horas na Arbitrum. **Ponte rápida:** um serviço como o Across paga você no Ethereum em minutos e fica com seus fundos na L2, cobrando uma taxa. **Corretora:** se ela aceita depósitos na L2, você manda direto para lá e saca em reais.'},
+   {t:'p',text:'Para tirar dinheiro de uma L2 há **três caminhos**:'},
+   {t:'list',items:[
+    ['Ponte oficial.','A própria L2 devolve seus fundos no Ethereum, mas só depois da janela de contestação: cerca de 5 dias na Base e 6 dias e 8 horas na Arbitrum. É o caminho mais seguro e o mais lento.'],
+    ['Ponte rápida.','Um serviço como o Across paga você no Ethereum em minutos e fica com seus fundos na L2, cobrando uma taxa. Você passa a confiar também nesse serviço.'],
+    ['Corretora.','Se a sua corretora aceita depósitos na L2, você manda direto para lá e saca em reais no mesmo dia.']]},
    {t:'figure',svg:figSaida,caption:'Tempo para tirar o dinheiro de uma L2. A ponte oficial é a mais segura e a mais lenta; as outras duas trocam tempo por confiança em mais alguém.',alt:'Barras: ponte oficial da Base, cerca de 5 dias; ponte oficial da Arbitrum, 6 dias e 8 horas; ponte rápida, minutos; corretora, o tempo do saque dela.'},
    {t:'data',text:'A Base tem janela de contestação de 5 dias; a Arbitrum One, de 6 dias e 8 horas. As duas são rollups otimistas no Estágio 1 da L2BEAT.',source:'d1.l2beat-base',date:'2026-12-06'},
    {t:'example',text:'Daniel tem 2.000 USDC na Arbitrum e quer reais até amanhã. Pela ponte oficial, o dinheiro só chega ao Ethereum em mais de 6 dias. Ele confere que a corretora dele aceita USDC na Arbitrum, manda direto para ela e saca no mesmo dia. A ponte oficial fica para quando não houver outro caminho.'},
@@ -108,25 +133,34 @@ AcademyContent.register({
 
   /* ---------- APROFUNDAR ---------- */
   {id:'quem-valida',camada:'aprofundar',title:'Quem valida cada rede',sources:['d1.glassnode','d1.blockworks-sol','d1.bnb-fermi','d1.l2beat-base','d1.l2beat-arb'],blocks:[
-   {t:'p',text:'"Descentralizado" não é sim ou não: depende de quantos validam, de quem são e de quanto custa entrar. Nas L1, quem valida coloca moeda em **staking** e pode perdê-la se trapacear. Nas L2, um **sequenciador** ordena tudo, e o Ethereum é o juiz.'},
+   {t:'p',text:'**"Descentralizado" não é sim ou não:** depende de quantos validam, de quem são e de quanto custa entrar. Nas L1, quem valida deixa moeda travada como garantia, o **staking**, e pode perdê-la se trapacear. Nas L2, um **sequenciador** ordena tudo, e o Ethereum é o juiz.'},
    {t:'table',caption:'Quem valida, em 2026',headers:['Rede','Quem produz os blocos','Quantos'],rows:[['Ethereum','validadores com ETH em staking (mínimo de 32 ETH)','cerca de 900 mil'],['Solana','validadores com SOL em staking','menos de 800'],['BNB Chain','validadores eleitos por quem faz staking de BNB','poucas dezenas'],['Base','sequenciador da Base (Coinbase)','1'],['Arbitrum One','sequenciador da Offchain Labs','1']]},
-   {t:'p',text:'Menos validadores deixam a rede mais rápida, porque menos computadores precisam combinar cada bloco. É por isso que a BNB Chain fecha um bloco a cada 0,45 segundo. O custo é que poucos participantes conseguem, juntos, travar ou censurar a rede com mais facilidade.'},
+   {t:'p',text:'**Menos validadores deixam a rede mais rápida**, porque menos computadores precisam combinar cada bloco. É por isso que a BNB Chain fecha um bloco a cada 0,45 segundo. O custo é que poucos participantes conseguem, juntos, travar ou censurar a rede com mais facilidade.'},
    {t:'example',text:'Para travar a confirmação final do Ethereum, seria preciso controlar um terço do ETH em staking, distribuído em centenas de milhares de validadores. Na BNB Chain, bastaria um acordo entre poucas dezenas de validadores conhecidos. Na Base, o sequenciador pode parar sozinho; o que ele não consegue é roubar, porque o Ethereum permite contestar e forçar a saída.'},
    {t:'summary',text:'Mais validadores trazem mais resistência e menos velocidade; numa L2, o sequenciador único é o ponto fraco, e o Ethereum é a rede de proteção.'},
    {t:'terms',terms:['Validador','Sequenciador']}
   ]},
   {id:'seguranca-l2',camada:'aprofundar',title:'Quanto confiar numa L2: os estágios',sources:['d1.l2beat-base','d1.l2beat-arb'],blocks:[
-   {t:'p',text:'A L2BEAT classifica as L2 em três **estágios**. No **Estágio 0**, a equipe ainda controla tudo e pode mudar as regras. No **Estágio 1**, as provas funcionam e qualquer um pode contestar, mas um conselho de segurança ainda pode intervir. No **Estágio 2**, só o código manda.'},
-   {t:'p',text:'Base e Arbitrum One estão no **Estágio 1**. Nas duas, se o sequenciador ignorar sua transação, você pode enviá-la direto pelo Ethereum, a **transação forçada**: a L2 é obrigada a incluí-la em até 12 horas na Base e em até 1 dia na Arbitrum.'},
+   {t:'p',text:'A L2BEAT, um site independente que audita as L2, classifica cada uma em **três estágios**:'},
+   {t:'list',items:[
+    ['Estágio 0.','A equipe ainda controla tudo e pode mudar as regras, inclusive o contrato onde está o seu dinheiro.'],
+    ['Estágio 1.','As provas funcionam e qualquer um pode contestar um erro, mas um conselho de segurança ainda pode intervir em emergências.'],
+    ['Estágio 2.','Só o código manda. Nem a equipe nem um conselho conseguem mudar as regras sem aviso.']]},
+   {t:'p',text:'**Base e Arbitrum One estão no Estágio 1.** Nas duas, se o sequenciador ignorar sua transação, você pode enviá-la direto pelo Ethereum, a **transação forçada**: a L2 é obrigada a incluí-la em até 12 horas na Base e em até 1 dia na Arbitrum.'},
    {t:'data',text:'Base: Estágio 1, janela de 5 dias, transação forçada em até 12 h, US$ 12,18 bilhões protegidos. Arbitrum One: Estágio 1, janela de 6 dias e 8 horas, transação forçada em até 1 dia, US$ 7,53 bilhões protegidos.',source:'d1.l2beat-base',date:'2026-12-06'},
    {t:'example',text:'Elisa tem 3 ETH na Arbitrum e o sequenciador para por um dia inteiro. Ela não perde nada: pode enviar a saída pelo contrato da Arbitrum no Ethereum, pagando a taxa do Ethereum, e a rede é obrigada a processar. Numa L2 no Estágio 0, a equipe poderia simplesmente mudar o contrato.'},
    {t:'summary',text:'Antes de deixar dinheiro numa L2, veja o estágio dela na L2BEAT: Estágio 1 já garante contestar e forçar a saída.'},
    {t:'terms',terms:['Estágio de uma L2','Transação forçada']}
   ]},
   {id:'dinheiro-por-rede',camada:'aprofundar',title:'Taxa baixa não basta: onde o DeFi está',sources:['d1.llama-redes','d1.etherscan','d1.basescan','d1.arbiscan','d1.bscscan'],blocks:[
-   {t:'p',text:'Se só a taxa importasse, todo o DeFi estaria nas redes mais baratas. Não está: o Ethereum, a mais cara das cinco, tem mais da metade do dinheiro. Quem deposita muito quer **liquidez**, protocolos com anos de histórico e a rede mais difícil de parar.'},
+   {t:'p',text:'**Se só a taxa importasse, todo o DeFi estaria nas redes mais baratas.** Não está: o Ethereum, a mais cara das cinco, tem mais da metade do dinheiro. Quem deposita muito quer **liquidez**, protocolos com anos de histórico e a rede mais difícil de parar.'},
    {t:'table',caption:'Valor depositado e custo de uma troca, em 06/12/2026',headers:['Rede','Valor depositado','Uma troca'],rows:[['Ethereum','US$ 31,77 bi','US$ 0,12'],['Solana','US$ 4,12 bi','a partir de US$ 0,0003'],['Base','US$ 3,57 bi','US$ 0,001'],['BNB Chain','US$ 3,55 bi','US$ 0,005'],['Arbitrum One','US$ 1,03 bi','US$ 0,006']]},
-   {t:'p',text:'Cada rede tem seu público. A Solana concentra trocas rápidas e memecoins. A Base cresceu com os usuários da Coinbase. A BNB Chain, com os da Binance. A Tron, fora desta tabela, tem US$ 3,69 bilhões, quase todos ligados a transferências de USDT. E a Hyperliquid, com US$ 2,17 bilhões, é uma rede feita para perpétuos, tema do módulo 11.'},
+   {t:'list',title:'Cada rede tem seu público',items:[
+    ['Solana:','trocas rápidas e memecoins.'],
+    ['Base:','cresceu com os usuários da Coinbase.'],
+    ['BNB Chain:','cresceu com os usuários da Binance.'],
+    ['Tron:','fora da tabela, tem US$ 3,69 bilhões, quase todos ligados a transferências de USDT.'],
+    ['Hyperliquid:','US$ 2,17 bilhões, uma rede feita para perpétuos, tema do módulo 11.']]},
    {t:'example',text:'Um fundo quer depositar US$ 20 milhões em USDC. Na Arbitrum, uma pool com US$ 5 milhões não aguenta a entrada sem mexer o preço. No Ethereum, a taxa de US$ 0,12 é irrelevante para esse valor, e as pools e cofres de empréstimo têm bilhões. A rede mais cara é a mais barata para ele.'},
    {t:'summary',text:'Liquidez, histórico e segurança atraem o dinheiro grande para o Ethereum; as outras redes ganham no custo e no público próprio.'},
    {t:'terms',terms:['Liquidez','L2']}

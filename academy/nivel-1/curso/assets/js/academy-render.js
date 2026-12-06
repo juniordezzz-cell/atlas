@@ -29,7 +29,12 @@ const AcademyRender = {
   return s+'</svg>';
  },
  esc(value){return String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));},
- inline(text){return this.esc(text).replace(/\*\*([^*]+)\*\*/g,'<strong>$1</strong>');},
+ /* **negrito** e, desde 06/12/2026, [texto](endereço): só endereços relativos
+    (../, ./, #) abrem na janela inteira; https:// abre em nova aba; o resto
+    (javascript: etc.) fica como texto. */
+ inline(text){return this.esc(text).replace(/\*\*([^*]+)\*\*/g,'<strong>$1</strong>')
+  .replace(/\[([^\]]+)\]\(((?:\.\.?\/|#)[^)\s]*)\)/g,'<a href="$2" target="_top">$1</a>')
+  .replace(/\[([^\]]+)\]\((https:\/\/[^)\s]+)\)/g,'<a href="$2" target="_blank" rel="noopener noreferrer">$1</a>');},
  date(iso){const m=String(iso).match(/^(\d{4})-(\d{2})-(\d{2})$/);return m?m[3]+'/'+m[2]+'/'+m[1]:this.esc(iso);},
  block(b,m){
   switch(b.t){
@@ -48,6 +53,11 @@ const AcademyRender = {
    /* links para outras aulas e ferramentas (06/12/2026, Curso 3): abrem na
       janela inteira; o endereço é relativo à página do curso. */
    case 'links':return `<ul class="aula-links">${b.items.map(([t,href,d])=>`<li><a href="${this.esc(href)}" target="_top">${this.esc(t)} →</a>${d?`<span>${this.inline(d)}</span>`:''}</li>`).join('')}</ul>`;
+   /* lista com rótulo em negrito e explicação (06/12/2026, pedido do dono:
+      enumeração vira tópico destacado). tom: 'bom' (verde) ou 'ruim' (vermelho). */
+   case 'list':return `${b.title?`<p class="aula-lista-titulo">${this.inline(b.title)}</p>`:''}<ul class="aula-lista${b.tom?' aula-lista-'+this.esc(b.tom):''}">${b.items.map(([r,t])=>`<li><strong>${this.inline(r)}</strong>${t?' '+this.inline(t):''}</li>`).join('')}</ul>`;
+   /* caixa "Base no Curso 1": o básico que o aluno afobado pulou. */
+   case 'base':return `<aside class="aula-base"><span class="aula-base-olho">Base no Curso 1</span><p>${this.inline(b.text)}</p><a href="${this.esc(b.href)}" target="_top">${this.esc(b.rotulo||'Abrir a aula')} →</a></aside>`;
    default:return '';
   }
  },
