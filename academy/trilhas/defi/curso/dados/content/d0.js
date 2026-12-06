@@ -18,13 +18,13 @@ const figCaminho='<svg viewBox="0 0 640 230" xmlns="http://www.w3.org/2000/svg" 
  +tx(320,222,'Cada trecho usa o anterior. Quem já opera pode ir direto ao trecho 3 e voltar quando precisar.',12,C.mudo)+'</svg>';
 
 /* TVL por rede em 06/12/2026 (DefiLlama, bilhões de US$). */
-const redes=[['Ethereum',31.8,54.7,C.azul],['Solana',4.1,7.1,C.violeta],['Tron',3.7,6.4,C.verm],['Base',3.6,6.1,C.ciano],['BNB Chain',3.6,6.1,C.ambar],['Hyperliquid',2.2,3.7,C.verde],['Arbitrum',1.0,1.8,C.azul],['Outras',8.1,14.1,C.linha]];
+const redes=[['Ethereum',31.8,54.9,C.azul],['Solana',4.1,7.1,C.violeta],['Tron',3.7,6.4,C.verm],['Base',3.6,6.2,C.ciano],['BNB Chain',3.6,6.1,C.ambar],['Hyperliquid',2.2,3.7,C.verde],['Arbitrum',1.0,1.8,C.azul],['Outras',8.0,13.8,C.linha]];
 const figRedes='<svg viewBox="0 0 640 300" xmlns="http://www.w3.org/2000/svg" '+F+'>'
- +redes.map(([n,v,p,cor],i)=>{const y=12+i*34,w=Math.max(4,Math.round(p*7.6));return tx(110,y+19,n,14,C.texto,600,'end')+'<rect x="120" y="'+(y+4)+'" width="'+w+'" height="22" rx="5" fill="'+cor+'" opacity="0.75"/>'+tx(128+w,y+20,'US$ '+String(v).replace('.',',')+' bi · '+String(p).replace('.',',')+'%',13,C.mudo,0,'start');}).join('')
+ +redes.map(([n,v,p,cor],i)=>{const y=12+i*34,w=Math.max(4,Math.round(p*6));return tx(110,y+19,n,14,C.texto,600,'end')+'<rect x="120" y="'+(y+4)+'" width="'+w+'" height="22" rx="5" fill="'+cor+'" opacity="0.75"/>'+tx(128+w,y+20,'US$ '+String(v).replace('.',',')+' bi · '+String(p).replace('.',',')+'%',13,C.mudo,0,'start');}).join('')
  +tx(320,292,'Total: US$ 57,9 bilhões. Fonte: DefiLlama, 06/12/2026.',12,C.mudo)+'</svg>';
 
 /* TVL total do DeFi de 2020 a 2026 (DefiLlama, bilhões de US$). */
-const serie=[[2020.0,0.6],[2020.99,15.1],[2021.86,177.3],[2022.99,38.2],[2023.99,52.6],[2024.99,115.3],[2025.75,151.7],[2025.99,109.8],[2026.42,76.4],[2026.93,57.9]];
+const serie=[[2020.0,0.6],[2020.99,15.1],[2021.86,177.3],[2022.99,38.2],[2023.99,52.6],[2024.99,115.3],[2025.77,166.8],[2025.99,109.8],[2026.42,76.4],[2026.93,57.9]];
 const px=a=>Math.round(56+(a-2020)*80),py=v=>Math.round(196-v*0.9);
 const figSerie='<svg viewBox="0 0 640 250" xmlns="http://www.w3.org/2000/svg" '+F+'>'
  +[0,50,100,150].map(v=>'<line x1="56" y1="'+py(v)+'" x2="620" y2="'+py(v)+'" stroke="'+C.linha+'" stroke-width="1"/>'+tx(48,py(v)+4,String(v),12,C.mudo,0,'end')).join('')
@@ -33,7 +33,7 @@ const figSerie='<svg viewBox="0 0 640 250" xmlns="http://www.w3.org/2000/svg" '+
  +serie.map(([a,v])=>'<circle cx="'+px(a)+'" cy="'+py(v)+'" r="4" fill="'+C.ciano+'"/>').join('')
  +tx(px(2021.86),py(177.3)-10,'nov/2021: 177,3',13,C.texto,700)
  +tx(px(2022.99),py(38.2)+22,'fim de 2022: 38,2',13,C.verm,700)
- +tx(px(2025.75),py(151.7)-10,'out/2025: 151,7',13,C.texto,700)
+ +tx(px(2025.77),py(166.8)-10,'out/2025: 166,8',13,C.texto,700)
  +tx(px(2026.93)-6,py(57.9)-12,'hoje: 57,9',13,C.ambar,700,'end')
  +tx(320,244,'TVL total do DeFi em bilhões de US$. Fonte: DefiLlama, consultada em 06/12/2026.',12,C.mudo)+'</svg>';
 
@@ -57,7 +57,7 @@ AcademyContent.register({
    {when:'jan 2020',title:'Quase nada',text:'Todo o DeFi somava cerca de US$ 0,6 bilhão depositado, segundo a DefiLlama.'},
    {when:'9 nov 2021',title:'O pico',text:'O valor depositado chega a US$ 177,3 bilhões, o maior da história até hoje.'},
    {when:'2022',title:'Terra e FTX',text:'A stablecoin UST, da Terra, quebra em maio. A corretora FTX vai à falência em novembro. O DeFi termina o ano com US$ 38,2 bilhões.'},
-   {when:'out 2025',title:'A volta',text:'Com a alta do mercado, o valor depositado volta a US$ 151,7 bilhões.'},
+   {when:'7 out 2025',title:'A volta',text:'Com a alta do mercado, o valor depositado volta a US$ 166,8 bilhões.'},
    {when:'dez 2026',title:'Hoje',text:'Depois de mais uma queda, o DeFi soma US$ 57,9 bilhões em 6 de dezembro de 2026.'}
   ]
  },
@@ -131,8 +131,8 @@ AcademyContent.register({
   /* ---------- APROFUNDAR ---------- */
   {id:'numeros-hoje',camada:'aprofundar',title:'O DeFi em números, em dezembro de 2026',sources:['d0.llama-redes'],blocks:[
    {t:'p',text:'O tamanho do DeFi costuma ser medido pelo **valor depositado** nos contratos, o TVL. Em 6 de dezembro de 2026, a DefiLlama somava US$ 57,9 bilhões. Mais da metade está numa rede só.'},
-   {t:'figure',svg:figRedes,caption:'Valor depositado por rede. O Ethereum concentra mais da metade; Solana, Tron, Base e BNB Chain vêm depois, quase empatadas.',alt:'Barras horizontais: Ethereum 31,8 bilhões (54,7%), Solana 4,1, Tron 3,7, Base 3,6, BNB Chain 3,6, Hyperliquid 2,2, Arbitrum 1,0 e outras 8,1.'},
-   {t:'data',text:'O Ethereum tinha US$ 31,77 bilhões depositados, 54,7% do total. A Solana tinha US$ 4,12 bilhões (7,1%) e a Base US$ 3,57 bilhões (6,1%).',source:'d0.llama-redes',date:'2026-12-06'},
+   {t:'figure',svg:figRedes,caption:'Valor depositado por rede. O Ethereum concentra mais da metade; Solana, Tron, Base e BNB Chain vêm depois, quase empatadas.',alt:'Barras horizontais: Ethereum 31,8 bilhões (54,9%), Solana 4,1, Tron 3,7, Base 3,6, BNB Chain 3,6, Hyperliquid 2,2, Arbitrum 1,0 e outras 8,0.'},
+   {t:'data',text:'O Ethereum tinha US$ 31,77 bilhões depositados, 54,9% do total. A Solana tinha US$ 4,12 bilhões (7,1%) e a Base US$ 3,57 bilhões (6,2%).',source:'d0.llama-redes',date:'2026-12-06'},
    {t:'p',text:'Concentração tem dois lados. O Ethereum é a rede mais testada e com mais protocolos grandes. Mas taxas mais baixas puxam o uso para L2 como Base e Arbitrum e para redes como a Solana. O módulo 1 compara essas redes na prática.'},
    {t:'example',text:'De cada US$ 100 depositados no DeFi, cerca de US$ 55 estão no Ethereum, US$ 7 na Solana, US$ 6 na Tron, US$ 6 na Base e US$ 6 na BNB Chain. Os US$ 20 restantes se espalham por dezenas de outras redes.'},
    {t:'summary',text:'O DeFi tinha US$ 57,9 bilhões em dezembro de 2026, e mais da metade no Ethereum.'},
@@ -140,8 +140,8 @@ AcademyContent.register({
   ]},
   {id:'sobe-e-desce',camada:'aprofundar',title:'De US$ 0,6 bilhão a US$ 177 bilhões, e as quedas',sources:['d0.llama','d0.terra','d0.ftx'],blocks:[
    {t:'p',text:'O valor depositado mistura duas coisas: **quanto as pessoas depositam** e **quanto vale o que foi depositado**. Quando o preço do ETH cai pela metade, o TVL de um protocolo cheio de ETH cai quase pela metade, mesmo que ninguém tenha sacado.'},
-   {t:'figure',svg:figSerie,caption:'O valor depositado no DeFi desde 2020. Os picos e vales acompanham o preço das criptomoedas e as crises de confiança.',alt:'Linha que sobe de 0,6 bilhão em 2020 para 177,3 bilhões em novembro de 2021, cai para 38,2 no fim de 2022, sobe para 151,7 em outubro de 2025 e cai para 57,9 em dezembro de 2026.'},
-   {t:'data',text:'O pico foi de US$ 177,3 bilhões em 9 de novembro de 2021. No fim de 2022 eram US$ 38,2 bilhões; em outubro de 2025, US$ 151,7 bilhões; em 6 de dezembro de 2026, US$ 57,9 bilhões.',source:'d0.llama',date:'2026-12-06'},
+   {t:'figure',svg:figSerie,caption:'O valor depositado no DeFi desde 2020. Os picos e vales acompanham o preço das criptomoedas e as crises de confiança.',alt:'Linha que sobe de 0,6 bilhão em 2020 para 177,3 bilhões em novembro de 2021, cai para 38,2 no fim de 2022, sobe para 166,8 em outubro de 2025 e cai para 57,9 em dezembro de 2026.'},
+   {t:'data',text:'O pico foi de US$ 177,3 bilhões em 9 de novembro de 2021. No fim de 2022 eram US$ 38,2 bilhões; em 7 de outubro de 2025, US$ 166,8 bilhões; em 6 de dezembro de 2026, US$ 57,9 bilhões.',source:'d0.llama',date:'2026-12-06'},
    {t:'p',text:'Em 2022 a queda veio também de confiança: a stablecoin UST, da Terra, quebrou em maio, e a corretora FTX faliu em novembro. Muita gente sacou com medo, além da queda dos preços.'},
    {t:'example',text:'Um protocolo tem 10.000 ETH depositados com o ETH a US$ 4.000: TVL de US$ 40 milhões. O ETH cai para US$ 2.000 e ninguém saca. O TVL vira US$ 20 milhões. Para saber se as pessoas saíram, olhe a quantidade de ETH, não o valor em dólar.'},
    {t:'summary',text:'TVL em dólar sobe e cai com o preço; para medir confiança, compare a quantidade depositada, não só o valor.'},
@@ -152,16 +152,16 @@ AcademyContent.register({
    {t:'table',caption:'Valor depositado por categoria, em 06/12/2026 (DefiLlama)',headers:['Categoria','US$ bilhões','Exemplo'],rows:[['Empréstimo','37,7','Aave, Morpho, Kamino'],['Pontes','36,4','LayerZero, WBTC, Coinbase Bridge'],['Staking líquido','32,3','Lido, ether.fi'],['DEX','9,4','Uniswap, Raydium, Aerodrome']]},
    {t:'p',text:'Repare: só essas quatro categorias somam mais de US$ 115 bilhões, o dobro dos US$ 57,9 bilhões do total. Não é erro. O mesmo dinheiro aparece em mais de um lugar. Quem deposita ETH na Lido recebe stETH; se depositar o stETH na Aave, o mesmo ETH conta na Lido e na Aave.'},
    {t:'data',text:'Os maiores protocolos eram a Lido (staking líquido, US$ 13,61 bilhões), a Aave V3 (US$ 12,72 bilhões) e o Morpho Blue (US$ 7,89 bilhões).',source:'d0.llama-protocolos',date:'2026-12-06'},
-   {t:'example',text:'Você deposita 10 ETH na Lido e recebe cerca de 10 stETH. Deposita os 10 stETH na Aave como garantia e toma 15.000 USDC. Esses mesmos 10 ETH aparecem no TVL da Lido e no da Aave. Somar os dois daria 20 ETH, mas só existem 10. Por isso a DefiLlama tira, no número principal, o que é contado duas vezes.'},
+   {t:'example',text:'Você deposita 10 ETH na Lido e recebe cerca de 10 stETH. Deposita os 10 stETH na Aave como garantia e toma 10.000 USDC (com o ETH a US$ 3.000, um terço da garantia, longe da liquidação). Esses mesmos 10 ETH aparecem no TVL da Lido e no da Aave. Somar os dois daria 20 ETH, mas só existem 10. Por isso a DefiLlama tira, no número principal, o que é contado duas vezes.'},
    {t:'summary',text:'Empréstimo, pontes e staking líquido concentram o dinheiro; somar categorias conta duas vezes o mesmo depósito.'},
-   {t:'terms',terms:['Contagem dupla','Restaking']}
+   {t:'terms',terms:['Contagem dupla','Categoria']}
   ]}
  ],
  quiz:[
   ['Qual destas coisas o DeFi NÃO resolve?',['Acesso sem cadastro','Ver as regras e os saldos','Devolver dinheiro perdido num golpe','Usar um protocolo dentro de outro'],2,'Ninguém devolve dinheiro de golpe ou erro: o risco passa do banco para o código e para você.'],
   ['Você troca USDC por SOL pelo Jupiter. Em que camada está o Jupiter?',['Rede','Ativo','Agregador','Interface'],2,'O Jupiter procura a melhor rota entre várias pools: é um agregador.'],
   ['Uma stablecoin muito usada como garantia perde o US$ 1. Quem sente primeiro?',['Só quem tem a stablecoin','Os protocolos que a aceitam e quem usa esses protocolos','Ninguém, as camadas são isoladas','Só a rede'],1,'Cada camada depende das de baixo: um problema num ativo atinge todo protocolo que o usa.'],
-  ['Em 06/12/2026, qual rede tinha mais da metade do valor depositado no DeFi?',['Solana','Base','Ethereum','BNB Chain'],2,'O Ethereum tinha US$ 31,77 bilhões, 54,7% do total, segundo a DefiLlama.'],
+  ['Em 06/12/2026, qual rede tinha mais da metade do valor depositado no DeFi?',['Solana','Base','Ethereum','BNB Chain'],2,'O Ethereum tinha US$ 31,77 bilhões, 54,9% do total, segundo a DefiLlama.'],
   ['O ETH cai pela metade e ninguém saca de um protocolo cheio de ETH. O que acontece com o TVL dele?',['Fica igual','Cai quase pela metade','Dobra','Vai a zero'],1,'O TVL é medido em dólar: o mesmo ETH vale metade.'],
   ['Por que somar o TVL da Lido e o da Aave pode dar mais do que existe?',['Porque a DefiLlama erra','Porque o stETH depositado na Aave é o mesmo ETH depositado na Lido','Porque a Aave cria ETH','Porque a Lido conta juros futuros'],1,'É a contagem dupla: o mesmo depósito aparece nos dois protocolos.']
  ],
@@ -188,8 +188,16 @@ AcademyContent.register({
   ['Participação de mercado','Fatia do total que fica com uma rede ou protocolo.'],
   ['Contagem dupla','Quando o mesmo depósito aparece no valor de dois protocolos ao mesmo tempo.'],
   ['Efeito preço','Mudança no valor depositado causada só pela variação do preço dos ativos.'],
-  ['Depósito líquido','Quanto entrou menos quanto saiu, medido em quantidade de tokens.'],
-  ['Restaking','Usar um ativo que já está em staking para garantir outros serviços, em troca de mais rendimento e mais risco.']
+  ['Depósito líquido','Quanto entrou menos quanto saiu, medido em quantidade de tokens.']
  ]
 });
+
+/* Aba Laboratórios: roteiros com dado real nas ferramentas do ATLAS. */
+const roteiro=(n,titulo,href,ferramenta,passos,pergunta)=>'<section class="panel"><p class="eyebrow">LABORATÓRIO '+n+'</p><h2>'+titulo+'</h2><ol class="lab-passos">'+passos.map(p=>'<li>'+p+'</li>').join('')+'</ol><p class="muted"><strong>Para pensar:</strong> '+pergunta+'</p><a class="btn primary" href="'+href+'" target="_top">Abrir '+ferramenta+' →</a></section>';
+AcademyLabs.d0={html(){return roteiro(1,'Onde está o dinheiro do DeFi hoje','../../../../mercado/index.html?aba=defi','o Mercado · DeFi',
+  ['Abra a aba DeFi do Mercado.','Anote as três redes com mais valor depositado e quanto cada uma tem.','Compare com o gráfico da aula 07 (dados de 06/12/2026): a ordem mudou?','Escolha um protocolo grande da lista e identifique a categoria dele: empréstimo, DEX, staking líquido ou ponte.'],
+  'se o ETH subir 20% amanhã e ninguém depositar nada, o que acontece com a fatia do Ethereum no total?')
+ +roteiro(2,'Leitura de um protocolo em cinco minutos',FER+'fundamentos/index.html','o Fundamentos de Protocolo',
+  ['Abra o Fundamentos de Protocolo e escolha a Aave.','Responda as cinco perguntas da aula 06: categoria, redes, valor depositado, origem do rendimento e histórico.','Veja as taxas geradas nos últimos 30 dias e divida pelo valor depositado: quanto cada dólar gerou no mês?','Repita com outro protocolo de empréstimo e compare os dois números.'],
+  'um protocolo que gera muita taxa para pouco dinheiro depositado está melhor ou mais arriscado?');}};
 })();

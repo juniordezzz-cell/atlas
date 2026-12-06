@@ -10,6 +10,8 @@ window.ATLAS_CURSO = {
   atalhos: [['d0', 'Ver o mapa do DeFi']],
   comoFunciona: 'Cada módulo tem três partes. <strong>Entender</strong> explica a ideia em linguagem simples. <strong>Fazer</strong> mostra a operação passo a passo, com exercício nas ferramentas do ATLAS. <strong>Aprofundar</strong> compara protocolos, estratégias e riscos. Os atalhos no topo levam direto a cada parte; uma avaliação fecha o módulo.',
   sugestaoBusca: 'Experimente “camada”, “TVL”, “agregador” ou “contagem dupla”.',
+  tituloGlossario: 'Glossário de DeFi',
+  raiz: '../../../../',   // raiz do site a partir de academy/trilhas/defi/curso/
   legado: false,
   emBreve: true,
   relacionados: {

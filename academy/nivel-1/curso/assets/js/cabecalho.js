@@ -58,7 +58,9 @@
     card.appendChild(el("p", null, "Use números reais para testar o que este módulo explica."));
     var grade = el("div", "prat-grade");
     lista.forEach(function (f) {
-      var a = link("../../../" + f.href, "prat-item", null);
+      // raiz do site a partir da página do curso (Curso 3 fica um nível mais fundo)
+      var raiz = (window.ATLAS_CURSO && window.ATLAS_CURSO.raiz) || "../../../";
+      var a = link(raiz + f.href, "prat-item", null);
       var ic = document.createElementNS("http://www.w3.org/2000/svg", "svg");
       ic.setAttribute("viewBox", "0 0 24 24"); ic.setAttribute("aria-hidden", "true");
       // ícone vem da lista do próprio site (atlas-listas.js), não de fora

@@ -46,7 +46,7 @@ const ehDado = s => /(^|\/)assets\/js\/course\.js$|\/content\/|(^|\/)dados\//.te
 function carregar(arquivos, extra = '') {
   const ctx = contexto();
   const fonte = arquivos.map(f => fs.readFileSync(f, 'utf8')).join('\n;\n') + '\n;' + extra +
-    '\nglobalThis.__R={COURSE,SOURCES,GLOSSARY,Q:(typeof AcademyQuadros!=="undefined"?AcademyQuadros:window.AcademyQuadros)||{}};';
+    '\nglobalThis.__R={COURSE,SOURCES,GLOSSARY,L:(typeof AcademyLabs!=="undefined"?AcademyLabs:{}),Q:(typeof AcademyQuadros!=="undefined"?AcademyQuadros:window.AcademyQuadros)||{}};';
   vm.runInContext(fonte, ctx, { filename: 'curso.js' });
   return { R: ctx.__R, ctx };
 }
@@ -59,6 +59,8 @@ function conferir(pasta) {
     if (!mod.id || !mod.title || !Array.isArray(mod.goals)) falhas.push(mod.id + ': falta id/title/goals');
     if (!Array.isArray(mod.quiz) || !mod.quiz.length) falhas.push(mod.id + ': sem avaliação');
     const temCamada = mod.lessons.some(l => l.camada);
+    // curso em camadas (Curso 3): a aba Laboratórios precisa de roteiro próprio
+    if (temCamada && !(R.L[mod.id] && typeof R.L[mod.id].html === 'function')) falhas.push(mod.id + ': aba Laboratórios sem roteiro');
     for (const l of mod.lessons) {
       aulas++;
       const k = mod.id + ':' + l.id, tipos = l.blocks.map(b => b.t);
@@ -85,9 +87,15 @@ function conferirHtml() {
      {id:'a3',title:'Aula Solta',sources:[],blocks:${JSON.stringify(bloco('C'))}},
      {id:'a2',title:'Aula Fazer',camada:'fazer',sources:[],blocks:${JSON.stringify(bloco('B'))}}]};
    const S={...T,id:'t8',lessons:T.lessons.map(l=>{const c={...l};delete c.camada;return c;})};
-   globalThis.__H={com:academy.lessons(T),sem:academy.lessons(S)};`;
+   academy.query='zzzz';
+   globalThis.__H={com:academy.lessons(T),sem:academy.lessons(S),busca:academy.searchResults(),glos:academy.glossary()};`;
   const { ctx } = carregar(arqs, teste);
-  const { com, sem } = ctx.__H, falhas = [];
+  const { com, sem, busca, glos } = ctx.__H, falhas = [];
+  // busca sem resultado e glossário: nada de modelo cru (${…}) na tela, textos do curso certo
+  if (/\$\{/.test(busca)) falhas.push('busca vazia mostra ${…} cru');
+  if (!busca.includes('Experimente')) falhas.push('busca vazia sem sugestão');
+  if (/\$\{/.test(glos)) falhas.push('glossário mostra ${…} cru');
+  if (!glos.includes('Glossário de criptoeconomia')) falhas.push('título do glossário do Curso 1 mudou');
   const titulos = [...com.matchAll(/class="camada-titulo"[^>]*>([\s\S]*?)<\/h2>/g)].map(m => m[1].replace(/<[^>]+>/g, '').trim());
   const ordem = titulos.map(t => t.split(/\s/)[0]);
   if (!titulos.length) falhas.push('camada-titulo ausente');

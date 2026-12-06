@@ -41,7 +41,7 @@ window.AcademyQuadros = {
     fatos: [["Lido", "US$ 13,61 bi · staking líquido"], ["Aave V3", "US$ 12,72 bi · empréstimo"], ["Morpho Blue", "US$ 7,89 bi · empréstimo"],
             ["Total do DeFi", "US$ 57,9 bi, sem contagem dupla"]],
     caixa: "**Por que as categorias somam mais que o total:** o stETH depositado na Aave é o mesmo ETH que está na Lido.",
-    mini: [["Contagem dupla", "o mesmo depósito em dois protocolos."], ["Restaking", "reusar um ativo em staking para garantir outros serviços."]],
+    mini: [["Contagem dupla", "o mesmo depósito em dois protocolos."], ["Categoria", "o tipo de serviço do protocolo."]],
     fonte: "DefiLlama, consultada em 06/12/2026"
   }
 };
