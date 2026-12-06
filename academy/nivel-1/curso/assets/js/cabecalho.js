@@ -76,7 +76,8 @@
   }
 
   function poeRelacionado(linha) {
-    var id = (location.hash.match(/^#(m\d+)/) || [])[1], r = id && RELACIONADOS[id];
+    var REL = (window.ATLAS_CURSO && window.ATLAS_CURSO.relacionados) || RELACIONADOS;
+    var id = (location.hash.match(/^#([a-z]\d+)/) || [])[1], r = id && REL[id];
     if (id) poeFerramentas(id);
     if (!r) return;
     linha.appendChild(link(r.href, "cab-rel", r.curto + " →"));
