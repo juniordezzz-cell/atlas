@@ -43,5 +43,51 @@ window.AcademyQuadros = {
     caixa: "**Por que as categorias somam mais que o total:** o stETH depositado na Aave é o mesmo ETH que está na Lido.",
     mini: [["Contagem dupla", "o mesmo depósito em dois protocolos."], ["Categoria", "o tipo de serviço do protocolo."]],
     fonte: "DefiLlama, consultada em 06/12/2026"
+  },
+
+  /* ---------- Módulo 1 · Redes ---------- */
+  "d1:o-que-e-rede": {
+    rotulo: "Em resumo", titulo: "Três serviços, quatro diferenças",
+    fatos: [["Registra", "num livro que ninguém apaga"], ["Cobra", "a taxa, na moeda da rede"], ["Confirma", "depois disso, não volta atrás"],
+            ["Compare por", "custo, tempo, quem valida e quanto DeFi tem"]],
+    caixa: "**Nenhuma rede ganha em tudo:** a mais barata e rápida costuma ter menos gente validando.",
+    mini: [["Validador", "quem confere e monta os blocos."], ["Finalidade", "quando a operação não volta mais."]]
+  },
+  "d1:escolher-rede": {
+    rotulo: "Antes de operar", titulo: "Quatro perguntas, nesta ordem",
+    check: [["O protocolo existe nessa rede?", "Kamino só na Solana; Aave em várias"], ["Tem liquidez?", "pool rasa cobra no preço"],
+            ["Quanto a taxa pesa?", "taxa ÷ valor da operação"], ["Como eu saio?", "a corretora aceita essa rede?"]],
+    caixa: "**A taxa é a última pergunta:** rede barata sem o protocolo certo sai mais cara no fim.",
+    mini: [["Liquidez", "quanto dinheiro há na pool."], ["Gás", "a taxa paga à rede."]]
+  },
+  "d1:gas-na-pratica": {
+    rotulo: "Na carteira", titulo: "Com que moeda se paga a taxa",
+    fatos: [["Ethereum", "ETH"], ["Base", "ETH"], ["Arbitrum One", "ETH"], ["Solana", "SOL"], ["BNB Chain", "BNB"]],
+    caixa: "**Regra prática:** ao mandar tokens para uma rede nova, mande junto uns poucos dólares da moeda dela.",
+    mini: [["Gás", "a taxa paga à rede."], ["Taxa de prioridade", "gorjeta para passar na frente."]]
+  },
+  "d1:quem-valida": {
+    rotulo: "Comparação", titulo: "Rápida ou resistente",
+    fatos: [["Mais validadores", "mais difícil travar ou censurar"], ["Menos validadores", "blocos mais rápidos"],
+            ["BNB Chain", "um bloco a cada 0,45 s"], ["Ethereum", "um bloco a cada 12 s"]],
+    caixa: "**Numa L2:** o sequenciador único pode parar a rede, mas não roubar; o Ethereum permite contestar e forçar a saída.",
+    mini: [["Validador", "quem confere e monta os blocos."], ["Sequenciador", "quem ordena as transações na L2."]],
+    fonte: "BNB Chain e ethereum.org, 2026"
+  },
+  "d1:seguranca-l2": {
+    rotulo: "Estágios da L2BEAT", titulo: "Quem ainda pode mexer na L2",
+    fatos: [["Estágio 0", "a equipe controla e pode mudar as regras"], ["Estágio 1", "provas funcionam; conselho ainda pode intervir"],
+            ["Estágio 2", "só o código manda"], ["Base e Arbitrum One", "Estágio 1"]],
+    caixa: "**Transação forçada:** se o sequenciador ignorar você, envie pelo Ethereum. A Base inclui em até 12 h; a Arbitrum, em até 1 dia.",
+    mini: [["Estágio de uma L2", "nota de 0 a 2 da L2BEAT."], ["Transação forçada", "enviada pela L1, a L2 é obrigada a incluir."]],
+    fonte: "L2BEAT, consultada em 06/12/2026"
+  },
+  "d1:dinheiro-por-rede": {
+    rotulo: "Em números", titulo: "Cada rede, um público",
+    fatos: [["Ethereum", "dinheiro grande, liquidez e histórico"], ["Solana", "trocas rápidas e memecoins"], ["Base", "usuários da Coinbase"],
+            ["BNB Chain", "usuários da Binance"], ["Tron", "US$ 3,69 bi, quase tudo USDT"]],
+    caixa: "**Para quem deposita muito,** a taxa pesa pouco; liquidez e segurança pesam mais.",
+    mini: [["Liquidez", "quanto dinheiro há na pool."], ["L2", "rede sobre o Ethereum, como Base e Arbitrum."]],
+    fonte: "DefiLlama, consultada em 06/12/2026"
   }
 };

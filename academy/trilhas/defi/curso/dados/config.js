@@ -7,7 +7,7 @@ window.ATLAS_CURSO = {
   olho: 'ATLAS ACADEMY · CURSO 3 · DEFI',
   titulo: 'DeFi do zero ao avançado.',
   texto: 'Redes, carteiras, empréstimo, pools, alavancagem, derivativos e ações na blockchain. Com nomes de verdade (Aave, Morpho, Kamino, Uniswap, Hyperliquid), números com fonte e simulações que você mexe.',
-  atalhos: [['d0', 'Ver o mapa do DeFi']],
+  atalhos: [['d0', 'Ver o mapa do DeFi'], ['d1', 'Comparar as redes']],
   comoFunciona: 'Cada módulo tem três partes. <strong>Entender</strong> explica a ideia em linguagem simples. <strong>Fazer</strong> mostra a operação passo a passo, com exercício nas ferramentas do ATLAS. <strong>Aprofundar</strong> compara protocolos, estratégias e riscos. Os atalhos no topo levam direto a cada parte; uma avaliação fecha o módulo.',
   sugestaoBusca: 'Experimente “camada”, “TVL”, “agregador” ou “contagem dupla”.',
   tituloGlossario: 'Glossário de DeFi',
@@ -17,6 +17,9 @@ window.ATLAS_CURSO = {
   relacionados: {
     d0: { curto: 'Base: Curso 1, módulo 6', titulo: 'Curso 1 · Módulo 6 · DeFi',
           texto: 'O ponto de partida: pools de empréstimo, health factor, AMM e impermanent loss. Este curso parte dali.',
-          href: '../../../nivel-1/#m6/content', botao: 'Abrir o módulo 6 →' }
+          href: '../../../nivel-1/#m6/content', botao: 'Abrir o módulo 6 →' },
+    d1: { curto: 'Base: Curso 1, módulo 2', titulo: 'Curso 1 · Módulo 2 · Blockchain',
+          texto: 'Como blocos, validadores e consenso funcionam por dentro. Este módulo compara as redes; lá está o motor delas.',
+          href: '../../../nivel-1/#m2/content', botao: 'Abrir o módulo 2 →' }
   }
 };
