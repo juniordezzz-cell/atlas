@@ -279,3 +279,13 @@
 .aula-quadro figcaption{font-size:12px;color:var(--atlas-muted)}
 .aula-quadro .table-scroll{margin:0}
 @media (max-width:600px){.aq-mini{grid-template-columns:1fr}.aq-fatos div{grid-template-columns:1fr;gap:2px}}
+/* Camadas Entender · Fazer · Aprofundar (Curso 3, 06/12/2026): atalhos no topo,
+   título antes de cada grupo e rótulo no índice. Atalho, não filtro. */
+.camadas-atalhos{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin:0 0 28px}
+.camadas-atalhos a{display:flex;flex-direction:column;gap:2px;padding:12px 14px;border:1px solid var(--atlas-border);border-radius:var(--atlas-r-sm, 12px);background:#151e32;color:#e2e8f0;text-decoration:none}
+.camadas-atalhos a:hover,.camadas-atalhos a:focus-visible{border-color:#67e8f9}
+.camadas-atalhos b{font-size:15px}
+.camadas-atalhos span{font-size:13px;color:var(--atlas-muted)}
+.camada-titulo{margin:36px 0 14px;padding-top:14px;border-top:1px solid var(--atlas-border);font-size:22px;scroll-margin-top:24px}
+.camada-titulo small{display:block;margin-top:2px;font-size:14px;font-weight:400;color:var(--atlas-muted)}
+.lesson-toc .toc-camada{display:block;margin:14px 0 4px;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#67e8f9}
