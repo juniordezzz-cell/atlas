@@ -48,7 +48,23 @@
   /* 1) ferramenta → aula do Academy */
   var ferramenta = (L.FERRAMENTAS || []).filter(function (f) { return ehEsta(f.href); })[0];
   var info = ferramenta && L.APRENDA && L.APRENDA[ferramenta.slug];
-  if (info) {
+  if (info && info.c3) {
+    /* com módulo no Curso 3: dois atalhos, Curso 1 (a base) e Curso 3 (a fundo) */
+    var nome1 = (L.MODULOS_CURSO1 || {})[info.modulo] || "";
+    faixa = el("nav", "atlas-aprenda");
+    faixa.setAttribute("aria-label", "Aprenda no Academy");
+    faixa.appendChild(el("span", "atlas-aprenda__k", "Aprenda no Academy"));
+    var lst = el("div", "atlas-aprenda__lista");
+    [[RAIZ + "academy/nivel-1/#" + info.modulo + "/content", "Curso 1 · base", "Módulo " + info.modulo.slice(1) + (nome1 ? " · " + nome1 : "")],
+     [RAIZ + "academy/trilhas/defi/#" + info.c3.modulo + "/content", "Curso 3 · a fundo", "Módulo " + info.c3.modulo.slice(1) + " · " + info.c3.nome]
+    ].forEach(function (x) {
+      var a = el("a"); a.href = x[0];
+      a.appendChild(el("small", null, x[1]));
+      a.appendChild(el("span", null, x[2]));
+      lst.appendChild(a);
+    });
+    faixa.appendChild(lst);
+  } else if (info) {
     var nomeModulo = (L.MODULOS_CURSO1 || {})[info.modulo] || "";
     faixa = el("a", "atlas-aprenda");
     faixa.href = RAIZ + "academy/nivel-1/#" + info.modulo + "/content";

@@ -74,18 +74,19 @@
      modulo = id do módulo do Curso 1 (academy/nivel-1/#mN); aula = o
      assunto que a pessoa encontra lá (títulos conferidos nas aulas). */
   L.MODULOS_CURSO1 = { m3: "Criptomoedas e carteiras", m6: "DeFi", m9: "Investimentos e gestão de risco", m10: "Sistema financeiro global" };
+  /* c3 (09/12/2026): o módulo do Curso 3 · DeFi que aprofunda a ferramenta. */
   L.APRENDA = {
-    "scanner-pools":          { modulo: "m6",  aula: "AMM, liquidez e perda impermanente" },
-    "simulador-de-pool":      { modulo: "m6",  aula: "AMM, liquidez e perda impermanente" },
-    "estrategia-de-pool":     { modulo: "m6",  aula: "AMM, liquidez e perda impermanente" },
-    "staking":                { modulo: "m6",  aula: "Staking solo, em grupo ou líquido" },
-    "fundamentos":            { modulo: "m6",  aula: "de onde vêm os juros e as taxas no DeFi" },
+    "scanner-pools":          { modulo: "m6",  aula: "AMM, liquidez e perda impermanente", c3: { modulo: "d10", nome: "Pools a fundo", aula: "faixa de preço, taxas e perda impermanente" } },
+    "simulador-de-pool":      { modulo: "m6",  aula: "AMM, liquidez e perda impermanente", c3: { modulo: "d10", nome: "Pools a fundo", aula: "faixa de preço, taxas e perda impermanente" } },
+    "estrategia-de-pool":     { modulo: "m6",  aula: "AMM, liquidez e perda impermanente", c3: { modulo: "d10", nome: "Pools a fundo", aula: "faixa de preço, taxas e perda impermanente" } },
+    "staking":                { modulo: "m6",  aula: "Staking solo, em grupo ou líquido", c3: { modulo: "d5", nome: "Staking e restaking", aula: "staking líquido e restaking" } },
+    "fundamentos":            { modulo: "m6",  aula: "de onde vêm os juros e as taxas no DeFi", c3: { modulo: "d0", nome: "Mapa do DeFi", aula: "de onde vem o dinheiro de cada protocolo" } },
     "calculadora-market-cap": { modulo: "m3",  aula: "capitalização, oferta e FDV" },
     "escada-dca":             { modulo: "m9",  aula: "aportes regulares: mensal × tudo de uma vez" },
     "juros-compostos":        { modulo: "m9",  aula: "aportes regulares e simulação não é previsão" },
     "comparador-de-ativos":   { modulo: "m9",  aula: "diversificar de verdade e correlação" },
     "medo-e-ganancia":        { modulo: "m9",  aula: "quedas e a matemática da recuperação" },
-    "radar-de-baleias":       { modulo: "m9",  aula: "o tamanho da posição e o mapa de risco" },
+    "radar-de-baleias":       { modulo: "m9",  aula: "o tamanho da posição e o mapa de risco", c3: { modulo: "d11", nome: "Derivativos", aula: "perpétuos, funding e liquidação" } },
     "simulador-de-trade":     { modulo: "m9",  aula: "o tamanho da posição e o mapa de risco" },
     "lucro-cripto":           { modulo: "m9",  aula: "o tamanho da posição e o mapa de risco" },
     "conversor":              { modulo: "m10", aula: "mandar dinheiro para outro país" }

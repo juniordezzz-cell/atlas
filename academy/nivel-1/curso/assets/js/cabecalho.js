@@ -42,6 +42,20 @@
           href: C2 + "wall-street-na-blockchain.html", botao: "Ler o módulo 1 →" }
   };
 
+  /* Curso 1 → Curso 3 · DeFi (09/12/2026): o mesmo assunto, na prática e
+     a fundo. Segundo card no fim das aulas, só no Curso 1. */
+  var C3 = "../../trilhas/defi/#";
+  var CURSO3 = {
+    m2: ["d1", "Redes", "Ethereum, Base, Arbitrum, Solana e BNB Chain: quanto custa, quanto demora e como sair de uma camada 2."],
+    m3: ["d2", "Carteiras a fundo", "Extensão, celular e hardware, carteira inteligente e multisig, e o mais importante: ler o que você assina."],
+    m4: ["d4", "Embrulhados e pontes", "Como o bitcoin vira WBTC e cbBTC para entrar no DeFi, e por que as pontes são o ponto fraco."],
+    m5: ["d13", "Segurança e risco", "Auditoria, chaves de administrador, timelock e um checklist para avaliar um protocolo antes de depositar."],
+    m6: ["d0", "Mapa do DeFi", "O curso inteiro de DeFi: empréstimo, pools, alavancagem e derivativos, do zero ao avançado."],
+    m7: ["d6", "Stablecoins no DeFi", "USDS, DAI, USDe e GHO: como cada uma segura o US$ 1, de onde vem o rendimento e o que acontece quando perde a paridade."],
+    m8: ["d12", "Ações e RWA no DeFi", "Ações tokenizadas como garantia e em pools, o salto de segunda-feira e os tokens da SpaceX."],
+    m9: ["d9", "Alavancagem e loops", "Fator de saúde, loops de rendimento e por que a liquidação chega antes do que parece."]
+  };
+
   function el(tag, cls, txt) { var e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; }
   function link(href, cls, txt) { var a = el("a", cls, txt); a.href = href; a.target = "_top"; return a; }
 
@@ -50,7 +64,9 @@
   function poeFerramentas(id) {
     var L = window.AtlasListas;
     if (!L || !L.APRENDA || document.querySelector(".prat-card")) return;
-    var lista = (L.FERRAMENTAS || []).filter(function (f) { return L.APRENDA[f.slug] && L.APRENDA[f.slug].modulo === id; });
+    // Curso 1 casa por "modulo"; Curso 3 (ids d…) por "c3.modulo" (09/12/2026)
+    function info(f) { var x = L.APRENDA[f.slug]; return x && (x.modulo === id ? x : x.c3 && x.c3.modulo === id ? x.c3 : null); }
+    var lista = (L.FERRAMENTAS || []).filter(info);
     var alvo = document.querySelector("#tab-content .note-box");
     if (!lista.length || !alvo) return;
     var card = el("aside", "prat-card");
@@ -69,7 +85,7 @@
       var rg = document.createRange(); rg.selectNodeContents(ic);
       ic.appendChild(rg.createContextualFragment('<g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">' + f.icon + "</g>"));
       a.appendChild(ic);
-      var txt = el("span", null); txt.appendChild(el("b", null, f.nome)); txt.appendChild(el("small", null, L.APRENDA[f.slug].aula));
+      var txt = el("span", null); txt.appendChild(el("b", null, f.nome)); txt.appendChild(el("small", null, info(f).aula));
       a.appendChild(txt);
       grade.appendChild(a);
     });
@@ -81,6 +97,16 @@
     var REL = (window.ATLAS_CURSO && window.ATLAS_CURSO.relacionados) || RELACIONADOS;
     var id = (location.hash.match(/^#([a-z]\d+)/) || [])[1], r = id && REL[id];
     if (id) poeFerramentas(id);
+    var c3 = !(window.ATLAS_CURSO && window.ATLAS_CURSO.relacionados) && id && CURSO3[id];
+    var alvo3 = document.querySelector("#tab-content .note-box");
+    if (c3 && alvo3 && !document.querySelector(".rel-card-c3")) {
+      var k = el("aside", "rel-card rel-card-c3");
+      k.appendChild(el("span", "rel-olho", "Aprofunde no Curso 3 · DeFi"));
+      k.appendChild(el("b", null, "Módulo " + c3[0].slice(1) + " · " + c3[1]));
+      k.appendChild(el("p", null, c3[2]));
+      k.appendChild(link(C3 + c3[0] + "/content", "btn primary", "Abrir no Curso 3 →"));
+      alvo3.parentNode.insertBefore(k, alvo3);
+    }
     if (!r) return;
     linha.appendChild(link(r.href, "cab-rel", r.curto + " →"));
     var alvo = document.querySelector("#tab-content .note-box");
