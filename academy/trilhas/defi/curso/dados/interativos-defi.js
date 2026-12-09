@@ -298,4 +298,31 @@
   $$(fig,'button[data-queda]').forEach(b=>b.addEventListener('click',()=>{queda=+b.dataset.queda;mostra();}));
   mostra();
  };
+
+ /* Módulo 9: rendimento líquido de um loop wstETH/ETH. Staking de 2,2%;
+    limite de liquidação de 95% no eMode. */
+ AcademyInterativos.html['loop-rendimento']=()=>
+  '<div class="cena-controles" role="group" aria-label="Alavancagem">'+[1,3,5,8].map(a=>'<button class="btn small" type="button" data-alav="'+a+'" aria-pressed="false">'+a+'×'+(a===1?' (sem loop)':'')+'</button>').join('')+'</div>'
+  +'<div class="cena-controles" role="group" aria-label="Juro do ETH">'+[1.8,2.35,4].map(j=>'<button class="btn small" type="button" data-juro="'+j+'" aria-pressed="false">Juro do ETH '+String(j).replace('.',',')+'%</button>').join('')+'</div>'
+  +'<svg class="lr-barra" viewBox="0 0 640 90" xmlns="http://www.w3.org/2000/svg" font-family="inherit" aria-hidden="true"></svg>'
+  +'<div class="md-detalhe" aria-live="polite"><p class="cena-estado"></p><p class="md-nomes"></p></div>';
+ AcademyInterativos.ligar['loop-rendimento']=fig=>{
+  let alav=5,juro=1.8;const ST=2.2;
+  const pt=v=>(v>=0?'+':'−')+Math.abs(v).toFixed(1).replace('.',',')+'%';
+  const mostra=()=>{
+   $$(fig,'button[data-alav]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.alav===alav)));
+   $$(fig,'button[data-juro]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.juro===juro)));
+   const liq=alav*ST-(alav-1)*juro,razao=(alav-1)/alav,queda=alav===1?null:(1-razao/0.95)*100;
+   const zero=320,w=Math.round(Math.abs(liq)*22),cor=liq>=ST?C.verde:liq>=0?C.ambar:C.verm;
+   $(fig,'.lr-barra').innerHTML='<line x1="'+zero+'" y1="10" x2="'+zero+'" y2="62" stroke="'+C.mudo+'"/>'
+    +'<rect x="'+(liq>=0?zero:zero-w)+'" y="20" width="'+w+'" height="30" rx="5" fill="'+cor+'" opacity="0.85"/>'
+    +'<line x1="'+(zero+ST*22)+'" y1="14" x2="'+(zero+ST*22)+'" y2="56" stroke="'+C.ciano+'" stroke-dasharray="4 4"/><text x="'+(zero+ST*22)+'" y="76" text-anchor="middle" font-size="12" fill="'+C.ciano+'">sem loop: 2,2%</text>'
+    +'<text x="'+(liq>=0?zero+w+8:zero-w-8)+'" y="40" text-anchor="'+(liq>=0?'start':'end')+'" font-size="14" font-weight="700" fill="'+C.texto+'">'+pt(liq)+' ao ano</text>';
+   $(fig,'.cena-estado').textContent='Rendimento líquido: '+alav+' × 2,2% − '+(alav-1)+' × '+String(juro).replace('.',',')+'% = '+pt(liq)+' ao ano'+(liq<ST&&alav>1?' (pior que não fazer loop).':'.');
+   $(fig,'.md-nomes').textContent=queda===null?'Sem loop, não há dívida nem liquidação.':'Liquidação se o wstETH cair cerca de '+queda.toFixed(1).replace('.',',')+'% contra o ETH (dívida de '+Math.round(razao*100)+'% da garantia, limite de 95%).';
+  };
+  $$(fig,'button[data-alav]').forEach(b=>b.addEventListener('click',()=>{alav=+b.dataset.alav;mostra();}));
+  $$(fig,'button[data-juro]').forEach(b=>b.addEventListener('click',()=>{juro=+b.dataset.juro;mostra();}));
+  mostra();
+ };
 })();

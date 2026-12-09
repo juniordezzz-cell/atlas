@@ -41,6 +41,9 @@ window.ATLAS_CURSO = {
           href: '../../../nivel-1/#m6/content', botao: 'Abrir o módulo 6 →' },
     d8: { curto: 'Base: Curso 1, módulo 6', titulo: 'Curso 1 · Módulo 6 · DeFi',
           texto: 'O empréstimo com garantia sem banco, explicado do zero.',
-          href: '../../../nivel-1/#m6/content', botao: 'Abrir o módulo 6 →' }
+          href: '../../../nivel-1/#m6/content', botao: 'Abrir o módulo 6 →' },
+    d9: { curto: 'Base: Curso 1, módulo 9', titulo: 'Curso 1 · Módulo 9 · Investimentos e risco',
+          texto: 'Alavancagem, risco e por que ela multiplica ganhos e perdas.',
+          href: '../../../nivel-1/#m9/content', botao: 'Abrir o módulo 9 →' }
   }
 };

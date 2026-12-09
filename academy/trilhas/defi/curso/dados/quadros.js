@@ -326,5 +326,43 @@ window.AcademyQuadros = {
     check: [["Limite de liquidação", "um ponto muda o preço de liquidação"], ["Juros", "seguem a utilização de cada pool"], ["Oráculo", "cada um com seu atraso"], ["Desenho", "pool compartilhada ou isolada"]],
     caixa: "**Limite maior não é folga maior**: é permissão para chegar mais perto do risco.",
     mini: [["Limite de liquidação", "onde a posição é liquidada."], ["Juros variáveis", "mudam com a utilização."]]
+  },
+  /* ---------- Módulo 9 · Alavancagem e loops ---------- */
+  "d9:emode": {
+    rotulo: "Passo a passo", titulo: "Loop com eMode",
+    check: [["Ative o eMode da categoria ETH", "só ativos dela entram"], ["Deposite wstETH", "a garantia que rende"], ["Use o loop de uma transação", "empréstimo relâmpago"], ["Fique bem abaixo do máximo", "14× deixa 2% de folga"]],
+    caixa: "**LTV de até cerca de 93%** entre wstETH e ETH: o espaço é grande, a folga é sua escolha.",
+    mini: [["eMode", "mais limite entre ativos que andam juntos."], ["Empréstimo relâmpago", "tomado e pago na mesma transação."]]
+  },
+  "d9:multiply": {
+    rotulo: "A conta", titulo: "Multiply de 3× em JitoSOL",
+    fatos: [["Staking 5%, juro do SOL 4%", "3 × 5 − 2 × 4 = 7%"], ["Staking 5%, juro do SOL 6,16%", "3 × 5 − 2 × 6,16 = 2,7%"], ["JitoSOL sozinho", "5%"]],
+    caixa: "**Se o juro passa do staking, o loop rende menos que não fazer nada.**",
+    mini: [["Loop", "repetir depositar, tomar e comprar."], ["Spread", "rendimento menos juro."]]
+  },
+  "d9:sair": {
+    rotulo: "Custos", titulo: "O preço de sair",
+    fatos: [["Troca", "vender wstETH para pagar a dívida"], ["Desconto", "0,3% num dia calmo, 3% num pânico"], ["Rede", "no Ethereum, pode passar de meses de spread"]],
+    caixa: "**Calcule a saída antes de entrar.** Loop pequeno pode não pagar nem a própria saída.",
+    mini: [["Empréstimo relâmpago", "monta e desmonta numa transação."], ["Desconto", "token abaixo do valor real."]]
+  },
+  "d9:utilizacao": {
+    rotulo: "Em números", titulo: "Quando todos fazem o mesmo",
+    fatos: [["Utilização do ETH na Aave", "até 99,85% em fev/2026"], ["Juro do WETH × wstETH", "2,35% × 2,19% em ago/2026"], ["Concentração", "metade da dívida em 9% das posições"]],
+    caixa: "**O loop popular move o próprio juro.** Tenha um ponto de saída definido.",
+    mini: [["Utilização", "quanto da pool está emprestado."], ["Spread", "rendimento menos juro."]],
+    fonte: "Steakhouse, fórum da Aave e CryptoSlate"
+  },
+  "d9:direcional": {
+    rotulo: "Comparação", titulo: "Queda até liquidar (limite de 83%)",
+    fatos: [["2×", "cerca de 40%"], ["3×", "cerca de 20%"], ["4×", "cerca de 10%"]],
+    caixa: "**Loop direcional é aposta, não renda.** O juro em dólar corre todo dia.",
+    mini: [["Loop direcional", "aposta alavancada na alta."], ["Alavancagem", "exposição ÷ seu dinheiro."]]
+  },
+  "d9:liquidacao-correlata": {
+    rotulo: "Os três gatilhos", titulo: "O que liquida um loop wstETH/ETH",
+    fatos: [["Desconto no mercado", "muita gente vendendo wstETH"], ["Erro de oráculo", "teto errou 2,85% em 10/03/2026"], ["Juro acumulado", "dívida cresce mais que a garantia"]],
+    caixa: "**A queda do ETH não te liquida aqui:** garantia e dívida caem juntas.",
+    mini: [["Desconto", "token abaixo do valor real."], ["Alavancagem", "exposição ÷ seu dinheiro."]]
   }
 };
