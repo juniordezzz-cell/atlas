@@ -26,6 +26,9 @@ window.ATLAS_CURSO = {
           href: '../../../nivel-1/#m3/content', botao: 'Abrir o módulo 3 →' },
     d3: { curto: 'Base: Curso 1, módulo 6', titulo: 'Curso 1 · Módulo 6 · DeFi',
           texto: 'Como uma pool automática calcula o preço com x·y=k e por que troca grande paga mais caro. Este módulo parte dali.',
-          href: '../../../nivel-1/#m6/content', botao: 'Abrir o módulo 6 →' }
+          href: '../../../nivel-1/#m6/content', botao: 'Abrir o módulo 6 →' },
+    d4: { curto: 'Base: Curso 1, módulo 2', titulo: 'Curso 1 · Módulo 2 · Blockchain',
+          texto: 'Por que redes diferentes não conversam sozinhas, e o que são pontes, rollups e sidechains.',
+          href: '../../../nivel-1/#m2/content', botao: 'Abrir o módulo 2 →' }
   }
 };

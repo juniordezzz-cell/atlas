@@ -155,4 +155,33 @@
   $$(fig,'button[data-troca]').forEach(b=>b.addEventListener('click',()=>mostra(+b.dataset.troca)));
   mostra(100000);
  };
+
+ /* Módulo 4: comparador de custódia dos BTC embrulhados (CoinGecko e
+    Threshold, dez/2026). Os pontos mostram quem precisa concordar. */
+ const BTCS=[
+  {id:'wbtc',nome:'WBTC',cor:C.ambar,pontos:2,precisa:2,guarda:'BitGo e BiT Global, duas empresas',move:'as custodiantes',resgate:'por empresas credenciadas; para a maioria, vender numa corretora ou DEX',bloqueia:'não',oferta:'117.481',risco:'Depende de duas empresas; a entrada da BiT Global, ligada a Justin Sun, em 2024, gerou desconfiança.'},
+  {id:'cbbtc',nome:'cbBTC',cor:C.azul,pontos:1,precisa:1,guarda:'Coinbase, uma empresa de capital aberto nos EUA',move:'a Coinbase',resgate:'depositar na Coinbase e sacar em bitcoin',bloqueia:'sim, a Coinbase pode bloquear endereços',oferta:'106.881',risco:'Tudo depende de uma empresa só, regulada nos EUA, que pode congelar endereços por ordem legal.'},
+  {id:'tbtc',nome:'tBTC',cor:C.verde,pontos:100,precisa:51,guarda:'um grupo de 100 assinantes independentes',move:'51 dos 100 assinantes',resgate:'pelo aplicativo da Threshold, direto para uma carteira Bitcoin',bloqueia:'não',oferta:'2.910 negociáveis',risco:'Não depende de uma empresa, mas é pequeno, tem conselho que pode pausar e ficou parado de 30/10 a 10/11/2026.'}
+ ];
+ AcademyInterativos.html['custodia-btc']=()=>
+  '<div class="cena-controles" role="group" aria-label="Escolha o embrulhado">'+BTCS.map(b=>'<button class="btn small" type="button" data-btc="'+b.id+'" aria-pressed="false">'+b.nome+'</button>').join('')+'</div>'
+  +'<svg class="cb-pontos" viewBox="0 0 640 150" xmlns="http://www.w3.org/2000/svg" font-family="inherit" aria-hidden="true"></svg>'
+  +'<div class="md-detalhe" aria-live="polite"><p class="cena-estado"></p><p class="md-nomes"></p><p class="md-mod"></p></div>';
+ AcademyInterativos.ligar['custodia-btc']=fig=>{
+  const mostra=id=>{
+   const b=BTCS.find(x=>x.id===id)||BTCS[0];
+   $$(fig,'button[data-btc]').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.btc===b.id)));
+   let s='';
+   if(b.pontos===100){for(let i=0;i<100;i++){const x=150+(i%25)*14,y=12+Math.floor(i/25)*16;s+='<circle cx="'+x+'" cy="'+y+'" r="5" fill="'+(i<b.precisa?b.cor:C.linha)+'"/>';}}
+   else{for(let i=0;i<b.pontos;i++)s+='<circle cx="'+(300+i*60-(b.pontos-1)*30)+'" cy="40" r="22" fill="'+b.cor+'" opacity="0.85"/>';}
+   s+='<text x="320" y="108" text-anchor="middle" font-size="14" font-weight="700" fill="'+C.texto+'">Para mover o bitcoin: '+b.precisa+(b.pontos===100?' de 100 assinantes':(b.precisa===1?' empresa':' empresas'))+'</text>';
+   s+='<text x="320" y="132" text-anchor="middle" font-size="12" fill="'+C.mudo+'">Em circulação em 09/12/2026: '+b.oferta+' (CoinGecko)</text>';
+   $(fig,'.cb-pontos').innerHTML=s;
+   $(fig,'.cena-estado').textContent=b.nome+': guardado por '+b.guarda+'. '+b.risco;
+   $(fig,'.md-nomes').textContent='Resgate: '+b.resgate+'. Pode bloquear endereços? '+b.bloqueia+'.';
+   $(fig,'.md-mod').textContent='Quem decide se o bitcoin sai: '+b.move+'.';
+  };
+  $$(fig,'button[data-btc]').forEach(x=>x.addEventListener('click',()=>mostra(x.dataset.btc)));
+  mostra('wbtc');
+ };
 })();

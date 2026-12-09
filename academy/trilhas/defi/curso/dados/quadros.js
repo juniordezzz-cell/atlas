@@ -166,5 +166,37 @@ window.AcademyQuadros = {
     check: [["Reais", "CEX autorizada"], ["Trocar na carteira", "agregador"], ["Token pequeno", "ordem limitada"], ["Guardar", "carteira de hardware"]],
     caixa: "**Combine:** a maioria das operações usa os três tipos, cada um no seu papel.",
     mini: [["Agregador", "escolhe a melhor DEX."], ["Ordem limitada", "só executa no seu preço."]]
+  },
+  /* ---------- Módulo 4 · Embrulhados e pontes ---------- */
+  "d4:weth-usdc": {
+    rotulo: "Comparação", titulo: "Original ou cópia",
+    fatos: [["WETH", "contrato guarda o ETH · sem empresa"], ["USDC nativo", "emitido pela Circle em cada rede"], ["USDC.e", "cópia guardada numa ponte"]],
+    caixa: "**Prefira o USDC nativo.** O USDC.e soma o risco da ponte ao risco da Circle.",
+    mini: [["WETH", "ETH no padrão dos tokens."], ["USDC.e", "cópia do USDC criada por uma ponte."]]
+  },
+  "d4:conferir": {
+    rotulo: "Checklist", titulo: "Antes de comprar um embrulhado",
+    check: [["Endereço do site oficial ou da CoinGecko", "na rede certa"], ["Início e fim do endereço batem", "com o da carteira ou da pool"], ["Preço igual ao do original", "muito abaixo é falso"]],
+    caixa: "**Nome e símbolo podem ser copiados por qualquer um.** Só o endereço do contrato identifica o token.",
+    mini: [["Endereço do contrato", "o RG do token."], ["Token embrulhado", "recibo de um ativo guardado."]]
+  },
+  "d4:ponte": {
+    rotulo: "Ordem certa", titulo: "Quatro passos para atravessar",
+    check: [["Precisa mesmo de ponte?", "corretora pode sacar direto"], ["USDC pelo caminho nativo", "CCTP da Circle"], ["Ponte oficial ou grande", "rápidas cobram taxa"], ["Teste com US$ 10", "confira o token que chegou"]],
+    caixa: "**Enquanto atravessa, seu dinheiro está no contrato da ponte.** Menos pontes, menos risco.",
+    mini: [["Ponte", "leva ativos de uma rede para outra."], ["CCTP", "o caminho nativo do USDC."]]
+  },
+  "d4:desembrulhar": {
+    rotulo: "Saída", titulo: "Como voltar ao original",
+    fatos: [["WETH", "qualquer hora, no contrato ou numa DEX"], ["cbBTC", "conta na Coinbase"], ["WBTC", "empresas credenciadas ou vender"], ["tBTC", "app da Threshold, se não estiver pausado"]],
+    caixa: "**Antes de comprar, saiba sair.** Sem resgate, a saída é vender, às vezes com desconto.",
+    mini: [["Resgate", "trocar o embrulhado pelo original."], ["Desconto", "embrulhado abaixo do original."]]
+  },
+  "d4:tbtc-pausa": {
+    rotulo: "Linha do tempo", titulo: "Onze dias sem resgate",
+    fatos: [["30/10/2026", "provas do Bitcoin desligadas; depósitos e resgates param"], ["31/10, 10h01 UTC", "Aave congela o tBTC na V3 Ethereum Core"], ["07/11", "provas voltam"], ["10/11", "aplicativo reabre"]],
+    caixa: "**Descentralizado não é impossível de parar:** o conselho da Threshold pausou por segurança.",
+    mini: [["Pausa", "parada decidida por quem tem o poder."], ["Garantia congelada", "o protocolo para de aceitar o ativo."]],
+    fonte: "Threshold (18/11/2026) e fórum da Aave (31/10/2026)"
   }
 };
