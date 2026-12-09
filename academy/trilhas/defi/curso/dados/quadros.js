@@ -402,5 +402,43 @@ window.AcademyQuadros = {
     caixa: "**Muito volume para pouco depositado** é o que faz uma pool pagar bem em taxas.",
     mini: [["Liquidez concentrada", "LP escolhe a faixa."], ["Taxa dinâmica", "sobe com a volatilidade."]],
     fonte: "DefiLlama, 05/12/2026"
+  },
+  /* ---------- Módulo 11 · Derivativos ---------- */
+  "d11:perpetuo": {
+    rotulo: "A conta", titulo: "Comprado de 5× em ETH",
+    fatos: [["Margem", "US$ 1.000"], ["Posição", "US$ 5.000"], ["ETH +10%", "+US$ 500 (50% da margem)"], ["ETH −20%", "liquidado"]],
+    caixa: "**A alavancagem multiplica nos dois sentidos.** Ganho e perda andam juntos.",
+    mini: [["Margem", "a garantia da posição."], ["Comprado e vendido", "aposta na alta ou na queda."]]
+  },
+  "d11:onde": {
+    rotulo: "Em números", titulo: "Derivativos no fim de 2026",
+    fatos: [["Posições abertas nas DEX de perpétuos", "US$ 9,84 bilhões (30/11/2026)"], ["Fatia da Hyperliquid", "53,9%"], ["Deribit", "da Coinbase desde 01/10/2026"]],
+    caixa: "**Na DEX, a margem fica num contrato; na corretora, com a corretora.**",
+    mini: [["Posições abertas", "contratos ainda não fechados."], ["Perpétuo", "contrato sem vencimento."]],
+    fonte: "Castle Labs e CryptoTimes"
+  },
+  "d11:opcoes": {
+    rotulo: "Comparação", titulo: "Opção × perpétuo",
+    fatos: [["Perda máxima na opção", "o prêmio pago"], ["Perda máxima no perpétuo", "a margem inteira"], ["Liquidação", "só no perpétuo"]],
+    caixa: "**A opção de venda é um seguro:** custa o prêmio e cobre a queda abaixo do preço combinado.",
+    mini: [["Opção", "direito sem obrigação."], ["Prêmio", "o preço da opção."]]
+  },
+  "d11:dez-outubro": {
+    rotulo: "Cascata", titulo: "Como um dia vira US$ 19 bilhões",
+    fatos: [["1", "queda liquida as posições de 20× e 50×"], ["2", "a venda forçada empurra o preço"], ["3", "posições de 10× e 5× entram na faixa"], ["4", "fundo de seguro esgota; ADL fecha vencedores"]],
+    caixa: "**Liquidação puxa liquidação.** Alavancagem alta é o combustível da cascata.",
+    mini: [["Cascata de liquidações", "liquidações que geram outras."], ["Desalavancagem automática", "fecha vencedores à força."]]
+  },
+  "d11:riscos-dex": {
+    rotulo: "Checklist", titulo: "Antes de usar uma DEX de perpétuos",
+    check: [["Como a margem chega lá?", "ponte é risco"], ["Qual oráculo?", "token pequeno, preço frágil"], ["Quem banca as perdas?", "cofre de depositantes?"], ["Quanto depende de uma só?", "Hyperliquid tem mais da metade"]],
+    caixa: "**Depositar no cofre que banca os operadores não é renda fixa:** é ficar do outro lado das apostas.",
+    mini: [["Fundo de seguro", "cobre liquidações sem margem."], ["Posições abertas", "contratos não fechados."]]
+  },
+  "d11:quando-usar": {
+    rotulo: "Regra prática", titulo: "Ferramenta ou cassino",
+    fatos: [["Proteger", "opção de venda, vendido pequeno"], ["Neutralizar", "pool com vendido, funding"], ["Apostar", "10× ou mais"]],
+    caixa: "**A maioria das contas com alavancagem alta termina liquidada.**",
+    mini: [["Proteção", "reduz o risco de outra posição."], ["Alavancagem", "exposição ÷ seu dinheiro."]]
   }
 };

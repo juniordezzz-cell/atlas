@@ -355,4 +355,32 @@
   $$(fig,'button[data-mov]').forEach(b=>b.addEventListener('click',()=>{mov=+b.dataset.mov;mostra();}));
   mostra();
  };
+
+ /* Módulo 11: perpétuo comprado com US$ 1.000 de margem. Liquidação
+    aproximada: queda de 1/alavancagem menos 0,5% de margem de manutenção. */
+ const fmtU=v=>'US$ '+Math.round(v).toLocaleString('pt-BR');
+ const FUND=[[11,'Funding normal (11% ao ano)'],[50,'Euforia (50% ao ano)'],[-10,'Pânico (−10% ao ano)']];
+ AcademyInterativos.html['perp-liquidacao']=()=>
+  '<div class="cena-controles" role="group" aria-label="Alavancagem">'+[2,5,10,20].map(a=>'<button class="btn small" type="button" data-alav="'+a+'" aria-pressed="false">'+a+'×</button>').join('')+'</div>'
+  +'<div class="cena-controles" role="group" aria-label="Funding">'+FUND.map(([f,r])=>'<button class="btn small" type="button" data-fund="'+f+'" aria-pressed="false">'+r+'</button>').join('')+'</div>'
+  +'<svg class="pl-barra" viewBox="0 0 640 90" xmlns="http://www.w3.org/2000/svg" font-family="inherit" aria-hidden="true"></svg>'
+  +'<div class="md-detalhe" aria-live="polite"><p class="cena-estado"></p><p class="md-nomes"></p></div>';
+ AcademyInterativos.ligar['perp-liquidacao']=fig=>{
+  let alav=5,fund=11;
+  const mostra=()=>{
+   $$(fig,'button[data-alav]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.alav===alav)));
+   $$(fig,'button[data-fund]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.fund===fund)));
+   const pos=1000*alav,queda=(1/alav-0.005)*100,mes=pos*fund/100/12;
+   const w=Math.round(queda/50*540),cor=queda<10?C.verm:queda<25?C.ambar:C.verde;
+   $(fig,'.pl-barra').innerHTML='<rect x="50" y="24" width="540" height="26" rx="6" fill="'+C.linha+'"/>'
+    +'<rect x="50" y="24" width="'+w+'" height="26" rx="6" fill="'+cor+'" opacity="0.85"/>'
+    +'<text x="'+(58+w)+'" y="42" font-size="13" font-weight="700" fill="'+C.texto+'">'+queda.toFixed(1).replace('.',',')+'%</text>'
+    +'<text x="50" y="72" font-size="12" fill="'+C.mudo+'">queda do ETH até a liquidação (escala até 50%)</text>';
+   $(fig,'.cena-estado').textContent='Posição: '+fmtU(pos)+' em ETH com '+fmtU(1000)+' de margem. Liquidação com queda de cerca de '+queda.toFixed(1).replace('.',',')+'%.';
+   $(fig,'.md-nomes').textContent=fund>=0?'Funding: você paga cerca de '+fmtU(mes)+' por mês, mesmo com o preço parado ('+Math.round(mes/10)+'% da margem).':'Funding negativo: você recebe cerca de '+fmtU(-mes)+' por mês dos vendidos.';
+  };
+  $$(fig,'button[data-alav]').forEach(b=>b.addEventListener('click',()=>{alav=+b.dataset.alav;mostra();}));
+  $$(fig,'button[data-fund]').forEach(b=>b.addEventListener('click',()=>{fund=+b.dataset.fund;mostra();}));
+  mostra();
+ };
 })();
