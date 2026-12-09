@@ -210,4 +210,32 @@
   $$(fig,'button[data-taxa]').forEach(b=>b.addEventListener('click',()=>{taxa=+b.dataset.taxa;mostra();}));
   mostra();
  };
+
+ /* Módulo 6: o que cada modelo de stablecoin sofre em quatro choques.
+    Nota 0 a 3: 0 = segura, 3 = perde a paridade. Qualitativo, para estudo. */
+ const CHOQUES=[
+  {id:'eth',nome:'ETH cai 40% num dia',n:[0,2,1],t:['A reserva é dólar e títulos; a queda do ETH não chega nela.','Muitas garantias são vendidas ao mesmo tempo; se o preço despencar rápido demais, pode faltar garantia.','A venda no perpétuo compensa a queda, mas o funding costuma ficar negativo depois.']},
+  {id:'banco',nome:'Banco do emissor quebra',n:[3,2,0],t:['Parte da reserva fica presa. Foi o que levou o USDC a US$ 0,88 em março de 2023.','Se a garantia inclui USDC, o problema chega junto, como no DAI em 2023.','Não guarda dólar em banco; quase não sente.']},
+  {id:'funding',nome:'Funding negativo por meses',n:[0,0,2],t:['Não depende de perpétuos.','Não depende de perpétuos.','A operação passa a pagar em vez de receber; o fundo de reserva cobre, enquanto durar.']},
+  {id:'corretora',nome:'Corrida numa corretora',n:[1,1,3],t:['Pode ficar alguns centavos abaixo de US$ 1 lá, mas o resgate segura.','Pouca liquidez nas corretoras; pode ficar abaixo por um tempo.','A venda protegida fica nas corretoras, e o livro raso já levou o USDe a US$ 0,65 na Binance.']}
+ ];
+ const MODELOS=[['USDC','reserva em dólar',C.verde],['DAI / USDS','cripto como garantia',C.ciano],['USDe','posição protegida',C.violeta]];
+ const ROT=['segura','balança','sofre','perde a paridade'],COR=[C.verde,C.ambar,'#fb923c',C.verm];
+ AcademyInterativos.html['estresse-stable']=()=>
+  '<div class="cena-controles" role="group" aria-label="Escolha o choque">'+CHOQUES.map(c=>'<button class="btn small" type="button" data-choque="'+c.id+'" aria-pressed="false">'+c.nome+'</button>').join('')+'</div>'
+  +'<svg class="es-barras" viewBox="0 0 640 150" xmlns="http://www.w3.org/2000/svg" font-family="inherit" aria-hidden="true"></svg>'
+  +'<div class="md-detalhe" aria-live="polite"><p class="cena-estado"></p><p class="md-nomes"></p><p class="md-mod"></p></div>';
+ AcademyInterativos.ligar['estresse-stable']=fig=>{
+  const mostra=id=>{
+   const c=CHOQUES.find(x=>x.id===id)||CHOQUES[0];
+   $$(fig,'button[data-choque]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.choque===c.id)));
+   $(fig,'.es-barras').innerHTML=MODELOS.map(([n,s],i)=>{const y=8+i*46,v=c.n[i],w=60+v*100;
+    return '<text x="150" y="'+(y+18)+'" text-anchor="end" font-size="14" font-weight="700" fill="'+C.texto+'">'+n+'</text><text x="150" y="'+(y+34)+'" text-anchor="end" font-size="11" fill="'+C.mudo+'">'+s+'</text>'
+     +'<rect x="160" y="'+(y+6)+'" width="'+w+'" height="26" rx="5" fill="'+COR[v]+'" opacity="0.8"/><text x="'+(168+w)+'" y="'+(y+24)+'" font-size="13" fill="'+C.texto+'">'+ROT[v]+'</text>';}).join('');
+   const p=['.cena-estado','.md-nomes','.md-mod'];
+   MODELOS.forEach(([n],i)=>{$(fig,p[i]).textContent=n+': '+c.t[i];});
+  };
+  $$(fig,'button[data-choque]').forEach(b=>b.addEventListener('click',()=>mostra(b.dataset.choque)));
+  mostra('eth');
+ };
 })();

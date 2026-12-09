@@ -32,6 +32,9 @@ window.ATLAS_CURSO = {
           href: '../../../nivel-1/#m2/content', botao: 'Abrir o módulo 2 →' },
     d5: { curto: 'Base: Curso 1, módulo 2', titulo: 'Curso 1 · Módulo 2 · Blockchain',
           texto: 'Validadores, consenso e por que quem valida trava moeda como garantia.',
-          href: '../../../nivel-1/#m2/content', botao: 'Abrir o módulo 2 →' }
+          href: '../../../nivel-1/#m2/content', botao: 'Abrir o módulo 2 →' },
+    d6: { curto: 'Base: Curso 1, módulo 7', titulo: 'Curso 1 · Módulo 7 · Stablecoins',
+          texto: 'O que é uma stablecoin, como USDT e USDC guardam reservas e quando já perderam a paridade.',
+          href: '../../../nivel-1/#m7/content', botao: 'Abrir o módulo 7 →' }
   }
 };

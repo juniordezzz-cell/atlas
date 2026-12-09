@@ -230,5 +230,38 @@ window.AcademyQuadros = {
     check: [["Uma camada", "stETH, wstETH, JitoSOL, mSOL"], ["Duas ou mais camadas", "rsETH, ezETH, weETH"], ["Mais liquidez", "sair sem desconto grande"]],
     caixa: "**Cada camada a mais precisa pagar o seu risco.** Se o rendimento extra é pequeno, não vale.",
     mini: [["Staking líquido", "uma camada sobre a rede."], ["Token de restaking líquido", "camadas sobre o staking."]]
+  },
+  /* ---------- Módulo 6 · Stablecoins no DeFi ---------- */
+  "d6:poupanca": {
+    rotulo: "Comparação", titulo: "As duas poupanças em dólar",
+    fatos: [["sUSDS (Sky)", "cerca de 3,8% ao ano · sai na hora"], ["sUSDe (Ethena)", "cerca de 5,0% ao ano · 7 dias para sair direto"], ["Taxa", "muda por decisão de cada protocolo"]],
+    caixa: "**Em reais, o dólar também conta:** se o real se valorizar, parte do rendimento some.",
+    mini: [["Stablecoin com rendimento", "versão que valoriza com juros."], ["Período de espera", "tempo até receber na saída."]],
+    fonte: "DefiLlama, 10/11/2026"
+  },
+  "d6:escolher": {
+    rotulo: "Regra prática", titulo: "Uma stablecoin para cada uso",
+    fatos: [["Guardar e sair rápido", "USDC ou USDT nativos"], ["Render sem operar", "sUSDS ou sUSDe"], ["Tomar emprestado", "a de juros menores, com saída fácil"], ["Pool", "par de stablecoins"]],
+    caixa: "**Divida entre modelos diferentes:** cada um cai num tipo de choque.",
+    mini: [["Paridade", "valer exatamente US$ 1."], ["Stablecoin com rendimento", "versão que valoriza com juros."]]
+  },
+  "d6:trocar": {
+    rotulo: "Checklist", titulo: "Antes de trocar stablecoins",
+    check: [["Existe conversor oficial?", "USDC → USDS pela Sky, 1 por 1"], ["Pool com taxa de 0,01% ou 0,05%", "evite pools rasas"], ["Valor grande?", "use agregador"], ["Taxa da rede compensa?", "no Ethereum, troca pequena pode não valer"]],
+    caixa: "**Troca entre stablecoins deve sair perto de 1 por 1.** Se a cotação estiver longe, desconfie da pool.",
+    mini: [["Impacto no preço", "quanto a sua troca piora o preço."], ["Paridade", "valer exatamente US$ 1."]]
+  },
+  "d6:de-onde-vem": {
+    rotulo: "Origem", titulo: "Quem paga o rendimento",
+    fatos: [["Títulos do governo dos EUA", "mais estável · segue os juros americanos"], ["Juros de empréstimo", "quem emite USDS, GHO e crvUSD paga"], ["Funding dos perpétuos", "oscila com o apetite por alavancagem"]],
+    caixa: "**O sUSDe já pagou mais de 60% ao ano no lançamento e caiu para 4–5% em 2026.** Funding sobe e desce.",
+    mini: [["Funding", "pagamento entre comprados e vendidos no perpétuo."], ["Fundo de reserva", "dinheiro guardado para meses ruins."]]
+  },
+  "d6:quem-e-quem": {
+    rotulo: "Em números", titulo: "Tamanho das stablecoins do DeFi",
+    fatos: [["USDe", "US$ 4,6 bilhões (09/12/2026)"], ["GHO", "acima de US$ 500 milhões (fev/2026)"], ["sUSDS depositado", "US$ 3,77 bilhões (10/11/2026)"]],
+    caixa: "**Menor significa menos liquidez para sair.** Numa crise, a stablecoin pequena sofre primeiro.",
+    mini: [["Governança", "quem decide as regras do protocolo."], ["Stablecoin com rendimento", "versão que valoriza com juros."]],
+    fonte: "DefiLlama e The Defiant"
   }
 };
