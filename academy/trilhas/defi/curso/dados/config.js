@@ -53,6 +53,9 @@ window.ATLAS_CURSO = {
           href: '../../../nivel-1/#m9/content', botao: 'Abrir o módulo 9 →' },
     d12: { curto: 'Base: Curso 1, módulo 8', titulo: 'Curso 1 · Módulo 8 · RWA e tokenização',
           texto: 'O que é tokenizar um ativo real, do zero. Para ir além: Curso 2 · Tokenização.',
-          href: '../../../nivel-1/#m8/content', botao: 'Abrir o módulo 8 →' }
+          href: '../../../nivel-1/#m8/content', botao: 'Abrir o módulo 8 →' },
+    d13: { curto: 'Base: Curso 1, módulo 5', titulo: 'Curso 1 · Módulo 5 · Smart contracts e Web3',
+          texto: 'O que é um contrato inteligente, por que não se desfaz e o que é uma auditoria.',
+          href: '../../../nivel-1/#m5/content', botao: 'Abrir o módulo 5 →' }
   }
 };

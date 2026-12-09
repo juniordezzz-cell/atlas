@@ -407,4 +407,36 @@
   $$(fig,'button[data-gap]').forEach(b=>b.addEventListener('click',()=>mostra(+b.dataset.gap)));
   mostra(0);
  };
+
+ /* Módulo 13: checklist de risco de um protocolo. Sete itens com pesos;
+    o resultado sugere uma fatia máxima do dinheiro. Régua de estudo. */
+ const ITENS=[
+  ['tempo','No ar há mais de 1 ano, sem incidente grave',2],
+  ['auditoria','Duas ou mais auditorias de empresas conhecidas',2],
+  ['chaves','Multisig com timelock (sem chave única)',3],
+  ['oraculo','Oráculo conhecido (Chainlink, Pyth, RedStone, Chronicle)',1],
+  ['bounty','Recompensa por falhas ativa',1],
+  ['tvl','Mais de US$ 100 milhões depositados',1],
+  ['historico','Histórico limpo ou perdas cobertas',2]
+ ];
+ AcademyInterativos.html['nota-risco']=()=>
+  '<div class="nr-lista" role="group" aria-label="Checklist do protocolo">'+ITENS.map(([id,t])=>'<label class="nr-item"><input type="checkbox" data-item="'+id+'"> '+t+'</label>').join('')+'</div>'
+  +'<svg class="nr-barra" viewBox="0 0 640 70" xmlns="http://www.w3.org/2000/svg" font-family="inherit" aria-hidden="true"></svg>'
+  +'<div class="md-detalhe" aria-live="polite"><p class="cena-estado"></p><p class="md-nomes"></p></div>';
+ AcademyInterativos.ligar['nota-risco']=fig=>{
+  const TOT=ITENS.reduce((a,i)=>a+i[2],0);
+  const mostra=()=>{
+   const marc=new Set($$(fig,'input[data-item]').filter(i=>i.checked).map(i=>i.dataset.item));
+   const pts=ITENS.reduce((a,[id,,p])=>a+(marc.has(id)?p:0),0),semChave=!marc.has('chaves');
+   let nivel=pts>=10&&!semChave?0:pts>=6?1:2;
+   const ROT=['Risco baixo','Risco médio','Risco alto'],COR=[C.verde,C.ambar,C.verm],FAT=['até 10% a 20% do que você tem no DeFi','até 5%','de 0% a 2%, só para aprender'];
+   const w=Math.round(pts/TOT*560);
+   $(fig,'.nr-barra').innerHTML='<rect x="40" y="16" width="560" height="24" rx="12" fill="'+C.linha+'"/><rect x="40" y="16" width="'+Math.max(w,6)+'" height="24" rx="12" fill="'+COR[nivel]+'" opacity="0.85"/>'
+    +'<text x="40" y="60" font-size="12" fill="'+C.mudo+'">'+pts+' de '+TOT+' pontos</text>';
+   $(fig,'.cena-estado').textContent=ROT[nivel]+': colocaria '+FAT[nivel]+'.';
+   $(fig,'.md-nomes').textContent=semChave&&pts>=6?'Sem multisig com timelock, a nota não passa de médio: chave roubada foi a causa número 1 em 2026.':'Régua de estudo: nenhum checklist zera o risco; divida sempre.';
+  };
+  $$(fig,'input[data-item]').forEach(i=>i.addEventListener('change',mostra));
+  mostra();
+ };
 })();

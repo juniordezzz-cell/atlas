@@ -134,8 +134,9 @@ AcademyContent.register({
    {t:'summary',text:'As regras de 2026 valem para as corretoras: autorização, separação do dinheiro dos clientes e stablecoin tratada como câmbio.'},
    {t:'terms',terms:['Corretora autorizada','Câmbio']}
   ]},
-  {id:'custodia',camada:'aprofundar',title:'Deixar na corretora: o risco da custódia',sources:['d0.ftx'],blocks:[
+  {id:'custodia',camada:'aprofundar',title:'Deixar na corretora: o risco da custódia',sources:['d0.ftx','d3.binance'],blocks:[
    {t:'p',text:'Na CEX, o saldo que aparece é **uma promessa da empresa**, não moeda na sua carteira. Se a empresa quebra, desvia ou é hackeada, você vira credor numa fila. Foi o que aconteceu com os clientes da FTX em novembro de 2022.'},
+   {t:'data',text:'Em 29/10/2026, a Binance teve cerca de US$ 6,3 bilhões roubados das carteiras quentes, o maior roubo cripto da história, e suspendeu os saques no mesmo dia. A empresa disse que cobriria as perdas com recursos próprios; a TRM Labs atribuiu o ataque ao grupo norte-coreano TraderTraitor.',source:'d3.binance',date:'2026-12-08'},
    {t:'list',items:[
     ['Prova de reservas.','Algumas corretoras publicam quanto têm em carteira. Ajuda, mas não mostra as dívidas da empresa.'],
     ['Separação do dinheiro.','As regras do Banco Central de 2026 exigem que a corretora autorizada separe o dinheiro dos clientes do dela.'],
@@ -163,6 +164,7 @@ AcademyContent.register({
  sources:{
   'd3.coingecko':['CoinGecko · CEX vs DEX trading activity report 2026','https://coingecko.com/research/publications/cex-dex-trading-activity-report-2026','Fatia das DEX no volume à vista: 6,9% (jan 2024) e 13,6% (jan 2026).'],
   'd3.theblock':['The Block · DEXs capture record 24% of spot crypto trading','https://www.theblock.co/post/410476','Volume das DEX igual a 24% do das CEX em julho de 2026.'],
+  'd3.binance':['Al Jazeera · Binance says $6.3bn stolen in biggest crypto heist in history','https://aljazeera.com/news/2026/10/30/binance-says-6-3bn-stolen-in-biggest-crypto-heist-in-history-what-we-know','Roubo de cerca de US$ 6,3 bilhões em 29/10/2026 e suspensão dos saques.'],
   'd3.machado':['Machado Meyer · BCB regulamenta o mercado de ativos virtuais','https://www.machadomeyer.com.br/pt/inteligencia-juridica/publicacoes-ij/bancario-seguros-e-financeiro-ij/bcb-regulamenta-o-mercado-de-ativos-virtuais-no-brasil','Resumo das Resoluções BCB 519, 520 e 521 e dos prazos de 2026.'],
   'd3.bbl':['BBL Advogados · Início de vigência das regras sobre ativos virtuais','https://bbladv.com.br/conteudo/ativos-virtuais-inicio-de-vigencia-das-regras-sobre-autorizacao-governanca-e-cambio/','Vigência em 02/02/2026: autorização, governança e câmbio.']
  },

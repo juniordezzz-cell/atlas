@@ -477,5 +477,42 @@ window.AcademyQuadros = {
     fatos: [["Garantia", "LTV alto, preço estável"], ["Reserva de stablecoins", "parte do lastro da Sky e outros"], ["Risco real", "emissor, resgate em dias, lista de quem pode ter"]],
     caixa: "**Preço estável não é risco zero:** a pergunta é se dá para sair rápido numa crise.",
     mini: [["Emissor", "compra, guarda e emite."], ["Resgate", "trocar o token pelo ativo."]]
+  },
+  /* ---------- Módulo 13 · Segurança e risco ---------- */
+  "d13:poderes": {
+    rotulo: "Comparação", titulo: "Quem manda no contrato",
+    fatos: [["Boa combinação", "multisig com assinantes conhecidos + timelock"], ["Ruim", "chave única, sem espera, que move fundos"], ["Contrato atualizável", "corrige erros e também abre a porta"]],
+    caixa: "**Timelock de 48 horas** dá tempo para todos saírem antes de uma mudança ruim.",
+    mini: [["Contrato atualizável", "código pode ser trocado."], ["Timelock", "espera antes de valer."]]
+  },
+  "d13:auditoria": {
+    rotulo: "Checklist", titulo: "Ao abrir um relatório",
+    check: [["Quem auditou", "empresa com histórico público"], ["Quando", "cobre o código de hoje?"], ["Escopo", "a ponte e o oráculo entraram?"], ["Achados graves", "\"corrigido\", não \"reconhecido\""]],
+    caixa: "**Auditoria não cobre chaves, configuração nem código mudado depois.**",
+    mini: [["Auditoria", "revisão do código."], ["Contrato atualizável", "código pode ser trocado."]]
+  },
+  "d13:dividir": {
+    rotulo: "Regra prática", titulo: "Quanto em cada lugar",
+    fatos: [["Protocolo grande", "10% a 20% no máximo"], ["Protocolo novo", "1% a 5%"], ["Mesma garantia em dois cofres", "conta como um risco só"], ["Guardar", "carteira de hardware"]],
+    caixa: "**O ataque que acontecer não deve levar tudo.** É a última defesa, e a que depende só de você.",
+    mini: [["Seguro DeFi", "cobertura contra falha de contrato."], ["Carteira fria", "chave fora da internet."]]
+  },
+  "d13:chaves": {
+    rotulo: "Linha do tempo", titulo: "Três casos de chave",
+    fatos: [["fev 2025 · Bybit", "cerca de US$ 1,5 bilhão"], ["jan 2026 · Step Finance", "cerca de US$ 27 milhões"], ["out 2026 · Binance", "cerca de US$ 6,3 bilhões"]],
+    caixa: "**O código pode ser perfeito e o protocolo cair mesmo assim.**",
+    mini: [["Multisig", "várias assinaturas para mover."], ["Timelock", "espera antes de valer."]]
+  },
+  "d13:governanca": {
+    rotulo: "Defesas", titulo: "Fechar a porta da governança",
+    check: [["Timelock nas propostas", "dias entre aprovar e executar"], ["Voto com tokens travados", "impede voto emprestado"], ["Quórum e guardiões", "veto a proposta maliciosa"]],
+    caixa: "**No Beanstalk, a proposta foi aprovada e executada na mesma transação.**",
+    mini: [["Ataque de governança", "votos comprados aprovam o roubo."], ["Empréstimo relâmpago", "tomado e pago na mesma transação."]]
+  },
+  "d13:sinais": {
+    rotulo: "Sinais de alerta", titulo: "Três juntos, fique fora",
+    fatos: [["Rendimento absurdo", "sem dizer de onde vem"], ["Equipe anônima, sem auditoria", "ninguém responde"], ["Emissão sem limite", "tokens à vontade"], ["Administrador saca", "e pressa para entrar"]],
+    caixa: "**O Scanner de Pools manda tokens fracos para os Pendentes:** use como primeiro filtro.",
+    mini: [["Saída combinada", "criadores levam o dinheiro."], ["Emissão", "tokens novos distribuídos."]]
   }
 };
