@@ -47,7 +47,7 @@ AcademyContent.register({
    {when:'2018',title:'Uniswap v1',text:'Nasce a pool automática: dois tokens e a fórmula x × y = k.'},
    {when:'2020',title:'Curve',text:'Pools estáveis, com pouca variação de preço entre stablecoins.'},
    {when:'mai 2021',title:'Uniswap v3',text:'A liquidez concentrada: cada LP escolhe a faixa de preço onde quer trabalhar.'},
-   {when:'jan 2025',title:'Uniswap v4',text:'Os hooks permitem pools com regras próprias, como taxa que muda com a volatilidade.'},
+   {when:'jan 2025',title:'Uniswap v4',text:'Os hooks (ganchos: pedaços de código que a pool chama em cada operação) permitem pools com regras próprias, como taxa que muda com a volatilidade.'},
    {when:'22 out 2026',title:'Aero',text:'Aerodrome (Base) e Velodrome (Optimism) se fundem na Aero, com emissões novas.'}
   ]
  },
@@ -76,7 +76,7 @@ AcademyContent.register({
    {t:'terms',terms:['Perda impermanente','Taxas geradas']}
   ]},
   {id:'faixa',camada:'entender',title:'Simule: a faixa concentrada',sources:[],blocks:[
-   {t:'p',text:'Na **liquidez concentrada** (Uniswap v3 e v4, Raydium CLMM, Orca, Aero), você escolhe uma **faixa de preço**. Dentro dela, o seu dinheiro trabalha muito mais; fora dela, **para de render**.'},
+   {t:'p',text:'Na **liquidez concentrada** (Uniswap v3 e v4, Raydium CLMM, a pool de faixa concentrada da Raydium, Orca e Aero), você escolhe uma **faixa de preço**. Dentro dela, o seu dinheiro trabalha muito mais; fora dela, **para de render**.'},
    {t:'interactive',kind:'faixa-pool',caption:'Escolha a largura da faixa e o movimento do preço. Veja quanto o dinheiro rende a mais e se a posição ainda está na faixa.',alt:'Simulador de faixa: faixa de 5%, 10%, 25% ou inteira; movimento do preço; multiplicador de taxas e status dentro ou fora da faixa.'},
    {t:'list',title:'A troca que a faixa faz',items:[
     ['Faixa estreita (±5%).','Rende cerca de 40 vezes mais que a faixa inteira enquanto o preço está dentro, mas sai da faixa num movimento comum.'],
@@ -136,7 +136,7 @@ AcademyContent.register({
   ]},
   {id:'plataformas',camada:'aprofundar',title:'Uniswap v4, Raydium, Orca, Meteora e Aero',sources:['d10.meteora','d10.raydium'],blocks:[
    {t:'p',text:'As principais plataformas de pools usam liquidez concentrada, cada uma com **um jeito próprio**:'},
-   {t:'table',caption:'Plataformas de pools, fim de 2026',headers:['Plataforma','Rede','Modelo','Diferencial'],rows:[['Uniswap v4','Ethereum e L2','faixa concentrada com hooks','pools com regras próprias, como taxa dinâmica'],['Raydium CLMM','Solana','faixa concentrada','mais de 80% do volume à vista da Raydium no 2º trimestre de 2026'],['Orca Whirlpools','Solana','faixa concentrada','uma das maiores em volume na Solana'],['Meteora DLMM','Solana','faixas em degraus (bins)','taxa que sobe com a volatilidade'],['Aero','Base e Optimism','faixa concentrada e emissões','fusão de Aerodrome e Velodrome em 22/10/2026']]},
+   {t:'table',caption:'Plataformas de pools, fim de 2026',headers:['Plataforma','Rede','Modelo','Diferencial'],rows:[['Uniswap v4','Ethereum e L2','faixa concentrada com hooks','pools com regras próprias, como taxa dinâmica'],['Raydium CLMM','Solana','faixa concentrada','mais de 80% do volume à vista da Raydium no 2º trimestre de 2026'],['Orca Whirlpools','Solana','faixa concentrada','uma das maiores em volume na Solana'],['Meteora DLMM','Solana','pool em degraus: o preço é dividido em faixas (bins)','taxa que sobe com a volatilidade'],['Aero','Base e Optimism','faixa concentrada e emissões','fusão de Aerodrome e Velodrome em 22/10/2026']]},
    {t:'data',text:'A Meteora DLMM tinha cerca de US$ 101,92 milhões depositados em 05/12/2026, 30,7% a menos em 30 dias, e US$ 4,32 bilhões de volume em 30 dias.',source:'d10.meteora',date:'2026-12-08'},
    {t:'example',text:'Henrique faz LP de SOL/USDC na Meteora porque a taxa sobe nos dias agitados, justamente quando a perda impermanente cresce. O irmão dele usa a Aero na Base pelo token de emissão. Mesmo tipo de pool, motivos diferentes.'},
    {t:'summary',text:'Todas usam faixa concentrada; mudam a rede, o jeito de cobrar taxa e se há emissão de token.'},

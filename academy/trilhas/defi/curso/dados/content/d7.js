@@ -38,7 +38,7 @@ const figMango='<svg viewBox="0 0 640 190" xmlns="http://www.w3.org/2000/svg" '+
 /* Aave, 10/03/2026: o teto de preço do wstETH. */
 const figCapo='<svg viewBox="0 0 640 200" xmlns="http://www.w3.org/2000/svg" '+F+'>'
  +tx(160,30,'Preço de mercado',13,C.mudo)+'<rect x="60" y="40" width="200" height="40" rx="6" fill="'+C.verde+'" opacity="0.8"/>'+tx(160,66,'1 wstETH ≈ 1,23 ETH',14,C.fundo,700)
- +tx(480,30,'Preço que a Aave usou',13,C.mudo)+'<rect x="380" y="40" width="194" height="40" rx="6" fill="'+C.verm+'" opacity="0.8"/>'+tx(477,66,'≈ 1,19 ETH (teto)',14,C.fundo,700)
+ +tx(480,30,'Preço que a Aave usou',13,C.mudo)+'<rect x="380" y="40" width="194" height="40" rx="6" fill="'+C.verm+'" opacity="0.8"/>'+tx(477,66,'≈ 1,195 ETH (teto)',14,C.fundo,700)
  +tx(320,112,'2,85% abaixo do mercado, por um parâmetro desatualizado no limitador de preço (CAPO).',13,C.texto,600)
  +tx(320,138,'Cerca de US$ 27 milhões liquidados em 34 contas, quase todas em loop de wstETH.',13,C.texto)
  +tx(320,164,'A Aave não ficou com dívida ruim e reembolsou os afetados.',12,C.verde,700)
@@ -121,7 +121,7 @@ AcademyContent.register({
     ['Folga para o oráculo.','Alguns por cento a mais, para atraso, erro de configuração ou teto de preço, como no caso CAPO (aula 08).'],
     ['Folga para você agir.','Tempo para acordar, ver o alerta e trazer mais garantia.']]},
    {t:'p',text:'**Regra prática:** se a sua posição só é liquidada com uma queda de 40% ou mais, um erro de 3% no oráculo não te alcança. Se ela está a 5% da liquidação, qualquer erro te alcança.'},
-   {t:'example',text:'Elisa estava em loop de wstETH na Aave, a 2% da liquidação, porque "wstETH e ETH andam juntos". Em 10 de março de 2026, o oráculo avaliou o wstETH 2,85% abaixo do mercado, e ela foi liquidada sem o mercado ter caído. Com 10% de folga, nada teria acontecido.'},
+   {t:'example',text:'Elisa estava em loop de wstETH na Aave (tomar emprestado para comprar mais do mesmo ativo; módulo 9), a 2% da liquidação, porque "wstETH e ETH andam juntos". Em 10 de março de 2026, o oráculo avaliou o wstETH 2,85% abaixo do mercado, e ela foi liquidada sem o mercado ter caído. Com 10% de folga, nada teria acontecido.'},
    {t:'summary',text:'Deixe folga para o mercado, para o oráculo e para você; quem fica colado no limite é liquidado por qualquer erro.'},
    {t:'terms',terms:['Preço de liquidação','Garantia']}
   ]},
@@ -154,8 +154,8 @@ AcademyContent.register({
   ]},
   {id:'capo',camada:'aprofundar',title:'Estudo de caso: o teto do wstETH na Aave',sources:['d7.cointelegraph'],blocks:[
    {t:'p',text:'Em **10 de março de 2026**, a Aave liquidou cerca de **US$ 27 milhões** sem ataque nenhum. O preço principal estava certo; o problema estava num **limitador** que impede o preço do wstETH de subir rápido demais (o CAPO).'},
-   {t:'figure',svg:figCapo,caption:'O mercado dizia 1,23 ETH por wstETH; o teto desatualizado dizia cerca de 1,19. Quem estava colado no limite foi liquidado.',alt:'Barra verde: mercado a 1,23 ETH; barra vermelha: teto da Aave a cerca de 1,19 ETH; 27 milhões liquidados em 34 contas.'},
-   {t:'data',text:'Um parâmetro desatualizado limitou a taxa do wstETH a cerca de 2,85% abaixo do mercado. Cerca de US$ 27 milhões foram liquidados em 34 contas, quase todas em eMode. A Aave não ficou com dívida ruim e anunciou reembolso.',source:'d7.cointelegraph',date:'2026-12-08'},
+   {t:'figure',svg:figCapo,caption:'O mercado dizia 1,23 ETH por wstETH; o teto desatualizado dizia cerca de 1,195. Quem estava colado no limite foi liquidado.',alt:'Barra verde: mercado a 1,23 ETH; barra vermelha: teto da Aave a cerca de 1,195 ETH; 27 milhões liquidados em 34 contas.'},
+   {t:'data',text:'Um parâmetro desatualizado limitou a taxa do wstETH a cerca de 2,85% abaixo do mercado. Cerca de US$ 27 milhões foram liquidados em 34 contas, quase todas em eMode (modo da Aave que empresta mais contra ativos parecidos; módulo 8). A Aave não ficou com dívida ruim e anunciou reembolso.',source:'d7.cointelegraph',date:'2026-12-08'},
    {t:'list',title:'O que o caso ensina',items:[
     ['Proteção também falha.','O limitador existe para evitar manipulação; mal configurado, ele mesmo virou o erro.'],
     ['Loop colado no limite é frágil.','Quem estava a menos de 3% da liquidação foi pego; quem tinha folga, não.'],

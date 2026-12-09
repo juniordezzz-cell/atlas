@@ -55,7 +55,7 @@ AcademyContent.register({
    {t:'p',text:'Existem **três lugares** para trocar uma moeda por outra. A diferença está em **quem guarda o dinheiro** e em **quem acha o preço**.'},
    {t:'list',items:[
     ['Corretora centralizada (CEX).','Mercado Bitcoin, Binance, Coinbase, Bitso. A empresa guarda o seu dinheiro, pede cadastro e junta compradores e vendedores num livro de ofertas. Aceita Pix e é a porta de entrada em reais.'],
-    ['Corretora descentralizada (DEX).','Uniswap, Raydium, Orca, Aerodrome. Você troca direto da sua carteira contra uma pool de liquidez, um contrato inteligente que calcula o preço pela fórmula x·y=k. Ninguém guarda seu dinheiro e não há cadastro.'],
+    ['Corretora descentralizada (DEX).','Uniswap, Raydium, Orca, Aero (antiga Aerodrome). Você troca direto da sua carteira contra uma pool de liquidez, um contrato inteligente que calcula o preço pela fórmula x·y=k. Ninguém guarda seu dinheiro e não há cadastro.'],
     ['Agregador.','Jupiter, 1inch, CoW Swap. Não tem pool própria: procura, entre várias DEX, a combinação que entrega mais pelo seu dinheiro, e pode dividir a troca entre elas.']]},
    {t:'base',text:'Como uma pool calcula o preço com x·y=k, e por que uma troca grande mexe no preço, está no Curso 1.',href:L+'#m6/content',rotulo:'Curso 1 · Módulo 6 · DeFi'},
    {t:'example',text:'Marcos tem R$ 5.000 e quer SOL na Phantom. Manda Pix para a corretora (CEX), compra USDC e saca na rede Solana. Na Phantom, troca os USDC por SOL pelo Jupiter (agregador), que divide a troca entre uma pool da Orca e outra da Raydium (DEX). Três tipos de corretora numa operação só.'},
@@ -123,12 +123,12 @@ AcademyContent.register({
 
   /* ---------- APROFUNDAR ---------- */
   {id:'regras-bc',camada:'aprofundar',title:'As regras do Banco Central para cripto',sources:['d3.machado','d3.bbl'],blocks:[
-   {t:'p',text:'Desde **2 de fevereiro de 2026**, as empresas que compram, vendem ou guardam cripto para clientes no Brasil seguem as **Resoluções BCB 519, 520 e 521**. Elas não proíbem você de usar DeFi na sua própria carteira; elas regulam as corretoras.'},
+   {t:'p',text:'Desde **2 de fevereiro de 2026**, as empresas que compram, vendem ou guardam cripto para clientes no Brasil seguem as **Resoluções BCB 519, 520 e 521**, e desde outubro também a **561**. Elas não proíbem você de usar DeFi na sua própria carteira; elas regulam as corretoras.'},
    {t:'list',items:[
     ['Resolução 519: autorização.','Corretoras, custodiantes e intermediários precisam de autorização do Banco Central para funcionar.'],
     ['Resolução 520: funcionamento.','Regras de governança, segurança e separação do dinheiro dos clientes. Houve prazo de adaptação até 30 de outubro de 2026; desde então, quem é autorizado não pode operar com contraparte brasileira não autorizada.'],
     ['Resolução 521: câmbio.','Comprar, vender e trocar stablecoins passou a fazer parte do mercado de câmbio. Desde 4 de maio de 2026, essas operações são informadas ao Banco Central.'],
-    ['Resolução 561: pagamentos ao exterior.','Desde 1º de outubro de 2026, fica vedado usar cripto para liquidar pagamentos e transferências internacionais feitos por empresas de câmbio digital (eFX).']]},
+    ['Resolução 561: pagamentos ao exterior.','Desde 1º de outubro de 2026, fica vedado usar cripto para liquidar pagamentos e transferências internacionais feitos por empresas de câmbio digital (eFX, as empresas de remessa internacional pela internet).']]},
    {t:'data',text:'As Resoluções BCB 519, 520 e 521 foram publicadas em 10/11/2025 e vigoram desde 02/02/2026; a 521 trata stablecoins como câmbio, com informação ao Banco Central desde 04/05/2026.',source:'d3.machado',date:'2026-12-08'},
    {t:'example',text:'Rafael compra US$ 1.000 em USDC numa corretora autorizada. Para o Banco Central, isso é uma operação de câmbio, informada pela corretora. Depois ele saca os USDC para a própria carteira e deposita na Aave. O depósito na Aave não passa pelo Banco Central, mas a compra e a venda dos USDC na corretora passam.'},
    {t:'summary',text:'As regras de 2026 valem para as corretoras: autorização, separação do dinheiro dos clientes e stablecoin tratada como câmbio.'},

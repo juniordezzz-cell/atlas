@@ -85,7 +85,7 @@ AcademyContent.register({
   {id:'cinco-redes',camada:'entender',title:'A mesma troca em cinco redes',sources:['d1.etherscan','d1.basescan','d1.arbiscan','d1.bscscan','d1.solana-taxas','d1.coingecko-sol'],blocks:[
    {t:'p',text:'Imagine a mesma troca, de USDC por outra moeda, feita em cinco redes no mesmo instante. Os números abaixo são **a taxa da rede** lida nos rastreadores de cada uma em 6 de dezembro de 2026, às 15h26 (UTC). A taxa da pool, que vai para quem forneceu liquidez, é cobrada à parte e é igual em qualquer rede.'},
    {t:'interactive',kind:'cinco-redes',caption:'Escolha o tamanho da troca para ver quanto a taxa da rede pesa em cada uma. Clique numa rede para ver o tempo, quem valida e quanto DeFi ela tem.',alt:'Barras com o custo da taxa da rede em Ethereum, Base, Arbitrum, Solana e BNB Chain, como porcentagem de uma troca de 20, 200 ou 2.000 dólares, e um quadro com os dados da rede escolhida.'},
-   {t:'data',text:'Custo de uma troca: Ethereum US$ 0,12 (gás a 0,23 gwei, ETH a US$ 1.432,50); Arbitrum US$ 0,006; BNB Chain US$ 0,005; Base US$ 0,001. Na Solana, a taxa base é 0,000005 SOL por assinatura, cerca de US$ 0,0003 com o SOL a US$ 61,65.',source:'d1.etherscan',date:'2026-12-06'},
+   {t:'data',text:'Custo de uma troca: Ethereum US$ 0,12 (gás a 0,23 gwei, a fração mínima do ETH usada para medir o gás; ETH a US$ 1.432,50); Arbitrum US$ 0,006; BNB Chain US$ 0,005; Base US$ 0,001. Na Solana, a taxa base é 0,000005 SOL por assinatura, cerca de US$ 0,0003 com o SOL a US$ 61,65.',source:'d1.etherscan',date:'2026-12-06'},
    {t:'p',text:'Essas taxas mudam a cada minuto. No Ethereum, um dia de muita procura pode multiplicar o custo, e já houve épocas em que uma troca custava dezenas de dólares. Antes de uma operação grande, confira o rastreador da rede.'},
    {t:'example',text:'Uma troca de US$ 20 no Ethereum paga US$ 0,12 de taxa da rede: 0,6% do valor, só para registrar. A mesma troca na Base paga US$ 0,001, ou 0,005%. Em US$ 2.000 a diferença some: 0,006% no Ethereum. Taxa fixa pesa nas operações pequenas.'},
    {t:'summary',text:'Em dezembro de 2026 as cinco redes cobram menos de 15 centavos por troca; a diferença importa nas operações pequenas e nos dias cheios.'},
@@ -125,7 +125,7 @@ AcademyContent.register({
     ['Ponte rápida.','Um serviço como o Across paga você no Ethereum em minutos e fica com seus fundos na L2, cobrando uma taxa. Você passa a confiar também nesse serviço.'],
     ['Corretora.','Se a sua corretora aceita depósitos na L2, você manda direto para lá e saca em reais no mesmo dia.']]},
    {t:'figure',svg:figSaida,caption:'Tempo para tirar o dinheiro de uma L2. A ponte oficial é a mais segura e a mais lenta; as outras duas trocam tempo por confiança em mais alguém.',alt:'Barras: ponte oficial da Base, cerca de 5 dias; ponte oficial da Arbitrum, 6 dias e 8 horas; ponte rápida, minutos; corretora, o tempo do saque dela.'},
-   {t:'data',text:'A Base tem janela de contestação de 5 dias; a Arbitrum One, de 6 dias e 8 horas. As duas são rollups otimistas no Estágio 1 da L2BEAT.',source:'d1.l2beat-base',date:'2026-12-06'},
+   {t:'data',text:'A Base tem janela de contestação de 5 dias; a Arbitrum One, de 6 dias e 8 horas. As duas são rollups otimistas (aceitam o lote de transações e só conferem se alguém contestar), no Estágio 1 da L2BEAT.',source:'d1.l2beat-base',date:'2026-12-06'},
    {t:'example',text:'Daniel tem 2.000 USDC na Arbitrum e quer reais até amanhã. Pela ponte oficial, o dinheiro só chega ao Ethereum em mais de 6 dias. Ele confere que a corretora dele aceita USDC na Arbitrum, manda direto para ela e saca no mesmo dia. A ponte oficial fica para quando não houver outro caminho.'},
    {t:'summary',text:'Entrar numa L2 é rápido; sair pela ponte oficial leva dias. Para pressa, corretora que aceita a rede ou ponte rápida, com taxa.'},
    {t:'terms',terms:['Ponte oficial','Ponte rápida','Janela de contestação']}
@@ -134,7 +134,7 @@ AcademyContent.register({
   /* ---------- APROFUNDAR ---------- */
   {id:'quem-valida',camada:'aprofundar',title:'Quem valida cada rede',sources:['d1.glassnode','d1.blockworks-sol','d1.bnb-fermi','d1.l2beat-base','d1.l2beat-arb'],blocks:[
    {t:'p',text:'**"Descentralizado" não é sim ou não:** depende de quantos validam, de quem são e de quanto custa entrar. Nas L1, quem valida deixa moeda travada como garantia, o **staking**, e pode perdê-la se trapacear. Nas L2, um **sequenciador** ordena tudo, e o Ethereum é o juiz.'},
-   {t:'table',caption:'Quem valida, em 2026',headers:['Rede','Quem produz os blocos','Quantos'],rows:[['Ethereum','validadores com ETH em staking (mínimo de 32 ETH)','cerca de 900 mil'],['Solana','validadores com SOL em staking','menos de 800'],['BNB Chain','validadores eleitos por quem faz staking de BNB','poucas dezenas'],['Base','sequenciador da Base (Coinbase)','1'],['Arbitrum One','sequenciador da Offchain Labs','1']]},
+   {t:'table',caption:'Quem valida, em 2026',headers:['Rede','Quem produz os blocos','Quantos'],rows:[['Ethereum','validadores com ETH em staking (mínimo de 32 ETH)','cerca de 950 mil'],['Solana','validadores com SOL em staking','menos de 800'],['BNB Chain','validadores eleitos por quem faz staking de BNB','poucas dezenas'],['Base','sequenciador da Base (Coinbase)','1'],['Arbitrum One','sequenciador da Offchain Labs','1']]},
    {t:'p',text:'**Menos validadores deixam a rede mais rápida**, porque menos computadores precisam combinar cada bloco. É por isso que a BNB Chain fecha um bloco a cada 0,45 segundo. O custo é que poucos participantes conseguem, juntos, travar ou censurar a rede com mais facilidade.'},
    {t:'example',text:'Para travar a confirmação final do Ethereum, seria preciso controlar um terço do ETH em staking, distribuído em centenas de milhares de validadores. Na BNB Chain, bastaria um acordo entre poucas dezenas de validadores conhecidos. Na Base, o sequenciador pode parar sozinho; o que ele não consegue é roubar, porque o Ethereum permite contestar e forçar a saída.'},
    {t:'summary',text:'Mais validadores trazem mais resistência e menos velocidade; numa L2, o sequenciador único é o ponto fraco, e o Ethereum é a rede de proteção.'},
@@ -153,10 +153,11 @@ AcademyContent.register({
    {t:'terms',terms:['Estágio de uma L2','Transação forçada']}
   ]},
   {id:'dinheiro-por-rede',camada:'aprofundar',title:'Taxa baixa não basta: onde o DeFi está',sources:['d1.llama-redes','d1.etherscan','d1.basescan','d1.arbiscan','d1.bscscan'],blocks:[
-   {t:'p',text:'**Se só a taxa importasse, todo o DeFi estaria nas redes mais baratas.** Não está: o Ethereum, a mais cara das cinco, tem mais da metade do dinheiro. Quem deposita muito quer **liquidez**, protocolos com anos de histórico e a rede mais difícil de parar.'},
+   {t:'p',text:'**Se só a taxa importasse, todo o DeFi estaria nas redes mais baratas.** Não está: o Ethereum, a mais cara das cinco, tem mais da metade do dinheiro. Quem deposita muito quer **três coisas**:'},
+   {t:'list',items:[['Liquidez.','Dinheiro suficiente nas pools para entrar e sair sem mexer no preço.'],['Histórico.','Protocolos com anos no ar sem perder o dinheiro dos usuários.'],['Rede difícil de parar.','Muitos validadores independentes, como no Ethereum.']]},
    {t:'table',caption:'Valor depositado e custo de uma troca, em 06/12/2026',headers:['Rede','Valor depositado','Uma troca'],rows:[['Ethereum','US$ 31,77 bi','US$ 0,12'],['Solana','US$ 4,12 bi','a partir de US$ 0,0003'],['Base','US$ 3,57 bi','US$ 0,001'],['BNB Chain','US$ 3,55 bi','US$ 0,005'],['Arbitrum One','US$ 1,03 bi','US$ 0,006']]},
    {t:'list',title:'Cada rede tem seu público',items:[
-    ['Solana:','trocas rápidas e memecoins.'],
+    ['Solana:','trocas rápidas e memecoins (tokens de piada, sem uso além da aposta).'],
     ['Base:','cresceu com os usuários da Coinbase.'],
     ['BNB Chain:','cresceu com os usuários da Binance.'],
     ['Tron:','fora da tabela, tem US$ 3,69 bilhões, quase todos ligados a transferências de USDT.'],
@@ -181,8 +182,8 @@ AcademyContent.register({
   'd1.bscscan':['BscScan · Gas Tracker','https://bscscan.com/gastracker','Gás e custo de uma troca na BNB Chain; lido em 06/12/2026, 15h26 UTC.'],
   'd1.solana-taxas':['Solana · Transaction Fees','https://solana.com/docs/core/fees','Taxa base de 5.000 lamports por assinatura e taxa de prioridade.'],
   'd1.coingecko-sol':['CoinGecko · Solana','https://www.coingecko.com/en/coins/solana','Preço do SOL em 06/12/2026.'],
-  'd1.l2beat-base':['L2BEAT · Base','https://ethbeat.org/scaling/projects/base','Estágio, sequenciador, janela de contestação e transação forçada da Base; consultado em 06/12/2026.'],
-  'd1.l2beat-arb':['L2BEAT · Arbitrum One','https://ethbeat.org/scaling/projects/arbitrum','Estágio, sequenciador, janela de contestação e transação forçada da Arbitrum One; consultado em 06/12/2026.'],
+  'd1.l2beat-base':['L2BEAT · Base','https://l2beat.com/scaling/projects/base','Estágio, sequenciador, janela de contestação e transação forçada da Base; consultado em 06/12/2026.'],
+  'd1.l2beat-arb':['L2BEAT · Arbitrum One','https://l2beat.com/scaling/projects/arbitrum','Estágio, sequenciador, janela de contestação e transação forçada da Arbitrum One; consultado em 06/12/2026.'],
   'd1.eth-pos':['ethereum.org · Proof-of-stake','https://ethereum.org/en/developers/docs/consensus-mechanisms/pos/','Blocos de 12 segundos e finalidade depois de duas épocas, cerca de 13 minutos.'],
   'd1.bnb-fermi':['BNB Chain · Fermi Hard Fork','https://www.bnbchain.org/en/blog/fermi-hard-fork-accelerates-bsc-to-0-45-second-block-times','Blocos de 0,45 segundo e finalidade perto de 1 segundo, desde janeiro de 2026.'],
   'd1.alpenglow':['Solana · Alpenglow','https://solana.com/upgrades/alpenglow','Novo sistema de votação, ativo desde 21/10/2026; meta de confirmação em cerca de 150 ms.'],

@@ -50,7 +50,7 @@ AcademyContent.register({
   timeline:[
    {when:'dez 2017',title:'DAI',text:'A MakerDAO lança uma stablecoin garantida por ETH num contrato, sem banco.'},
    {when:'2023',title:'GHO e crvUSD',text:'Aave e Curve lançam stablecoins próprias, emitidas contra a garantia dos seus usuários.'},
-   {when:'fev 2024',title:'USDe',text:'A Ethena lança um dólar sintético: compra cripto e vende o mesmo valor no perpétuo.'},
+   {when:'fev 2024',title:'USDe',text:'A Ethena lança um dólar sintético: compra cripto e vende o mesmo valor no perpétuo (contrato que aposta no preço, sem data de vencimento).'},
    {when:'set 2024',title:'Sky e USDS',text:'A MakerDAO vira Sky e lança o USDS, sucessor do DAI, com a poupança sUSDS.'},
    {when:'10 out 2025',title:'Queda de mercado',text:'Na maior onda de liquidações da história cripto, o USDe chega a US$ 0,65 na Binance.'}
   ]
@@ -64,7 +64,7 @@ AcademyContent.register({
    {t:'list',items:[
     ['Reserva em dólar (USDT, USDC).','Uma empresa guarda dólares e títulos do governo dos EUA. Simples e grande, mas depende da empresa e do banco, e ela pode congelar endereços.'],
     ['Cripto como garantia (USDS, DAI, GHO, crvUSD).','Alguém deposita, por exemplo, US$ 150 em ETH e emite no máximo US$ 100 em stablecoin. Se o ETH cair demais, a garantia é vendida para pagar a dívida.'],
-    ['Posição protegida (USDe).','A Ethena compra ETH e vende o mesmo valor no perpétuo. Se o ETH sobe ou cai, um lado compensa o outro. Depende das corretoras onde fica a venda e do funding.']]},
+    ['Posição protegida (USDe).','A Ethena compra ETH e vende o mesmo valor no perpétuo. Se o ETH sobe ou cai, um lado compensa o outro. Depende das corretoras onde fica a venda e do funding (pagamento periódico entre quem aposta na alta e quem aposta na queda; módulo 11).']]},
    {t:'example',text:'Paula guarda US$ 1.000 em stablecoin e quer saber o que a protege. Em USDC, depende da Circle e dos títulos guardados. Em DAI, depende dos ETH e outras garantias no contrato. Em USDe, depende de a Ethena manter a operação nas corretoras. Mesmo valor, três riscos diferentes.'},
    {t:'summary',text:'Toda stablecoin vale US$ 1 por um motivo; saber o motivo é saber o risco.'},
    {t:'terms',terms:['Paridade','Sobrecolateralização']}
@@ -72,7 +72,8 @@ AcademyContent.register({
   {id:'estresse',camada:'entender',title:'Simule: o que cada uma sofre numa queda',sources:[],blocks:[
    {t:'p',text:'O melhor jeito de entender uma stablecoin é imaginar o **pior dia**. Escolha o tipo de choque e veja o que acontece com cada modelo:'},
    {t:'interactive',kind:'estresse-stable',caption:'Escolha um choque (queda do ETH, problema no banco, funding negativo, corrida numa corretora) e veja como cada modelo reage.',alt:'Simulador de estresse: quatro choques e o efeito em USDC, DAI/USDS e USDe.'},
-   {t:'p',text:'**Nenhum modelo resiste a tudo.** O USDC sofre com problema no banco (como em março de 2023, quando foi a US$ 0,88). O DAI sofre numa queda brusca de garantia. O USDe sofre com funding negativo longo ou com problema numa corretora.'},
+   {t:'p',text:'**Nenhum modelo resiste a tudo.** Cada um tem o seu ponto fraco:'},
+   {t:'list',tom:'ruim',items:[['USDC: o banco.','Sofre com problema no banco onde fica a reserva, como em março de 2023, quando foi a US$ 0,88.'],['DAI: a garantia.','Sofre numa queda brusca do preço da garantia em cripto.'],['USDe: o funding e as corretoras.','Sofre com funding negativo por muito tempo ou com problema numa corretora.']]},
    {t:'example',text:'Em março de 2023, a Circle tinha US$ 3,3 bilhões presos no Silicon Valley Bank, que quebrou. O USDC caiu para cerca de US$ 0,88 num fim de semana. O DAI, que tinha muito USDC como garantia, caiu junto. Quem achava que as duas eram independentes descobriu que não eram.'},
    {t:'summary',text:'Cada stablecoin tem um choque que a derruba; dividir entre modelos diferentes reduz o risco de um dia só.'},
    {t:'terms',terms:['Perda da paridade','Funding']}

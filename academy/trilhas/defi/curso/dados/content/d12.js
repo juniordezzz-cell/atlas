@@ -51,7 +51,7 @@ AcademyContent.register({
   timeline:[
    {when:'jun 2025',title:'xStocks',text:'A Backed lança ações tokenizadas na Solana, negociadas na Kraken e em DEX.'},
    {when:'2025',title:'Ondo Global Markets',text:'A Ondo lança ações tokenizadas para investidores fora dos EUA.'},
-   {when:'12 jun 2026',title:'IPO da SpaceX',text:'A SpaceX estreia na Nasdaq a US$ 135. No mesmo dia, sai um token SPCX na Solana.'},
+   {when:'12 jun 2026',title:'IPO da SpaceX',text:'A SpaceX abre capital na Nasdaq (IPO, a primeira venda de ações na bolsa) a US$ 135. No mesmo dia, sai um token SPCX na Solana.'},
    {when:'jun 2026',title:'Recorde',text:'As ações tokenizadas negociam US$ 3,86 bilhões on-chain no mês, cerca de 31% em tokens da SpaceX.'},
    {when:'jul 2026',title:'Queda',text:'As ações da SpaceX chegam a cair cerca de 50% do pico.'}
   ]
@@ -74,7 +74,7 @@ AcademyContent.register({
     ['Se o seu país é aceito.','A maioria dos produtos não aceita residentes dos EUA, e cada emissor tem a sua lista. Confira os termos para o Brasil antes de comprar.'],
     ['Se há resgate.','Alguns tokens podem ser trocados pela ação real numa corretora parceira; outros, não.'],
     ['Quem guarda a ação.','O nome do custodiante deve estar nos documentos do emissor.']]},
-   {t:'example',text:'Bruno, no Brasil, quer tokens de Nvidia. Ele confere os termos de dois emissores: um aceita residentes no Brasil e mostra o custodiante; o outro não deixa claro. Ele fica com o primeiro, mesmo com um spread um pouco maior.'},
+   {t:'example',text:'Bruno, no Brasil, quer tokens de Nvidia. Ele confere os termos de dois emissores: um aceita residentes no Brasil e mostra o custodiante; o outro não deixa claro. Ele fica com o primeiro, mesmo com uma diferença um pouco maior entre o preço de compra e o de venda.'},
    {t:'summary',text:'Cada emissor tem regras de país, resgate e custódia; confira as três antes de comprar.'},
    {t:'terms',terms:['Emissor','Custodiante']}
   ]},
@@ -82,10 +82,10 @@ AcademyContent.register({
    {t:'p',text:'A SpaceX abriu capital na **Nasdaq em 12 de junho de 2026**, a **US$ 135** por ação. No mesmo dia, apareceu um token **SPCX** na Solana, e depois vieram muitos outros.'},
    {t:'figure',svg:figSpacex,caption:'Depois do IPO, 19 tokens com "SpaceX" no nome negociavam on-chain. Só alguns têm uma ação guardada por trás.',alt:'A ação da SpaceX na Nasdaq liga a três grupos de tokens: SPCX da Backpack, SPCXx da xStocks e outros 17.'},
    {t:'list',items:[
-    ['SPCX da Backpack.','Cada token corresponde a uma ação comprada e guardada pela Backpack Securities. Negociou cerca de US$ 1,08 bilhão on-chain em junho.'],
-    ['SPCXx da xStocks.','Outro emissor, com outras regras. Cerca de US$ 852 milhões em junho.'],
+    ['SPCX da Backpack.','Cada token corresponde a uma ação comprada e guardada pela Backpack Securities. Foi o mais negociado dos tokens da SpaceX em junho.'],
+    ['SPCXx da xStocks.','Outro emissor, com outras regras, e o segundo mais negociado.'],
     ['Os outros.','Alguns são derivativos ou tokens sem ação por trás, só com o nome.']]},
-   {t:'data',text:'Em junho de 2026, as ações tokenizadas negociaram um recorde de US$ 3,86 bilhões on-chain; cerca de 31% eram tokens da SpaceX.',source:'d12.coindesk',date:'2026-12-08'},
+   {t:'data',text:'Em junho de 2026, as ações tokenizadas negociaram um recorde de US$ 3,86 bilhões registrados na blockchain (on-chain); cerca de US$ 1,19 bilhão, uns 31%, eram tokens da SpaceX.',source:'d12.coindesk',date:'2026-12-08'},
    {t:'example',text:'Carla procura "SpaceX" numa DEX e acha cinco tokens com preços diferentes. Ela confere o endereço do contrato no site do emissor (como no módulo 4) e compra só o SPCX da Backpack. Um amigo comprou o mais barato e descobriu que não tinha ação nenhuma por trás.'},
    {t:'summary',text:'O nome SpaceX num token não garante ação por trás; confira o emissor e o endereço do contrato.'},
    {t:'terms',terms:['Ação tokenizada','Endereço do contrato']}

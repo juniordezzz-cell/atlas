@@ -90,7 +90,7 @@ AcademyContent.register({
   {id:'quem-e-quem',camada:'entender',title:'Aave, Morpho, Kamino, Spark, Euler e Fluid',sources:['d8.llama'],blocks:[
    {t:'p',text:'Seis protocolos concentram boa parte dos empréstimos do DeFi. Cada um tem **um diferencial**:'},
    {t:'table',caption:'Protocolos de empréstimo, fim de 2026',headers:['Protocolo','Rede principal','Desenho','Diferencial'],rows:[['Aave','Ethereum e L2','pool compartilhada','o maior, com eMode para pares correlacionados'],['Morpho','Ethereum e Base','mercados isolados e cofres','curadores escolhem os mercados por você'],['Kamino','Solana','pool e cofres','o principal da Solana, com Multiply (módulo 9)'],['Spark','Ethereum','pool compartilhada','ligado à Sky, empresta USDS'],['Euler','Ethereum e outras','mercados isolados','qualquer um cria um mercado'],['Fluid','Ethereum e outras','empréstimo e DEX juntos','a garantia também trabalha como liquidez']]},
-   {t:'data',text:'A Aave tinha cerca de US$ 13,73 bilhões depositados em 08/12/2026, 18,5% a menos que 30 dias antes, e seguia a maior do setor.',source:'d8.llama',date:'2026-12-08'},
+   {t:'data',text:'A Aave (somando todas as versões) tinha cerca de US$ 13,73 bilhões depositados em 08/12/2026, 18,5% a menos que 30 dias antes, e seguia a maior do setor.',source:'d8.llama',date:'2026-12-08'},
    {t:'example',text:'Carla tem SOL e quer tomar USDC: usa a Kamino, na Solana. Seu irmão tem wstETH no Ethereum e quer o menor juro: compara Aave, Spark e os mercados do Morpho. A operação é a mesma; o lugar depende da rede e do custo.'},
    {t:'summary',text:'A operação é a mesma em todos; mudam a rede, o desenho e quem decide o risco.'},
    {t:'terms',terms:['Pool compartilhada','eMode']}
@@ -149,7 +149,7 @@ AcademyContent.register({
     ['Leva a garantia com desconto.','Recebe o equivalente em ETH mais um bônus, em geral de 5% a 10%.'],
     ['Você perde o bônus.','A dívida diminui, mas a garantia diminui mais. A diferença é o prêmio do liquidante.']]},
    {t:'p',text:'**Liquidantes são robôs** que vigiam todos os empréstimos o tempo todo. Não espere que alguém "deixe passar" uma posição no limite.'},
-   {t:'example',text:'Henrique tinha US$ 8.300 em ETH e US$ 7.000 de dívida quando o fator passou de 1. Um robô pagou US$ 3.500 da dívida e levou US$ 3.675 em ETH (bônus de 5%). Henrique ficou com US$ 4.625 em ETH e US$ 3.500 de dívida: perdeu US$ 175 só no bônus, fora a queda do ETH.'},
+   {t:'example',text:'Henrique tinha US$ 8.300 em ETH e US$ 7.000 de dívida quando o fator caiu abaixo de 1. Um robô pagou US$ 3.500 da dívida e levou US$ 3.675 em ETH (bônus de 5%). Henrique ficou com US$ 4.625 em ETH e US$ 3.500 de dívida: perdeu US$ 175 só no bônus, fora a queda do ETH.'},
    {t:'summary',text:'Na liquidação, um robô paga parte da sua dívida e leva a garantia com bônus; o bônus sai do seu bolso.'},
    {t:'terms',terms:['Liquidante','Bônus de liquidação']}
   ]},

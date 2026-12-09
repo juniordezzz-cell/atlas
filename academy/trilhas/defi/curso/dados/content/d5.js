@@ -73,7 +73,7 @@ AcademyContent.register({
     ['Staking em corretora.','A corretora faz por você e fica com uma parte. Prático, mas o ETH fica com ela (módulo 3).'],
     ['Staking líquido.','Você deposita num protocolo (Lido, Jito) e recebe um token que representa o ETH ou SOL travado, rendendo, e que você pode usar no DeFi.']]},
    {t:'data',text:'O stETH rendeu cerca de 2,38% ao ano de janeiro a setembro de 2026, já descontada a taxa da Lido.',source:'d5.bitquery',date:'2026-12-08'},
-   {t:'example',text:'Helena tem 10 ETH parados. Em staking líquido a cerca de 2,4% ao ano, em um ano ela teria uns 10,24 ETH, sem fazer nada além do depósito. Os 0,24 ETH vêm do trabalho de validar a rede, não de alguém tomando emprestado.'},
+   {t:'example',text:'Helena tem 10 ETH parados. Em staking líquido a cerca de 2,4% ao ano, em um ano ela teria uns 10,24 ETH, se o rendimento ficar nos 2,4%, sem fazer nada além do depósito. Os 0,24 ETH vêm do trabalho de validar a rede, não de alguém tomando emprestado.'},
    {t:'summary',text:'Staking paga para proteger a rede; o staking líquido entrega um token que rende e continua livre para usar.'},
    {t:'terms',terms:['Staking','Staking líquido']}
   ]},
@@ -92,7 +92,7 @@ AcademyContent.register({
    {t:'p',text:'O token que valoriza fica **cada vez mais caro em ETH**, sem nunca cair contra ele, enquanto o staking funcionar. É por isso que 1 JitoSOL já valia cerca de 1,31 SOL no fim de 2026.'},
    {t:'interactive',kind:'lst-valoriza',caption:'Escolha quantos anos e o rendimento, e veja quanto 10 ETH viram em stETH e em wstETH. Os dois chegam ao mesmo valor.',alt:'Simulador do token de staking: anos e rendimento escolhidos mudam o saldo de stETH, a taxa do wstETH e o valor final em ETH.'},
    {t:'p',text:'**Cuidado com a comparação em dólar.** O token de staking sobe em ETH, mas o ETH pode cair em dólar. Quem fez staking a 2,4% ao ano num ano em que o ETH caiu 50% perdeu dinheiro em dólar; só ganhou mais ETH.'},
-   {t:'example',text:'Com 5% ao ano, como a média do JitoSOL no 2º trimestre de 2026, 100 SOL viram cerca de 127,6 SOL em cinco anos. Se o SOL estiver a US$ 61,65, como em dezembro de 2026, isso daria uns US$ 7.870. Mas se o SOL cair à metade, os mesmos 127,6 SOL valeriam uns US$ 3.930.'},
+   {t:'example',text:'Com 5% ao ano, um número redondo um pouco abaixo dos cerca de 5,7% do JitoSOL no 2º trimestre de 2026, 100 SOL viram cerca de 127,6 SOL em cinco anos. Se o SOL estiver a US$ 61,65, como em dezembro de 2026, isso daria uns US$ 7.870. Mas se o SOL cair à metade, os mesmos 127,6 SOL valeriam uns US$ 3.930.'},
    {t:'summary',text:'O token de staking ganha em ETH ou SOL, não em dólar; o preço da moeda continua mandando no resultado em reais.'},
    {t:'terms',terms:['Taxa de troca','Juros compostos']}
   ]},
@@ -107,7 +107,7 @@ AcademyContent.register({
     ['Confira o endereço do token.','Como no módulo 4: nome não prova nada.'],
     ['Escolha entre saldo que cresce e preço que cresce.','Para usar no DeFi, prefira o que valoriza (wstETH, JitoSOL).'],
     ['Pense em como vai sair.','Ver aula 05.']]},
-   {t:'example',text:'Júlia tem 50 SOL. Ela abre o Jupiter, troca 50 SOL por JitoSOL e recebe uns 38,1 JitoSOL (com 1 JitoSOL a cerca de 1,313 SOL). Não precisou entrar no site da Jito. A partir dali, cada JitoSOL passa a valer um pouco mais de SOL a cada época.'},
+   {t:'example',text:'Júlia tem 50 SOL. Ela abre o Jupiter, troca 50 SOL por JitoSOL e recebe uns 38,1 JitoSOL (com 1 JitoSOL a cerca de 1,313 SOL). Não precisou entrar no site da Jito. A partir dali, cada JitoSOL passa a valer um pouco mais de SOL a cada época (ciclo de cerca de 2 dias da Solana).'},
    {t:'summary',text:'Deposite no protocolo ou compre numa DEX; para usar no DeFi, prefira o token que valoriza.'},
    {t:'terms',terms:['Staking líquido','Taxa do protocolo']}
   ]},
@@ -139,7 +139,7 @@ AcademyContent.register({
    {t:'list',title:'O que muda em relação ao staking',items:[
     ['Punição dobrada.','O ETH pode ser punido no Ethereum e também pelos serviços extras que garante.'],
     ['Mais contratos no caminho.','Cada camada é um contrato a mais que pode falhar, e às vezes uma ponte, como no caso rsETH.'],
-    ['Rendimento incerto.','Boa parte do rendimento extra veio de pontos e tokens de incentivo, que perderam valor. O dinheiro na EigenLayer caiu de mais de US$ 20 bilhões em 2025 para cerca de US$ 5 bilhões no fim de 2026.']]},
+    ['Rendimento incerto.','Boa parte do rendimento extra veio de pontos (promessa de tokens futuros) e tokens de incentivo, que perderam valor. O dinheiro na EigenLayer caiu de mais de US$ 20 bilhões em 2025 para cerca de US$ 5 bilhões no fim de 2026.']]},
    {t:'example',text:'Mário tem 5 ETH. Em stETH, ganha cerca de 2,4% ao ano com o risco da Lido. Trocando por rsETH, a promessa era ganhar mais com o restaking, mas passou a depender também da EigenLayer, da Kelp e da ponte que leva o rsETH para outras redes. Em abril de 2026, foi essa ponte que quebrou.'},
    {t:'summary',text:'Restaking promete mais rendimento pelo mesmo ETH, empilhando punições, contratos e pontes.'},
    {t:'terms',terms:['Restaking','Token de restaking líquido']}
@@ -157,7 +157,8 @@ AcademyContent.register({
    {t:'terms',terms:['Dívida ruim','Garantia']}
   ]},
   {id:'comparar',camada:'aprofundar',title:'Comparar os tokens de staking',sources:['d5.jito','d5.chainlink'],blocks:[
-   {t:'p',text:'Todo token de staking soma **o risco da rede**, **o risco do protocolo** e, às vezes, **o risco de uma ponte**. Quanto mais camadas, mais o rendimento extra precisa compensar.'},
+   {t:'p',text:'Todo token de staking soma **camadas de risco**. Quanto mais camadas, mais o rendimento extra precisa compensar:'},
+   {t:'list',tom:'ruim',items:[['Risco da rede.','A própria blockchain para ou é atacada.'],['Risco do protocolo.','Um erro no contrato de staking líquido ou de restaking.'],['Risco de ponte, às vezes.','Quando o token é levado para outra rede, a ponte vira mais um ponto de falha.']]},
    {t:'table',caption:'Tokens de staking mais usados, fim de 2026',headers:['Token','Rede','Modelo','Riscos que soma'],rows:[['stETH','Ethereum','saldo cresce','Lido, desconto na saída'],['wstETH','Ethereum e L2','preço cresce (1,247 stETH em 23/10/2026)','Lido, desconto, ponte nas L2'],['JitoSOL','Solana','preço cresce (cerca de 1,31 SOL)','Jito, desconto'],['mSOL','Solana','preço cresce','Marinade, desconto'],['rsETH, ezETH, weETH','Ethereum e outras','preço cresce','Lido ou similar, EigenLayer, protocolo, pontes']]},
    {t:'example',text:'Para usar como garantia, Olga escolhe wstETH no Ethereum: uma camada a menos que o rsETH e muito mais liquidez para sair. Para a parte em Solana, JitoSOL. O rendimento extra do restaking não compensava, para ela, as camadas a mais.'},
    {t:'summary',text:'Prefira o token com menos camadas e mais liquidez; rendimento extra precisa pagar cada risco somado.'},

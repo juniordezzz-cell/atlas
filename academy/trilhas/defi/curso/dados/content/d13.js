@@ -16,7 +16,7 @@ const figPortas='<svg viewBox="0 0 640 190" xmlns="http://www.w3.org/2000/svg" '
  +porta(258,C.violeta,'Oráculo','preço errado','ou manipulado')
  +porta(384,C.ciano,'Governança','votação','comprada')
  +porta(510,C.azul,'Site','interface falsa','ou invadida')
- +tx(320,164,'Em 2026, o roubo de chaves passou o erro de contrato como a causa número 1 das perdas.',12,C.texto,600)
+ +tx(320,164,'Em 2026, de novo, chaves roubadas foram a causa número 1 das perdas, à frente do erro de contrato.',12,C.texto,600)
  +tx(320,184,'Fontes: crypto.news e Shattered, com dados de 2026.',12,C.mudo)+'</svg>';
 
 /* Os maiores casos de 2026 (US$ milhões). */
@@ -172,7 +172,7 @@ AcademyContent.register({
   ]}
  ],
  quiz:[
-  ['Qual foi a causa número 1 das perdas em 2026?',['Erros de programação','Oráculos','Chaves e credenciais roubadas','Governança'],2,'Pela primeira vez, chaves passaram o código.'],
+  ['Qual foi a causa número 1 das perdas em 2026?',['Erros de programação','Oráculos','Chaves e credenciais roubadas','Governança'],2,'Em 2026, de novo, chaves e credenciais foram a causa número 1.'],
   ['O que uma auditoria NÃO cobre?',['Erros no código revisado','Quem guarda as chaves de administrador','Os contratos do escopo','Os achados do relatório'],1,'Chaves, configuração e mudanças futuras ficam de fora.'],
   ['Para que serve um timelock?',['Dar tempo para os usuários saírem antes de uma mudança valer','Acelerar transações','Travar o seu saque para sempre','Reduzir taxas'],0,'Mudanças esperam, por exemplo, 48 horas.'],
   ['Como o Beanstalk perdeu cerca de US$ 182 milhões?',['Erro no oráculo','Ponte hackeada','Site falso','Votos comprados com empréstimo relâmpago aprovaram uma proposta maliciosa'],3,'A proposta foi aprovada e executada na mesma transação.'],

@@ -16,8 +16,8 @@ window.AcademyQuadros = {
   },
   "d0:ja-sabe": {
     rotulo: "Antes de seguir", titulo: "Você está pronto se sabe dizer",
-    check: [["O que é health factor?", "Curso 1, módulo 6"], ["Por que a pool x·y=k dá impermanent loss?", "Curso 1, módulo 6"],
-            ["O que acontece num depeg?", "Curso 1, módulo 7"], ["O que uma permissão (allowance) autoriza?", "Curso 1, módulo 3"]],
+    check: [["O que é fator de saúde (health factor)?", "Curso 1, módulo 6"], ["Por que a pool x·y=k dá perda impermanente?", "Curso 1, módulo 6"],
+            ["O que acontece quando a stablecoin perde a paridade?", "Curso 1, módulo 7"], ["O que uma permissão de gasto autoriza?", "Curso 1, módulo 3"]],
     caixa: "**Travou em alguma?** Abra a aula indicada antes de seguir. O resto do curso parte dali.",
     mini: [["Protocolo", "contratos que prestam um serviço."], ["Composabilidade", "protocolos que se encaixam como blocos."]]
   },
@@ -194,7 +194,7 @@ window.AcademyQuadros = {
   },
   "d4:tbtc-pausa": {
     rotulo: "Linha do tempo", titulo: "Onze dias sem resgate",
-    fatos: [["30/10/2026", "provas do Bitcoin desligadas; depósitos e resgates param"], ["31/10, 10h01 UTC", "Aave congela o tBTC na V3 Ethereum Core"], ["07/11", "provas voltam"], ["10/11", "aplicativo reabre"]],
+    fatos: [["30/10/2026", "provas do Bitcoin desligadas; depósitos e resgates param"], ["31/10, 10h01 UTC", "Aave congela o tBTC na V3 Ethereum Core"], ["10/11", "aplicativo reabre"]],
     caixa: "**Descentralizado não é impossível de parar:** o conselho da Threshold pausou por segurança.",
     mini: [["Pausa", "parada decidida por quem tem o poder."], ["Garantia congelada", "o protocolo para de aceitar o ativo."]],
     fonte: "Threshold (18/11/2026) e fórum da Aave (31/10/2026)"

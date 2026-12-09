@@ -85,17 +85,18 @@ AcademyContent.register({
    {t:'list',items:[
     ['Rede.','A [blockchain](../../../nivel-1/#m2/content) que registra tudo: Ethereum, Solana, Base.'],
     ['Ativos.','As moedas e tokens que você deposita, empresta e troca: ETH, SOL, USDC.'],
-    ['Protocolos.','Os contratos inteligentes que fazem o serviço: emprestar, trocar, fazer staking.'],
+    ['Protocolos.','Os contratos inteligentes que fazem o serviço: emprestar, trocar, fazer staking (travar moedas para ajudar a validar a rede e ganhar por isso).'],
     ['Agregadores.','Serviços que escolhem, entre vários protocolos, o melhor caminho para você.'],
     ['Interface.','O site e a carteira que você vê e clica. Ela só monta a transação; quem executa é o contrato.']]},
    {t:'interactive',kind:'mapa-defi',caption:'Clique numa camada para ver o que ela faz, nomes reais e o módulo do curso que a aprofunda.',alt:'Cinco faixas empilhadas: interface, agregadores, protocolos, ativos e rede. Ao escolher uma, aparecem a explicação, exemplos e o módulo do curso.'},
    {t:'p',text:'**Cada camada depende das de baixo.** Se a rede para, nada funciona em cima dela. Se uma [stablecoin](../../../nivel-1/#m7/content) perde o US$ 1, todo protocolo que a aceita como garantia sente. Por isso o curso começa pela base e sobe.'},
-   {t:'example',text:'Você troca 500 USDC por SOL pelo site do Jupiter. Interface: o site e a carteira Phantom. Agregador: o Jupiter, que divide a troca entre duas pools para pagar menos. Protocolos: as duas pools, uma na Orca e outra na Raydium. Ativos: USDC e SOL. Rede: Solana. Cinco camadas numa troca de poucos segundos.'},
+   {t:'example',text:'Você troca 500 USDC por SOL pelo site do Jupiter. Interface: o site e a carteira Phantom. Agregador: o Jupiter, que divide a troca entre duas pools (cofres com dois tokens, de onde sai o preço da troca) para pagar menos. Protocolos: as duas pools, uma na Orca e outra na Raydium. Ativos: USDC e SOL. Rede: Solana. Cinco camadas numa troca de poucos segundos.'},
    {t:'summary',text:'Interface, agregador, protocolo, ativo e rede: saber em que camada está um problema diz quem ele atinge.'},
    {t:'terms',terms:['Interface','Agregador','Protocolo']}
   ]},
   {id:'ja-sabe',camada:'entender',title:'O que você já sabe do Curso 1, e o que vem agora',sources:[],blocks:[
-   {t:'p',text:'**Este curso não repete o Curso 1.** Lá estão a carteira, a blockchain, os smart contracts, o empréstimo com health factor, a pool x·y=k e as stablecoins. Aqui você usa tudo isso para comparar protocolos reais, montar operações e medir riscos.'},
+   {t:'p',text:'**Este curso não repete o Curso 1.** Aqui você usa o que está lá para comparar protocolos reais, montar operações e medir riscos. O que o Curso 1 já explica:'},
+   {t:'list',items:[['Carteira e blockchain.','Chave privada, endereço, blocos e taxas (módulos 2 e 3).'],['Smart contracts.','Programas que rodam sozinhos na blockchain (módulo 5).'],['Empréstimo e fator de saúde.','Garantia, dívida e liquidação (módulo 6).'],['Pool x·y=k.','Como a pool calcula o preço e a perda impermanente (módulo 6).'],['Stablecoins.','Como um token segura o US$ 1 (módulo 7).']]},
    {t:'p',text:'**Se algum assunto abaixo ainda parece estranho, abra a aula do Curso 1 antes de seguir.** Pular a base é o jeito mais comum de perder dinheiro no DeFi: quem não entende health factor não vê a liquidação chegando. Cada link abre a aula na tela inteira.'},
    {t:'links',items:[
     ['Curso 1 · Módulo 2 · Blockchain',L+'#m2/content','blocos, consenso, rollups e pontes'],
@@ -149,7 +150,7 @@ AcademyContent.register({
     ['Há quanto tempo existe, e já foi atacado?','Busque o nome com a palavra exploit, que é um ataque que usa uma falha do contrato para tirar dinheiro.']]},
    {t:'p',text:'As quatro primeiras respostas estão na DefiLlama e no Fundamentos de Protocolo do ATLAS. A quinta pede uma busca pelo nome do protocolo com a palavra "exploit". O módulo 13 transforma essas perguntas num checklist completo.'},
    {t:'data',text:'A Aave V3 tinha US$ 12,72 bilhões depositados, o maior protocolo de empréstimo do DeFi. O Morpho Blue vinha em seguida, com US$ 7,89 bilhões.',source:'d0.llama-protocolos',date:'2026-12-06'},
-   {t:'example',text:'Leitura da Aave V3 em cinco minutos: categoria empréstimo; roda no Ethereum e em várias L2; US$ 12,72 bilhões depositados; o rendimento vem dos juros de quem toma emprestado; a V3 existe desde 2022, e a Aave começou em 2017, ainda com o nome ETHLend. Agora compare com um protocolo de três meses que promete 80% ao ano em token próprio.'},
+   {t:'example',text:'Leitura da Aave V3 em cinco minutos: categoria empréstimo; roda no Ethereum e em várias L2 (redes de segunda camada, mais baratas); US$ 12,72 bilhões depositados; o rendimento vem dos juros de quem toma emprestado; a V3 existe desde 2022, e a Aave começou em 2017, ainda com o nome ETHLend. Agora compare com um protocolo de três meses que promete 80% ao ano em token próprio.'},
    {t:'summary',text:'Categoria, redes, tamanho, origem do rendimento e histórico: cinco respostas antes de qualquer depósito.'},
    {t:'terms',terms:['Categoria','Exploit']}
   ]},
@@ -175,7 +176,7 @@ AcademyContent.register({
   ]},
   {id:'onde-mora',camada:'aprofundar',title:'Onde o dinheiro está, e a armadilha da contagem dupla',sources:['d0.llama-categorias','d0.llama-protocolos'],blocks:[
    {t:'p',text:'Somando por categoria, o maior pedaço está em **empréstimo**, seguido de **pontes** e **staking líquido**. As corretoras descentralizadas (DEX), que muita gente pensa ser o centro do DeFi, têm bem menos dinheiro parado.'},
-   {t:'table',caption:'Valor depositado por categoria, em 06/12/2026 (DefiLlama)',headers:['Categoria','US$ bilhões','Exemplo'],rows:[['Empréstimo','37,7','Aave, Morpho, Kamino'],['Pontes','36,4','LayerZero, WBTC, Coinbase Bridge'],['Staking líquido','32,3','Lido, ether.fi'],['DEX','9,4','Uniswap, Raydium, Aerodrome']]},
+   {t:'table',caption:'Valor depositado por categoria, em 06/12/2026 (DefiLlama)',headers:['Categoria','US$ bilhões','Exemplo'],rows:[['Empréstimo','37,7','Aave, Morpho, Kamino'],['Pontes','36,4','LayerZero, WBTC, Coinbase Bridge'],['Staking líquido','32,3','Lido, ether.fi'],['DEX','9,4','Uniswap, Raydium, Aero']]},
    {t:'p',text:'Repare: só essas quatro categorias somam mais de US$ 115 bilhões, o dobro dos US$ 57,9 bilhões do total. **Não é erro: é contagem dupla.** O mesmo dinheiro aparece em mais de um lugar. Quem deposita ETH na Lido recebe stETH; se depositar o stETH na Aave, o mesmo ETH conta na Lido e na Aave.'},
    {t:'data',text:'Os maiores protocolos eram a Lido (staking líquido, US$ 13,61 bilhões), a Aave V3 (US$ 12,72 bilhões) e o Morpho Blue (US$ 7,89 bilhões).',source:'d0.llama-protocolos',date:'2026-12-06'},
    {t:'example',text:'Você deposita 10 ETH na Lido e recebe cerca de 10 stETH. Deposita os 10 stETH na Aave como garantia e toma 10.000 USDC (com o ETH a US$ 3.000, um terço da garantia, longe da liquidação). Esses mesmos 10 ETH aparecem no TVL da Lido e no da Aave. Somar os dois daria 20 ETH, mas só existem 10. Por isso a DefiLlama tira, no número principal, o que é contado duas vezes.'},

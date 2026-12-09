@@ -48,7 +48,7 @@ AcademyContent.register({
   timeline:[
    {when:'2016',title:'Perpétuo',text:'A BitMEX populariza o contrato sem vencimento, com funding para acompanhar o preço à vista.'},
    {when:'2016',title:'Deribit',text:'Nasce a corretora que vira a maior de opções de bitcoin.'},
-   {when:'2023',title:'Hyperliquid',text:'Uma rede própria só para perpétuos, com livro de ofertas on-chain.'},
+   {when:'2023',title:'Hyperliquid',text:'Uma rede própria só para perpétuos, com livro de ofertas registrado na própria blockchain (on-chain).'},
    {when:'10 out 2025',title:'Maior liquidação',text:'Cerca de US$ 19 bilhões em posições são liquidados num dia.'},
    {when:'out 2026',title:'Coinbase e Deribit',text:'A Coinbase conclui a integração da Deribit e, em novembro, abre opções para clientes fora dos EUA.'}
   ]
@@ -129,7 +129,7 @@ AcademyContent.register({
     ['A queda liquida os mais alavancados.','As posições de 20× e 50× caem primeiro.'],
     ['Cada liquidação vende mais.','A corretora vende a posição liquidada no mercado, empurrando o preço para baixo.'],
     ['A queda liquida os próximos.','Posições de 10×, depois de 5×, entram na faixa. O efeito se alimenta.']]},
-   {t:'p',text:'**Quando o fundo de seguro não basta,** algumas plataformas fecham à força parte das posições vencedoras para cobrir as perdas. É a **desalavancagem automática** (ADL), e ela atingiu até quem estava do lado certo naquele dia.'},
+   {t:'p',text:'**Quando o fundo de seguro (a reserva da plataforma para cobrir liquidações que deram prejuízo) não basta,** algumas plataformas fecham à força parte das posições vencedoras para cobrir as perdas. É a **desalavancagem automática** (ADL), e ela atingiu até quem estava do lado certo naquele dia.'},
    {t:'example',text:'Gabriela estava vendida em ETH com 3× e ganhando muito na queda. De repente, a plataforma fechou parte da posição dela por ADL, para cobrir comprados que tinham sido liquidados sem margem suficiente. Ela não perdeu, mas deixou de ganhar o resto da queda.'},
    {t:'summary',text:'Liquidação puxa liquidação; num dia extremo, até quem acerta pode ter a posição fechada por ADL.'},
    {t:'terms',terms:['Cascata de liquidações','Desalavancagem automática']}
@@ -160,7 +160,7 @@ AcademyContent.register({
  quiz:[
   ['Com US$ 1.000 de margem e 5×, qual o tamanho da posição?',['US$ 1.000','US$ 200','US$ 5.000','US$ 6.000'],2,'Margem × alavancagem.'],
   ['Funding positivo significa que:',['Os vendidos pagam os comprados','Os comprados pagam os vendidos','Ninguém paga','A corretora paga todos'],1,'Muita gente comprada empurra o perpétuo acima do à vista.'],
-  ['Com 20× de alavancagem, a liquidação chega com uma queda de cerca de:',['50%','25%','10%','4%'],3,'1 ÷ 20 = 5%, menos a margem de manutenção.'],
+  ['Com 20× de alavancagem, a liquidação chega com uma queda de cerca de:',['50%','25%','10%','4%'],3,'1 ÷ 20 = 5%, menos a margem de manutenção (o mínimo que precisa sobrar na posição).'],
   ['Qual a principal vantagem de comprar uma opção em vez de abrir um perpétuo?',['Não é liquidado; perde no máximo o prêmio','Não paga nada','Rende juros','Não tem data'],0,'O risco de quem compra a opção é o prêmio.'],
   ['Para proteger uma pool ETH/USDC de US$ 10.000, o vendido em ETH deve ser de cerca de:',['US$ 20.000','US$ 5.000, a parte em ETH','US$ 500','US$ 10.000'],1,'Só a metade em ETH está exposta ao preço.'],
   ['O que é desalavancagem automática (ADL)?',['Fechar à força parte das posições vencedoras quando o fundo de seguro não basta','Reduzir o funding','Um tipo de opção','Aumentar a margem'],0,'Atingiu até quem acertava a direção em 10/10/2025.']
@@ -190,6 +190,6 @@ AcademyLabs.d11={html(){return roteiro(1,'O que as baleias estão fazendo','../.
   ['Abra o Panorama do Radar de Baleias.','Veja se as maiores carteiras da Hyperliquid estão mais compradas ou vendidas.','Abra a ficha de uma baleia e veja a alavancagem e o preço de liquidação.','Compare a alavancagem dela com as regras de bolso da aula 04.'],
   'se a maioria das baleias está comprada com alavancagem, o que uma queda rápida pode causar?')
  +roteiro(2,'Simular a proteção de uma pool','../../../../Ferramentas/simulador-de-pool/index.html','o Simulador de Pools',
-  ['Escolha uma pool ETH/USDC ou SOL/USDC no Simulador.','Anote quanto da posição fica no token volátil.','Calcule o tamanho do vendido que neutralizaria essa parte.','Estime o funding de um mês com a fórmula da aula 02.'],
+  ['Escolha uma pool ETH/USDC ou SOL/USDC no Simulador.','Anote quanto da posição fica no token volátil.','Calcule o tamanho do vendido que neutralizaria essa parte.','Estime o funding de um mês com a conta do exemplo da aula 02.'],
   'as taxas da pool pagam o funding e o trabalho de ajustar o vendido?');}};
 })();

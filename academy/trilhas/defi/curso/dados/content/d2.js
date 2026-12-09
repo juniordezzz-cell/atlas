@@ -107,7 +107,7 @@ AcademyContent.register({
     ['Aprovação ilimitada.','"Permitir que este contrato gaste ILIMITADO USDC." Vale para sempre. Prefira aprovar só o valor da operação.'],
     ['Permit.','Uma mensagem, sem taxa, que dá a mesma permissão de gastar. É o golpe de assinatura mais comum, justamente porque não parece transação.'],
     ['Delegação da conta (EIP-7702).','Entrega o controle da conta a um contrato. Fora da sua própria carteira, quase sempre é golpe.']]},
-   {t:'example',text:'Íris recebe um link de "airdrop grátis". O site pede uma mensagem com as palavras Permit, spender e um value de 78 dígitos. Ela lembra da aula: mensagem com Permit e valor gigante é permissão para gastar tudo. Recusa e fecha o site. Os 2.000 USDC dela continuam lá.'},
+   {t:'example',text:'Íris recebe um link de "airdrop grátis" (distribuição de tokens de graça). O site pede uma mensagem com as palavras Permit, spender e um value de 78 dígitos. Ela lembra da aula: mensagem com Permit e valor gigante é permissão para gastar tudo. Recusa e fecha o site. Os 2.000 USDC dela continuam lá.'},
    {t:'summary',text:'Leia quem recebe a permissão, de qual token e quanto; se a carteira não mostrar isso com clareza, não assine.'},
    {t:'terms',terms:['Aprovação','Permit']}
   ]},
@@ -126,7 +126,7 @@ AcademyContent.register({
    {t:'list',items:[
     ['Cofre (hardware).','Onde fica o dinheiro grande. Só assina para mover para as outras ou para depósitos longos em protocolos que você conhece bem.'],
     ['Dia a dia (extensão ou celular).','Para usar sites conhecidos, com valores que você aceitaria perder num erro.'],
-    ['Teste (descartável).','Para sites novos, airdrops e mints. Quase sem saldo. Se for golpe, perde-se pouco.']]},
+    ['Teste (descartável).','Para sites novos, airdrops (tokens grátis) e mints (criar um NFT ou token novo). Quase sem saldo. Se for golpe, perde-se pouco.']]},
    {t:'p',text:'**A frase de recuperação do cofre fica fora de qualquer aparelho conectado**: em papel ou placa de metal, guardada em lugar seguro. Nunca em foto, e-mail, nuvem ou bloco de notas do celular.'},
    {t:'example',text:'Karina tem US$ 30.000. Deixa US$ 27.000 na Trezor (cofre), US$ 2.800 na Rabby (dia a dia, Aave e Uniswap) e US$ 200 numa terceira carteira para testar sites novos. Quando caiu num site falso de airdrop, perdeu os US$ 200, e só eles.'},
    {t:'summary',text:'Cofre, dia a dia e teste: separar as carteiras limita qualquer erro ao tamanho da carteira errada.'},
@@ -135,7 +135,7 @@ AcademyContent.register({
 
   /* ---------- APROFUNDAR ---------- */
   {id:'bybit',camada:'aprofundar',title:'O caso Bybit: quando todos assinam errado',sources:['d2.ncc','d2.certik'],blocks:[
-   {t:'p',text:'Em 21 de fevereiro de 2025, a corretora Bybit perdeu cerca de **US$ 1,5 bilhão** em ETH, o maior roubo da história das criptomoedas. O dinheiro estava num multisig Safe protegido por carteiras de hardware. Nenhuma chave foi roubada.'},
+   {t:'p',text:'Em 21 de fevereiro de 2025, a corretora Bybit perdeu cerca de **US$ 1,5 bilhão** em ETH, o maior roubo da história das criptomoedas até então. O dinheiro estava num multisig Safe protegido por carteiras de hardware. Nenhuma chave foi roubada.'},
    {t:'figure',svg:figBybit,caption:'O ataque à Bybit em quatro passos: invadir quem faz o site, trocar o código e esperar que os donos assinem.',alt:'Linha do tempo: 4 de fevereiro, computador de desenvolvedor invadido; 19 de fevereiro, código malicioso no site da Safe; 21 de fevereiro, três pessoas assinam; mesmo dia, 1,5 bilhão sai.'},
    {t:'list',title:'O que deu errado',items:[
     ['O site foi trocado.','Os atacantes invadiram o computador de um desenvolvedor da Safe e puseram código no site que só agia nas carteiras da Bybit.'],

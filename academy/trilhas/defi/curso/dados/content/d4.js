@@ -191,7 +191,7 @@ AcademyContent.register({
 /* Aba Laboratórios. */
 const roteiro=(n,titulo,href,ferramenta,passos,pergunta)=>'<section class="panel"><p class="eyebrow">LABORATÓRIO '+n+'</p><h2>'+titulo+'</h2><ol class="lab-passos">'+passos.map(p=>'<li>'+p+'</li>').join('')+'</ol><p class="muted"><strong>Para pensar:</strong> '+pergunta+'</p><a class="btn primary" href="'+href+'" target="_top">Abrir '+ferramenta+' →</a></section>';
 AcademyLabs.d4={html(){return roteiro(1,'Quem guarda o seu bitcoin','https://www.coingecko.com/en/coins/coinbase-wrapped-btc','a página do cbBTC na CoinGecko',
-  ['Abra as páginas do WBTC, do cbBTC e do tBTC na CoinGecko.','Anote a oferta em circulação de cada um e compare com a figura da aula 09 (09/12/2026).','Na seção de contratos, copie o endereço do cbBTC na Base.','Procure "cbBTC" numa DEX da Base e confira se o endereço da pool bate.'],
+  ['Abra as páginas do WBTC, do cbBTC e do tBTC na CoinGecko.','Anote a oferta em circulação de cada um e compare com a figura da aula 09 (09/12/2026).','Na seção de contratos, copie o endereço do cbBTC na Base.','Procure "cbBTC" numa DEX da Base e confira se o endereço do token na pool bate.'],
   'se você fosse depositar 1 BTC como garantia, dividiria entre dois embrulhados? Quais e por quê?')
  +roteiro(2,'Pools com BTC embrulhado no Scanner','../../../../Ferramentas/scanner-pools/index.html','o Scanner de Pools',
   ['Abra o Scanner de Pools e busque por "BTC".','Separe as pools com WBTC, cbBTC e tBTC.','Compare o volume e a nota de cada uma.','Veja se há pools de dois embrulhados entre si (como WBTC/cbBTC) e pense no que elas apostam.'],

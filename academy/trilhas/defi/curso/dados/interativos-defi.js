@@ -17,7 +17,7 @@
    nomes:'Jupiter, 1inch, CoW Swap, cofres do Morpho',mod:'Módulo 3 · Corretoras e agregadores, e módulo 8'},
   {id:'protocolo',nome:'Protocolos',sub:'o serviço',cor:C.ciano,
    texto:'Os contratos que fazem o serviço: emprestar, trocar, fazer staking, operar perpétuos. Dependem de oráculos para saber os preços.',
-   nomes:'Aave, Morpho, Kamino, Uniswap, Raydium, Aerodrome, Lido, Hyperliquid; oráculos Chainlink e Pyth',mod:'Módulos 5 e 7 a 11'},
+   nomes:'Aave, Morpho, Kamino, Uniswap, Raydium, Aero, Lido, Hyperliquid; oráculos Chainlink e Pyth',mod:'Módulos 5 e 7 a 11'},
   {id:'ativo',nome:'Ativos',sub:'moedas e tokens',cor:C.azul,
    texto:'O que se deposita, empresta e troca. Cada ativo traz o próprio risco: um token embrulhado depende de quem guarda o original; uma stablecoin, do que segura o US$ 1.',
    nomes:'ETH, SOL, USDC, USDS, WBTC, cbBTC, stETH, ações tokenizadas',mod:'Módulos 4, 5, 6 e 12'},
@@ -50,7 +50,7 @@
     em 06/12/2026, 15h26 UTC; segurança na L2BEAT; valor depositado na DefiLlama.
     Na Solana, só a taxa base (5.000 lamports, SOL a US$ 61,65). */
  const REDES=[
-  {id:'eth',nome:'Ethereum',tipo:'L1',taxa:0.117,taxaTxt:'US$ 0,12',cor:C.azul,bloco:'12 s',final:'cerca de 13 min',valida:'cerca de 900 mil validadores, com ETH em staking',tvl:'US$ 31,77 bi',nota:'A mais cara das cinco e a mais difícil de parar; tem mais da metade do DeFi.'},
+  {id:'eth',nome:'Ethereum',tipo:'L1',taxa:0.117,taxaTxt:'US$ 0,12',cor:C.azul,bloco:'12 s',final:'cerca de 13 min',valida:'cerca de 950 mil validadores, com ETH em staking',tvl:'US$ 31,77 bi',nota:'A mais cara das cinco e a mais difícil de parar; tem mais da metade do DeFi.'},
   {id:'base',nome:'Base',tipo:'L2 do Ethereum',taxa:0.001,taxaTxt:'US$ 0,001',cor:C.ciano,bloco:'2 s',final:'segundos na Base; definitiva quando o lote fecha no Ethereum',valida:'1 sequenciador, da Base (Coinbase); o Ethereum é o juiz',tvl:'US$ 3,57 bi',nota:'Sair pela ponte oficial leva cerca de 5 dias.'},
   {id:'arb',nome:'Arbitrum',tipo:'L2 do Ethereum',taxa:0.006,taxaTxt:'US$ 0,006',cor:C.violeta,bloco:'0,25 s',final:'segundos na Arbitrum; definitiva quando o lote fecha no Ethereum',valida:'1 sequenciador, da Offchain Labs; o Ethereum é o juiz',tvl:'US$ 1,03 bi',nota:'Sair pela ponte oficial leva 6 dias e 8 horas.'},
   {id:'sol',nome:'Solana',tipo:'L1',taxa:0.0003,taxaTxt:'a partir de US$ 0,0003',cor:'#6ee7b7',bloco:'0,4 s',final:'meta de 0,15 s com o Alpenglow, ativo desde 21/10/2026',valida:'menos de 800 validadores, com SOL em staking',tvl:'US$ 4,12 bi',nota:'Só a taxa base; em horas cheias a taxa de prioridade soma.'},
@@ -433,8 +433,8 @@
    const w=Math.round(pts/TOT*560);
    $(fig,'.nr-barra').innerHTML='<rect x="40" y="16" width="560" height="24" rx="12" fill="'+C.linha+'"/><rect x="40" y="16" width="'+Math.max(w,6)+'" height="24" rx="12" fill="'+COR[nivel]+'" opacity="0.85"/>'
     +'<text x="40" y="60" font-size="12" fill="'+C.mudo+'">'+pts+' de '+TOT+' pontos</text>';
-   $(fig,'.cena-estado').textContent=ROT[nivel]+': colocaria '+FAT[nivel]+'.';
-   $(fig,'.md-nomes').textContent=semChave&&pts>=6?'Sem multisig com timelock, a nota não passa de médio: chave roubada foi a causa número 1 em 2026.':'Régua de estudo: nenhum checklist zera o risco; divida sempre.';
+   $(fig,'.cena-estado').textContent=ROT[nivel]+': uma régua comum sugere '+FAT[nivel]+'.';
+   $(fig,'.md-nomes').textContent=(semChave&&pts>=6?'Sem multisig com timelock, a nota não passa de médio: chave roubada foi a causa número 1 em 2026. ':'')+'Régua de estudo, não recomendação: nenhum checklist zera o risco; divida sempre.';
   };
   $$(fig,'input[data-item]').forEach(i=>i.addEventListener('change',mostra));
   mostra();

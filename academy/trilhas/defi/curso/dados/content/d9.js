@@ -119,7 +119,7 @@ AcademyContent.register({
     ['Saída de uma vez.','A interface usa um empréstimo relâmpago para pagar a dívida, saca a garantia e devolve o resto. Uma transação só.'],
     ['Custo da troca.','Você vende wstETH por ETH para pagar a dívida. Se o wstETH estiver com desconto, você perde nessa troca.'],
     ['Custo da rede.','No Ethereum, montar e desmontar pode custar mais do que meses de spread num loop pequeno.']]},
-   {t:'example',text:'Fábio tem um loop de 5× com 50 wstETH de garantia. Para sair, precisa vender o equivalente a 40 ETH em wstETH. Com 0,3% de desconto, perde cerca de 0,12 ETH só na troca, quase um mês de ganho do loop. Num dia de pânico, com 3% de desconto, perderia mais que um ano de ganho.'},
+   {t:'example',text:'Fábio tem um loop de 5× com 50 wstETH de garantia. Para sair, precisa vender o equivalente a 40 ETH em wstETH. Com 0,3% de desconto, perde cerca de 0,12 ETH só na troca, uns três meses de ganho do loop. Num dia de pânico, com 3% de desconto, perderia mais que um ano de ganho.'},
    {t:'summary',text:'Desmontar custa troca, desconto e rede; um loop pequeno pode não pagar nem a própria saída.'},
    {t:'terms',terms:['Empréstimo relâmpago','Desconto']}
   ]},
@@ -168,7 +168,7 @@ AcademyContent.register({
   ['Num loop wstETH/ETH, o que te liquida?',['O ETH cair contra o dólar','O wstETH cair contra o ETH, por desconto, oráculo ou juro acumulado','O BTC subir','A rede ficar lenta'],1,'Garantia e dívida andam juntas em dólar; o risco é a relação entre elas.'],
   ['Com limite de 95%, até que queda do wstETH contra o ETH um loop de 10× aguenta?',['Cerca de 50%','Cerca de 20%','Cerca de 5%','Nenhuma'],2,'Dívida de 90% da garantia: 1 − 0,90 ÷ 0,95 ≈ 5%.'],
   ['Por que um loop pequeno no Ethereum pode não compensar?',['Porque a rede e a troca para sair podem custar mais que meses de spread','Porque é proibido','Porque não rende nada','Porque o eMode é pago'],0,'Montar e desmontar têm custos fixos.'],
-  ['Num loop direcional de 3× em ETH, o que acontece com uma queda de 20%?',['Ganha 60%','Nada','Perde 20%','Chega perto da liquidação e perde quase tudo'],3,'Com dívida de dois terços, cerca de 20% de queda liquida.']
+  ['Num loop direcional de 3× em ETH, o que acontece com uma queda de 20%?',['Ganha 60%','Nada','Perde 20%','Chega perto da liquidação e perde a maior parte do que era seu'],3,'Com dívida de dois terços, cerca de 20% de queda liquida.']
  ],
  sources:{
   'd9.aave':['Aave Governance · Risk Stewards, August 2026: WETH interest rate adjustment','https://governance.aave.com/t/risk-stewards-august-2026-weth-interest-rate-adjustment/25535','Juro do WETH a 2,35% perto do ponto ótimo, acima dos cerca de 2,19% do wstETH.'],
