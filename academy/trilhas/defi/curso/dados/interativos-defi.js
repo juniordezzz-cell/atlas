@@ -383,4 +383,28 @@
   $$(fig,'button[data-fund]').forEach(b=>b.addEventListener('click',()=>{fund=+b.dataset.fund;mostra();}));
   mostra();
  };
+
+ /* Módulo 12: salto de abertura. Garantia de US$ 10.000 em ação tokenizada,
+    dívida de US$ 6.000, limite de liquidação de 75% (liquida abaixo de 8.000). */
+ AcademyInterativos.html['gap-fim-de-semana']=()=>
+  '<div class="cena-controles" role="group" aria-label="Salto de segunda">'+[0,-5,-15,-25].map(g=>'<button class="btn small" type="button" data-gap="'+g+'" aria-pressed="false">'+(g===0?'Abre igual':'Abre '+g+'%').replace('-','−')+'</button>').join('')+'</div>'
+  +'<svg class="gf-linha" viewBox="0 0 640 140" xmlns="http://www.w3.org/2000/svg" font-family="inherit" aria-hidden="true"></svg>'
+  +'<div class="md-detalhe" aria-live="polite"><p class="cena-estado"></p><p class="md-nomes"></p></div>';
+ AcademyInterativos.ligar['gap-fim-de-semana']=fig=>{
+  const y=v=>Math.round(20+(10000-v)/3500*90);
+  const mostra=g=>{
+   $$(fig,'button[data-gap]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.gap===g)));
+   const seg=10000*(1+g/100),liq=seg*0.75<6000,cor=liq?C.verm:g<=-15?C.ambar:C.verde;
+   $(fig,'.gf-linha').innerHTML='<line x1="40" y1="'+y(8000)+'" x2="600" y2="'+y(8000)+'" stroke="'+C.verm+'" stroke-dasharray="4 4"/><text x="600" y="'+(y(8000)-6)+'" text-anchor="end" font-size="12" fill="'+C.verm+'">liquidação (US$ 8.000)</text>'
+    +'<polyline points="60,'+y(10000)+' 200,'+y(10000)+'" fill="none" stroke="'+C.ciano+'" stroke-width="3"/>'
+    +'<polyline points="200,'+y(10000)+' 440,'+y(10000)+'" fill="none" stroke="'+C.mudo+'" stroke-width="2" stroke-dasharray="6 6"/>'
+    +'<line x1="440" y1="'+y(10000)+'" x2="440" y2="'+y(seg)+'" stroke="'+cor+'" stroke-width="2"/>'
+    +'<polyline points="440,'+y(seg)+' 580,'+y(seg)+'" fill="none" stroke="'+cor+'" stroke-width="3"/>'
+    +'<text x="130" y="134" text-anchor="middle" font-size="12" fill="'+C.mudo+'">sexta</text><text x="320" y="134" text-anchor="middle" font-size="12" fill="'+C.mudo+'">fim de semana (bolsa fechada)</text><text x="510" y="134" text-anchor="middle" font-size="12" fill="'+C.mudo+'">segunda</text>';
+   $(fig,'.cena-estado').textContent='Garantia na abertura: US$ '+Math.round(seg).toLocaleString('pt-BR')+' · Dívida: US$ 6.000.';
+   $(fig,'.md-nomes').textContent=liq?'Liquidado na abertura: o salto passou do limite de uma vez, sem tempo para trazer mais garantia.':(g<=-15?'Sobreviveu, mas por pouco: mais um dia ruim e chega na liquidação.':'Em dia: a folga cobre esse salto.');
+  };
+  $$(fig,'button[data-gap]').forEach(b=>b.addEventListener('click',()=>mostra(+b.dataset.gap)));
+  mostra(0);
+ };
 })();

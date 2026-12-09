@@ -440,5 +440,42 @@ window.AcademyQuadros = {
     fatos: [["Proteger", "opção de venda, vendido pequeno"], ["Neutralizar", "pool com vendido, funding"], ["Apostar", "10× ou mais"]],
     caixa: "**A maioria das contas com alavancagem alta termina liquidada.**",
     mini: [["Proteção", "reduz o risco de outra posição."], ["Alavancagem", "exposição ÷ seu dinheiro."]]
+  },
+  /* ---------- Módulo 12 · Ações e RWA no DeFi ---------- */
+  "d12:emissores": {
+    rotulo: "Checklist", titulo: "Três perguntas ao emissor",
+    check: [["Aceita residentes no Brasil?", "está nos termos de cada um"], ["Tem resgate pela ação real?", "corretora parceira"], ["Quem guarda a ação?", "nome do custodiante nos documentos"]],
+    caixa: "**A maioria dos produtos não aceita residentes dos EUA**, e cada emissor tem a sua lista de países.",
+    mini: [["Emissor", "compra, guarda e emite."], ["Custodiante", "quem guarda o ativo real."]]
+  },
+  "d12:garantia": {
+    rotulo: "Proteções", titulo: "Como o protocolo se protege",
+    fatos: [["LTV", "menor que o do ETH"], ["Fora do horário", "preço só dentro de uma faixa em volta do fechamento"], ["Teto", "limite de exposição por ação"]],
+    caixa: "**Folga maior que um salto ruim de segunda-feira** é a sua proteção.",
+    mini: [["Garantia", "o que você pode perder."], ["Limite de exposição", "máximo aceito de uma garantia."]]
+  },
+  "d12:pool": {
+    rotulo: "Cuidados", titulo: "Pool de ação tokenizada",
+    fatos: [["Bolsa fechada", "ninguém arbitra com a ação real"], ["Abertura com salto", "o LP absorve tudo de uma vez"], ["Quem sabe da notícia", "vende para a pool antes"]],
+    caixa: "**O LP compra o lado que caiu, no preço de sexta.**",
+    mini: [["Perda impermanente", "diferença contra só segurar."], ["Salto de abertura", "preço novo de uma vez."]]
+  },
+  "d12:conferir": {
+    rotulo: "Regra prática", titulo: "Nome famoso não basta",
+    fatos: [["Depois do IPO da SpaceX", "19 tokens com o nome"], ["Só alguns", "com ação guardada por trás"], ["Volume baixo", "deposite pouco"]],
+    caixa: "**Nome famoso com emissor desconhecido** é o maior sinal de alerta.",
+    mini: [["Emissor", "compra, guarda e emite."], ["Endereço do contrato", "o RG do token."]]
+  },
+  "d12:direitos": {
+    rotulo: "Comparação", titulo: "Token × ação na corretora",
+    fatos: [["Preço", "o token acompanha"], ["Voto", "fica com o emissor"], ["Dividendos", "conforme as regras do emissor"], ["Proteção", "depende do custodiante e da lei do país dele"]],
+    caixa: "**O token dá exposição ao preço, não todos os direitos de acionista.**",
+    mini: [["Ação tokenizada", "recibo de uma ação guardada."], ["Custodiante", "quem guarda o ativo real."]]
+  },
+  "d12:outros-rwa": {
+    rotulo: "Onde aparece", titulo: "Títulos tokenizados no DeFi",
+    fatos: [["Garantia", "LTV alto, preço estável"], ["Reserva de stablecoins", "parte do lastro da Sky e outros"], ["Risco real", "emissor, resgate em dias, lista de quem pode ter"]],
+    caixa: "**Preço estável não é risco zero:** a pergunta é se dá para sair rápido numa crise.",
+    mini: [["Emissor", "compra, guarda e emite."], ["Resgate", "trocar o token pelo ativo."]]
   }
 };

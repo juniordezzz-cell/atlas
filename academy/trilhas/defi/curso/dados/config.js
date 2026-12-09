@@ -50,6 +50,9 @@ window.ATLAS_CURSO = {
           href: '../../../nivel-1/#m6/content', botao: 'Abrir o módulo 6 →' },
     d11: { curto: 'Base: Curso 1, módulo 9', titulo: 'Curso 1 · Módulo 9 · Investimentos e risco',
           texto: 'Derivativos, alavancagem e gestão de risco, do zero.',
-          href: '../../../nivel-1/#m9/content', botao: 'Abrir o módulo 9 →' }
+          href: '../../../nivel-1/#m9/content', botao: 'Abrir o módulo 9 →' },
+    d12: { curto: 'Base: Curso 1, módulo 8', titulo: 'Curso 1 · Módulo 8 · RWA e tokenização',
+          texto: 'O que é tokenizar um ativo real, do zero. Para ir além: Curso 2 · Tokenização.',
+          href: '../../../nivel-1/#m8/content', botao: 'Abrir o módulo 8 →' }
   }
 };
