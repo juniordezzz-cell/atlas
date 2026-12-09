@@ -198,5 +198,37 @@ window.AcademyQuadros = {
     caixa: "**Descentralizado não é impossível de parar:** o conselho da Threshold pausou por segurança.",
     mini: [["Pausa", "parada decidida por quem tem o poder."], ["Garantia congelada", "o protocolo para de aceitar o ativo."]],
     fonte: "Threshold (18/11/2026) e fórum da Aave (31/10/2026)"
+  },
+  /* ---------- Módulo 5 · Staking e restaking ---------- */
+  "d5:o-que-e": {
+    rotulo: "Em números", titulo: "Quanto rende, de onde vem",
+    fatos: [["stETH (Lido)", "cerca de 2,4% ao ano em 2026"], ["JitoSOL (Jito)", "perto de 5% ao ano"], ["Origem", "recompensas por validar a rede"], ["Validador próprio no Ethereum", "32 ETH e um computador ligado"]],
+    caixa: "**Esse rendimento não depende de alguém tomando emprestado:** vem do trabalho de proteger a rede.",
+    mini: [["Staking", "travar moeda para validar a rede."], ["Staking líquido", "staking que devolve um token usável."]],
+    fonte: "Bitquery e Blockworks, 2026"
+  },
+  "d5:entrar": {
+    rotulo: "Na prática", titulo: "Depositar ou comprar",
+    fatos: [["Lido", "ETH → stETH · taxa de 10% das recompensas"], ["Jito", "SOL → JitoSOL · taxa de 4%"], ["DEX ou agregador", "troca direta, às vezes com desconto"]],
+    caixa: "**Para usar no DeFi, prefira o token que valoriza** (wstETH, JitoSOL): a maioria dos protocolos lida melhor com ele.",
+    mini: [["Taxa do protocolo", "a parte das recompensas que o protocolo fica."], ["Staking líquido", "staking que devolve um token usável."]]
+  },
+  "d5:sair": {
+    rotulo: "Comparação", titulo: "Tempo ou preço",
+    fatos: [["Fila no Ethereum", "dias a semanas · valor cheio"], ["Fim da época na Solana", "cerca de 2 dias · valor cheio"], ["Pool numa DEX", "na hora · com desconto"]],
+    caixa: "**O desconto mede o medo:** perto de zero em dias calmos, acima de 5% em crises.",
+    mini: [["Fila de saída", "espera para receber a moeda travada."], ["Desconto", "token vendido abaixo do valor real."]]
+  },
+  "d5:garantia": {
+    rotulo: "Checklist", titulo: "Antes de usar como garantia",
+    check: [["Empréstimo longe do limite", "um terço da garantia, por exemplo"], ["Juros abaixo do rendimento do staking", "senão a conta fecha no negativo"], ["Plano se o token for congelado", "outra garantia à mão"]],
+    caixa: "**Desconto de 5% num dia de pânico** já aproxima da liquidação quem emprestou demais.",
+    mini: [["Garantia", "o que você pode perder no empréstimo."], ["Desconto", "token vendido abaixo do valor real."]]
+  },
+  "d5:comparar": {
+    rotulo: "Regra prática", titulo: "Menos camadas, menos riscos",
+    check: [["Uma camada", "stETH, wstETH, JitoSOL, mSOL"], ["Duas ou mais camadas", "rsETH, ezETH, weETH"], ["Mais liquidez", "sair sem desconto grande"]],
+    caixa: "**Cada camada a mais precisa pagar o seu risco.** Se o rendimento extra é pequeno, não vale.",
+    mini: [["Staking líquido", "uma camada sobre a rede."], ["Token de restaking líquido", "camadas sobre o staking."]]
   }
 };

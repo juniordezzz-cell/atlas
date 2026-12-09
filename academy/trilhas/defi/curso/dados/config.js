@@ -29,6 +29,9 @@ window.ATLAS_CURSO = {
           href: '../../../nivel-1/#m6/content', botao: 'Abrir o módulo 6 →' },
     d4: { curto: 'Base: Curso 1, módulo 2', titulo: 'Curso 1 · Módulo 2 · Blockchain',
           texto: 'Por que redes diferentes não conversam sozinhas, e o que são pontes, rollups e sidechains.',
+          href: '../../../nivel-1/#m2/content', botao: 'Abrir o módulo 2 →' },
+    d5: { curto: 'Base: Curso 1, módulo 2', titulo: 'Curso 1 · Módulo 2 · Blockchain',
+          texto: 'Validadores, consenso e por que quem valida trava moeda como garantia.',
           href: '../../../nivel-1/#m2/content', botao: 'Abrir o módulo 2 →' }
   }
 };

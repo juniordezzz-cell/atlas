@@ -184,4 +184,30 @@
   $$(fig,'button[data-btc]').forEach(x=>x.addEventListener('click',()=>mostra(x.dataset.btc)));
   mostra('wbtc');
  };
+
+ /* Módulo 5: o token de staking ao longo dos anos. 10 ETH; taxa inicial
+    wstETH/stETH de 1,247 (Chainlink, 23/10/2026); rendimento escolhido. */
+ const fmt2=(v,d)=>v.toLocaleString('pt-BR',{minimumFractionDigits:d,maximumFractionDigits:d});
+ AcademyInterativos.html['lst-valoriza']=()=>
+  '<div class="cena-controles" role="group" aria-label="Anos">'+[0,1,3,5,10].map(a=>'<button class="btn small" type="button" data-anos="'+a+'" aria-pressed="false">'+(a===0?'Hoje':a+(a===1?' ano':' anos'))+'</button>').join('')+'</div>'
+  +'<div class="cena-controles" role="group" aria-label="Rendimento ao ano">'+[2.4,5].map(r=>'<button class="btn small" type="button" data-taxa="'+r+'" aria-pressed="false">'+String(r).replace('.',',')+'% ao ano</button>').join('')+'</div>'
+  +'<svg class="lv-barras" viewBox="0 0 640 120" xmlns="http://www.w3.org/2000/svg" font-family="inherit" aria-hidden="true">'
+  +'<text x="150" y="30" text-anchor="end" font-size="14" font-weight="600" fill="'+C.texto+'">Depositado</text><rect x="160" y="14" width="200" height="22" rx="5" fill="'+C.linha+'"/><text x="368" y="30" font-size="13" fill="'+C.mudo+'">10,00 ETH</text>'
+  +'<text x="150" y="74" text-anchor="end" font-size="14" font-weight="600" fill="'+C.texto+'">Vale agora</text><rect class="lv-valor" x="160" y="58" width="200" height="22" rx="5" fill="'+C.ciano+'" opacity="0.8"/><text class="lv-rot" x="368" y="74" font-size="13" fill="'+C.mudo+'"></text>'
+  +'<text x="320" y="110" text-anchor="middle" font-size="12" fill="'+C.mudo+'">Valor em ETH. Em dólar, depende do preço do ETH no dia.</text></svg>'
+  +'<div class="md-detalhe" aria-live="polite"><p class="cena-estado"></p><p class="md-nomes"></p></div>';
+ AcademyInterativos.ligar['lst-valoriza']=fig=>{
+  let anos=1,taxa=2.4;
+  const mostra=()=>{
+   $$(fig,'button[data-anos]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.anos===anos)));
+   $$(fig,'button[data-taxa]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.taxa===taxa)));
+   const f=Math.pow(1+taxa/100,anos),valor=10*f,qtd=10/1.247,tx=1.247*f;
+   const w=Math.round(200*f);$(fig,'.lv-valor').setAttribute('width',w);const r=$(fig,'.lv-rot');r.setAttribute('x',168+w);r.textContent=fmt2(valor,2)+' ETH';
+   $(fig,'.cena-estado').textContent='stETH: o saldo vira '+fmt2(valor,2)+' stETH, cada um valendo cerca de 1 ETH.';
+   $(fig,'.md-nomes').textContent='wstETH: continua com '+fmt2(qtd,2)+' wstETH, cada um valendo '+fmt2(tx,3)+' ETH. Total: '+fmt2(qtd*tx,2)+' ETH, o mesmo valor.';
+  };
+  $$(fig,'button[data-anos]').forEach(b=>b.addEventListener('click',()=>{anos=+b.dataset.anos;mostra();}));
+  $$(fig,'button[data-taxa]').forEach(b=>b.addEventListener('click',()=>{taxa=+b.dataset.taxa;mostra();}));
+  mostra();
+ };
 })();
