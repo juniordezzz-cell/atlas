@@ -130,4 +130,29 @@
   }));
   abre('troca');
  };
+
+ /* Módulo 3: rota do agregador. Duas pools x·y=k de SOL/USDC (sem taxa),
+    preço de 60; a maior tem o dobro da menor. Números ilustrativos. */
+ const POOLS=[{nome:'Pool maior',sol:20000,usdc:1200000},{nome:'Pool menor',sol:10000,usdc:600000}];
+ const recebe=(p,usd)=>p.sol*usd/(p.usdc+usd);
+ const fmt=(v,d)=>v.toLocaleString('pt-BR',{minimumFractionDigits:d,maximumFractionDigits:d});
+
+ AcademyInterativos.html['rota-agregador']=()=>
+  '<div class="cena-controles" role="group" aria-label="Tamanho da troca">'+[1000,20000,100000].map(v=>'<button class="btn small" type="button" data-troca="'+v+'" aria-pressed="false">US$ '+v.toLocaleString('pt-BR')+'</button>').join('')+'</div>'
+  +'<svg class="ra-barras" viewBox="0 0 640 150" xmlns="http://www.w3.org/2000/svg" font-family="inherit" aria-hidden="true">'
+  +['tela','uma','dividido'].map((k,i)=>{const y=8+i*44,nome=['Preço da tela','Tudo na pool maior','Dividido (2/3 + 1/3)'][i],cor=[C.linha,C.ambar,C.ciano][i];return '<text x="168" y="'+(y+21)+'" text-anchor="end" font-size="13" font-weight="600" fill="'+C.texto+'">'+nome+'</text><rect class="ra-'+k+'" x="178" y="'+(y+5)+'" width="4" height="22" rx="5" fill="'+cor+'" opacity="0.8"/><text class="ra-rot-'+k+'" x="186" y="'+(y+21)+'" font-size="13" fill="'+C.mudo+'"></text>';}).join('')
+  +'</svg><p class="cena-estado ra-estado" aria-live="polite"></p>';
+
+ AcademyInterativos.ligar['rota-agregador']=fig=>{
+  const mostra=usd=>{
+   $$(fig,'button[data-troca]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.troca===usd)));
+   const tela=usd/60,uma=recebe(POOLS[0],usd),div=recebe(POOLS[0],usd*2/3)+recebe(POOLS[1],usd/3);
+   const vals={tela,uma,dividido:div};
+   Object.entries(vals).forEach(([k,v])=>{const w=Math.max(4,Math.round(v/tela*300));$(fig,'.ra-'+k).setAttribute('width',w);const t=$(fig,'.ra-rot-'+k);t.setAttribute('x',184+w);t.textContent=fmt(v,1)+' SOL'+(k==='tela'?'':' · '+fmt((1-v/tela)*100,2)+'% abaixo');});
+   const ganho=div-uma;
+   $(fig,'.ra-estado').textContent='Troca de US$ '+usd.toLocaleString('pt-BR')+': dividir entrega '+fmt(ganho,ganho<0.1?3:2)+' SOL a mais, cerca de US$ '+fmt(ganho*60,ganho*60<10?2:0)+'. '+(ganho*60<5?'Em troca pequena, a diferença nem paga a taxa de rede do segundo pedaço.':'Quanto maior a troca, mais vale dividir.');
+  };
+  $$(fig,'button[data-troca]').forEach(b=>b.addEventListener('click',()=>mostra(+b.dataset.troca)));
+  mostra(100000);
+ };
 })();

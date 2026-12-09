@@ -128,5 +128,43 @@ window.AcademyQuadros = {
     caixa: "**Mais de 80% das delegações** foram para um mesmo contrato ladrão, segundo a Wintermute.",
     mini: [["Delegação de conta", "o endereço passa a obedecer a um contrato."], ["Phishing", "site falso que imita o verdadeiro."]],
     fonte: "Wintermute, via The Block, 2025"
+  },
+  /* ---------- Módulo 3 · Corretoras e agregadores ---------- */
+  "d3:cex-dex": {
+    rotulo: "Comparação", titulo: "Quem guarda e quem acha o preço",
+    fatos: [["CEX", "a empresa guarda · livro de ofertas · Pix"], ["DEX", "sua carteira · pool x·y=k · sem cadastro"], ["Agregador", "sua carteira · escolhe a melhor DEX"]],
+    caixa: "**Os três se completam:** a CEX é a porta dos reais; DEX e agregador são onde você troca no DeFi.",
+    mini: [["CEX", "corretora centralizada."], ["DEX", "corretora descentralizada."]]
+  },
+  "d3:ordens": {
+    rotulo: "Na hora de trocar", titulo: "Deslizamento por tipo de troca",
+    fatos: [["USDC por USDT", "0,1% ou menos"], ["ETH, SOL, BTC", "0,3% a 0,5%"], ["Token pequeno", "1% ou mais, com cuidado"]],
+    caixa: "**Se o preço piorar além do deslizamento, a troca cancela** e você perde só a taxa da rede.",
+    mini: [["Ordem limitada", "só executa no seu preço."], ["Deslizamento", "o pior preço que você aceita."]]
+  },
+  "d3:reais": {
+    rotulo: "Checklist", titulo: "Antes de mandar o valor todo",
+    check: [["Corretora autorizada pelo Banco Central", "confira antes"], ["Conta no seu nome nas duas pontas", "Pix de ida e de volta"], ["Mesma rede no saque e na carteira", "Base com Base, Solana com Solana"], ["Teste com US$ 10", "depois o resto"]],
+    caixa: "**Copie e cole o endereço, nunca digite.** Um caractere errado manda o dinheiro para outra pessoa.",
+    mini: [["Rede de saque", "a rede escolhida ao sacar."], ["Corretora autorizada", "aprovada pelo Banco Central."]]
+  },
+  "d3:regras-bc": {
+    rotulo: "Datas", titulo: "As regras de 2026",
+    fatos: [["10/11/2025", "publicação das Resoluções 519, 520 e 521"], ["02/02/2026", "entram em vigor"], ["04/05/2026", "stablecoins informadas ao Banco Central"], ["01/10/2026", "Resolução 561: sem cripto em pagamentos eFX"], ["30/10/2026", "fim do prazo de adaptação"]],
+    caixa: "**As regras valem para as corretoras.** Usar o DeFi na sua própria carteira continua permitido.",
+    mini: [["Corretora autorizada", "aprovada pelo Banco Central."], ["Câmbio", "inclui comprar e vender stablecoins."]],
+    fonte: "Machado Meyer e BBL Advogados, 2026"
+  },
+  "d3:custodia": {
+    rotulo: "Lembrete", titulo: "Corretora é porta, não cofre",
+    fatos: [["Saldo na CEX", "promessa da empresa"], ["Prova de reservas", "mostra o que tem, não o que deve"], ["FTX, nov 2022", "clientes viraram credores"]],
+    caixa: "**O que vai ficar parado vai para a sua carteira**, de preferência de hardware.",
+    mini: [["Custódia", "guardar o ativo de outra pessoa."], ["Prova de reservas", "quanto a corretora tem em carteira."]]
+  },
+  "d3:quando-usar": {
+    rotulo: "Resumo", titulo: "Uma regra por situação",
+    check: [["Reais", "CEX autorizada"], ["Trocar na carteira", "agregador"], ["Token pequeno", "ordem limitada"], ["Guardar", "carteira de hardware"]],
+    caixa: "**Combine:** a maioria das operações usa os três tipos, cada um no seu papel.",
+    mini: [["Agregador", "escolhe a melhor DEX."], ["Ordem limitada", "só executa no seu preço."]]
   }
 };
