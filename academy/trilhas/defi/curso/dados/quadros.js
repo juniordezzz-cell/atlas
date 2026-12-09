@@ -364,5 +364,43 @@ window.AcademyQuadros = {
     fatos: [["Desconto no mercado", "muita gente vendendo wstETH"], ["Erro de oráculo", "teto errou 2,85% em 10/03/2026"], ["Juro acumulado", "dívida cresce mais que a garantia"]],
     caixa: "**A queda do ETH não te liquida aqui:** garantia e dívida caem juntas.",
     mini: [["Desconto", "token abaixo do valor real."], ["Alavancagem", "exposição ÷ seu dinheiro."]]
+  },
+  /* ---------- Módulo 10 · Pools a fundo ---------- */
+  "d10:escolher-pool": {
+    rotulo: "Checklist", titulo: "Três números do Scanner",
+    check: [["Razão volume ÷ liquidez estável", "não só o pico de hoje"], ["Faixa de taxa certa para o par", "0,25–0,8% em voláteis; 0,01% em estáveis"], ["Nota", "filtro de qualidade, não rendimento"]],
+    caixa: "**Rendimento anual gigante quase sempre é pico de volume ou emissão.**",
+    mini: [["Razão volume/liquidez", "força das taxas."], ["Faixa de taxa", "taxa cobrada por troca."]]
+  },
+  "d10:escolher-faixa": {
+    rotulo: "Passo a passo", titulo: "Testar a faixa no Simulador",
+    check: [["Escolha a pool no Scanner", "o Simulador lê de lá"], ["Teste três larguras", "±5%, ±10%, ±20%"], ["Olhe o tempo na faixa", "40% = rende menos da metade do tempo"], ["Confira o gráfico", "1 h, 4 h e diário"]],
+    caixa: "**Prefira a faixa que fica dentro na maior parte dos dias**, mesmo rendendo menos por dia.",
+    mini: [["Tempo na faixa", "dias com o preço dentro."], ["Faixa de preço", "onde a posição rende."]]
+  },
+  "d10:acompanhar": {
+    rotulo: "Decisão", titulo: "Saiu da faixa",
+    fatos: [["Esperar", "sem custo, sem render"], ["Reposicionar", "paga rede e troca; a perda vira real"], ["Sair", "quando o cenário do par mudou"]],
+    caixa: "**Reposicionar demais numa tendência compra cada vez mais do token que cai.**",
+    mini: [["Faixa de preço", "onde a posição rende."], ["Perda impermanente", "diferença contra só segurar."]]
+  },
+  "d10:estaveis": {
+    rotulo: "Comparação", titulo: "Pool estável",
+    fatos: [["Taxa", "muito baixa, como 0,01%"], ["Perda impermanente", "quase nenhuma, se a paridade segura"], ["Risco", "ficar com o lado que perder a paridade"]],
+    caixa: "**Em março de 2023, pools com USDC encheram de USDC** enquanto ele valia US$ 0,88.",
+    mini: [["Pool estável", "ativos que deveriam valer o mesmo."], ["Paridade", "valer exatamente o prometido."]]
+  },
+  "d10:emissoes": {
+    rotulo: "Origem", titulo: "Taxas × emissão",
+    fatos: [["Taxas", "uso real · se repetem com o volume"], ["Emissão", "token novo · tende a cair de preço"], ["Lançamento da Aero", "1.000% a 9.000% ao ano em emissão"]],
+    caixa: "**Pergunte quanto do rendimento é taxa.** É a parte que sobra quando a emissão acaba.",
+    mini: [["Emissão", "tokens novos distribuídos."], ["Taxas geradas", "pagas por quem troca."]]
+  },
+  "d10:plataformas": {
+    rotulo: "Em números", titulo: "Meteora DLMM em dezembro",
+    fatos: [["Depositado", "US$ 101,92 milhões (05/12/2026)"], ["Variação em 30 dias", "−30,7%"], ["Volume em 30 dias", "US$ 4,32 bilhões"]],
+    caixa: "**Muito volume para pouco depositado** é o que faz uma pool pagar bem em taxas.",
+    mini: [["Liquidez concentrada", "LP escolhe a faixa."], ["Taxa dinâmica", "sobe com a volatilidade."]],
+    fonte: "DefiLlama, 05/12/2026"
   }
 };

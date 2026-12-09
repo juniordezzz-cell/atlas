@@ -325,4 +325,34 @@
   $$(fig,'button[data-juro]').forEach(b=>b.addEventListener('click',()=>{juro=+b.dataset.juro;mostra();}));
   mostra();
  };
+
+ /* Módulo 10: faixa concentrada. Multiplicador de capital no centro da faixa
+    simétrica: 1 ÷ (1 − (pa/pb)^(1/4)). Faixa inteira = 1×. */
+ const FAIXAS=[[5,'±5%'],[10,'±10%'],[25,'±25%'],[0,'Inteira']];
+ const MOVS=[0,3,8,-20];
+ const mult=f=>f===0?1:1/(1-Math.pow((1-f/100)/(1+f/100),0.25));
+ AcademyInterativos.html['faixa-pool']=()=>
+  '<div class="cena-controles" role="group" aria-label="Largura da faixa">'+FAIXAS.map(([f,r])=>'<button class="btn small" type="button" data-faixa="'+f+'" aria-pressed="false">Faixa '+r+'</button>').join('')+'</div>'
+  +'<div class="cena-controles" role="group" aria-label="Movimento do preço">'+MOVS.map(m=>'<button class="btn small" type="button" data-mov="'+m+'" aria-pressed="false">'+(m===0?'Preço parado':'Preço '+(m>0?'+':'−')+Math.abs(m)+'%')+'</button>').join('')+'</div>'
+  +'<svg class="fp-faixa" viewBox="0 0 640 110" xmlns="http://www.w3.org/2000/svg" font-family="inherit" aria-hidden="true"></svg>'
+  +'<div class="md-detalhe" aria-live="polite"><p class="cena-estado"></p><p class="md-nomes"></p></div>';
+ AcademyInterativos.ligar['faixa-pool']=fig=>{
+  let faixa=10,mov=0;
+  const x=p=>Math.round(320+p*7);
+  const mostra=()=>{
+   $$(fig,'button[data-faixa]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.faixa===faixa)));
+   $$(fig,'button[data-mov]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.mov===mov)));
+   const dentro=faixa===0||Math.abs(mov)<faixa,m=mult(faixa);
+   const ini=faixa===0?40:x(-faixa),fim=faixa===0?600:x(faixa);
+   $(fig,'.fp-faixa').innerHTML='<line x1="40" y1="60" x2="600" y2="60" stroke="'+C.linha+'" stroke-width="2"/>'
+    +'<rect x="'+ini+'" y="40" width="'+(fim-ini)+'" height="40" rx="6" fill="'+(dentro?C.verde:C.mudo)+'" opacity="0.3" stroke="'+(dentro?C.verde:C.mudo)+'"/>'
+    +'<line x1="320" y1="32" x2="320" y2="88" stroke="'+C.mudo+'" stroke-dasharray="4 4"/><text x="320" y="104" text-anchor="middle" font-size="12" fill="'+C.mudo+'">preço de entrada</text>'
+    +'<circle cx="'+x(mov)+'" cy="60" r="9" fill="'+(dentro?C.ciano:C.verm)+'"/><text x="'+x(mov)+'" y="26" text-anchor="middle" font-size="12" font-weight="700" fill="'+(dentro?C.ciano:C.verm)+'">preço agora</text>';
+   $(fig,'.cena-estado').textContent=dentro?'Dentro da faixa: cada dólar rende cerca de '+Math.round(m)+'× o que renderia numa faixa inteira.':'Fora da faixa: a posição parou de render.';
+   $(fig,'.md-nomes').textContent=dentro?(faixa===0?'Faixa inteira: nunca sai, mas rende o mínimo.':'Se o preço andar mais que '+faixa+'%, a posição sai da faixa.'):'Você ficou todo em '+(mov>0?'USDC (vendeu o ETH na subida)':'ETH (comprou na queda)')+'. Espere voltar, reposicione ou saia.';
+  };
+  $$(fig,'button[data-faixa]').forEach(b=>b.addEventListener('click',()=>{faixa=+b.dataset.faixa;mostra();}));
+  $$(fig,'button[data-mov]').forEach(b=>b.addEventListener('click',()=>{mov=+b.dataset.mov;mostra();}));
+  mostra();
+ };
 })();
