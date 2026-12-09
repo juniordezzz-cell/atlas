@@ -294,5 +294,37 @@ window.AcademyQuadros = {
     fatos: [["Muitas fontes", "não adianta se todas usam o mesmo mercado raso"], ["TWAP", "resiste a picos, atrasa nas quedas reais"], ["Tetos", "barram saltos, podem errar"], ["Limite de exposição", "limita o estrago"]],
     caixa: "**Nenhuma defesa é perfeita:** por isso os protocolos combinam várias.",
     mini: [["TWAP", "preço médio dos últimos minutos."], ["Limite de exposição", "máximo aceito de uma garantia."]]
+  },
+  /* ---------- Módulo 8 · Empréstimo a fundo ---------- */
+  "d8:como-funciona": {
+    rotulo: "A conta", titulo: "Fator de saúde em uma linha",
+    fatos: [["Fórmula", "garantia × limite de liquidação ÷ dívida"], ["US$ 10.000 em ETH, US$ 5.000 de dívida", "10.000 × 0,83 ÷ 5.000 = 1,66"], ["Abaixo de 1", "liquidado"]],
+    caixa: "**LTV diz quanto você pode pegar; o limite, quando perde.** Os dois são diferentes.",
+    mini: [["LTV", "quanto pode tomar."], ["Fator de saúde", "distância até a liquidação."]]
+  },
+  "d8:quem-e-quem": {
+    rotulo: "Em números", titulo: "A maior continua sendo a Aave",
+    fatos: [["Aave", "US$ 13,73 bilhões (08/12/2026)"], ["Variação em 30 dias", "−18,5%"], ["Na Solana", "Kamino é o principal"]],
+    caixa: "**O tamanho dá liquidez para sair**, mas não elimina o risco da pool compartilhada.",
+    mini: [["Pool compartilhada", "todos dividem o risco."], ["eMode", "mais limite entre ativos que andam juntos."]],
+    fonte: "DefiLlama, 08/12/2026"
+  },
+  "d8:cofres": {
+    rotulo: "Checklist", titulo: "Antes de depositar num cofre",
+    check: [["Garantias aceitas", "conhece todas?"], ["Curador", "conhecido e com histórico?"], ["Rendimento", "muito acima dos outros?"], ["Taxa do curador", "em geral 5% a 15% do rendimento"]],
+    caixa: "**Você empresta para as garantias que o curador aceitou.** Leia a lista antes do rendimento.",
+    mini: [["Cofre", "curador distribui por você."], ["Curador", "quem escolhe os mercados."]]
+  },
+  "d8:liquidacao": {
+    rotulo: "Passo a passo", titulo: "O que o robô faz",
+    fatos: [["1", "vê o fator de saúde abaixo de 1"], ["2", "paga parte da dívida, em geral metade"], ["3", "leva a garantia com bônus de 5% a 10%"]],
+    caixa: "**O bônus sai do seu bolso.** Robôs vigiam o tempo todo: ninguém deixa passar.",
+    mini: [["Liquidante", "quem executa a liquidação."], ["Bônus de liquidação", "desconto sobre a garantia."]]
+  },
+  "d8:mesma-operacao": {
+    rotulo: "Comparação", titulo: "Quatro coisas que mudam",
+    check: [["Limite de liquidação", "um ponto muda o preço de liquidação"], ["Juros", "seguem a utilização de cada pool"], ["Oráculo", "cada um com seu atraso"], ["Desenho", "pool compartilhada ou isolada"]],
+    caixa: "**Limite maior não é folga maior**: é permissão para chegar mais perto do risco.",
+    mini: [["Limite de liquidação", "onde a posição é liquidada."], ["Juros variáveis", "mudam com a utilização."]]
   }
 };

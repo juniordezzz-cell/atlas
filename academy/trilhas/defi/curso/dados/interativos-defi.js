@@ -270,4 +270,32 @@
   $(fig,'button[data-zera]').addEventListener('click',()=>{mercado=2000;oraculo=2000;minutos=0;msg='';desenha();});
   desenha();
  };
+
+ /* Módulo 8: fator de saúde. US$ 10.000 em ETH, limite de liquidação de 83%. */
+ const fmtR=v=>'US$ '+Math.round(v).toLocaleString('pt-BR');
+ AcademyInterativos.html['fator-saude']=()=>
+  '<div class="cena-controles" role="group" aria-label="Valor emprestado">'+[2000,4000,6000,8000].map(v=>'<button class="btn small" type="button" data-divida="'+v+'" aria-pressed="false">Tomar '+fmtR(v)+'</button>').join('')+'</div>'
+  +'<div class="cena-controles" role="group" aria-label="Queda do ETH">'+[0,10,20,30,40].map(q=>'<button class="btn small" type="button" data-queda="'+q+'" aria-pressed="false">ETH '+(q?'−'+q+'%':'parado')+'</button>').join('')+'</div>'
+  +'<svg class="fs-medidor" viewBox="0 0 640 110" xmlns="http://www.w3.org/2000/svg" font-family="inherit" aria-hidden="true"></svg>'
+  +'<div class="md-detalhe" aria-live="polite"><p class="cena-estado"></p><p class="md-nomes"></p></div>';
+ AcademyInterativos.ligar['fator-saude']=fig=>{
+  let divida=4000,queda=0;const LIM=0.83;
+  const mostra=()=>{
+   $$(fig,'button[data-divida]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.divida===divida)));
+   $$(fig,'button[data-queda]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.queda===queda)));
+   const gar=10000*(1-queda/100),fs=gar*LIM/divida,ate=(1-divida/(10000*LIM))*100;
+   const cor=fs<1?C.verm:fs<1.1?'#fb923c':fs<1.5?C.ambar:C.verde;
+   const pos=Math.round(40+Math.min(fs,3)/3*560);
+   $(fig,'.fs-medidor').innerHTML='<rect x="40" y="30" width="560" height="22" rx="11" fill="'+C.linha+'"/>'
+    +'<rect x="40" y="30" width="'+(pos-40)+'" height="22" rx="11" fill="'+cor+'" opacity="0.85"/>'
+    +'<line x1="'+(40+560/3)+'" y1="20" x2="'+(40+560/3)+'" y2="62" stroke="'+C.verm+'" stroke-width="2"/><text x="'+(40+560/3)+'" y="80" text-anchor="middle" font-size="12" fill="'+C.verm+'">1,0 = liquidação</text>'
+    +'<line x1="'+(40+560/2)+'" y1="20" x2="'+(40+560/2)+'" y2="62" stroke="'+C.mudo+'" stroke-dasharray="4 4"/><text x="'+(40+560/2)+'" y="100" text-anchor="middle" font-size="12" fill="'+C.mudo+'">1,5 = folga confortável</text>'
+    +'<text x="'+Math.min(pos+8,560)+'" y="20" font-size="13" font-weight="700" fill="'+cor+'">'+fs.toFixed(2).replace('.',',')+'</text>';
+   $(fig,'.cena-estado').textContent='Garantia: '+fmtR(gar)+' em ETH · Dívida: '+fmtR(divida)+' · Fator de saúde: '+fs.toFixed(2).replace('.',',')+(fs<1?' — LIQUIDADO.':'.');
+   $(fig,'.md-nomes').textContent='Com essa dívida, a liquidação chega se o ETH cair cerca de '+Math.round(ate)+'% a partir do preço inicial.';
+  };
+  $$(fig,'button[data-divida]').forEach(b=>b.addEventListener('click',()=>{divida=+b.dataset.divida;mostra();}));
+  $$(fig,'button[data-queda]').forEach(b=>b.addEventListener('click',()=>{queda=+b.dataset.queda;mostra();}));
+  mostra();
+ };
 })();

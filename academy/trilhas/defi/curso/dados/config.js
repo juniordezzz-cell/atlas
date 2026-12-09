@@ -38,6 +38,9 @@ window.ATLAS_CURSO = {
           href: '../../../nivel-1/#m7/content', botao: 'Abrir o módulo 7 →' },
     d7: { curto: 'Base: Curso 1, módulo 6', titulo: 'Curso 1 · Módulo 6 · DeFi',
           texto: 'Contratos de empréstimo, garantia e liquidação: onde o preço do oráculo manda.',
+          href: '../../../nivel-1/#m6/content', botao: 'Abrir o módulo 6 →' },
+    d8: { curto: 'Base: Curso 1, módulo 6', titulo: 'Curso 1 · Módulo 6 · DeFi',
+          texto: 'O empréstimo com garantia sem banco, explicado do zero.',
           href: '../../../nivel-1/#m6/content', botao: 'Abrir o módulo 6 →' }
   }
 };
