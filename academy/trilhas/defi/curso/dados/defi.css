@@ -6,3 +6,10 @@
 .aula-interativo button[aria-pressed="true"]{border-color:#67e8f9;color:#67e8f9}
 .lab-passos{list-style:decimal;padding-left:22px;margin:10px 0 14px}
 .lab-passos li{margin:6px 0;line-height:1.6}
+/* Módulo 2: simulador de assinatura */
+.sa-carteira{margin:8px 0;padding:12px 14px;border:1px solid #2a3b55;border-radius:var(--atlas-r-xs, 8px);background:#0b1424}
+.sa-carteira p{margin:2px 0;font-size:13px;color:#a9b8cf}
+.sa-carteira .sa-site{font-weight:700;color:#e2e8f0}
+.sa-linhas{margin:8px 0 0;white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.6 ui-monospace,Consolas,monospace;color:#e2e8f0}
+.aula-interativo .sa-ok{color:#6ee7b7}
+.aula-interativo .sa-erro{color:#fca5a5}

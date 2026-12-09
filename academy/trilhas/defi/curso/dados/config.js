@@ -20,6 +20,9 @@ window.ATLAS_CURSO = {
           href: '../../../nivel-1/#m6/content', botao: 'Abrir o módulo 6 →' },
     d1: { curto: 'Base: Curso 1, módulo 2', titulo: 'Curso 1 · Módulo 2 · Blockchain',
           texto: 'Como blocos, validadores e consenso funcionam por dentro. Este módulo compara as redes; lá está o motor delas.',
-          href: '../../../nivel-1/#m2/content', botao: 'Abrir o módulo 2 →' }
+          href: '../../../nivel-1/#m2/content', botao: 'Abrir o módulo 2 →' },
+    d2: { curto: 'Base: Curso 1, módulo 3', titulo: 'Curso 1 · Módulo 3 · Criptomoedas e carteiras',
+          texto: 'Chave privada, frase de recuperação, autocustódia e o que uma permissão autoriza. Este módulo parte dali.',
+          href: '../../../nivel-1/#m3/content', botao: 'Abrir o módulo 3 →' }
   }
 };

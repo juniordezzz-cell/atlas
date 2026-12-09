@@ -89,5 +89,44 @@ window.AcademyQuadros = {
     caixa: "**Para quem deposita muito,** a taxa pesa pouco; liquidez e segurança pesam mais.",
     mini: [["Liquidez", "quanto dinheiro há na pool."], ["L2", "rede sobre o Ethereum, como Base e Arbitrum."]],
     fonte: "DefiLlama, consultada em 06/12/2026"
+  },
+  /* ---------- Módulo 2 · Carteiras a fundo ---------- */
+  "d2:tipos": {
+    rotulo: "Comparação", titulo: "Onde a chave mora",
+    fatos: [["Extensão", "computador · prática e mais exposta"], ["Celular", "aparelho mais fechado · dia a dia"], ["Hardware", "fora da internet · para guardar"]],
+    caixa: "**Nenhuma carteira protege de assinar errado.** A de hardware só garante que ninguém assina sem você apertar o botão.",
+    mini: [["Carteira quente", "chave em aparelho conectado."], ["Carteira fria", "chave fora da internet."]]
+  },
+  "d2:hardware": {
+    rotulo: "Na hora de comprar", titulo: "Três regras antes de pagar",
+    check: [["Só no site oficial ou revendedor autorizado", "nada de marketplace"], ["Nunca use frase que veio na caixa", "você cria a sua"], ["Prefira tela legível", "é onde você confere o que assina"]],
+    caixa: "**Aparelho de verdade nunca vem com as 24 palavras prontas.** Se vier, é golpe.",
+    mini: [["Frase de recuperação", "as palavras que recriam a chave."], ["Chip de segurança", "guarda o segredo sem deixá-lo sair."]],
+    fonte: "Preços de lista de 2026; variam por loja"
+  },
+  "d2:conectar": {
+    rotulo: "Checklist", titulo: "Antes de clicar em Conectar",
+    check: [["Endereço oficial nos favoritos", "app.aave.com, app.uniswap.org"], ["Nada de anúncio ou link de rede social", "entre pelos favoritos"], ["Carteira de dia a dia", "nunca o cofre num site novo"], ["Desconecte ao terminar", "nas configurações da carteira"]],
+    caixa: "**Conectar é seguro. Assinar é que pede atenção.**",
+    mini: [["Assinatura", "confirmação com a sua chave."], ["Phishing", "site falso que imita o verdadeiro."]]
+  },
+  "d2:revogar": {
+    rotulo: "Na prática", titulo: "O que revogar primeiro",
+    check: [["Aprovações ilimitadas", "valem para todo o saldo"], ["Sites que você não reconhece", "podem ser de golpe"], ["Protocolos que você parou de usar", "uma falha futura ainda alcança você"]],
+    caixa: "**Para só olhar, não conecte:** cole o endereço público no verificador.",
+    mini: [["Revogar", "cancelar uma aprovação."], ["Aprovação", "permissão para gastar seus tokens."]]
+  },
+  "d2:esquema": {
+    rotulo: "Exemplo", titulo: "US$ 30.000 em três carteiras",
+    fatos: [["Cofre · Trezor", "US$ 27.000"], ["Dia a dia · Rabby", "US$ 2.800"], ["Teste · descartável", "US$ 200"]],
+    caixa: "**A frase do cofre fica em papel ou metal**, nunca em foto, e-mail, nuvem ou bloco de notas.",
+    mini: [["Carteira fria", "chave fora da internet."], ["Frase de recuperação", "as palavras que recriam a chave."]]
+  },
+  "d2:delegacao": {
+    rotulo: "Sinal de alerta", titulo: "Pedido de delegação",
+    fatos: [["Vem de um site", "quase sempre golpe"], ["Vem da própria carteira", "pode ser legítimo"], ["Destino sem nome conhecido", "recuse"], ["Efeito", "a conta obedece ao contrato, até nos depósitos futuros"]],
+    caixa: "**Mais de 80% das delegações** foram para um mesmo contrato ladrão, segundo a Wintermute.",
+    mini: [["Delegação de conta", "o endereço passa a obedecer a um contrato."], ["Phishing", "site falso que imita o verdadeiro."]],
+    fonte: "Wintermute, via The Block, 2025"
   }
 };

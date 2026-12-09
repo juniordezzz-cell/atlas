@@ -89,4 +89,45 @@
   $$(fig,'[data-rede]').forEach(el=>el.addEventListener('click',()=>rede(el.dataset.rede)));
   valor(20);rede('eth');
  };
+
+ /* Módulo 2: simulador de assinatura. Cinco pedidos reais; o aluno decide
+    assinar ou recusar e vê a explicação. Endereços abreviados e fictícios. */
+ const PEDIDOS=[
+  {id:'troca',nome:'Troca',site:'app.uniswap.org',tipo:'Transação · taxa da rede US$ 0,12',linhas:['Enviar: 100 USDC','Receber: ~0,069 ETH','Contrato: Uniswap Router (verificado)'],certo:'assinar',
+   explica:'Site oficial, e a carteira mostra exatamente o que sai e o que entra. É uma troca comum.'},
+  {id:'approve',nome:'Aprovação',site:'app.novo-farm.xyz',tipo:'Transação · taxa da rede US$ 0,05',linhas:['Permitir que 0x7a25…488d gaste:','ILIMITADO USDC','Contrato sem nome conhecido'],certo:'recusar',
+   explica:'Permissão ilimitada para um contrato desconhecido vale para sempre e alcança todo o seu USDC. Num site confiável, edite o valor para só o da operação.'},
+  {id:'permit',nome:'Permit',site:'claim-usdc-bonus.com',tipo:'Mensagem · sem taxa',linhas:['Permit','spender: 0x3f9b…c1e0','value: 115792089237316195423570985…','deadline: 2099'],certo:'recusar',
+   explica:'Não custa taxa e parece só uma mensagem, mas é permissão para gastar todo o token. O valor gigante quer dizer ilimitado. É o golpe de assinatura mais comum.'},
+  {id:'login',nome:'Login',site:'app.aave.com',tipo:'Mensagem · sem taxa',linhas:['"Bem-vindo ao Aave.','Assine para entrar.','Isto não move fundos nem custa taxa."','Nonce: 8f3a21'],certo:'assinar',
+   explica:'Texto legível, site oficial, nenhuma palavra de permissão (Permit, spender, approve). Só prova que a carteira é sua.'},
+  {id:'delega',nome:'Delegação',site:'eth-airdrop-claim.app',tipo:'Autorização EIP-7702',linhas:['Atualizar conta','Delegar para: 0x9e04…b7a2','Rede: Ethereum'],certo:'recusar',
+   explica:'Entrega o controle da conta a um contrato, inclusive dos depósitos futuros. Pedido vindo de site de airdrop é golpe; delegação legítima vem da própria carteira.'}
+ ];
+
+ AcademyInterativos.html['simulador-assinatura']=()=>
+  '<div class="cena-controles" role="group" aria-label="Escolha um pedido">'+PEDIDOS.map((p,i)=>'<button class="btn small" type="button" data-pedido="'+p.id+'" aria-pressed="false">'+(i+1)+'. '+p.nome+'</button>').join('')+'</div>'
+  +'<div class="sa-carteira" aria-live="polite"><p class="sa-site"></p><p class="sa-tipo"></p><pre class="sa-linhas"></pre></div>'
+  +'<div class="cena-controles" role="group" aria-label="Sua decisão"><button class="btn small" type="button" data-decide="assinar">Assinar</button><button class="btn small" type="button" data-decide="recusar">Recusar</button></div>'
+  +'<p class="cena-estado sa-resultado" aria-live="polite">Leia o pedido e decida.</p><p class="md-mod sa-placar"></p>';
+
+ AcademyInterativos.ligar['simulador-assinatura']=fig=>{
+  let atual=PEDIDOS[0];const feitos={};
+  const placar=()=>{const n=Object.keys(feitos).length,ok=Object.values(feitos).filter(Boolean).length;$(fig,'.sa-placar').textContent=n?('Acertos: '+ok+' de '+n+(n===PEDIDOS.length?(ok===n?'. Você leu todos certo.':'. Refaça os que errou.'):'')):'';};
+  const abre=id=>{
+   atual=PEDIDOS.find(p=>p.id===id)||PEDIDOS[0];
+   $$(fig,'button[data-pedido]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.pedido===atual.id)));
+   $(fig,'.sa-site').textContent='Site: '+atual.site;
+   $(fig,'.sa-tipo').textContent=atual.tipo;
+   $(fig,'.sa-linhas').textContent=atual.linhas.join('\n');
+   const r=$(fig,'.sa-resultado');r.textContent='Leia o pedido e decida.';r.classList.remove('sa-ok','sa-erro');
+  };
+  $$(fig,'button[data-pedido]').forEach(b=>b.addEventListener('click',()=>abre(b.dataset.pedido)));
+  $$(fig,'button[data-decide]').forEach(b=>b.addEventListener('click',()=>{
+   const ok=b.dataset.decide===atual.certo;feitos[atual.id]=ok;
+   const r=$(fig,'.sa-resultado');r.classList.toggle('sa-ok',ok);r.classList.toggle('sa-erro',!ok);
+   r.textContent=(ok?'Certo: ':'Cuidado: o certo era '+atual.certo+'. ')+atual.explica;placar();
+  }));
+  abre('troca');
+ };
 })();
