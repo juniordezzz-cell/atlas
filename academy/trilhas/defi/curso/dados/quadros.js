@@ -263,5 +263,36 @@ window.AcademyQuadros = {
     caixa: "**Menor significa menos liquidez para sair.** Numa crise, a stablecoin pequena sofre primeiro.",
     mini: [["Governança", "quem decide as regras do protocolo."], ["Stablecoin com rendimento", "versão que valoriza com juros."]],
     fonte: "DefiLlama e The Defiant"
+  },
+  /* ---------- Módulo 7 · Oráculos ---------- */
+  "d7:o-que-e": {
+    rotulo: "Onde manda", titulo: "O preço do oráculo decide",
+    fatos: [["Empréstimos", "quanto vale a garantia e quando liquidar"], ["Perpétuos", "quem ganha e quem é liquidado"], ["Stablecoins com garantia", "se a garantia ainda cobre a dívida"]],
+    caixa: "**Preço errado vira liquidação real.** No contrato, não há gerente para desfazer.",
+    mini: [["Oráculo", "leva o preço para a blockchain."], ["Feed de preço", "o preço de um par publicado."]]
+  },
+  "d7:quem-e-quem": {
+    rotulo: "Comparação", titulo: "Quatro redes de oráculos",
+    fatos: [["Chainlink", "push · Aave, Compound, Spark"], ["Pyth", "pull · perpétuos e Solana"], ["RedStone", "push e pull · Morpho, Euler"], ["Chronicle", "push · Sky"]],
+    caixa: "**Token pequeno tem preço de poucos lugares**, mais fácil de empurrar.",
+    mini: [["Push", "o oráculo grava sozinho."], ["Pull", "a transação leva o preço."]]
+  },
+  "d7:folga": {
+    rotulo: "Regra prática", titulo: "Três folgas",
+    check: [["Mercado", "ETH já caiu mais de 20% num dia"], ["Oráculo", "alguns por cento para atraso, erro ou teto"], ["Você", "tempo para ver o alerta e agir"]],
+    caixa: "**A 40% da liquidação, um erro de 3% não te alcança.** A 5%, qualquer erro alcança.",
+    mini: [["Preço de liquidação", "onde o empréstimo é liquidado."], ["Garantia", "o que você pode perder."]]
+  },
+  "d7:conferir": {
+    rotulo: "Checklist", titulo: "Antes de usar como garantia",
+    check: [["Qual oráculo?", "na página do ativo no protocolo"], ["Preço direto ou calculado?", "calculado pode ter teto"], ["De onde vêm os dados?", "pool rasa é perigo"], ["Há limite de exposição?", "limita o estrago"]],
+    caixa: "**Oráculo próprio ou preço de uma pool só:** quem controla o preço controla a sua garantia.",
+    mini: [["Oráculo", "leva o preço para a blockchain."], ["Manipulação de preço", "empurrar o preço de propósito."]]
+  },
+  "d7:defesas": {
+    rotulo: "Defesas", titulo: "Cada proteção tem um custo",
+    fatos: [["Muitas fontes", "não adianta se todas usam o mesmo mercado raso"], ["TWAP", "resiste a picos, atrasa nas quedas reais"], ["Tetos", "barram saltos, podem errar"], ["Limite de exposição", "limita o estrago"]],
+    caixa: "**Nenhuma defesa é perfeita:** por isso os protocolos combinam várias.",
+    mini: [["TWAP", "preço médio dos últimos minutos."], ["Limite de exposição", "máximo aceito de uma garantia."]]
   }
 };

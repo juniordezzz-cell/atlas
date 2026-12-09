@@ -238,4 +238,36 @@
   $$(fig,'button[data-choque]').forEach(b=>b.addEventListener('click',()=>mostra(b.dataset.choque)));
   mostra('eth');
  };
+
+ /* Módulo 7: feed push com desvio de 0,5% e tempo máximo de 1 hora.
+    ETH a US$ 2.000 no exemplo; liquidação quando o oráculo marca US$ 1.700. */
+ const OR_MOV=[['-0,3%',-0.003],['-1%',-0.01],['-5%',-0.05],['+1%',0.01]];
+ const usd=v=>'US$ '+v.toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});
+ AcademyInterativos.html['oraculo-desvio']=()=>
+  '<div class="cena-controles" role="group" aria-label="Mexer no mercado">'+OR_MOV.map(([r,v])=>'<button class="btn small" type="button" data-mov="'+v+'">Mercado '+r+'</button>').join('')
+  +'<button class="btn small" type="button" data-hora="1">Passar 1 hora</button><button class="btn small" type="button" data-zera="1">Recomeçar</button></div>'
+  +'<svg class="od-barras" viewBox="0 0 640 130" xmlns="http://www.w3.org/2000/svg" font-family="inherit" aria-hidden="true"></svg>'
+  +'<div class="md-detalhe" aria-live="polite"><p class="cena-estado"></p><p class="md-nomes"></p></div>';
+ AcademyInterativos.ligar['oraculo-desvio']=fig=>{
+  const LIQ=1700;let mercado=2000,oraculo=2000,minutos=0,msg='';
+  const x=v=>Math.round(40+(v-1500)/(2200-1500)*560);
+  const desenha=()=>{
+   const liq=oraculo<=LIQ,dif=(mercado/oraculo-1)*100;
+   $(fig,'.od-barras').innerHTML='<line x1="40" y1="70" x2="600" y2="70" stroke="'+C.linha+'" stroke-width="2"/>'
+    +'<line x1="'+x(LIQ)+'" y1="20" x2="'+x(LIQ)+'" y2="110" stroke="'+C.verm+'" stroke-dasharray="4 4"/><text x="'+x(LIQ)+'" y="124" text-anchor="middle" font-size="12" fill="'+C.verm+'">liquidação US$ 1.700</text>'
+    +'<circle cx="'+x(Math.max(1500,mercado))+'" cy="50" r="9" fill="'+C.verde+'"/><text x="'+x(Math.max(1500,mercado))+'" y="30" text-anchor="middle" font-size="12" fill="'+C.verde+'">mercado</text>'
+    +'<circle cx="'+x(Math.max(1500,oraculo))+'" cy="90" r="9" fill="'+C.ciano+'"/><text x="'+x(Math.max(1500,oraculo))+'" y="112" text-anchor="middle" font-size="12" fill="'+C.ciano+'">oráculo</text>';
+   $(fig,'.cena-estado').textContent='Mercado: '+usd(mercado)+' · Oráculo: '+usd(oraculo)+' (diferença de '+dif.toFixed(2).replace('.',',')+'%, '+minutos+' min desde a última gravação). '+msg;
+   $(fig,'.md-nomes').textContent=liq?'Empréstimo LIQUIDADO: o contrato só enxerga o preço do oráculo.':'Empréstimo em dia: o oráculo ainda marca acima de US$ 1.700.';
+  };
+  const confere=forcado=>{
+   const d=Math.abs(mercado/oraculo-1);
+   if(forcado||d>=0.005){oraculo=mercado;minutos=0;msg=forcado?'Passou o tempo máximo: o oráculo gravou o preço.':'Passou de 0,5%: o oráculo gravou o preço.';}
+   else msg='Abaixo de 0,5%: o oráculo não grava, o contrato segue com o preço antigo.';
+  };
+  $$(fig,'button[data-mov]').forEach(b=>b.addEventListener('click',()=>{mercado=Math.round(mercado*(1+(+b.dataset.mov))*100)/100;minutos+=5;confere(false);desenha();}));
+  $(fig,'button[data-hora]').addEventListener('click',()=>{minutos=60;confere(true);desenha();});
+  $(fig,'button[data-zera]').addEventListener('click',()=>{mercado=2000;oraculo=2000;minutos=0;msg='';desenha();});
+  desenha();
+ };
 })();

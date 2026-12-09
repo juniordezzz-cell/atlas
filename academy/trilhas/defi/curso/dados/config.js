@@ -35,6 +35,9 @@ window.ATLAS_CURSO = {
           href: '../../../nivel-1/#m2/content', botao: 'Abrir o módulo 2 →' },
     d6: { curto: 'Base: Curso 1, módulo 7', titulo: 'Curso 1 · Módulo 7 · Stablecoins',
           texto: 'O que é uma stablecoin, como USDT e USDC guardam reservas e quando já perderam a paridade.',
-          href: '../../../nivel-1/#m7/content', botao: 'Abrir o módulo 7 →' }
+          href: '../../../nivel-1/#m7/content', botao: 'Abrir o módulo 7 →' },
+    d7: { curto: 'Base: Curso 1, módulo 6', titulo: 'Curso 1 · Módulo 6 · DeFi',
+          texto: 'Contratos de empréstimo, garantia e liquidação: onde o preço do oráculo manda.',
+          href: '../../../nivel-1/#m6/content', botao: 'Abrir o módulo 6 →' }
   }
 };
