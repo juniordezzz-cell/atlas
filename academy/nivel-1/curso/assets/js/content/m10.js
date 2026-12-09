@@ -123,7 +123,8 @@ AcademyContent.register({
    {t:'terms',terms:['Trilho de pagamento']}
   ]},
   {id:'tres-dinheiros',title:'Depósito, stablecoin e CBDC',optional:false,sources:['m10.cbdc','stable'],blocks:[
-   {t:'p',text:'Existem três jeitos de ter dinheiro digital, e cada um é a promessa de alguém diferente: o depósito é do banco, a stablecoin é da empresa emissora e a **CBDC** (moeda digital de banco central) é do próprio banco central.'},
+   {t:'p',text:'Existem **três jeitos** de ter dinheiro digital, e cada um é a promessa de alguém diferente:'},
+   {t:'list',items:[['Depósito.','É uma promessa do banco, como o saldo da sua conta corrente.'],['Stablecoin.','É uma promessa da empresa emissora, como a Circle no USDC.'],['CBDC.','Moeda digital de banco central: a promessa é do próprio banco central.']]},
    {t:'figure',svg:figTres,caption:'Quem emite e qual o risco principal de cada dinheiro digital.',alt:'Três caixas: depósito no banco, emitido pelo banco; stablecoin, emitida por uma empresa; e CBDC, emitida pelo banco central, cada uma com seu risco.'},
    {t:'data',text:'Em março de 2024, bancos centrais de 134 países, que somam 98% do PIB mundial, estavam avaliando uma moeda digital própria. Bahamas, Jamaica e Nigéria já lançaram as suas.',source:'m10.cbdc',date:'2026-10-21'},
    {t:'p',text:'A CBDC tem o emissor mais seguro, mas levanta perguntas sobre privacidade e controle: o banco central poderia ver ou limitar cada pagamento? O desenho de cada país decide isso.'},

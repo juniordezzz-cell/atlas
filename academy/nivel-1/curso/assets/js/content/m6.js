@@ -118,7 +118,8 @@ AcademyContent.register({
    {t:'p',text:'Quando o HF cai abaixo de 1, qualquer pessoa pode **liquidar** a posição: paga parte da sua dívida e leva parte da sua garantia, com um desconto. Esse desconto é o prêmio de quem liquida e o seu prejuízo.'},
    {t:'interactive',kind:'liquidacao',caption:'Derrube o preço do ETH até a liquidação, ou pague parte da dívida antes. Bônus de liquidação de exemplo: 5%.',alt:'Caixa da garantia e caixa da dívida com o HF. Botões para derrubar o preço do ETH em 5%, pagar parte da dívida e recomeçar.'},
    {t:'data',text:'Na Aave, a liquidação é aberta a qualquer pessoa e disputada por robôs. Com HF acima de 0,95 (e posições de pelo menos US$ 2.000), até 50% da dívida pode ser liquidada de uma vez; com HF de 0,95 ou menos, até 100%.',source:'health',date:'2026-10-21'},
-   {t:'p',text:'Para se proteger, há dois caminhos antes da hora: depositar mais garantia ou pagar parte da dívida. Esperar o preço voltar é uma aposta.'},
+   {t:'p',text:'Para se proteger, há **dois caminhos** antes da hora. Esperar o preço voltar é uma aposta.'},
+   {t:'list',tom:'bom',items:[['Depositar mais garantia.','Mais ETH na posição sobe o HF na hora.'],['Pagar parte da dívida.','Menos dívida também sobe o HF, e você não precisa de mais ETH.']]},
    {t:'example',text:'Sua dívida é de US$ 6.000 e o HF caiu para 0,98. Como está acima de 0,95, um robô pode pagar até metade: ele quita US$ 3.000 e leva US$ 3.150 da sua garantia em ETH (os US$ 3.000 mais um bônus de exemplo de 5%). Você perdeu US$ 150 além do que devia e ainda tem US$ 3.000 de dívida.'},
    {t:'summary',text:'Abaixo de HF 1, liquidantes pagam parte da dívida e levam garantia com desconto; reforce a garantia ou pague antes.'},
    {t:'terms',terms:['Liquidação','Health factor']}

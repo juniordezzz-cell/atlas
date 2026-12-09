@@ -90,7 +90,8 @@ AcademyContent.register({
    {t:'terms',terms:['Nó','Explorador de blocos','Chave privada']}
   ]},
   {id:'transacao',title:'A vida de uma transação, do clique à finalidade',optional:false,sources:['tx','pos'],blocks:[
-   {t:'p',text:'Uma transação passa por várias etapas antes de virar história. Você monta, assina, transmite, ela espera numa fila, entra num bloco e, com o tempo, fica cada vez mais difícil de desfazer.'},
+   {t:'p',text:'Uma transação passa por **seis etapas** antes de virar história:'},
+   {t:'list',items:[['Montar.','A carteira junta destino, valor e taxa.'],['Assinar.','Você aprova com a sua chave privada.'],['Transmitir.','A carteira manda a transação para os nós da rede.'],['Fila.','Ela espera, junto com as outras, alguém incluí-la.'],['Bloco.','Um minerador ou validador coloca a transação num bloco.'],['Finalidade.','A cada bloco novo por cima, fica mais difícil de desfazer.']]},
    {t:'interactive',kind:'transacao',caption:'As seis etapas de uma transação e o status que a carteira costuma mostrar em cada uma.',alt:'Linha do tempo com seis etapas: Montar, Assinar, Transmitir, Fila, Bloco e Finalidade. A etapa atual fica destacada.'},
    {t:'p',text:'A fila de transações pendentes se chama **mempool**. Cada nó tem a sua, e elas não são idênticas. Quando há muita procura, quem paga taxa maior tende a entrar antes.'},
    {t:'p',text:'No Ethereum, cada conta tem um contador chamado **nonce**, que coloca as transações dela em ordem. A transação de número 8 só entra depois da 7.'},

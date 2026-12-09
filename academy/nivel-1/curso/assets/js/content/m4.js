@@ -63,7 +63,8 @@ AcademyContent.register({
    {t:'p',text:'Um arquivo digital se copia à vontade. Se dinheiro digital fosse só um arquivo, daria para gastar a mesma moeda duas vezes. Esse é o **gasto duplo**, e por décadas só um intermediário, como um banco, resolvia.'},
    {t:'interactive',kind:'gastoduplo',caption:'Alice tenta pagar Bruno e Caio com a mesma moeda. Avance e veja onde a segunda tentativa morre.',alt:'Alice com uma moeda de 1 BTC, duas transações que gastam a mesma moeda e um bloco que inclui só a primeira. A segunda fica marcada como inválida.'},
    {t:'data',text:'O documento do Bitcoin diz que assinaturas digitais resolvem parte do problema, mas que a vantagem se perde se ainda for preciso um terceiro de confiança para impedir o gasto duplo. A proposta é resolver isso com uma rede de pares.',source:'bitcoin',date:'2026-10-21'},
-   {t:'p',text:'A rede resolve com duas peças. Cada moeda (UTXO) só pode ser gasta uma vez, e todos os nós conferem isso. E o consenso escolhe uma única ordem: a transação que entrar primeiro na história vale; a outra vira inválida.'},
+   {t:'p',text:'A rede resolve com **duas peças**:'},
+   {t:'list',items:[['Cada moeda gasta uma vez.','Cada moeda (UTXO, um pedaço de bitcoin ainda não gasto) só pode ser usada uma vez, e todos os nós conferem isso.'],['Uma ordem só.','O consenso escolhe uma única ordem: a transação que entrar primeiro na história vale; a outra vira inválida.']]},
    {t:'example',text:'Quem vende um carro e recebe em bitcoin deve esperar confirmações. Se aceitar só a transação na fila, Alice pode tentar mandar outra, gastando a mesma moeda, com taxa maior.'},
    {t:'summary',text:'Cada moeda só pode ser gasta uma vez, e a ordem única da blockchain decide qual gasto vale.'},
    {t:'terms',terms:['Gasto duplo','UTXO','Confirmação']}
@@ -105,7 +106,8 @@ AcademyContent.register({
    {t:'terms',terms:['Halving','Subsídio do bloco']}
   ]},
   {id:'recompensa',title:'Quem paga os mineradores',optional:false,sources:['bitcoin','m4.wiki-btc'],blocks:[
-   {t:'p',text:'O minerador que acha um bloco ganha duas coisas: o subsídio, em bitcoins novos, e as taxas de todas as transações que colocou no bloco. É o que paga a energia e as máquinas.'},
+   {t:'p',text:'O minerador que acha um bloco ganha **duas coisas**, e é isso que paga a energia e as máquinas:'},
+   {t:'list',items:[['Subsídio.','Bitcoins novos, criados naquele bloco. Hoje são 3,125 BTC.'],['Taxas.','O que pagaram todas as transações que ele colocou no bloco.']]},
    {t:'figure',svg:figRecompensa,caption:'O subsídio (violeta) cai à metade a cada era. As taxas (ciano) são ilustrativas e foram ampliadas para aparecer no gráfico.',alt:'Barras por era: a parte do subsídio cai pela metade a cada era, de 50 para 1,5625; uma faixa menor de taxas fica por cima.'},
    {t:'data',text:'O documento do Bitcoin diz que a primeira transação de cada bloco cria moedas novas para quem fez o bloco, um incentivo para apoiar a rede e uma forma de distribuir as moedas sem uma autoridade central.',source:'bitcoin',date:'2026-10-21'},
    {t:'p',text:'Com o subsídio encolhendo, a segurança do Bitcoin vai depender cada vez mais das taxas. Essa transição é um dos debates abertos sobre o futuro da rede.'},
