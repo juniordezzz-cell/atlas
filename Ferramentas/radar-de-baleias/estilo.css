@@ -42,6 +42,12 @@
 .rb-selo{display:inline-block;margin-left:6px;font-size:10.5px;font-weight:600;border-radius:var(--atlas-r-xxs, 4px);padding:1px 6px;vertical-align:1px;font-family:Inter,system-ui,sans-serif}
 .rb-selo--minha{background:rgba(245,185,66,.12);color:var(--amber)}
 .rb-selo--claude{background:rgba(180,156,255,.13);color:#b49cff}
+.rb-selo--certo{background:rgba(52,211,153,.12);color:var(--green)}
+.rb-selo--errado{background:rgba(248,113,113,.12);color:var(--red)}
+.rb-palpite{font-size:13px;background:rgba(180,156,255,.06);border-radius:var(--atlas-r-sm, 8px);padding:8px 10px}
+.rb-palpite p{margin:0 0 4px}
+.rb-palpite p:last-child{margin:0}
+.rb-palpite .rb-selo:not([class*="--"]){background:rgba(255,255,255,.06);color:var(--txt2)}
 .rb-lado{font-weight:600}
 .rb-lado--long{color:var(--green)}
 .rb-lado--short{color:var(--red)}

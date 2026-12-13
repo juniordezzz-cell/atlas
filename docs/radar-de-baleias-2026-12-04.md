@@ -74,3 +74,14 @@ posição (alavancagem @ entrada) quebram em duas linhas. Medido: cabe inteira a
   `removidos[end]` (localStorage `atlas.radar.minhas.removidas.v1`); por carteira vale o que
   aconteceu por último. Celular vazio não apaga o PC. `onSnapshot`: o outro aparelho atualiza
   sozinho com a página aberta. Sem login (modo dev) fica só local. Linha `#mi-nuvem` diz a situação.
+
+## Palpites do Claude com placar (13/12/2026)
+
+- `claude.json` trocou as 7 carteiras de 04/12 por **10 escolhidas em 13/12**, cada uma com
+  `palpite` `{mercado, contra?, direcao: "sobe"|"cai", ref, cenario}`. Também `cenarioGeral` (mostrado
+  no topo da aba) e `conferirEm` (23/12, 02/01 e 12/01: dias 10, 20 e 30).
+- `Radar.placarPalpite(palpite, marcas)` (puro, testado): preço de agora (ou razão `mercado ÷ contra`,
+  ex.: ETH em BTC), variação desde `ref` e se está acertando. O cartão mostra "acertando",
+  "errando" ou "no ponto de partida" (|variação| < 0,05%) e "dia N de 30". Preço vem das marcas da
+  última coleta (~30 min).
+- Para conferir: abrir a aba Do Claude nas datas de `conferirEm` e anotar o placar aqui.

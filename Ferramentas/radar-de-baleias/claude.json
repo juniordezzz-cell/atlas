@@ -1,48 +1,78 @@
 {
-  "comoAtualizar": "Lista mantida pelo Claude a pedido do dono. Cada carteira: end, apelido, motivo (com os números do dia da escolha) e desde (AAAA-MM-DD). Escolha só por dados públicos da Hyperliquid.",
-  "atualizadoEm": "2026-12-04",
+  "comoAtualizar": "Lista mantida pelo Claude a pedido do dono. Cada carteira: end, apelido, motivo (números do dia da escolha), palpite {mercado, contra?, direcao sobe|cai, ref, cenario} e desde (AAAA-MM-DD). O cartão mostra o placar ao vivo; conferir nos dias 10, 20 e 30 (conferirEm). Escolha só por dados públicos da Hyperliquid. Não é recomendação.",
+  "atualizadoEm": "2026-12-13",
+  "cenarioGeral": "13/12/2026, BTC a 47.892 depois de cair de ~60 mil para 43 mil (03 a 05/12). As baleias que mais lucram estão realizando o short de BTC e passando a aposta vendida para ETH, altcoins e índices de ações. Cenário do Claude: BTC de lado entre 45 e 52 mil, ETH mais fraco que BTC, tecnologia (Nasdaq/NVDA) sob pressão.",
+  "conferirEm": ["2026-12-23", "2027-01-02", "2027-01-12"],
   "carteiras": [
-    {
-      "end": "0x7fdafde5cfb5465924316eced2d3715494c517d1",
-      "apelido": "BobbyBigSize",
-      "motivo": "Maior short de BTC entre as baleias em 04/12: US$ 69 mi com 30x, entrada a 53.299. Já lucrou US$ 196 mi desde que começou e US$ 38 mi nos últimos 30 dias. Se ele fechar ou virar, é sinal forte.",
-      "desde": "2026-12-04"
-    },
-    {
-      "end": "0x87f9cd15f5050a9283b8896300f7c8cf69ece2cf",
-      "apelido": "Maior lucro do mês",
-      "motivo": "Maior lucro em 30 dias entre as 2.000 maiores contas (+US$ 55 mi), positivo no dia, na semana e no mês, com a maior conta das baleias ativas (US$ 127 mi). Consistência, não um tiro só.",
-      "desde": "2026-12-04"
-    },
-    {
-      "end": "0x45d26f28196d226497130c4bac709d808fed4029",
-      "apelido": "Top trader do print",
-      "motivo": "+US$ 46,7 mi em 30 dias e +US$ 110 mi desde sempre. É a carteira marcada como top trader no print do Yield Lab que você mandou.",
-      "desde": "2026-12-04"
-    },
     {
       "end": "0xecb63caa47c7c4e77f60f1ce858cf28dc2b82b00",
       "apelido": "Maior lucro da história",
-      "motivo": "Maior lucro acumulado entre as baleias ativas: +US$ 240 mi desde sempre, +US$ 30 mi nos últimos 30 dias. Vale ver o que ela segura nas viradas.",
-      "desde": "2026-12-04"
+      "motivo": "+US$ 246 mi desde sempre, +US$ 24,5 mi em 30 dias, saldo US$ 82 mi. Em 13/12 fechou o short de BTC (tirou US$ 32 mi em duas coletas) e virou: está long de BTC (US$ 3,7 mi a 47.491) e short de ETH (US$ 16 mi, entrada 1.467), SOL (US$ 15 mi) e S&P 500 (US$ 24 mi, 5x). Long BTC + short ETH é, na prática, uma aposta em ETH perdendo para BTC. É a carteira mais importante do radar: quando ela troca de alvo, vale seguir o raciocínio.",
+      "palpite": { "mercado": "ETH", "contra": "BTC", "direcao": "cai", "ref": 0.030947, "cenario": "Ela está dizendo que o fundo do BTC está perto, mas ETH e alts ainda caem mais. Concordo: ETH em BTC mais baixo em 30 dias." },
+      "desde": "2026-12-13"
+    },
+    {
+      "end": "0x7fdafde5cfb5465924316eced2d3715494c517d1",
+      "apelido": "BobbyBigSize",
+      "motivo": "+US$ 204 mi desde sempre, +US$ 35,7 mi em 30 dias. Short de BTC de US$ 49 mi com 30x, entrada a 48.684 (quase no preço), liquidação a 59.977. Ao mesmo tempo long em Anthropic (US$ 16 mi), Apple (US$ 15 mi) e Nasdaq (US$ 14 mi) e short em Google. Hoje reduziu o BTC em US$ 5,7 mi e abriu pequenos shorts em HYPE, ETH e SOL.",
+      "palpite": { "mercado": "BTC", "direcao": "cai", "ref": 47892.5, "cenario": "Reabriu o short perto do preço depois do repique a 50 mil: aposta que o repique acabou. Acho mais provável o BTC ficar abaixo de 47,9 mil do que acima, mas por pouco (lateral)." },
+      "desde": "2026-12-13"
+    },
+    {
+      "end": "0xdf954bbe619273a56e0cfa90dad8382195dc7d72",
+      "apelido": "Vendido de US$ 110 mi",
+      "motivo": "A maior aposta vendida líquida do radar: −US$ 110 mi. Short de ETH US$ 45 mi (25x, entrada 1.854, +US$ 11 mi) e BTC US$ 45 mi (40x, entrada 57.499, +US$ 9 mi). +US$ 32 mi em 30 dias, saldo US$ 51 mi. Não reduziu nada na queda: segura convicto.",
+      "palpite": { "mercado": "ETH", "direcao": "cai", "ref": 1482.15, "cenario": "Quem não realiza lucro depois de −20% está esperando mais. ETH abaixo de 1.482 em 30 dias." },
+      "desde": "2026-12-13"
+    },
+    {
+      "end": "0x45d26f28196d226497130c4bac709d808fed4029",
+      "apelido": "Top trader (short de HYPE perdendo)",
+      "motivo": "+US$ 115 mi desde sempre, +US$ 32 mi em 30 dias. Ganha US$ 25 mi nos shorts de ETH e BTC (entradas 2.444 e 77.002) e perde US$ 14 mi num short de HYPE de US$ 27 mi aberto a 28,79. Long pequeno em S&P e Nasdaq (4x).",
+      "palpite": { "mercado": "HYPE", "direcao": "sobe", "ref": 61.5525, "cenario": "Aqui aposto contra a baleia: HYPE segurou a queda melhor que o resto e a maioria das baleias está vendida nele (só 46% long). Palpite: HYPE acima de 61,55. Se eu errar, ela ganha no único ponto fraco dela." },
+      "desde": "2026-12-13"
     },
     {
       "end": "0x218a65e21eddeece7a9df38c6bbdd89f692b7da2",
-      "apelido": "Short desde 78 mil",
-      "motivo": "Short de BTC de US$ 42 mi aberto a 78.440, com só 8x: pegou a queda inteira (+US$ 25,7 mi aberto em 04/12). Quando uma posição assim realiza, costuma marcar fim de movimento.",
-      "desde": "2026-12-04"
+      "apelido": "Short de 71 mil que aumentou",
+      "motivo": "Short de BTC de US$ 53 mi, entrada média 71.629, 8x, +US$ 26 mi aberto. Em 11/12 ainda aumentou US$ 7 mi a 46.805. Saldo de só US$ 12 mi: liquidação a 57.358 (20% acima).",
+      "palpite": { "mercado": "BTC", "direcao": "cai", "ref": 52700, "cenario": "Aumentar perto do fundo com conta pequena é coragem ou teimosia. Palpite: BTC não passa de 52.700 (+10%); se passar, essa carteira vira o primeiro alerta de virada." },
+      "desde": "2026-12-13"
     },
     {
-      "end": "0x64b766b07362405a9cc19c2226490f3015929da9",
-      "apelido": "Maior long de BTC (contraponto)",
-      "motivo": "O outro lado: maior long de BTC em 04/12 (US$ 58 mi com 39x, entrada a 52.436) e −US$ 24,8 mi em 30 dias. Alavancagem alta perto do preço: acompanhar risco de liquidação, não para copiar.",
-      "desde": "2026-12-04"
+      "end": "0x15a4f009bb324a3fb9e36137136b201e3fe0dfdb",
+      "apelido": "Nasdaq vendido (aposta nova)",
+      "motivo": "+US$ 16,7 mi em 30 dias, +US$ 45 mi desde sempre. Short de ETH US$ 44,5 mi desde 2.283 (+US$ 24 mi) e, em 11/12, abriu do zero um short de Nasdaq (XYZ100) de US$ 26,4 mi com 20x a 26.377. Do outro lado: 0xfc667a…ca06 comprou US$ 24,6 mi de Nasdaq na mesma hora.",
+      "palpite": { "mercado": "xyz:XYZ100", "direcao": "cai", "ref": 26423, "cenario": "Lucro grande no cripto indo para short de tecnologia; várias baleias estão vendidas em NVDA também. Palpite: Nasdaq abaixo de 26.423 em 30 dias." },
+      "desde": "2026-12-13"
     },
     {
-      "end": "0x8af700ba841f30e0a3fcb0ee4c4a9d223e1efa05",
-      "apelido": "Termômetro do S&P 500",
-      "motivo": "Long de US$ 41 mi no SP500 (mercado XYZ) com histórico de +US$ 73 mi desde sempre. Ajuda a ler se o dinheiro grande está apostando em ações junto ou contra o cripto.",
-      "desde": "2026-12-04"
+      "end": "0x024294c53a69c1e6b39810b3fac87385752fffa1",
+      "apelido": "Anthropic contra NVIDIA",
+      "motivo": "Long Anthropic (ANT) US$ 35 mi desde 99,76 (+US$ 6,1 mi) e short NVIDIA US$ 31 mi desde 139,49 (+US$ 2,7 mi): a troca de quem ganha na IA. +US$ 28 mi desde sempre. Outra baleia (0xfe7c…e7ae) faz o mesmo par com US$ 26 mi × US$ 29 mi. Aviso: o Claude é feito pela Anthropic; leia esta escolha com esse filtro.",
+      "palpite": { "mercado": "xyz:ANT", "contra": "xyz:NVDA", "direcao": "sobe", "ref": 0.94036, "cenario": "Duas baleias grandes no mesmo par e as duas ganhando. Palpite: ANT em NVDA acima de 0,9404 em 30 dias." },
+      "desde": "2026-12-13"
+    },
+    {
+      "end": "0x77375a8c9d13bf79afb2a87f1b0ac1dfd5f5bf66",
+      "apelido": "Montando short de AAVE e XMR",
+      "motivo": "+US$ 58,7 mi desde sempre, saldo US$ 43,7 mi e pouca exposição (US$ 13 mi): escolhe a dedo. Há 3 dias aumenta em toda coleta o short de AAVE (agora US$ 6 mi, 10x, entrada 93,53) e de Monero (US$ 2,3 mi).",
+      "palpite": { "mercado": "AAVE", "direcao": "cai", "ref": 90.255, "cenario": "Quem monta aos poucos tem tese, não susto. Palpite: AAVE abaixo de 90,26 em 30 dias." },
+      "desde": "2026-12-13"
+    },
+    {
+      "end": "0xfc27136e42af1732ddc9ce2605ea9bff1b959d9d",
+      "apelido": "Petróleo comprado",
+      "motivo": "+US$ 23,8 mi em 30 dias, +US$ 49 mi desde sempre, mas −US$ 8,5 mi na semana. Long de Brent de US$ 21,8 mi com 20x desde 90,19 (−US$ 1,9 mi agora). Hoje tirou US$ 7,9 mi do short de BTC.",
+      "palpite": { "mercado": "xyz:BRENTOIL", "direcao": "sobe", "ref": 83.0395, "cenario": "Aposta fora do cripto e contra a maré (está perdendo). Palpite fraco: Brent acima de 83 em 30 dias. É a que mais pode dar errado." },
+      "desde": "2026-12-13"
+    },
+    {
+      "end": "0x015354106478dda69c4aae3c0cf801290b738052",
+      "apelido": "Comprador de fundo (2x)",
+      "motivo": "O contraponto: long de BTC de US$ 11,3 mi com só 2x, entrada 45.563, liquidação a 15.880 (não quebra). Saldo US$ 12 mi, +US$ 15 mi desde sempre. Comprou perto do fundo como quem compra à vista, sem pressa.",
+      "palpite": { "mercado": "BTC", "direcao": "sobe", "ref": 45563.3, "cenario": "Combina com o meu cenário de BTC de lado: o fundo de 43 mil segura. Palpite: BTC acima de 45.563 em 30 dias (pode valer junto com o palpite do BobbyBigSize)." },
+      "desde": "2026-12-13"
     }
   ]
 }

@@ -231,7 +231,21 @@
     };
   }
 
+  /* Palpite do Claude (13/12/2026): {mercado, contra?, direcao:"sobe"|"cai", ref}.
+     Com "contra", o preço é a razão mercado ÷ contra (ex.: ETH em BTC).
+     Devolve o preço de agora, a variação desde a referência e se o palpite
+     está acertando; null quando falta preço. */
+  function placarPalpite(p, marcas) {
+    if (!p || !marcas) return null;
+    var a = numOuNulo(marcas[p.mercado]), ref = numOuNulo(p.ref);
+    if (a == null || ref == null || ref <= 0) return null;
+    if (p.contra) { var b = numOuNulo(marcas[p.contra]); if (b == null || b <= 0) return null; a = a / b; }
+    var variacao = (a - ref) / ref * 100;
+    return { atual: a, variacao: variacao, acertando: p.direcao === "cai" ? a < ref : a > ref };
+  }
+
   return {
+    placarPalpite: placarPalpite,
     juntarMinhas: juntarMinhas,
     compactarFoto: compactarFoto, expandirFoto: expandirFoto,
     normalizarEndereco: normalizarEndereco, dexDe: dexDe, ehXyz: ehXyz, rotuloMoeda: rotuloMoeda,

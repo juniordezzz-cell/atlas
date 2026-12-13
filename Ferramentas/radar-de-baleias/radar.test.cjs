@@ -173,3 +173,15 @@ test("juntarMinhas: une os dois aparelhos, remoção mais nova vence, vazio não
   assert.equal(ap.itens[0].apelido, "novo");
   assert.deepEqual(R.juntarMinhas(null, undefined), { itens: [], removidos: {} });
 });
+
+test("placarPalpite mede o palpite contra o preço de agora", () => {
+  const cai = R.placarPalpite({ mercado: "BTC", direcao: "cai", ref: 50000 }, { BTC: 45000 });
+  assert.equal(cai.acertando, true);
+  assert.equal(Math.round(cai.variacao), -10);
+  assert.equal(R.placarPalpite({ mercado: "BTC", direcao: "sobe", ref: 50000 }, { BTC: 45000 }).acertando, false);
+  const par = R.placarPalpite({ mercado: "ETH", contra: "BTC", direcao: "cai", ref: 0.03 }, { ETH: 1400, BTC: 50000 });
+  assert.equal(par.acertando, true);
+  assert.equal(par.atual, 0.028);
+  assert.equal(R.placarPalpite({ mercado: "ETH", direcao: "cai", ref: 1 }, {}), null);
+  assert.equal(R.placarPalpite({ mercado: "ETH", contra: "BTC", direcao: "cai", ref: 1 }, { ETH: 1 }), null);
+});

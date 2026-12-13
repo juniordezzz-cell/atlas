@@ -141,7 +141,7 @@
       if (mov && mov.eventos) S.eventos = mov.eventos;
       if (cl) {
         S.claude = (cl.carteiras || []).map(function (c) { return Object.assign({}, c, { end: R.normalizarEndereco(c.end) }); }).filter(function (c) { return c.end; });
-        S.claudeEm = cl.atualizadoEm || null;
+        S.claudeEm = cl.atualizadoEm || null; S.claudeCenario = cl.cenarioGeral || "";
       }
       if (S.fotoOk && !S.resumo.some(function (x) { return x.coin === S.mercado; }) && S.resumo[0]) S.mercado = S.resumo[0].coin;
       foto();
@@ -285,10 +285,26 @@
     }).join("");
   }
 
+  /* Palpite do Claude: o cenário escrito, o preço de referência e o placar de agora. */
+  function palpiteHtml(c) {
+    var p = c.palpite, r = R.placarPalpite(p, S.marcas);
+    var rotulo = moeda(p.mercado) + (p.contra ? " em " + moeda(p.contra) : "");
+    var fmt = function (v) { return p.contra ? Number(v).toPrecision(4).replace(".", ",") : preco(v); };
+    var dias = c.desde ? Math.floor((Date.now() - Date.parse(c.desde + "T12:00:00Z")) / 864e5) : null;
+    return '<div class="rb-palpite">' +
+      (p.cenario ? "<p><b>Cenário do Claude:</b> " + esc(p.cenario) + "</p>" : "") +
+      "<p><b>Palpite:</b> " + rotulo + " " + (p.direcao === "cai" ? "abaixo de" : "acima de") + ' <span class="num">' + fmt(p.ref) + "</span>" +
+      (r ? ' · agora <span class="num">' + fmt(r.atual) + '</span> <span class="num ' + classe(p.direcao === "cai" ? -r.variacao : r.variacao) + '">(' +
+        (r.variacao >= 0 ? "+" : "") + r.variacao.toFixed(1).replace(".", ",") + "%)</span> " +
+        (Math.abs(r.variacao) < 0.05 ? '<span class="rb-selo">no ponto de partida</span>' :
+          '<span class="rb-selo ' + (r.acertando ? "rb-selo--certo" : "rb-selo--errado") + '">' + (r.acertando ? "acertando" : "errando") + "</span>") : "") +
+      (dias != null ? ' <span class="rb-mut">· dia ' + dias + " de 30 (confere nos dias 10, 20 e 30)</span>" : "") + "</p></div>";
+  }
+
   /* ---------------- Minhas / Do Claude ---------------- */
   function cartoes(qual) {
     var lista = qual === "minhas" ? S.minhas : S.claude, alvo = $(qual === "minhas" ? "mi-lista" : "cl-lista");
-    if (qual === "claude") $("cl-atualizada").textContent = S.claudeEm ? "Lista atualizada em " + S.claudeEm.split("-").reverse().join("/") + "." : "";
+    if (qual === "claude") $("cl-atualizada").textContent = (S.claudeEm ? "Lista atualizada em " + S.claudeEm.split("-").reverse().join("/") + ". " : "") + (S.claudeCenario || "");
     if (!lista.length) {
       alvo.innerHTML = '<div class="calc-vazio">' + (qual === "minhas" ?
         "<b>Primeiros passos.</b> Marque a estrela ☆ de uma carteira (no Panorama, em Movimentos, no Do Claude ou na ficha) ou cole um endereço acima. O radar passa a conferir essa carteira a cada minuto enquanto esta aba estiver aberta." :
@@ -306,6 +322,7 @@
       return '<article class="rb-cartao">' +
         "<header>" + nomeCarteira(c.end) + (qual === "minhas" ? '<button type="button" class="btn btn--link" data-tirar="' + esc(c.end) + '">Tirar</button>' : botaoEstrela(c.end)) + "</header>" +
         (c.motivo ? '<p class="rb-motivo">' + esc(c.motivo) + "</p>" : "") +
+        (c.palpite ? palpiteHtml(c) : "") +
         corpo +
         '<footer class="rb-mut">' + (b ? "Saldo " + usd(b.saldo) + " · 30 dias " + usd(b.pnl.mes, true) : "Fora das 2.000 maiores") +
           (v ? " · lido " + atras(v.t) : "") + (c.desde ? " · desde " + esc(String(c.desde).split("-").reverse().join("/")) : "") + "</footer></article>";
