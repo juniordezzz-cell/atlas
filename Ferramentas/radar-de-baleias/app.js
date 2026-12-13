@@ -66,7 +66,7 @@
   /* ---------------- estado ---------------- */
   var S = {
     baleias: {}, posicoes: [], resumo: [], marcas: {}, eventos: [], geradoEm: null, fotoOk: false,
-    claude: [], claudeEm: null, minhas: lerMinhas(), removidas: lerRemovidas(),
+    claude: [], claudeEm: null, claudeConferir: [], minhas: lerMinhas(), removidas: lerRemovidas(),
     aba: "panorama", mercado: "BTC", lado: "todos", min: 100000, ordem: { col: "valor", dir: -1 }, mostrar: LINHAS_POR_VEZ,
     mv: { mercado: "", tipo: "", min: 500000, acomp: false },
     vivo: {} /* end → {posicoes, t} lido ao vivo nas abas Minhas/Do Claude */
@@ -141,7 +141,7 @@
       if (mov && mov.eventos) S.eventos = mov.eventos;
       if (cl) {
         S.claude = (cl.carteiras || []).map(function (c) { return Object.assign({}, c, { end: R.normalizarEndereco(c.end) }); }).filter(function (c) { return c.end; });
-        S.claudeEm = cl.atualizadoEm || null; S.claudeCenario = cl.cenarioGeral || "";
+        S.claudeEm = cl.atualizadoEm || null; S.claudeCenario = cl.cenarioGeral || ""; S.claudeConferir = cl.conferirEm || [];
       }
       if (S.fotoOk && !S.resumo.some(function (x) { return x.coin === S.mercado; }) && S.resumo[0]) S.mercado = S.resumo[0].coin;
       foto();
@@ -177,7 +177,7 @@
     if (S.aba === "panorama") panorama();
     else if (S.aba === "movimentos") movimentos();
     else if (S.aba === "minhas") cartoes("minhas");
-    else cartoes("claude");
+    else { placarClaude(); cartoes("claude"); }
     aplicarIcones();
   }
 
@@ -299,6 +299,72 @@
         (Math.abs(r.variacao) < 0.05 ? '<span class="rb-selo">no ponto de partida</span>' :
           '<span class="rb-selo ' + (r.acertando ? "rb-selo--certo" : "rb-selo--errado") + '">' + (r.acertando ? "acertando" : "errando") + "</span>") : "") +
       (dias != null ? ' <span class="rb-mut">· dia ' + dias + " de 30 (confere nos dias 10, 20 e 30)</span>" : "") + "</p></div>";
+  }
+
+  /* Placar do Claude (13/12/2026): uma linha por carteira com a posição dela no
+     mercado do palpite, o palpite em frase, o preço do dia da escolha, o de agora
+     e o resultado nos dias 10, 20 e 30 (fechamento diário da Hyperliquid). */
+  var velasPalpite = {}, pedindoVelas = {};
+  function fechamentoPalpite(p, dia) {
+    var a = R.fechamentoNoDia(velasPalpite[p.mercado], dia);
+    if (a == null) return null;
+    if (!p.contra) return a;
+    var b = R.fechamentoNoDia(velasPalpite[p.contra], dia);
+    return b ? a / b : null;
+  }
+  function pedirVelasPalpites() {
+    if (!H || !S.claudeConferir.length) return;
+    var primeiro = Date.parse(S.claudeConferir[0] + "T00:00:00Z");
+    if (Date.now() < primeiro + 86400000) return; /* nenhum dia de conferência acabou ainda */
+    var mercados = {};
+    S.claude.forEach(function (c) { if (c.palpite) { mercados[c.palpite.mercado] = 1; if (c.palpite.contra) mercados[c.palpite.contra] = 1; } });
+    Object.keys(mercados).forEach(function (m) {
+      if (velasPalpite[m] || pedindoVelas[m]) return;
+      pedindoVelas[m] = 1;
+      H.velas(m, "1d", primeiro - 86400000, Date.now()).then(function (v) { velasPalpite[m] = v; if (S.aba === "claude") desenhar(); })
+        .catch(function () { /* tenta de novo na próxima abertura */ }).then(function () { pedindoVelas[m] = 0; });
+    });
+  }
+  function fmtPalpite(p, v) { return v == null ? "–" : p.contra ? Number(v).toPrecision(4).replace(".", ",") : preco(v); }
+  function dataBr(d) { return String(d).split("-").reverse().join("/"); }
+  function placarClaude() {
+    var alvo = $("cl-placar");
+    var linhas = S.claude.filter(function (c) { return c.palpite; });
+    if (!linhas.length) { alvo.innerHTML = ""; return; }
+    pedirVelasPalpites();
+    var dias = S.claudeConferir, certos = 0, conferidos = 0;
+    var corpo = linhas.map(function (c) {
+      var p = c.palpite, v = S.vivo[c.end], ps = v ? v.posicoes : S.posicoes.filter(function (x) { return x.end === c.end; });
+      var minhas = ps.filter(function (x) { return x.coin === p.mercado || x.coin === p.contra; });
+      var pos = !minhas.length ? '<span class="rb-mut">' + (v ? "Sem posição neste mercado agora" : "Lendo…") + "</span>" :
+        minhas.map(function (x) {
+          return '<span class="rb-lado rb-lado--' + x.lado + '">' + (x.lado === "long" ? "Long" : "Short") + "</span> " + moeda(x.coin) +
+            ' <span class="num">' + usd(x.valor) + "</span>" +
+            '<span class="rb-mut"> · entrada ' + preco(x.entrada) + (x.alav ? " · " + x.alav + "x" : "") + "</span>" +
+            ' <span class="num ' + classe(x.pnl) + '">' + usd(x.pnl, true) + "</span>";
+        }).join("<br>");
+      var r = R.placarPalpite(p, S.marcas);
+      var agora = !r ? "–" : '<span class="num">' + fmtPalpite(p, r.atual) + '</span> <span class="num ' + classe(p.direcao === "cai" ? -r.variacao : r.variacao) + '">' + pct(r.variacao, true) + "</span><br>" +
+        (Math.abs(r.variacao) < 0.05 ? '<span class="rb-selo">no ponto de partida</span>' :
+          '<span class="rb-selo ' + (r.acertando ? "rb-selo--certo" : "rb-selo--errado") + '">' + (r.acertando ? "acertando" : "errando") + "</span>");
+      var checks = dias.map(function (d) {
+        var f = fechamentoPalpite(p, d), a = f == null ? null : R.avaliarPalpite(p, f);
+        if (!a) return '<td class="rb-dia rb-mut">' + (Date.now() < Date.parse(d + "T00:00:00Z") + 86400000 ? "aguarda" : "–") + "</td>";
+        conferidos++; if (a.acertando) certos++;
+        return '<td class="rb-dia"><span class="rb-dia__marca ' + (a.acertando ? "pos" : "neg") + '">' + (a.acertando ? "✓" : "✗") + '</span> <span class="num">' + fmtPalpite(p, f) + "</span></td>";
+      }).join("");
+      return "<tr><td>" + nomeCarteira(c.end) + "</td><td>" + pos + "</td>" +
+        '<td class="rb-frase"><b>' + esc(p.frase || "") + "</b>" +
+          '<span class="rb-selo ' + (p.comBaleia === false ? "rb-selo--contra" : "rb-selo--junto") + '">' + (p.comBaleia === false ? "contra a baleia" : "junto com a baleia") + "</span></td>" +
+        '<td class="num">' + fmtPalpite(p, p.ref) + "</td><td>" + agora + "</td>" + checks + "</tr>";
+    }).join("");
+    alvo.innerHTML = '<div class="rb-placar-cab"><h2>Placar do Claude</h2><p class="rb-mut">' +
+      (conferidos ? "<b>" + certos + " de " + conferidos + "</b> conferências certas até agora." : "Nenhuma conferência ainda: a primeira é em " + (dias[0] ? dataBr(dias[0]) : "–") + ".") +
+      " O palpite é sobre o preço, não sobre o lucro da carteira. Não é recomendação.</p></div>" +
+      '<div class="tabela rb-tabela rb-placar"><table><thead><tr><th>Carteira</th><th>Posição dela nesse mercado (agora)</th><th>Meu palpite</th><th>Preço em ' +
+      (S.claudeEm ? dataBr(S.claudeEm).slice(0, 5) : "–") + "</th><th>Agora</th>" +
+      dias.map(function (d, i) { return "<th>Dia " + (i + 1) * 10 + "<br><small>" + dataBr(d).slice(0, 5) + "</small></th>"; }).join("") +
+      "</tr></thead><tbody>" + corpo + "</tbody></table></div>";
   }
 
   /* ---------------- Minhas / Do Claude ---------------- */

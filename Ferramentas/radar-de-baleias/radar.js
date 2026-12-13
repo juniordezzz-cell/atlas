@@ -237,15 +237,29 @@
      está acertando; null quando falta preço. */
   function placarPalpite(p, marcas) {
     if (!p || !marcas) return null;
-    var a = numOuNulo(marcas[p.mercado]), ref = numOuNulo(p.ref);
-    if (a == null || ref == null || ref <= 0) return null;
+    var a = numOuNulo(marcas[p.mercado]);
+    if (a == null) return null;
     if (p.contra) { var b = numOuNulo(marcas[p.contra]); if (b == null || b <= 0) return null; a = a / b; }
+    return avaliarPalpite(p, a);
+  }
+  /* Mesmo placar para um valor já conhecido (ex.: fechamento do dia 10). */
+  function avaliarPalpite(p, valor) {
+    var a = numOuNulo(valor), ref = numOuNulo(p && p.ref);
+    if (a == null || ref == null || ref <= 0) return null;
     var variacao = (a - ref) / ref * 100;
     return { atual: a, variacao: variacao, acertando: p.direcao === "cai" ? a < ref : a > ref };
   }
+  /* Fechamento da vela diária (UTC) do dia "AAAA-MM-DD", só se o dia já acabou.
+     velas: [{time (s), close}] como devolve o provedor. */
+  function fechamentoNoDia(velas, dia, agoraMs) {
+    var ini = Date.parse(dia + "T00:00:00Z");
+    if (!isFinite(ini) || (agoraMs || Date.now()) < ini + 86400000) return null;
+    var v = (velas || []).find(function (x) { return x.time * 1000 === ini; });
+    return v ? numOuNulo(v.close) : null;
+  }
 
   return {
-    placarPalpite: placarPalpite,
+    placarPalpite: placarPalpite, avaliarPalpite: avaliarPalpite, fechamentoNoDia: fechamentoNoDia,
     juntarMinhas: juntarMinhas,
     compactarFoto: compactarFoto, expandirFoto: expandirFoto,
     normalizarEndereco: normalizarEndereco, dexDe: dexDe, ehXyz: ehXyz, rotuloMoeda: rotuloMoeda,

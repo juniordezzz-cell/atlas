@@ -185,3 +185,12 @@ test("placarPalpite mede o palpite contra o preço de agora", () => {
   assert.equal(R.placarPalpite({ mercado: "ETH", direcao: "cai", ref: 1 }, {}), null);
   assert.equal(R.placarPalpite({ mercado: "ETH", contra: "BTC", direcao: "cai", ref: 1 }, { ETH: 1 }), null);
 });
+
+test("fechamentoNoDia só devolve o dia já encerrado", () => {
+  const ini = Date.parse("2026-12-23T00:00:00Z") / 1000;
+  const velas = [{ time: ini - 86400, close: 1 }, { time: ini, close: 2 }];
+  assert.equal(R.fechamentoNoDia(velas, "2026-12-23", Date.parse("2026-12-24T00:00:01Z")), 2);
+  assert.equal(R.fechamentoNoDia(velas, "2026-12-23", Date.parse("2026-12-23T20:00:00Z")), null);
+  assert.equal(R.fechamentoNoDia(velas, "2026-12-25", Date.parse("2027-01-01T00:00:00Z")), null);
+  assert.equal(R.avaliarPalpite({ direcao: "sobe", ref: 10 }, 12).acertando, true);
+});

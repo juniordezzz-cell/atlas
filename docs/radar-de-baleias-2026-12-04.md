@@ -85,3 +85,10 @@ posição (alavancagem @ entrada) quebram em duas linhas. Medido: cabe inteira a
   "errando" ou "no ponto de partida" (|variação| < 0,05%) e "dia N de 30". Preço vem das marcas da
   última coleta (~30 min).
 - Para conferir: abrir a aba Do Claude nas datas de `conferirEm` e anotar o placar aqui.
+- **Placar do Claude** (mesmo dia, pedido do dono: "não dá pra entender"): tabela no topo da aba Do
+  Claude (`placarClaude` em `app.js`, `#cl-placar`). Colunas: carteira · posição dela no mercado do
+  palpite (ao vivo, com entrada, alavancagem e PnL) · palpite em frase (`palpite.frase`, "Acho que
+  o ETH vai estar abaixo de US$ 1.482 em 12/01") com selo "junto com/contra a baleia"
+  (`palpite.comBaleia`) · preço do dia da escolha · agora · Dia 10/20/30. As colunas dos dias se
+  preenchem sozinhas com o fechamento diário UTC (`Radar.fechamentoNoDia` + `H.velas(…, "1d")`,
+  só depois que o dia acaba) e o topo soma "N de M conferências certas". Os cartões continuam abaixo.
