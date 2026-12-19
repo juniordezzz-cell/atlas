@@ -12,7 +12,6 @@
 
   function ler(id) { return C.lerNumero($(id).value); }
   function usd(v) { return (v < 0 ? '−' : '') + 'US$ ' + Math.abs(v).toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: Math.abs(v) < 1 && v !== 0 ? 6 : 2 }); }
-  function brl(v) { return (v < 0 ? '−' : '') + 'R$ ' + Math.abs(v).toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
   function campo(id, v) { $(id).value = v == null ? '' : C.numeroCampo(+(+v).toPrecision(10)); }
   function linkSeguro(u) { return /^https:\/\//.test(u || '') ? u : ''; }
   function status(t) { $('lc-status').textContent = t || ''; }
@@ -41,32 +40,35 @@
   /* ---------- conta ---------- */
   function calcular() {
     var qtd = ler('lc-qtd'), compra = ler('lc-compra'), venda = ler('lc-venda');
-    var taxa = ler('lc-taxa') || 0, dolar = ler('lc-dolar') || 0, outras = ler('lc-outras') || 0;
+    var taxa = ler('lc-taxa') || 0, outras = ler('lc-outras') || 0;
     if (!(qtd > 0) || !(compra > 0) || !(venda > 0)) {
       /* ao vivo: sem os três números, o lado do resultado explica o que falta */
       $('lc-erro').hidden = true; $('lc-resultado').hidden = true; $('lc-vazio').hidden = false; return;
     }
     $('lc-erro').hidden = true; $('lc-vazio').hidden = true;
     var R = C.lucroOperacao({ quantidade: qtd, precoCompra: compra, precoVenda: venda, taxaPct: taxa });
-    var lucroBRL = R.lucro * dolar;
-    var ir = C.impostoCripto({ lucroBRL: lucroBRL, vendasMesBRL: R.recebido * dolar + outras, custodia: $('lc-custodia').value });
+    /* Tudo em dólar (19/12/2026). A cotação só entra por dentro, para
+       comparar as vendas do mês com o limite legal de R$ 35 mil; o imposto
+       volta para dólar com a mesma cotação, então nenhum valor aparece em reais. */
+    var vendasMes = R.recebido + outras;
+    var ir = C.impostoCripto({ lucroBRL: R.lucro * dolar, vendasMesBRL: vendasMes * dolar, custodia: $('lc-custodia').value });
+    var imposto = ir.imposto / dolar;
     var empate = C.precoEmpate(compra, taxa);
 
     $('lc-resultado').hidden = false;
     var el = $('lc-r-lucro'); el.textContent = usd(R.lucro); el.className = 'res__valor ' + (R.lucro >= 0 ? 'pos' : 'neg');
-    $('lc-r-lucro-brl').textContent = brl(lucroBRL);
     var p = $('lc-r-pct'); p.textContent = (R.lucroPct >= 0 ? '+' : '') + R.lucroPct.toLocaleString('pt-BR', { maximumFractionDigits: 2 }) + '%'; p.className = 'res__valor ' + (R.lucroPct >= 0 ? 'pos' : 'neg');
     $('lc-r-inv').textContent = usd(R.investido);
     $('lc-r-out').textContent = usd(R.recebido);
     $('lc-r-taxas').textContent = usd(R.taxas);
     $('lc-r-empate').textContent = empate == null ? '—' : usd(empate);
-    $('lc-r-ir').textContent = brl(ir.imposto);
-    $('lc-r-sobra').textContent = brl(lucroBRL - ir.imposto);
-    var vendasMes = R.recebido * dolar + outras, nota;
-    if (lucroBRL <= 0) nota = 'Sem lucro, sem imposto. Na exchange brasileira, o prejuízo pode abater lucros futuros.';
-    else if ($('lc-custodia').value === 'ext') nota = '15% sobre o lucro, declarado no ano seguinte (Lei 14.754/2023). Exchange estrangeira não tem a isenção dos R$ 35 mil.';
-    else if (ir.isento) nota = 'Isento: as vendas do mês somam ' + brl(vendasMes) + ', até R$ 35 mil. Declare na ficha de bens.';
-    else nota = 'As vendas do mês somam ' + brl(vendasMes) + ', acima de R$ 35 mil: alíquota de ' + (ir.aliquota * 100).toLocaleString('pt-BR', { maximumFractionDigits: 2 }) + '%. DARF código 4600, até o último dia útil do mês seguinte.';
+    $('lc-r-ir').textContent = usd(imposto);
+    $('lc-r-sobra').textContent = usd(R.lucro - imposto);
+    var nota;
+    if (R.lucro <= 0) nota = 'Sem lucro, sem imposto. Na exchange brasileira, o prejuízo pode abater lucros futuros.';
+    else if ($('lc-custodia').value === 'ext') nota = '15% sobre o lucro, declarado no ano seguinte (Lei 14.754/2023). Exchange estrangeira não tem a isenção de vendas até R$ 35 mil no mês.';
+    else if (ir.isento) nota = 'Isento: as vendas do mês somam ' + usd(vendasMes) + ', abaixo do limite de R$ 35 mil (' + usd(limiteUSD()) + '). Declare na ficha de bens.';
+    else nota = 'As vendas do mês somam ' + usd(vendasMes) + ', acima do limite de R$ 35 mil (' + usd(limiteUSD()) + '): alíquota de ' + (ir.aliquota * 100).toLocaleString('pt-BR', { maximumFractionDigits: 2 }) + '%. DARF código 4600, até o último dia útil do mês seguinte.';
     $('lc-r-ir-nota').textContent = nota;
   }
   $('lc-calcular').addEventListener('click', calcular);
@@ -80,16 +82,18 @@
     $('lc-ficha').hidden = true; token = null; calcular();
   });
 
-  /* ---------- dólar em reais (câmbio do roteador) ---------- */
+  /* ---------- cotação só para o limite legal de R$ 35 mil ---------- */
+  var dolar = 5.5;
+  function limiteUSD() { return 35000 / dolar; }
+  function mostrarLimite(extra) {
+    $('lc-limite').textContent = 'Isenção: vendas de até R$ 35 mil no mês, cerca de ' + usd(limiteUSD()) + (extra || '') + '.';
+  }
+  mostrarLimite(' (cotação aproximada)');
   AtlasDados.cambio().then(function (c) {
-    $('lc-dolar-fonte').textContent = (c.salvo ? 'Cotação guardada de ' : 'Cotação ' + c.fonte + ', ') + AtlasDados.quandoTexto(c.quando) + '.';
-    if ($('lc-dolar').dataset.mexido) return;
-    campo('lc-dolar', +c.por.brl.toFixed(4));
+    dolar = c.por.brl;
+    mostrarLimite(' pela cotação ' + (c.salvo ? 'guardada de ' : c.fonte + ', ') + AtlasDados.quandoTexto(c.quando));
     if (!$('lc-resultado').hidden) calcular();
-  }).catch(function () {
-    $('lc-dolar-fonte').textContent = 'Sem cotação do dólar agora: confira o valor (R$ 5,50 é só um ponto de partida).';
-  });
-  $('lc-dolar').addEventListener('input', function () { this.dataset.mexido = '1'; });
+  }).catch(function () {});
 
   /* ---------- vindo da Escada: ?compra=&venda=&qtd=&token= ---------- */
   var q = new URLSearchParams(location.search);

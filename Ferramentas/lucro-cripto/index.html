@@ -54,10 +54,9 @@
       <div class="campo"><label for="lc-taxa">Taxa da exchange (% por operação)</label><input id="lc-taxa" inputmode="decimal" value="0,1"></div>
       <div class="campo"><label for="lc-compra">Preço de compra (US$)</label><input id="lc-compra" inputmode="decimal" placeholder="Preço pago"></div>
       <div class="campo"><label for="lc-venda">Preço de venda (US$)</label><input id="lc-venda" inputmode="decimal" placeholder="Preço de saída"></div>
-      <div class="campo"><label for="lc-dolar">Dólar em reais (R$)</label><input id="lc-dolar" inputmode="decimal" value="5,50"><p class="dica" id="lc-dolar-fonte">Buscando a cotação…</p></div>
       <div class="campo"><label for="lc-custodia">Onde a cripto está</label>
         <select id="lc-custodia"><option value="br">Exchange brasileira ou carteira própria</option><option value="ext">Exchange estrangeira</option></select></div>
-      <div class="campo"><label for="lc-outras">Outras vendas de cripto no mesmo mês (R$)</label><input id="lc-outras" inputmode="decimal" value="0"></div>
+      <div class="campo"><label for="lc-outras">Outras vendas de cripto no mesmo mês (US$)</label><input id="lc-outras" inputmode="decimal" value="0"><p class="dica" id="lc-limite">Isenção: vendas de até R$ 35 mil no mês.</p></div>
     </div>
     <p class="dica">Taxa comum: 0,1% na Binance e na Bybit, 0,05% na BingX. A taxa é cobrada na compra e de novo na venda.</p>
     <div class="acoes">
@@ -74,11 +73,10 @@
     <p class="exemplo-nota" id="lc-ex"><span class="exemplo">exemplo</span> Valores de exemplo. Troque pelos seus números: o resultado muda na hora.</p>
     <div class="resultados">
       <div class="res res--destaque"><div class="res__rotulo">Lucro líquido (US$)</div><div class="res__valor" id="lc-r-lucro">—</div></div>
-      <div class="res"><div class="res__rotulo">Lucro em reais</div><div class="res__valor" id="lc-r-lucro-brl">—</div></div>
       <div class="res"><div class="res__rotulo">Variação líquida</div><div class="res__valor" id="lc-r-pct">—</div></div>
+      <div class="res"><div class="res__rotulo">Taxas pagas</div><div class="res__valor" id="lc-r-taxas">—</div></div>
       <div class="res"><div class="res__rotulo">Valor investido</div><div class="res__valor" id="lc-r-inv">—</div><div class="res__nota">compra + taxa da compra</div></div>
       <div class="res"><div class="res__rotulo">Valor de saída</div><div class="res__valor" id="lc-r-out">—</div><div class="res__nota">venda − taxa da venda</div></div>
-      <div class="res"><div class="res__rotulo">Taxas pagas</div><div class="res__valor" id="lc-r-taxas">—</div></div>
       <div class="res"><div class="res__rotulo">Preço para empatar</div><div class="res__valor" id="lc-r-empate">—</div><div class="res__nota">Vendendo abaixo disso, as taxas comem o lucro.</div></div>
       <div class="res"><div class="res__rotulo">Imposto estimado</div><div class="res__valor" id="lc-r-ir">—</div><div class="res__nota" id="lc-r-ir-nota"></div></div>
       <div class="res res--bom"><div class="res__rotulo">Sobra depois do imposto</div><div class="res__valor" id="lc-r-sobra">—</div></div>
@@ -104,7 +102,7 @@
 <script src="../../core/atlas-dados.js?v=1"></script>
 <script src="../_comum/calculos.js?v=1"></script>
 <script src="../_comum/busca-token.js?v=2"></script>
-<script src="app.js?v=3"></script>
+<script src="app.js?v=4"></script>
 <script src="../../core/ui/atlas-shell.js"></script>
 </body>
 </html>
