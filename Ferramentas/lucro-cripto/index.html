@@ -72,15 +72,17 @@
   <div id="lc-resultado">
     <p class="exemplo-nota" id="lc-ex"><span class="exemplo">exemplo</span> Valores de exemplo. Troque pelos seus números: o resultado muda na hora.</p>
     <div class="resultados">
-      <div class="res res--destaque"><div class="res__rotulo">Lucro líquido (US$)</div><div class="res__valor" id="lc-r-lucro">—</div></div>
-      <div class="res"><div class="res__rotulo">Variação líquida</div><div class="res__valor" id="lc-r-pct">—</div></div>
+      <div class="res res--destaque"><div class="res__rotulo">Lucro em dólar</div><div class="res__valor" id="lc-r-lucro">—</div></div>
+      <div class="res res--destaque"><div class="res__rotulo">Lucro em reais</div><div class="res__valor" id="lc-r-lucro-brl">—</div><div class="res__nota">pela cotação de hoje</div></div>
+      <div class="res res--destaque"><div class="res__rotulo">Rentabilidade</div><div class="res__valor" id="lc-r-pct">—</div><div class="res__nota">lucro ÷ dólares investidos</div></div>
+      <div class="res"><div class="res__rotulo">Valor investido</div><div class="res__valor" id="lc-r-inv">—</div><div class="res__nota"><span id="lc-r-inv-brl"></span>compra + taxa da compra</div></div>
+      <div class="res"><div class="res__rotulo">Valor de saída</div><div class="res__valor" id="lc-r-out">—</div><div class="res__nota"><span id="lc-r-out-brl"></span>venda − taxa da venda</div></div>
       <div class="res"><div class="res__rotulo">Taxas pagas</div><div class="res__valor" id="lc-r-taxas">—</div></div>
-      <div class="res"><div class="res__rotulo">Valor investido</div><div class="res__valor" id="lc-r-inv">—</div><div class="res__nota">compra + taxa da compra</div></div>
-      <div class="res"><div class="res__rotulo">Valor de saída</div><div class="res__valor" id="lc-r-out">—</div><div class="res__nota">venda − taxa da venda</div></div>
       <div class="res"><div class="res__rotulo">Preço para empatar</div><div class="res__valor" id="lc-r-empate">—</div><div class="res__nota">Vendendo abaixo disso, as taxas comem o lucro.</div></div>
       <div class="res"><div class="res__rotulo">Imposto estimado</div><div class="res__valor" id="lc-r-ir">—</div><div class="res__nota" id="lc-r-ir-nota"></div></div>
-      <div class="res res--bom"><div class="res__rotulo">Sobra depois do imposto</div><div class="res__valor" id="lc-r-sobra">—</div></div>
+      <div class="res res--bom"><div class="res__rotulo">Sobra depois do imposto</div><div class="res__valor" id="lc-r-sobra">—</div><div class="res__nota" id="lc-r-sobra-brl"></div></div>
     </div>
+    <p class="status" id="lc-cotacao">Reais pela cotação de hoje: buscando…</p>
     <p class="status">Estimativa pela regra em vigor quando a ferramenta foi feita. A lei muda e cada caso tem detalhes (compensação de prejuízo, permutas, custo médio de várias compras). Confirme com um contador antes de pagar.</p>
   </div>
   </div>
@@ -102,7 +104,7 @@
 <script src="../../core/atlas-dados.js?v=1"></script>
 <script src="../_comum/calculos.js?v=1"></script>
 <script src="../_comum/busca-token.js?v=2"></script>
-<script src="app.js?v=4"></script>
+<script src="app.js?v=5"></script>
 <script src="../../core/ui/atlas-shell.js"></script>
 </body>
 </html>
