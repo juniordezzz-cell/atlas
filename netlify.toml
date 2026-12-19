@@ -1,0 +1,52 @@
+# Netlify: site estático, sem build. Publica a raiz do repositório.
+# O que não está no git (analysis/, .venv, .env) nunca sobe por aqui.
+[build]
+  publish = "."
+  command = ""
+
+# HTML, service worker e manifesto sempre revalidados: atualização aparece
+# na hora (no GitHub Pages eram 10 min de cache e o "não pegou" de sempre).
+[[headers]]
+  for = "/*.html"
+  [headers.values]
+    Cache-Control = "no-cache"
+
+[[headers]]
+  for = "/"
+  [headers.values]
+    Cache-Control = "no-cache"
+
+[[headers]]
+  for = "/sw.js"
+  [headers.values]
+    Cache-Control = "no-cache"
+    Service-Worker-Allowed = "/"
+
+[[headers]]
+  for = "/manifest.webmanifest"
+  [headers.values]
+    Cache-Control = "no-cache"
+    Content-Type = "application/manifest+json"
+
+# Cabeçalhos básicos de segurança (a CSP completa segue adiada; ver
+# docs/pendencias-futuras.md). Sem X-Frame-Options DENY: o Academy abre
+# cursos em iframe do próprio site, então SAMEORIGIN.
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    X-Frame-Options = "SAMEORIGIN"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+
+# Material de trabalho que não precisa ficar público no site.
+[[redirects]]
+  from = "/central-rwa/*"
+  to = "/404.html"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/docs/*"
+  to = "/404.html"
+  status = 404
+  force = true

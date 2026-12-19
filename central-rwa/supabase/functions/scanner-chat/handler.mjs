@@ -7,7 +7,9 @@ const ALLOWED_ORIGIN='https://juniordezzz-cell.github.io';
 const AUTH_URL='https://identitytoolkit.googleapis.com/v1/accounts:lookup?key='+encodeURIComponent(FIREBASE_API_KEY);
 const OPENROUTER_URL='https://openrouter.ai/api/v1/chat/completions';
 
-function allowedOrigin(origin){return !origin||origin===ALLOWED_ORIGIN||/^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(origin);}
+/* ATLAS_ORIGENS (secret do Supabase): outros endereços do site, separados por vírgula — ex.: https://atlas.netlify.app */
+function extraOrigins(env){return String(env?.get?.('ATLAS_ORIGENS')||'').split(',').map(s=>s.trim().replace(/\/+$/,'')).filter(Boolean);}
+function allowedOrigin(origin,env){return !origin||origin===ALLOWED_ORIGIN||extraOrigins(env).includes(origin)||/^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(origin);}
 function json(body,status,origin){return new Response(JSON.stringify(body),{status,headers:{'Content-Type':'application/json; charset=utf-8','Cache-Control':'no-store','Access-Control-Allow-Origin':origin||ALLOWED_ORIGIN,'Vary':'Origin'}});}
 function secret(env){
   const map=env.get('SUPABASE_SECRET_KEYS');
@@ -76,7 +78,7 @@ APR e fee×volume/TVL são referências agregadas; não equivalem à taxa de uma
 export function createHandler({env,fetcher}){
   return async function handler(req){
     const origin=req.headers.get('Origin')||'';
-    if(!allowedOrigin(origin))return json({error:'Origem não autorizada.'},403,ALLOWED_ORIGIN);
+    if(!allowedOrigin(origin,env))return json({error:'Origem não autorizada.'},403,ALLOWED_ORIGIN);
     if(req.method==='OPTIONS')return new Response(null,{status:204,headers:{'Access-Control-Allow-Origin':origin||ALLOWED_ORIGIN,'Access-Control-Allow-Methods':'GET, POST, OPTIONS','Access-Control-Allow-Headers':'authorization, apikey, content-type','Access-Control-Max-Age':'600','Vary':'Origin'}});
     if(req.method==='GET')return json({enabled:!!env.get('SCANNER_OPENROUTER_API_KEY'),model:MODEL,capabilities:{memory:true,history:true,feedback:true}},200,origin);
     if(req.method!=='POST')return json({error:'Método não permitido.'},405,origin);

@@ -8,6 +8,16 @@ const ORIGEM_SITE = 'https://juniordezzz-cell.github.io';
 const PAGINA_PADRAO = ORIGEM_SITE + '/atlas/pages/conectar-claude.html';
 const CHAVE_WEB_FIREBASE = 'AIzaSyCvHDXyRfaozjHKL0S9zvs9C00NS6Bd8cs';
 
+export function origensPermitidas(env, pagina) {
+  const lista = [ORIGEM_SITE];
+  try { lista.push(new URL(pagina).origin); } catch { /* página inválida: fica só o padrão */ }
+  for (const o of String(env.get('ATLAS_ORIGENS') || '').split(',')) {
+    const limpo = o.trim().replace(/\/+$/, '');
+    if (limpo) lista.push(limpo);
+  }
+  return [...new Set(lista)];
+}
+
 function respostaJson(corpo, status = 200, extra = {}) {
   return new Response(JSON.stringify(corpo), { status, headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store', ...extra } });
 }
@@ -45,9 +55,11 @@ export function createHandler({ env, fetcher, store: storeInjetado = null, fires
       if (!url || !chave) return null;
       store = criarStore({ url, chave, fetcher });
     }
+    const pagina = env.get('ATLAS_MCP_PAGINA') || PAGINA_PADRAO;
     return {
-      base, segredo,
-      pagina: env.get('ATLAS_MCP_PAGINA') || PAGINA_PADRAO,
+      base, segredo, pagina,
+      /* GitHub Pages + o endereço da página de conexão + ATLAS_ORIGENS (vírgula). */
+      origens: origensPermitidas(env, pagina),
       permitidos: (env.get('ATLAS_MCP_ALLOWED_EMAILS') || 'juniordezzz@gmail.com').split(',').map((x) => x.trim().toLowerCase()).filter(Boolean),
     };
   }
@@ -73,9 +85,11 @@ export function createHandler({ env, fetcher, store: storeInjetado = null, fires
         return new Response(r.texto, { status: r.status, headers: { 'Content-Type': 'text/plain; charset=utf-8' } });
       }
       if (rota === '/authorize/concluir') {
-        const cors = { 'Access-Control-Allow-Origin': ORIGEM_SITE, Vary: 'Origin' };
+        const origem = req.headers.get('Origin') || '';
+        const aceita = c.origens.includes(origem);
+        const cors = { 'Access-Control-Allow-Origin': aceita ? origem : ORIGEM_SITE, Vary: 'Origin' };
         if (metodo === 'OPTIONS') return new Response(null, { status: 204, headers: { ...cors, 'Access-Control-Allow-Methods': 'POST, OPTIONS', 'Access-Control-Allow-Headers': 'content-type' } });
-        if (metodo !== 'POST' || req.headers.get('Origin') !== ORIGEM_SITE) return respostaJson({ error: 'Origem não autorizada.' }, 403, cors);
+        if (metodo !== 'POST' || !aceita) return respostaJson({ error: 'Origem não autorizada.' }, 403, cors);
         const r = await concluir(await lerJson(req), { segredo: c.segredo, store, fetcher, chaveWeb: env.get('ATLAS_FIREBASE_WEB_KEY') || CHAVE_WEB_FIREBASE, permitidos: c.permitidos });
         return respostaJson(r.corpo, r.status, cors);
       }

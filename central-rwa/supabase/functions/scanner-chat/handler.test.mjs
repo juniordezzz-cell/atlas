@@ -120,3 +120,9 @@ test('prompt cobre montagem, exceções, fluxo e limites documentados do método
   const p=JSON.parse(calls.find(x=>x.url.includes('openrouter.ai')).init.body).messages[0].content;
   for(const rx of [/30% a 60%/,/9% a 27%/,/3% a 9%/,/27% a 30%/,/BTC e ETH/,/SOL\/Nvidia/,/3, 6 ou 9/,/assimétrica/,/P ×/,/monitoramento e saída/,/volume.*constante.*hipótese/s])assert.match(p,rx);
 });
+test('ATLAS_ORIGENS libera outro endereço do site (Netlify) sem abrir para qualquer um',async()=>{
+  const {handler}=setup({env:{ATLAS_ORIGENS:'https://atlas-x.netlify.app/, https://outro.example'}});
+  const pre=await handler(new Request('https://project.supabase.co/functions/v1/scanner-chat',{method:'OPTIONS',headers:{Origin:'https://atlas-x.netlify.app'}}));
+  assert.equal(pre.status,204);assert.equal(pre.headers.get('Access-Control-Allow-Origin'),'https://atlas-x.netlify.app');
+  const fora=await handler(request(undefined,{Origin:'https://evil.netlify.app'}));assert.equal(fora.status,403);
+});

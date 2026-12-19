@@ -138,3 +138,14 @@ test('fluxo de escrita pelo MCP: prévia não grava, confirmar grava com o uid d
   assert.ok(JSON.parse(gravados.get('atlas.wallets.v2').bruto).wallets.some((w) => w.name === 'OKX'));
   assert.ok(lidas.every((x) => x === 'uidDono'));
 });
+
+test('concluir aceita o endereço do Netlify vindo de ATLAS_MCP_PAGINA ou ATLAS_ORIGENS', async () => {
+  const porPagina = montar({ env: { ...ENV, ATLAS_MCP_PAGINA: 'https://atlas-x.netlify.app/pages/conectar-claude.html' } });
+  const a = await porPagina.h(new Request(u('/authorize/concluir'), { method: 'OPTIONS', headers: { Origin: 'https://atlas-x.netlify.app' } }));
+  assert.equal(a.status, 204);
+  assert.equal(a.headers.get('Access-Control-Allow-Origin'), 'https://atlas-x.netlify.app');
+  const porLista = montar({ env: { ...ENV, ATLAS_ORIGENS: 'https://meu.dominio.com/' } });
+  const b = await porLista.h(new Request(u('/authorize/concluir'), { method: 'OPTIONS', headers: { Origin: 'https://meu.dominio.com' } }));
+  assert.equal(b.headers.get('Access-Control-Allow-Origin'), 'https://meu.dominio.com');
+  assert.equal((await porLista.h(new Request(u('/authorize/concluir'), { method: 'POST', headers: { Origin: 'https://evil.netlify.app' }, body: '{}' }))).status, 403);
+});
