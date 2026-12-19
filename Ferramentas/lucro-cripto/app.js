@@ -13,6 +13,7 @@
   function ler(id) { return C.lerNumero($(id).value); }
   function usd(v) { return (v < 0 ? '−' : '') + 'US$ ' + Math.abs(v).toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: Math.abs(v) < 1 && v !== 0 ? 6 : 2 }); }
   function brl(v) { return (v < 0 ? '−' : '') + 'R$ ' + Math.abs(v).toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
+  function pct(v) { return (v >= 0 ? '+' : '−') + Math.abs(v).toLocaleString('pt-BR', { maximumFractionDigits: 2 }) + '%'; }
   function campo(id, v) { $(id).value = v == null ? '' : C.numeroCampo(+(+v).toPrecision(10)); }
   function linkSeguro(u) { return /^https:\/\//.test(u || '') ? u : ''; }
   function status(t) { $('lc-status').textContent = t || ''; }
@@ -78,10 +79,14 @@
     var lb = $('lc-r-lucro-brl'); lb.textContent = brl(R.lucro * dolar); lb.className = 'res__valor ' + (R.lucro >= 0 ? 'pos' : 'neg');
     $('lc-r-inv-brl').textContent = '≈ ' + brl(R.custoTotal * dolar) + ' · ';
     $('lc-r-out-brl').textContent = '≈ ' + brl(R.liquidoRecebido * dolar) + ' · ';
-    $('lc-r-sobra-brl').textContent = '≈ ' + brl((R.lucro - imposto) * dolar);
+    /* % sempre à vista (19/12/2026): no lucro, no imposto e na sobra */
+    var sobraPct = R.custoTotal > 0 ? (R.lucro - imposto) / R.custoTotal * 100 : 0;
+    $('lc-r-lucro-nota').textContent = pct(R.lucroPct) + ' sobre ' + usd(R.custoTotal);
+    $('lc-r-sobra-brl').textContent = '≈ ' + brl((R.lucro - imposto) * dolar) + ' · ' + pct(sobraPct) + ' sobre o investido';
+    $('lc-r-ir-pct').textContent = imposto > 0 ? (imposto / R.lucro * 100).toLocaleString('pt-BR', { maximumFractionDigits: 2 }) + '% do lucro · ≈ ' + brl(imposto * dolar) + '. ' : '';
     var nota;
     if (R.lucro <= 0) nota = 'Sem lucro, sem imposto. Na exchange brasileira, o prejuízo pode abater lucros futuros.';
-    else if ($('lc-custodia').value === 'ext') nota = '15% sobre o lucro, declarado no ano seguinte (Lei 14.754/2023). Exchange estrangeira não tem a isenção de vendas até R$ 35 mil no mês.';
+    else if ($('lc-custodia').value === 'ext') nota = 'Declarado no ano seguinte (Lei 14.754/2023). Exchange estrangeira não tem a isenção de vendas até R$ 35 mil no mês.';
     else if (ir.isento) nota = 'Isento: as vendas do mês somam ' + usd(vendasMes) + ', abaixo do limite de R$ 35 mil (' + usd(limiteUSD()) + '). Declare na ficha de bens.';
     else nota = 'As vendas do mês somam ' + usd(vendasMes) + ', acima do limite de R$ 35 mil (' + usd(limiteUSD()) + '): alíquota de ' + (ir.aliquota * 100).toLocaleString('pt-BR', { maximumFractionDigits: 2 }) + '%. DARF código 4600, até o último dia útil do mês seguinte.';
     $('lc-r-ir-nota').textContent = nota;
