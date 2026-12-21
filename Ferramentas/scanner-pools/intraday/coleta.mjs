@@ -2,6 +2,7 @@ import {createRequire} from 'node:module';
 import {readFileSync} from 'node:fs';
 import {setTimeout as pausa} from 'node:timers/promises';
 import {rodada,H} from './motor.mjs';
+import {enriquecer} from './v3.mjs';
 globalThis.window = globalThis;
 const carregar = createRequire(import.meta.url);
 carregar('../../../core/atlas-supabase-config.js');
@@ -50,7 +51,13 @@ for(const [rede,ps] of Object.entries(Object.groupBy([...alvos.values()],p=>p.re
   }
 }
 if (!mercado.length) throw Error('Sem leituras. Preservando o radar anterior.');
-const t=Date.now();
 mercado.sort((a,b)=>b.m5*b.fee/b.tvl-a.m5*a.fee/a.tvl);
+for(const m of mercado){
+  delete m.v3;
+  const prev=antes.mercado?.find(x=>x.key===m.key);
+  m.fluxo=prev?.tvl && m.t-prev.t<=H/2 ? (m.tvl/prev.tvl-1)*100 : null;
+}
+await enriquecer(mercado);
+const t=Date.now();
 const agentes=rodada(antes.agentes||[],mercado,t);
 console.log(JSON.stringify({t,mercado,agentes}));

@@ -229,7 +229,8 @@
   }
 
   /* ===== ABAS ===== */
-  nav.tabs{display:flex; gap:4px; margin:0}
+  nav.tabs{display:flex; gap:4px; margin:0; min-width:0; overflow-x:auto; white-space:nowrap; scrollbar-width:thin}
+  @media (min-width:1100px) and (max-width:1550px){html.atlas-com-cenario .wrap > .topbar::after{flex-basis:0}}
   nav.tabs .tab{padding:17px 14px 15px}
   .tab{background:transparent; border:none; border-bottom:2px solid transparent; color:var(--mut); border-radius:0; padding:11px 16px; font-size:14px; font-weight:600; cursor:pointer}
   .tab:hover{color:var(--txt); background:transparent}
@@ -771,6 +772,7 @@
     <nav class="tabs">
       <button class="tab on" data-tab="dash" onclick="switchTab('dash')">Descobrir</button>
       <button class="tab" data-tab="hist" onclick="switchTab('hist')">Radar<span class="tabbadge" id="radarBadge" style="display:none"></span></button>
+      <button class="tab" data-tab="intraday" onclick="switchTab('intraday')">Radar Intraday</button>
       <button class="tab" data-tab="battle" onclick="switchTab('battle')">Comparar pools</button>
       <button class="tab" data-tab="mine" onclick="switchTab('mine')">Minhas pools</button>
       <button class="tab" data-tab="assistente" onclick="switchTab('assistente')">Oráculo</button>
@@ -882,6 +884,7 @@
   <section id="tab-assistente" style="display:none"></section>
   <!-- 28/11: eficiência de capital (volume 24h ÷ TVL) por plataforma e por rede; eficiencia.js -->
   <section id="tab-giro" style="display:none"></section>
+  <section id="tab-intraday" style="display:none">Carregando o Radar Intraday…</section>
   <section id="tab-learn" style="display:none">
 
     <div class="learn-hero">
@@ -1608,6 +1611,7 @@ async function carregarServidor(){
   }
   state.page = 1;
   render(); renderStatus(); renderListaTokens(); updateRadarBadge();
+  document.getElementById('tab-intraday')?.dispatchEvent(new Event('scanner-pronto'));
 }
 
 function idadeTxt(ms){
@@ -3238,6 +3242,13 @@ function switchTab(t){
   document.getElementById("tab-learn").style.display = (t==="learn")? "" : "none";
   document.getElementById("tab-assistente").style.display = t==="assistente" ? "" : "none";
   document.getElementById("tab-giro").style.display = t==="giro" ? "" : "none";
+  const intra = document.getElementById("tab-intraday");
+  intra.style.display = t==="intraday" ? "" : "none";
+  if(t==="intraday") import("./intraday/tela.mjs").then(mod=>mod.montar(intra,
+    ()=>state.pools.filter(p=>p.servidor && !p.arquivada && !p.migrada && trilhoDe(p)!=="oculta")
+      .map(p=>({p,pendente:trilhoDe(p)==="caca"})))).catch(e=>{
+        console.error(e); intra.textContent="Não foi possível abrir o Radar Intraday. Recarregue a página.";
+      });
   document.querySelector(".wrap").classList.toggle("wrap-larga", t==="dash");
   document.querySelector(".wrap").dataset.aba = t;   // o rodapé acompanha a largura da aba (visual-cenario.css)
   if(scannerChat) scannerChat.abaAtiva(t);

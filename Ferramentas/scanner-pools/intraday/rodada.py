@@ -14,7 +14,7 @@ with psycopg.connect(os.environ["SUPABASE_DB_URL"], autocommit=True, prepare_thr
         db.execute((base / "instalar.sql").read_text(encoding="utf8"))
     linha = db.execute("select corpo from radar_intraday.dados where chave='painel'").fetchone()
     anterior = linha[0] if linha else {}
-    if time.time()*1000 - anterior.get("t", 0) < 600000:
+    if time.time()*1000 - anterior.get("t", 0) < 300000:
         print("Rodada recente.")
         raise SystemExit
     proc = subprocess.run(["node", base / "coleta.mjs"], input=json.dumps(anterior),
@@ -29,7 +29,7 @@ with psycopg.connect(os.environ["SUPABASE_DB_URL"], autocommit=True, prepare_thr
           insert into radar_intraday.dados as d
           select m->>'key',jsonb_build_array(jsonb_build_object(
             't',m->'t','p',m->'p','usd',m->'usd','h1',m->'h1','fee',m->'fee',
-            'tvl',m->'tvl','base',m->'base','key',m->'key'))
+            'tvl',m->'tvl','base',m->'base','key',m->'key','v3',m->'v3'))
           from jsonb_array_elements(%s) m
           on conflict (chave) do update set corpo=(
             select jsonb_agg(v order by (v->>'t')::bigint)
