@@ -1,0 +1,32 @@
+name: Radar Intraday
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/intraday.yml', 'Ferramentas/scanner-pools/intraday/**']
+  schedule:
+    - cron: '37 */3 * * *'
+permissions:
+  contents: read
+concurrency:
+  group: radar-intraday
+  cancel-in-progress: false
+jobs:
+  radar:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+      - run: node --test Ferramentas/scanner-pools/intraday/motor.test.mjs
+      - run: python -m pip install 'psycopg[binary]==3.2.13'
+      - run: python Ferramentas/scanner-pools/intraday/rodada.py
+        env:
+          SUPABASE_DB_URL: ${{ secrets.SUPABASE_DB_URL }}
+          INSTALAR: ${{ github.event_name == 'push' }}
+
