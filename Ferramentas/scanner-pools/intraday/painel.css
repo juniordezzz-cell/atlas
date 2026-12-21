@@ -1,60 +1,119 @@
-#tab-intraday {font-variant-numeric:tabular-nums;line-height:1.5;color:var(--txt);min-width:0}
-#tab-intraday :is(h2,h3,p){margin:0 0 8px}
+/* Radar Intraday. Três abas: Para abrir, Agentes e Minhas simulações. */
+#tab-intraday {
+  --ri-acao:var(--atlas-acao,#00BFFF); --ri-sup:rgba(148,170,215,.06); --ri-sup2:rgba(148,170,215,.11);
+  --ri-linha:rgba(160,185,230,.1); --ri-mudo:#aabbd1; --ri-alta:#57deba; --ri-queda:#ff8e98; --ri-alerta:#ffc37b;
+  color-scheme:dark; font-variant-numeric:tabular-nums; line-height:1.5; color:var(--txt); min-width:0; font-size:14px;
+}
+#tab-intraday [hidden]{display:none}
+#tab-intraday :is(h2,h3,h4,p){margin:0 0 8px}
 #tab-intraday h2{font-size:24px;letter-spacing:-.5px}
-#tab-intraday h3{font-size:17px;margin-top:20px}
-#tab-intraday :is(p,small,#ri-hora){color:#aabbd1;font-size:13px}
-#tab-intraday small{display:block;font-size:11px}
-#tab-intraday strong{color:#ffc37b;font-size:11px;letter-spacing:1.5px}
-#tab-intraday .ri-head,#tab-intraday .ri-filtros{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
-#tab-intraday :is(input,select,button){font:inherit;color:inherit;background:#121e31;border:1px solid #30435f;border-radius:9px;padding:8px 12px;max-width:100%;min-width:0}
-#tab-intraday button{color:#bbd6ff;cursor:pointer;font-weight:600}
-#tab-intraday button:hover{border-color:#729beb}
+#tab-intraday h3{font-size:17px;margin:0}
+#tab-intraday h4{font-size:16px;margin:0;overflow-wrap:anywhere}
+#tab-intraday :is(p,#ri-hora){color:var(--ri-mudo);font-size:13px;max-width:78ch}
+#tab-intraday small{display:block;font-size:12px;color:var(--ri-mudo);font-weight:400}
+#tab-intraday .ri-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+#tab-intraday .alta{color:var(--ri-alta)}
+#tab-intraday .queda{color:var(--ri-queda)}
+#tab-intraday .alerta,#ri-aviso{color:var(--ri-alerta)}
+
+/* controles */
+#tab-intraday :is(input,select,button,.ri-link){font:inherit;font-size:13px;color:inherit;background:var(--ri-sup2);border:1px solid transparent;
+  border-radius:var(--atlas-r-sm,12px);padding:9px 14px;min-height:40px;max-width:100%;min-width:0;box-sizing:border-box}
+#tab-intraday select option{background:#111b2c}
+#tab-intraday :is(button,.ri-link){display:inline-flex;align-items:center;justify-content:center;cursor:pointer;font-weight:600;text-decoration:none;white-space:nowrap}
+#tab-intraday :is(button,.ri-link):hover{background:rgba(148,170,215,.2)}
+#tab-intraday :is(button,.ri-link,input,select,summary):focus-visible{outline:2px solid var(--ri-acao);outline-offset:2px}
 #tab-intraday button:disabled{opacity:.5;cursor:default}
-#tab-intraday #ri-resumo{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:20px 0}
-#ri-resumo div{padding:15px 18px;border:1px solid #293a53;border-radius:14px;color:#aabbd1;font-size:12px;background:#111d2eb5}
-#ri-resumo b{display:block;font-size:22px;margin-top:4px;color:#eef5ff}
-#tab-intraday .ri-scroll{overflow:auto;max-height:510px;border:1px solid #293a53;border-radius:12px;margin:10px 0}
+#tab-intraday :is(.ri-principal,button[type=submit]){background:var(--ri-acao);color:var(--atlas-acao-tinta,#04121C)}
+#tab-intraday :is(.ri-principal,button[type=submit]):hover{background:var(--atlas-acao-hover,#33CCFF)}
+#tab-intraday .ri-acoes{display:flex;gap:8px;justify-content:flex-end}
+
+/* abas */
+#tab-intraday .ri-abas{display:flex;gap:4px;padding:4px;margin:18px 0 16px;background:var(--ri-sup);border-radius:var(--atlas-r-md,16px);width:fit-content;max-width:100%;overflow-x:auto;box-sizing:border-box}
+#tab-intraday .ri-abas button{background:transparent;color:var(--ri-mudo);gap:8px;font-size:14px;flex:none}
+#tab-intraday .ri-abas button[aria-selected=true]{background:var(--ri-sup2);color:var(--txt)}
+#tab-intraday .ri-abas b{font-size:12px;min-width:22px;padding:1px 6px;border-radius:var(--atlas-r-pill,999px);background:var(--ri-sup2);text-align:center;box-sizing:border-box}
+#tab-intraday .ri-abas b:empty{display:none}
+#tab-intraday .ri-abas [aria-selected=true] b{background:var(--ri-acao);color:var(--atlas-acao-tinta,#04121C)}
+#tab-intraday .ri-selo{display:inline-block;font-size:12px;font-weight:700;color:var(--ri-alerta);background:rgba(255,195,123,.13);border-radius:var(--atlas-r-pill,999px);padding:2px 10px;margin-right:4px}
+
+/* cards */
+#tab-intraday .ri-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:14px;margin:14px 0}
+#tab-intraday .ri-card{display:flex;flex-direction:column;gap:14px;padding:18px;background:var(--ri-sup);border-radius:var(--atlas-r-lg,20px);min-width:0}
+#tab-intraday .ri-card header{display:flex;align-items:center;gap:12px}
+#tab-intraday .ri-card header>div:nth-of-type(1){flex:1;min-width:0}
+#tab-intraday .ri-card .ri-pe{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto}
+#tab-intraday .ri-card .ri-pe>:first-child{flex:1 1 auto}
+#tab-intraday .ri-pnl{font-size:20px;font-weight:700;text-align:right;white-space:nowrap}
+#tab-intraday .ri-pnl small{color:inherit}
+#tab-intraday .ri-nota{flex-direction:column;min-width:46px;padding:4px 8px;font-size:17px;font-weight:750;line-height:1.2}
+#tab-intraday .ri-nota.alta{color:var(--ri-alta)}
+#tab-intraday .ri-nota small{font-size:11px}
+#tab-intraday .ri-icones{display:flex;flex:none}
+#tab-intraday .ri-icones span{position:relative;overflow:hidden;width:34px;height:34px;border-radius:50%;background:#25334b;color:#d5e2f5;font-size:10px;font-weight:700;display:grid;place-items:center}
+#tab-intraday .ri-icones span+span{margin-left:-10px}
+#tab-intraday .ri-icones img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#111b2c}
+#tab-intraday .ri-chips{display:flex;flex-wrap:wrap;gap:6px}
+#tab-intraday .ri-chips span{font-size:12px;font-weight:600;padding:3px 10px;border-radius:var(--atlas-r-pill,999px);background:var(--ri-sup2)}
+#tab-intraday dl{display:grid;grid-template-columns:repeat(3,1fr);gap:12px 10px;margin:0}
+#tab-intraday dt{font-size:12px;color:var(--ri-mudo)}
+#tab-intraday dd{margin:0;font-weight:600;overflow-wrap:anywhere}
+#tab-intraday .ri-vazio{padding:28px 20px;margin:14px 0;background:var(--ri-sup);border-radius:var(--atlas-r-lg,20px)}
+#tab-intraday .ri-vazio p{margin:6px 0 12px}
+
+/* placar */
+#ri-placar{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:16px 0 24px}
+#ri-placar>div{padding:16px 18px;background:var(--ri-sup);border-radius:var(--atlas-r-md,16px)}
+#ri-placar>div:first-child{background:var(--ri-sup2)}
+#ri-placar span{font-size:13px;font-weight:600}
+#ri-placar b{display:block;font-size:24px;line-height:1.35}
+
+/* ranking e histórico */
+#tab-intraday details{margin:18px 0}
+#tab-intraday summary{cursor:pointer;font-weight:600;padding:8px 0}
+#tab-intraday .ri-filtros{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+#tab-intraday .ri-filtros :is(input,select){flex:1 1 140px}
+#tab-intraday .ri-scroll{overflow:auto;max-height:70vh;margin:10px 0}
 #tab-intraday table{width:100%;border-collapse:separate;border-spacing:0;font-size:13px;white-space:nowrap}
-#tab-intraday :is(td,th){padding:11px 12px;text-align:right;background:#0d1726;border-bottom:1px solid #22304a;position:static}
-#tab-intraday :is(td,th):first-child{text-align:left}
-#tab-intraday th{position:sticky;top:0;color:#adc2de;background:#17243a;font-size:12px;z-index:1;cursor:default}
-#tab-intraday tr:hover td{background:#142339}
-#tab-intraday .alta{color:#57deba}
-#tab-intraday .queda{color:#ff8e98}
-#tab-intraday a{color:#92bdff;font-size:11px}
-#tab-intraday details{margin:16px 0}
-#tab-intraday summary{cursor:pointer;color:#a9cfff;font-weight:600;margin-bottom:8px}
-#ri-aviso{color:#ffc37b}
-#ri-form{margin:auto;background:#111b2c;color:#ecf4ff;width:min(440px,92vw);border-radius:18px;border:1px solid #364867;padding:22px;overflow-wrap:anywhere}
+#tab-intraday :is(td,th){padding:10px 12px;text-align:right;border-bottom:1px solid var(--ri-linha);background:transparent;position:static}
+#tab-intraday th{position:sticky;top:0;color:var(--ri-mudo);background:#0f1829;font-size:12px;z-index:1;cursor:default}
+#tab-intraday :is(td,th):first-child,#ri-mercado :is(td,th):nth-child(2){text-align:left}
+#tab-intraday tr:hover td{background:var(--ri-sup)}
+#tab-intraday #ri-filtrar{display:none}
+
+/* janela de detalhes */
+#ri-form{margin:auto;background:#111b2c;color:#ecf4ff;width:min(480px,92vw);max-height:88vh;overflow:auto;border-radius:var(--atlas-r-lg,20px);border:0;padding:22px;overflow-wrap:anywhere;box-sizing:border-box}
 #ri-form::backdrop{background:#050b16bd}
+#ri-form dl{grid-template-columns:1fr 1fr;margin:14px 0}
 #ri-form label{display:block;margin:14px 0}
 #ri-form :is(select,input[type=number]){display:block;width:100%;margin-top:4px}
-#ri-form button[type=submit]{background:#3567bd;color:white}
-#ri-form progress{width:100%;accent-color:#54bddd;height:8px;margin:2px 0 15px}
-#tab-intraday .ri-filtros{justify-content:flex-start;margin:12px 0;font-size:13px;gap:7px}
-#tab-intraday .ri-filtros :is(input,select){flex:1 1 135px;padding:8px}
-#tab-intraday #ri-contagem{margin:0}
-#tab-intraday #ri-mercado :is(td,th){padding:8px 10px}
-#tab-intraday #ri-mercado :is(td,th):nth-child(2){text-align:left}
-#tab-intraday .ri-nota{min-width:42px;font-size:15px;font-weight:750;padding:6px}
-#tab-intraday #ri-mercado :is(td,th):last-child{position:sticky;right:0;box-shadow:-5px 0 12px #050b1622}
-#tab-intraday #ri-mercado th:last-child{z-index:2}
-#tab-intraday #ri-mercado td:last-child button{padding:5px 8px}
-#tab-intraday #ri-mercado td:last-child small{margin-top:3px}
-#tab-intraday #ri-mercado .ri-scroll{max-height:65vh}
-#tab-intraday #ri-titulo{scroll-margin-top:80px}
-#ri-filtrar{display:none}
+#ri-form input[type=checkbox]{min-height:0}
+#ri-form progress{width:100%;accent-color:var(--ri-acao);height:8px;margin:2px 0 12px}
+#ri-form .ri-acoes{margin-top:16px}
+
+@media(max-width:1000px){#ri-placar{grid-template-columns:1fr 1fr}}
 @media(max-width:760px){
- #ri-filtrar{display:inline-block;margin:8px 0}
- #tab-intraday #ri-filtrar[aria-expanded=false]+.ri-filtros{display:none}
- #tab-intraday #ri-resumo{margin:8px 0}
- #tab-intraday #ri-resumo div{padding:6px 8px}
- #tab-intraday #ri-mercado :is(td,th){padding:6px}
- #tab-intraday #ri-mercado td:nth-child(2){max-width:140px;white-space:normal;overflow-wrap:anywhere}
- #tab-intraday #ri-resumo{grid-template-columns:1fr 1fr}
- #ri-resumo div{padding:10px}
- #ri-resumo b{font-size:18px}
- #tab-intraday .ri-filtros>*{width:100%}
- #tab-intraday .ri-scroll{max-width:calc(100vw - 64px)}
- #tab-intraday td:last-child:has(button[data-sim]){position:sticky;right:0}
+  #tab-intraday :is(button,.ri-link,input,select){min-height:44px}
+  #tab-intraday .ri-abas{width:100%}
+  #tab-intraday .ri-abas button{flex:1 0 auto;padding:9px 6px;font-size:13px;gap:4px}
+  #tab-intraday .ri-longo{display:none}
+  #tab-intraday .ri-card{padding:16px}
+  #tab-intraday .ri-card .ri-pe>*{flex:1 1 auto}
+  #tab-intraday .ri-card .ri-pe>:first-child{flex-basis:100%}
+  #ri-placar{gap:8px}
+  #ri-placar>div{padding:12px}
+  #ri-placar b{font-size:20px}
+  #tab-intraday #ri-filtrar{display:inline-flex}
+  #tab-intraday #ri-filtrar[aria-expanded=false]+.ri-filtros{display:none}
+  /* cada linha das tabelas vira um bloco: nada de rolar para o lado */
+  #tab-intraday .ri-scroll{max-height:none;overflow:visible}
+  #tab-intraday thead{display:none}
+  #tab-intraday :is(table,tbody){display:block;white-space:normal}
+  #tab-intraday tr{display:grid;grid-template-columns:1fr 1fr;gap:8px 12px;padding:14px 0;border-bottom:1px solid var(--ri-linha)}
+  #tab-intraday td{padding:0;border:0;text-align:left}
+  #tab-intraday td[data-t]::before{content:attr(data-t);display:block;font-size:12px;color:var(--ri-mudo);font-weight:400}
+  #ri-mercado tr{grid-template-columns:auto 1fr 1fr}
+  #ri-mercado td:nth-child(2){grid-column:2/-1}
+  #ri-passado td:first-child,#tab-intraday td:last-child{grid-column:1/-1}
+  #tab-intraday td .ri-acoes>*{flex:1}
 }

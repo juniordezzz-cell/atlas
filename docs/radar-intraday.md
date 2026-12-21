@@ -10,13 +10,13 @@ execute no banco como dono do job `select cron.unschedule('atlas-radar-intraday'
 
 O servidor usa os dados públicos do Scanner e o filtro de servidor de
 servidor.js, inclusive TVL mínimo de US$ 100 mil. As decisões privadas
-filtram o painel local. Não influenciam os agentes comuns. As simulações
+filtram Para abrir e o ranking, nunca o placar dos agentes. Não influenciam os agentes comuns. As simulações
 manuais são locais por navegador e conta. Não há ordens ou transações.
 
 DexScreener fornece volume móvel de 5 min, 1 h, 6 h e 24 h, preço e TVL.
 O universo cobre Orca, Raydium, PancakeSwap e Uniswap em redes mapeadas,
 com endereço, taxa e leitura válida. Aceleração = 12 × volume 5 min / volume 1 h.
-O ranking local pontua todas as elegíveis e mostra 50 por vez. As funções em
+O ranking completo, recolhido em Para abrir, pontua todas as elegíveis e mostra 50 por vez. As funções em
 ranking.mjs são compartilhadas com o coletor. A nota combina taxas/TVL
 (30), aceleração (20), continuidade (20), negócios (15) e movimento (15).
 Descontos por movimento extremo, queda de TVL e fluxo unilateral ou ausente.
@@ -40,7 +40,37 @@ Lê a liquidez ativa e o crescimento global de taxas em Q128.
 O cálculo supõe atividade entre duas amostras dentro da faixa. Não reconstrói
 todos os ticks cruzados, swaps, slippage ou arredondamento dos limites.
 Quando indisponível, estima taxas pelo volume móvel de uma hora e pela
-participação no TVL. A coluna V3 mostra a fração do tempo em faixa que
+participação no TVL. O campo V3 em Detalhes mostra a fração do tempo em faixa que
 usou a primeira metodologia. Os resultados não são extratos de uma carteira.
 
 Testes com Node 24 em `node --test Ferramentas/scanner-pools/intraday/motor.test.mjs`.
+
+## Layout em três abas (21/12/2026)
+
+Pedido do dono: separar as pools que dá para abrir das posições simuladas e ter
+link direto em tudo. Aprovado antes de construir. Descartados: manter uma página
+única com âncoras (a mistura continuava) e criar outra ferramenta (duplicaria a coleta).
+
+- **Para abrir**: `paraAbrir` em `vista.mjs`. Só pool com sinal, sem alerta e sem
+  pendência no Scanner. Botão principal abre a pool na corretora. O ranking
+  completo com filtros fica recolhido abaixo.
+- **Agentes**: placar por agente e total (abertas + encerradas, com a comparação
+  de só guardar os tokens), posições em cards e histórico. O teste inicial fica fora do placar.
+- **Minhas simulações**: só as manuais, deste navegador.
+
+Regras que não podem regredir:
+
+- Posição de agente nunca some quando a pool sai da lista do Scanner. Ela segue no
+  placar com o aviso "Saiu da lista do Scanner". Antes sumia da tela e da soma.
+- "Sem cotação" fica fora da soma e é contada à parte.
+- O link sai de `linkDaPool` (chave rede:endereço) e passa pela trava de domínios de `servidor.js`.
+  Na Raydium o tipo da pool vem de `api-v3.raydium.io`: concentrada abre a criação da
+  posição, comum abre o depósito. Sem resposta, volta a busca por endereço.
+- Pool comum da Raydium não tem faixa. A tela avisa "Pool sem faixa", porque a simulação supõe uma.
+- Ícones pelo id da CoinGecko que o Scanner confere por contrato (lote, 30 dias em
+  `atlas.intraday.icones.v1`), com o DexScreener por endereço de reserva. Nunca pelo símbolo.
+
+Pendente de decisão do dono: saída quando sai da faixa, custos reais nos agentes e
+peso das taxas na nota. Mudam o teste em andamento, por isso ficaram separados.
+
+Testes da tela: `node --test Ferramentas/scanner-pools/intraday/vista.test.mjs`.

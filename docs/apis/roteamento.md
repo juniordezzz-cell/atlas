@@ -31,6 +31,8 @@ símbolo (`SOLUSDT`); CoinPaprika e CoinLore usam o tradutor que já existe em
 | **Selic, CDI, IPCA** | Banco Central | — | — | — | 12 h | último valor com data |
 | **Pools e APR** | DefiLlama Yields | — | — | — | 30 min | último valor com data; APR editável |
 | [Radar Intraday](../radar-intraday.md) | Supabase radar_intraday | última coleta local | — | — | 15 min | suspende entradas com 30 min |
+| **Radar Intraday, tipo da pool Raydium** | api-v3.raydium.io (lote de ids) | busca por endereço | — | — | 24 h | link de busca na Raydium |
+| **Radar Intraday, ícones** | CoinGecko `coins/markets` (lote de ids) | DexScreener por endereço | — | — | 30 dias | iniciais do token |
 | **Categorias/setores** | CoinGecko *(já existe, guardado em `atlas-setores.js`)* | — | — | — | 7 dias | categoria guardada |
 | **Medo e ganância** | alternative.me *(já existe)* | — | — | — | 1 h | último valor com data |
 | **Medo e ganância, histórico inteiro** (`medoGanancia`) | alternative.me (`limit=0`, diário desde 02/2018) | — | — | — | 1 h | última série guardada (`atlas.dados.fng.v1`), com a data |
