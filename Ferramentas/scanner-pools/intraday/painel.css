@@ -68,6 +68,13 @@
 #ri-placar span{font-size:13px;font-weight:600}
 #ri-placar b{display:block;font-size:24px;line-height:1.35}
 
+#ri-duelo{padding:16px 18px;margin:-10px 0 24px;background:var(--ri-sup);border-radius:var(--atlas-r-md,16px)}
+#ri-duelo dl{margin:10px 0 6px;max-width:560px}
+#ri-duelo dd{font-size:17px}
+#tab-intraday .ri-nota-linha{margin:0;font-size:13px}
+#tab-intraday .ri-nota-linha b{white-space:nowrap}
+#tab-intraday .ri-nota-linha b:not(.alta,.queda){color:var(--txt)}
+
 /* ranking e histórico */
 #tab-intraday details{margin:18px 0}
 #tab-intraday summary{cursor:pointer;font-weight:600;padding:8px 0}

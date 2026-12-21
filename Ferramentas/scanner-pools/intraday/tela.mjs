@@ -1,7 +1,8 @@
 import {classificar} from './ranking.mjs';
 import '../../../core/atlas-dados.js';
 import {H,abrir,atualizar,resultado,fresca} from './motor.mjs';
-import {nomesRede,paraAbrir,linkDaPool,placar} from './vista.mjs';
+import {nomesRede,paraAbrir,separar,comparar,linkDaPool,placar} from './vista.mjs';
+import {lados,restoNaQueda} from './forca.mjs';
 
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const fmt=(n,d=2)=>{
@@ -74,8 +75,11 @@ export function montar(root,pools){
       <button role="tab" id="ri-aba-minhas" data-vista="minhas" aria-controls="ri-v-minhas">Minhas<span class="ri-longo">simulações</span> <b></b></button>
     </div>
     <div id="ri-v-abrir" role="tabpanel" aria-labelledby="ri-aba-abrir">
-    <p>Pools reais que passaram em todas as regras na última coleta. O botão abre a pool na corretora. É um filtro de atividade, alto risco, sem garantia de lucro.</p>
+    <p>Pools reais de ativos firmes (dólar, BTC, ETH, SOL, BNB, ações e tokens grandes) que passaram em todas as regras. O botão abre a pool na corretora. É um filtro, sem garantia de lucro.</p>
     <div id="ri-abrir"></div>
+    <details id="ri-especulativas"><summary></summary>
+    <p>Têm memecoin, token pequeno ou ativo que o Scanner não conhece bem. Se o token despencar, a posição vira 100% dele e o prejuízo fica com você. Entre só com o que aceita perder.</p>
+    <div></div></details>
     <details id="ri-ranking"><summary></summary>
     <button id="ri-filtrar" aria-expanded="false">Filtros e ordenação</button>
     <div class="ri-filtros">
@@ -97,6 +101,7 @@ export function montar(root,pools){
     <div id="ri-v-agentes" role="tabpanel" aria-labelledby="ri-aba-agentes">
     <p><span class="ri-selo">Simulado</span> Três agentes testam o ranking com US$ 50 virtuais por posição, sem custo de rede. Nenhum dinheiro real.</p>
     <div id="ri-placar"></div>
+    <div id="ri-duelo"></div>
     <div class="ri-head"><h3>Posições abertas</h3>
     <select id="ri-comparar" aria-label="Ordenar posições"><option value="total">Maior resultado</option><option value="recente">Maior variação na última coleta</option><option value="taxas">Mais taxas</option></select></div>
     <div id="ri-agentes"></div>
@@ -105,6 +110,7 @@ export function montar(root,pools){
     <details><summary>Regras dos agentes e limites da simulação</summary>
     <p>Impulso procura aceleração de pelo menos 1,6× em 5 min. Giro pede volume de 1 h ≥ 5% do TVL e aceleração ≥ 0,6×. Persistência pede volume de 6 h ≥ 30% do TVL, última hora ≥ 65% da média horária de 6 h e aceleração ≥ 0,4×.</p>
     <p>Todos exigem nota ≥ 55 e ao menos cinco negócios em 5 min, nos dois sentidos. Cada agente pode manter até quatro posições e abrir até duas por rodada. Eles evitam repetir o par e aguardam seis horas após a saída. Usam o mercado público. Seus filtros pessoais afetam só a tela.</p>
+    <p>Cada entrada nova ganha uma cópia com proteção. Se a posição vira 100% o lado mais firme (dólar, SOL, ETH), a cópia encerra na hora. Se há token fraco no par, ela encerra ao perder 3%, sem esperar virar 100% o token. Com dois ativos firmes, uma queda não encerra. A coleta é a cada 15 min, então uma queda brusca pode passar dos 3%.</p>
     <p>O modelo usa uma faixa fixa de liquidez concentrada, sem reinvestimento. Em pools V3 compatíveis, usa o crescimento dos contadores de taxas e a liquidez ativa no tick atual. Em Detalhes, a leitura V3 informa o percentual do tempo observado na faixa com essa leitura. Para os demais intervalos, usa volume móvel de 1 h, taxa nominal e participação no TVL, sem descontar a parcela do protocolo. Só conta intervalos de até 30 min com as duas pontas dentro da faixa. Oscilações entre coletas podem passar despercebidas.</p>
     <p>Resultado = valor dos tokens + taxas estimadas − aporte − custos. Só guardar compara os tokens iniciais sem fornecer liquidez. A diferença de composição já está no valor da posição. Cobertura indica o tempo observado sem lacunas. Saída pela última leitura até o prazo, com menos de 30 min de defasagem. Sem preço recente, o resultado fica indisponível.</p>
     <p>Dados do Scanner e DexScreener. Apenas simulação, sem acesso à carteira. Suas simulações ficam neste navegador. Abra o painel em até 10 dias para recuperar as leituras de uma posição manual.</p></details>
@@ -126,6 +132,8 @@ export function montar(root,pools){
       el('v-'+b.dataset.vista).hidden=!on;
     }
   }
+  const ladosDe=m=>lados(ScannerServidor,ativos.get(m.key).p,m);
+  const motivos={firme:'Saiu no ativo firme',perda:'Saiu na perda de 3%'};
   const dexDe=s=>s.dex||painel.mercado.find(m=>m.key===s.key)?.dex;
   const tipoDe=key=>tipos.get(key.slice(key.indexOf(':')+1));
   function botaoLink(key,dex,classe,texto){
@@ -143,7 +151,7 @@ export function montar(root,pools){
   }
   const dados=pares=>'<dl>'+pares.map(([k,v,c=''])=>'<div><dt>'+k+'</dt><dd class="'+c+'">'+v+'</dd></div>').join('')+'</dl>';
   function estado(s){
-    if(s.status!=='aberta') return [s.status,''];
+    if(s.status!=='aberta') return [motivos[s.motivo]||s.status,''];
     if(Date.now()>=s.fim) return ['Prazo atingido',''];
     if(!fresca(s.t,Date.now())) return ['Sem leitura recente','alerta'];
     return s.fora?['Fora da faixa','queda']:['Na faixa','alta'];
@@ -158,6 +166,12 @@ export function montar(root,pools){
       if(i && i<nomes.length-1 && nomes[i]!=='Pool') td.dataset.t=nomes[i];
     });
   }
+  // O que a cópia protegida desta mesma entrada está dando.
+  function gemea(s){
+    const g=!s.regra && s.agente && painel.agentes.find(x=>x.regra==='protecao' && x.key===s.key && x.inicio===s.inicio && x.agente===s.agente);
+    if(!g || g.status==='sem cotação') return '';
+    return '<p class="ri-nota-linha">Com proteção: <b class="'+cor(resultado(g))+'">'+ganhoUsd(resultado(g))+'</b>'+(g.motivo?' · '+motivos[g.motivo].toLowerCase()+' em '+data(g.saida):' · ainda aberta')+'</p>';
+  }
   function posicoes(ps,manual=false){
     return '<div class="ri-cards">'+ps.map(s=>{
       const ok=s.status!=='sem cotação', pnl=resultado(s), [txt,classe]=estado(s), dex=dexDe(s);
@@ -165,6 +179,7 @@ export function montar(root,pools){
       <small>${esc(nomesRede[s.key.split(':')[0]]||'')}${dex?' · '+esc(dex):''} · faixa ±${s.faixa}%</small></div>
       <div class="ri-pnl ${ok?cor(pnl):''}">${ok?ganhoUsd(pnl):'—'}<small>${ok?fmt(100*pnl/s.capital)+'%':''}</small></div></header>
       <div class="ri-chips"><span class="${classe}">${esc(txt)}</span><span>${manual?'Manual · '+s.horas/24+(s.horas===24?' dia':' dias'):s.agente?esc(s.agente)+' · '+s.horas/24+(s.horas===24?' dia':' dias'):'Teste inicial · '+s.horas+'h'}</span>${saiu(s)?'<span class="alerta">Saiu da lista do Scanner</span>':''}${tipoDe(s.key)==='Standard'?'<span class="alerta">Pool sem faixa</span>':''}</div>
+      ${gemea(s)}
       ${dados([['Taxas est.',ok?usd(s.taxas):'—'],['Só guardar',ok?ganhoUsd(s.hold-s.capital):'—'],[s.status==='aberta'?'Sai em':'Saiu em',data(s.saida||s.fim)]])}
       <div class="ri-pe">${botaoLink(s.key,dex,'','Ver pool')}<button data-pos="${ref(s,manual)}">Detalhes</button>
       ${manual && s.status==='aberta'?'<button data-sair="'+pessoal.indexOf(s)+'">Encerrar</button>':''}</div></article>`;
@@ -186,17 +201,23 @@ export function montar(root,pools){
     modal.showModal();
   }
   function oportunidades(){
-    const ps=paraAbrir(lista,ativos), testes=new Set(painel.agentes.filter(s=>s.status==='aberta').map(s=>s.key));
-    el('aba-abrir').querySelector('b').textContent=ps.length;
-    el('abrir').innerHTML=ps.length?'<div class="ri-cards">'+ps.map(m=>{
+    const {firmes,especulativas}=separar(paraAbrir(lista,ativos),m=>ladosDe(m).map(l=>l.forca)), testes=new Set(painel.agentes.filter(s=>s.status==='aberta').map(s=>s.key));
+    el('aba-abrir').querySelector('b').textContent=firmes.length;
+    const cards=ps=>'<div class="ri-cards">'+ps.map(m=>{
       const {p}=ativos.get(m.key), i=lista.indexOf(m);
+      const l=ladosDe(m), f=l.map(x=>x.forca), fraco=l[f[0]<=f[1]?0:1], faixa=m.sinais.includes(72)?10:5;
       return `<article class="ri-card"><header>${icones(m)}<div><h4>${esc(m.par)}</h4>
       <small>${esc(p.network)} · ${esc(m.dex)} · taxa ${fmt(m.fee,3)}%</small></div>
       <button class="ri-nota ${m.nota>=70?'alta':''}" data-nota="${i}" aria-label="Nota ${m.nota} de ${esc(m.par)}. Ver critérios">${m.nota}<small>nota</small></button></header>
       <div class="ri-chips">${m.sinais.map(h=>'<span class="alta">'+prazos[h]+'</span>').join('')}${testes.has(m.key)?'<span>Agente testando</span>':''}${tipoDe(m.key)==='Standard'?'<span class="alerta">Pool sem faixa</span>':''}</div>
       ${dados([['Taxas / TVL · 1 h',fmt(m.taxaHora,4)+'%'],['Volume · 1 h',vol(m.h1)],['TVL',vol(m.tvl)],['Aceleração',fmt(m.acel,1)+'×'],['Preço · 1 h',m.delta==null?'—':fmt(m.delta)+'%',cor(m.delta)],['Volume · 24 h',vol(m.h24)]])}
+      ${Math.min(...f)<3?`<p class="ri-nota-linha">Se ${esc(fraco.simbolo)} cair, seus $20 viram: <b>−30% → ${usd(restoNaQueda(20,faixa,f,.3))}</b> · <b>−50% → ${usd(restoNaQueda(20,faixa,f,.5))}</b></p>`:''}
       <div class="ri-pe">${botaoLink(m.key,m.dex,'ri-principal')}<button data-sim="${i}" ${fresca(m.t,Date.now())?'':'disabled'}>Simular</button><button data-nota="${i}">Detalhes</button></div></article>`;
-    }).join('')+'</div>':'<div class="ri-vazio"><b>Nenhuma pool passou em todas as regras nesta coleta.</b><p>Isso é normal em horas paradas. A próxima coleta sai em até 15 minutos, e o ranking completo continua abaixo.</p></div>';
+    }).join('')+'</div>';
+    el('abrir').innerHTML=firmes.length?cards(firmes):'<div class="ri-vazio"><b>Nenhuma pool de ativos firmes passou em todas as regras nesta coleta.</b><p>Isso é normal em horas paradas. A próxima coleta sai em até 15 minutos'+(especulativas.length?'. As que passaram agora têm token fraco e estão em Especulativas':'')+'.</p></div>';
+    el('especulativas').hidden=!especulativas.length;
+    el('especulativas').querySelector('summary').textContent='Especulativas · '+especulativas.length+' · risco de perder a maior parte';
+    el('especulativas').querySelector('div').innerHTML=cards(especulativas);
     el('ranking').querySelector('summary').textContent='Ranking completo · '+lista.length+' pools, com filtros';
   }
   function mercado(){
@@ -254,8 +275,9 @@ export function montar(root,pools){
     oportunidades();
     const ordem=el('comparar').value;
     const valor=s=>ordem==='taxas'?s.taxas:ordem==='recente'?(fresca(s.t,Date.now())?s.variacao??-Infinity:-Infinity):resultado(s);
-    const abertas=painel.agentes.filter(s=>s.status==='aberta').sort((a,b)=>valor(b)-valor(a));
-    const fim=painel.agentes.filter(s=>s.status!=='aberta').sort((a,b)=>(b.saida||b.fim)-(a.saida||a.fim));
+    const principais=painel.agentes.filter(s=>!s.regra);
+    const abertas=principais.filter(s=>s.status==='aberta').sort((a,b)=>valor(b)-valor(a));
+    const fim=principais.filter(s=>s.status!=='aberta').sort((a,b)=>(b.saida||b.fim)-(a.saida||a.fim));
     const atuais=abertas.filter(s=>s.agente), antigas=abertas.filter(s=>!s.agente);
     const placares=placar(painel.agentes), soma=k=>placares.reduce((v,p)=>v+p[k],0);
     el('aba-agentes').querySelector('b').textContent=atuais.length;
@@ -264,6 +286,10 @@ export function montar(root,pools){
       <small>${p.capital?fmt(100*p.resultado/p.capital)+'% sobre '+usd(p.capital,0):'Sem posições'}</small>
       <small>Taxas ${usd(p.taxas)} · só guardar ${ganhoUsd(p.guardar)}</small>
       <small>${p.abertas} abertas · ${p.encerradas} encerradas${p.encerradas?' ('+p.positivas+' no lucro)':''}${p.semCotacao?' · '+p.semCotacao+' sem cotação, fora da soma':''}</small></div>`).join('');
+    const d=comparar(painel.agentes);
+    el('duelo').innerHTML='<b>Regra de saída em teste</b>'+(d.pares?dados([['Só no prazo',ganhoUsd(d.prazo),cor(d.prazo)],['Com proteção',ganhoUsd(d.protecao),cor(d.protecao)],['Diferença',ganhoUsd(d.protecao-d.prazo),cor(d.protecao-d.prazo)]])
+      +'<small>'+d.pares+' entradas iguais nas duas · '+d.firme+' saíram no ativo firme · '+d.perda+' na perda de 3%'+(d.pares<30?' · amostra pequena, ainda não decide':'')+'</small>'
+      :'<small>Começa nas próximas entradas dos agentes. As posições de agora seguem só com o prazo.</small>');
     el('agentes').innerHTML=atuais.length?posicoes(atuais):'<div class="ri-vazio"><b>Nenhuma posição aberta agora.</b><p>Os agentes entram quando uma pool dá sinal.</p></div>';
     el('antigas').hidden=!antigas.length;
     el('antigas').querySelector('summary').textContent='Teste inicial, fora do placar · '+antigas.length;
@@ -321,6 +347,7 @@ export function montar(root,pools){
     <label>Faixa de preço<select name="faixa">${[1,2,5,10].map(v=>'<option value="'+v+'" '+(v===5?'selected':'')+'>±'+v+'%</option>').join('')}</select></label>
     <label>Prazo<select name="horas"><option value="24">1 dia</option><option value="48">2 dias</option><option value="72">3 dias</option><option value="168" disabled>7 dias</option></select></label>
     <label><input type="checkbox" name="conhecida"> Conheço os ativos desta pool e quero liberar 7 dias</label>
+    <label>Quando sair<select name="regra"><option value="protecao">Com proteção: no ativo firme ou ao perder 3% com token fraco</option><option value="">Só no fim do prazo</option></select></label>
     <label>Custos totais de entrada e saída (US$)<input name="custo" type="number" min="0" step="0.01" value="0" required></label>
     <p>Entrada pela leitura de ${data(m.t)}. Não movimenta sua carteira.</p>
     <p role="alert"></p><div class="ri-head"><button type="button">Cancelar</button><button type="submit">Iniciar simulação</button></div></form>`;
@@ -331,7 +358,7 @@ export function montar(root,pools){
       e.preventDefault();
       if(!fresca(m.t,Date.now())||!lista.some(v=>v.key===m.key && v.t===m.t)){modal.close();aviso('Atualize a cotação e selecione a pool novamente.');return;}
       try{
-        const s={...abrir(m,+c.capital.value,+c.horas.value,+c.faixa.value,+c.custo.value,c.conhecida.checked),dex:m.dex};
+        const s={...abrir(m,+c.capital.value,+c.horas.value,+c.faixa.value,+c.custo.value,c.conhecida.checked),dex:m.dex,forca:ladosDe(m).map(l=>l.forca),...(c.regra.value?{regra:c.regra.value}:{})};
         localStorage.setItem(id,JSON.stringify([s,...pessoal]));pessoal.unshift(s);
         modal.close();render();mostrar('minhas');
       }catch{f.querySelector('[role=alert]').textContent='Verifique se o custo é menor que o aporte e se o armazenamento está disponível.';}

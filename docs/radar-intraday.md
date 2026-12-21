@@ -70,7 +70,45 @@ Regras que não podem regredir:
 - Ícones pelo id da CoinGecko que o Scanner confere por contrato (lote, 30 dias em
   `atlas.intraday.icones.v1`), com o DexScreener por endereço de reserva. Nunca pelo símbolo.
 
-Pendente de decisão do dono: saída quando sai da faixa, custos reais nos agentes e
+Pendente de decisão do dono: custos reais nos agentes, rede Robinhood no Radar e
 peso das taxas na nota. Mudam o teste em andamento, por isso ficaram separados.
 
 Testes da tela: `node --test Ferramentas/scanner-pools/intraday/vista.test.mjs`.
+
+## Proteção de queda (21/12/2026)
+
+Observação do dono que mudou a regra: sair da faixa 100% em SOL é bom, sair 100% numa
+memecoin é prejuízo. As duas saídas não podem ter o mesmo tratamento.
+
+**Firmeza de cada lado** (`forca.mjs`): 3 dólar, 2 ativo firme, 1 fraco ou desconhecido,
+0 memecoin. Usa a categoria do Scanner e uma lista de ids da CoinGecko conferidos por
+contrato, nunca o símbolo. A lista é revisada à mão.
+
+- **Para abrir** mostra só pares com os dois lados firmes. O resto que passou nas regras
+  fica recolhido em **Especulativas**. Cada card mostra quanto US$ 20 viram se o lado mais
+  fraco cair 30% ou 50%, sem contar taxas.
+- **Regra "protecao"** (`motivoSaida` em `motor.mjs`): 100% no lado mais firme encerra na hora;
+  com token fraco no par, encerra ao perder 3%; dois lados firmes em queda esperam o prazo.
+- **Teste lado a lado**: cada entrada nova dos agentes nasce com uma gêmea protegida. Ela não
+  ocupa vaga, não muda as entradas e fica fora do placar. `comparar` só soma pares em que as
+  duas têm resultado. Menos de 30 pares aparece como amostra pequena. Posições anteriores não têm gêmea.
+- Simulações manuais nascem com a proteção; dá para escolher só o prazo.
+
+### De onde saíram os números
+
+`docs/estudos/saida-de-pool.py`, sobre cópia do banco do Laboratório de Agentes: velas de 1 h de
+30/09 a 25/11/2026, Solana e Base, entradas simuladas a cada 12 h, prazos de 24 h (±5%) e 72 h (±10%).
+
+| Token fraco | Média 24 h | Média dos 5% piores 24 h | Média 72 h | Média dos 5% piores 72 h |
+|---|---|---|---|---|
+| Só no prazo | −1,72% | −15,5% | −1,93% | −20,9% |
+| Sai ao virar 100% o ativo firme | −1,39% | −13,2% | −1,56% | −17,9% |
+| Sai ao perder 3% | −1,67% | −8,9% | −1,82% | −9,3% |
+
+- Sair no lado firme ajudou em 7 de 8 semanas (24 h) e em 8 de 8 (72 h).
+- A perda de 3% não melhorou a média de forma clara. Ela corta o prejuízo grande.
+- Em ativo firme, sair por baixo piorou a média (24 h: −0,11 ponto; 72 h: −0,43). Por isso espera.
+- Limites: entradas sobrepostas, só oito semanas, taxas estimadas pela parte no TVL (não contam
+  o ganho extra da faixa estreita, então a média absoluta é pessimista), volume fixo por pool. O 3% foi o
+  melhor de três cortes testados nos mesmos dados. O teste lado a lado é que confirma ou derruba.
+- As entradas do estudo não passaram pelo filtro do Radar.

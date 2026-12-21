@@ -23,7 +23,7 @@ jobs:
       - uses: actions/setup-node@v5
         with:
           node-version: 24
-      - run: node --test Ferramentas/scanner-pools/intraday/motor.test.mjs
+      - run: node --test Ferramentas/scanner-pools/intraday/*.test.mjs
       - run: python -m pip install 'psycopg[binary]==3.2.13'
       - run: python Ferramentas/scanner-pools/intraday/rodada.py
         env:

@@ -3,6 +3,7 @@ import {readFileSync} from 'node:fs';
 import {setTimeout as pausa} from 'node:timers/promises';
 import {rodada,H} from './motor.mjs';
 import {enriquecer} from './v3.mjs';
+import {lados} from './forca.mjs';
 globalThis.window = globalThis;
 const carregar = createRequire(import.meta.url);
 carregar('../../../core/atlas-supabase-config.js');
@@ -18,7 +19,7 @@ for (const p of S.semDuplicatas(dados.pools.map(x=>S.paraPool(x)))) {
   if (!rede || !addr || !/^[a-zA-Z0-9]{30,70}$/.test(addr) || !['Orca','Raydium','Uniswap','PancakeSwap'].includes(p.platform)
     || S.trilhoEfetivo(p,{}, {})==='oculta' || !(p.fee>0 && p.fee<=10)) continue;
   const key = rede+':'+normal(rede,addr);
-  alvos.set(key,{key,rede,addr,fee:p.fee,par:p.pool,dex:p.platform,
+  alvos.set(key,{key,rede,addr,pool:p,fee:p.fee,par:p.pool,dex:p.platform,
     limite:p.sinais?.memecoin?.detectada?2:0.5,atual:p.updatedAt});
 }
 // Continua marcando o preço de posições antigas sem liberar novas entradas.
@@ -40,7 +41,8 @@ for(const [rede,ps] of Object.entries(Object.groupBy([...alvos.values()],p=>p.re
         const {m5,h1,h6,h24}=d.volume||{}, tvl=d.liquidity?.usd;
         if(![m5,h1,h6,h24,tvl].every(v=>Number.isFinite(v)&&v>=0) || !(+d.priceNative>0 && +d.priceUsd>0)) continue;
         const t=Date.now(), {buys=0,sells=0}=d.txns?.m5||{};
-        mercado.push({...p,t,p:+d.priceNative,usd:+d.priceUsd,base:d.baseToken.address+'/'+d.quoteToken.address,
+        const base=d.baseToken.address+'/'+d.quoteToken.address, {pool,...resto}=p;
+        mercado.push({...resto,...(pool?{forca:lados(S,pool,{key:p.key,base}).map(l=>l.forca)}:{}),t,p:+d.priceNative,usd:+d.priceUsd,base,
           m5,h1,h6,h24,tvl,buys,sells,delta:d.priceChange?.h1??null,idade:d.pairCreatedAt||null,
           acel:h1?12*m5/h1:0,apta:!p.retirada && t-p.atual<12*H && tvl>=100000 && h24/tvl>p.limite});
       }
