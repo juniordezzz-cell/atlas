@@ -16,9 +16,22 @@ manuais são locais por navegador e conta. Não há ordens ou transações.
 DexScreener fornece volume móvel de 5 min, 1 h, 6 h e 24 h, preço e TVL.
 O universo cobre Orca, Raydium, PancakeSwap e Uniswap em redes mapeadas,
 com endereço, taxa e leitura válida. Aceleração = 12 × volume 5 min / volume 1 h.
-Ordenação por taxa nominal × volume 5 min / TVL. Até uma nova entrada de
-três posições por dia, mantendo o par e a faixa iguais para comparar prazos.
-US$ 50 por posição, ±5%, custo zero. Histórico automático de 30 dias.
+O ranking local pontua todas as elegíveis e mostra 50 por vez. As funções em
+ranking.mjs são compartilhadas com o coletor. A nota combina taxas/TVL
+(30), aceleração (20), continuidade (20), negócios (15) e movimento (15).
+Descontos por movimento extremo, queda de TVL e fluxo unilateral ou ausente.
+Os pesos são heurísticos. A nota não estima retorno nem substitui a análise de risco.
+
+Entradas com nota ≥ 55, sem alertas, pelo menos cinco negócios em 5 min
+nos dois sentidos somados. Impulso (24 h, ±5%) prioriza aceleração,
+Giro (48 h, ±5%) prioriza taxas e Persistência (72 h, ±10%) prioriza
+continuidade. O componente prioritário tem peso dobrado na seleção do agente.
+Até duas aberturas por rodada e quatro simultâneas por agente.
+US$ 50 por posição, custo zero. Não repete endereço, par de contratos ou
+nome do par invertido durante a posição e por seis horas depois.
+O teste anterior continua até vencer em um grupo separado.
+Histórico automático de 30 dias. A variação da última coleta divide a
+mudança do resultado pelo aporte e omite lacunas acima de 30 minutos.
 Séries por endereço duram 10 dias para reproduzir simulações privadas.
 
 Em até 40 pools por rede compatível, v3.mjs consulta o mesmo bloco por

@@ -1,3 +1,4 @@
+import {classificar} from './ranking.mjs';
 import '../../../core/atlas-dados.js';
 import {H,abrir,atualizar,resultado,fresca} from './motor.mjs';
 
@@ -24,7 +25,7 @@ export function montar(root,pools){
   const user=window.AtlasAuth?.current?.();
   const id='atlas.intraday.v1.'+(user?.uid||user?.email||'local');
   const cache='atlas.intraday.mercado.v1';
-  let pessoal=JSON.parse(localStorage.getItem(id)||'[]'), painel, ocupado=false, lista=[], ativos=new Map(), limite=15;
+  let pessoal=JSON.parse(localStorage.getItem(id)||'[]'), painel, ocupado=false, lista=[], ativos=new Map(), limite=50;
   const salvar=()=>localStorage.setItem(id,JSON.stringify(pessoal));
   root.innerHTML=`
     <div class="ri-head"><div><strong>SIMULAÇÃO  /  ALTO RISCO</strong>
@@ -32,18 +33,32 @@ export function montar(root,pools){
     <button id="ri-atualiza">Atualizar</button></div>
     <div id="ri-aviso" role="alert"></div>
     <div id="ri-resumo"></div>
-    <h3>Agentes · US$ 50 por posição</h3>
-    <p>Mesmo par e faixa de ±5% para comparar os prazos. Até uma nova série por dia. Custos dos agentes em US$ 0.</p>
+    <div class="ri-head"><h3>Ranking de curto prazo</h3><button id="ri-ver">Ver simulações ↓</button></div>
+    <button id="ri-filtrar" aria-expanded="false">Filtros e ordenação</button>
+    <div class="ri-filtros">
+      <input id="ri-busca" type="search" placeholder="Par ou endereço" aria-label="Filtrar pools">
+      <select id="ri-rede" aria-label="Rede"><option value="">Todas as redes</option></select>
+      <select id="ri-dex" aria-label="Plataforma"><option value="">Todas as DEXs</option></select>
+      <select id="ri-cat" aria-label="Categoria"><option value="">Toda categoria</option><option value="meme">Com meme</option><option value="altcoin">Com altcoin</option><option value="bluechip">Com blue chip</option><option value="rwa">Com RWA</option><option value="stable">Com stable</option></select>
+      <select id="ri-prazo" aria-label="Perfil de entrada"><option value="">Todos os prazos</option><option value="24">Impulso · 1 dia</option><option value="48">Giro · 2 dias</option><option value="72">Persistência · 3 dias</option></select>
+      <select id="ri-corte" aria-label="Nota mínima"><option value="0">Todas as notas</option><option value="55">Nota ≥ 55</option><option value="70">Nota ≥ 70</option><option value="85">Nota ≥ 85</option></select>
+      <select id="ri-ordem" aria-label="Ordenação"><option value="nota">Nota Intraday</option><option value="taxaHora">Taxas / TVL · 1 h</option><option value="acel">Aceleração</option><option value="mov">Movimento · 1 h</option><option value="h1">Volume · 1 h</option><option value="tvl">TVL</option></select>
+      <button id="ri-limpar">Limpar</button>
+    </div>
+    <div class="ri-head"><p id="ri-contagem"></p><small>Toque na nota para ver os critérios.</small></div>
+    <div id="ri-mercado"></div>
+    <details><summary>Como funciona a nota Intraday?</summary>
+    <p>A nota de 0 a 100 mede atividade recente. Não prevê lucro. Taxas nominais em relação ao TVL valem até 30 pontos, aceleração do volume de 5 min até 20, continuidade de 1 h e 6 h até 20, quantidade e equilíbrio dos negócios até 15 e movimento absoluto de preço em 1 h até 15.</p>
+    <p>Uma variação acima de 10% em 1 h ou uma queda de TVL superior a 10% entre coletas desconta 15 pontos por evento. Negócios em um só sentido descontam 10 e ausência de atividade desconta 20. Qualquer alerta impede novas entradas automáticas. Uma pool pendente continua pendente no Scanner.</p></details>
+    <div id="ri-local"></div>
+    <h3 id="ri-titulo">Simulações dos agentes · US$ 50 por posição</h3>
+    <select id="ri-comparar" aria-label="Ordenar simulações"><option value="total">Resultado desde a entrada</option><option value="recente">Variação na última coleta</option><option value="taxas">Taxas estimadas</option></select>
+    <p>Custos simulados de US$ 0. A variação recente é a mudança do resultado sobre o aporte. Os intervalos podem diferir.</p>
     <div id="ri-agentes"></div>
     <details id="ri-passado"><summary>Histórico e desempenho dos agentes · 30 dias</summary><div></div></details>
-    <div id="ri-local"></div>
-    <div class="ri-head"><h3>Movimento das pools</h3>
-    <div class="ri-filtros"><input id="ri-busca" type="search" placeholder="Par, rede ou endereço" aria-label="Filtrar pools">
-    <select id="ri-ordem" aria-label="Ordenação"><option value="taxa">Taxas / TVL · 5 min</option><option value="acel">Aceleração</option><option value="h1">Volume · 1 h</option><option value="tvl">TVL</option></select></div></div>
-    <p>As pendentes continuam em análise. Aceleração compara os últimos 5 min com a média de 5 min da última hora.</p>
-    <div id="ri-mercado"></div>
-    <details><summary>Como interpretar os resultados</summary>
-    <p>Os agentes escolhem a maior razão entre taxas de 5 min e TVL entre as pools elegíveis com aceleração ≥ 1×, ao menos 5 negócios em 5 min e sem posição automática aberta no mesmo endereço. A seleção automática usa o universo público. Aqui, os filtros pessoais ocultam pools rejeitadas.</p>
+    <details><summary>Regras dos agentes e limites da simulação</summary>
+    <p>Impulso procura aceleração de pelo menos 1,6× em 5 min. Giro pede volume de 1 h ≥ 5% do TVL e aceleração ≥ 0,6×. Persistência pede volume de 6 h ≥ 30% do TVL, última hora ≥ 65% da média horária de 6 h e aceleração ≥ 0,4×.</p>
+    <p>Todos exigem nota ≥ 55 e ao menos cinco negócios em 5 min, nos dois sentidos. Cada agente pode manter até quatro posições e abrir até duas por rodada. Eles evitam repetir o par e aguardam seis horas após a saída. Usam o mercado público. Seus filtros pessoais afetam só a tela.</p>
     <p>O modelo usa uma faixa fixa de liquidez concentrada, sem reinvestimento. Em pools V3 compatíveis, usa o crescimento dos contadores de taxas e a liquidez ativa no tick atual. A coluna V3 informa o percentual do tempo observado na faixa com essa leitura. Para os demais intervalos, usa volume móvel de 1 h, taxa nominal e participação no TVL, sem descontar a parcela do protocolo. Só conta intervalos de até 30 min com as duas pontas dentro da faixa. Oscilações entre coletas podem passar despercebidas.</p>
     <p>Resultado = valor dos tokens + taxas estimadas − aporte − custos. Manter compara os tokens iniciais sem fornecer liquidez. A diferença de composição já está no valor da posição. Cobertura indica o tempo observado sem lacunas. Saída pela última leitura até o prazo, com menos de 30 min de defasagem. Sem preço recente, o resultado fica indisponível.</p>
     <p>Dados do Scanner e DexScreener. Apenas simulação, sem acesso à carteira. Suas simulações ficam neste navegador. Abra o painel em até 10 dias para recuperar as leituras de uma posição manual.</p></details>
@@ -55,13 +70,14 @@ export function montar(root,pools){
   }
   function posicoes(ps,manual=false){
     if(!ps.length) return '<p>Sem posições neste grupo.</p>';
-    return tabela('Pool / prazo|Aporte|Tokens|Taxas est.|V3|Custos|Resultado est.|Manter¹|Na faixa / cobertura|Saída prevista|Estado',ps.map(s=>{
+    return tabela('Pool / prazo|Resultado est.|Última coleta|Taxas est.|Aporte|Tokens|V3|Custos|Manter¹|Na faixa / cobertura|Saída prevista|Estado',ps.map(s=>{
       const dur=s.t-s.inicio, ok=s.status!=='sem cotação', pnl=resultado(s);
       const pct=n=>dur?fmt(100*n/dur,0)+'%':'—';
       const aberta=s.status==='aberta';
-      return `<tr><td><b>${esc(s.par)} · ${s.horas}h</b><small>${esc(s.key.split(':')[0])} · ±${s.faixa}% · ${data(s.inicio)}</small></td>
-      <td>${usd(s.capital)}</td><td>${ok?usd(s.valor):'—'}</td><td>${ok?'$'+fmt(s.taxas,4):'—'}</td><td>${s.dentro?fmt(100*(s.medido||0)/s.dentro,0)+'%':'—'}</td><td>${usd(s.custo)}</td>
+      return `<tr><td><b>${esc(s.par)} · ${s.horas}h</b><small>${manual?"Manual":s.agente?esc(s.agente)+" · nota inicial "+s.notaEntrada:"Teste inicial"}</small><small>${esc(s.key.split(':')[0])} · ±${s.faixa}% · ${data(s.inicio)}</small></td>
       <td class="${ok?cor(pnl):''}">${ok?usd(pnl)+'<small>'+fmt(100*pnl/s.capital)+'%</small>':'—'}</td>
+      <td class="${cor(s.variacao)}">${ok && s.variacao!=null && (!aberta||fresca(s.t,Date.now()))?fmt(s.variacao,3)+'%<small>'+Math.round(s.intervalo/60000)+' min</small>':'—'}</td>
+      <td>${ok?'$'+fmt(s.taxas,4):'—'}</td><td>${usd(s.capital)}</td><td>${ok?usd(s.valor):'—'}</td><td>${s.dentro?fmt(100*(s.medido||0)/s.dentro,0)+'%':'—'}</td><td>${usd(s.custo)}</td>
       <td>${ok?usd(s.hold-s.capital):'—'}</td><td>${pct(s.dentro)} / ${pct(s.coberto)}</td>
       <td>${data(s.saida||s.fim)}</td><td>${aberta?(Date.now()>=s.fim?'Prazo atingido':!fresca(s.t,Date.now())?'Desatualizada':s.fora?'Fora da faixa':'Na faixa'):s.status}
       ${manual && aberta?'<button data-sair="'+pessoal.indexOf(s)+'">Encerrar</button>':''}</td></tr>`;
@@ -69,28 +85,66 @@ export function montar(root,pools){
   }
   function mercado(){
     const q=el('busca').value.toLowerCase().trim(), k=el('ordem').value;
-    const a=lista.filter(m=>[m.par,m.key,m.dex,ativos.get(m.key).p.network].join(' ').toLowerCase().includes(q));
-    if(k!=='taxa') a.sort((x,y)=>y[k]-x[k]);
-    el('mercado').innerHTML=a.length?tabela('Pool|TVL / Δ coleta|Vol. 5 min|Vol. 1 h|Vol. 6 h|Vol. 24 h|Acel.|Compras / vendas · 5 min|Δ 1 h|Taxa|Ação',a.slice(0,limite).map(m=>{
+    const rede=el('rede').value, dex=el('dex').value, cat=el('cat').value, prazo=+el('prazo').value;
+    const a=lista.filter(m=>(!rede||m.rede===rede) && (!dex||m.dex===dex)
+      && (!cat||m.cats.includes(cat)) && (!prazo||m.sinais.includes(prazo)) && m.nota>=+el('corte').value).filter(m=>[m.par,m.key,m.dex,ativos.get(m.key).p.network].join(' ').toLowerCase().includes(q));
+    el('contagem').textContent='Exibindo '+Math.min(limite,a.length)+' de '+a.length+' pools · '+lista.length+' avaliadas';
+    if(k!=='nota') a.sort((x,y)=>y[k]-x[k]);
+    el('mercado').innerHTML=a.length?tabela('Nota|Pool|Sinais|Taxas / TVL · 1 h|Acel.|Δ 1 h|TVL / Δ coleta|Vol. 5 min|Vol. 1 h|Vol. 6 h|Vol. 24 h|Compras / vendas · 5 min|Taxa|Ação',a.slice(0,limite).map(m=>{
       const {p,pendente}=ativos.get(m.key), link=ScannerServidor.linkPool(p);
-      return `<tr><td><b>${esc(m.par)}</b><small>${esc(p.network)} · ${esc(m.dex)}${pendente?' · Pendente':''}</small>
-      ${link?'<a href="'+esc(link.url)+'" target="_blank" rel="noopener noreferrer">Ver na DEX ↗</a>':''}</td>
+      const rotulo={meme:'Meme',rwa:'RWA',stable:'Stable',bluechip:'Blue chip',altcoin:'Altcoin'};
+      const cats=[...new Set(m.cats)].map(c=>rotulo[c]||c).join(' / ');
+      return `<tr><td><button class="ri-nota ${m.nota>=70?'alta':''}" data-nota="${lista.indexOf(m)}" aria-label="Nota ${m.nota} de ${esc(m.par)}">${m.nota}</button></td>
+      <td><b>${esc(m.par)}</b><small>${esc(p.network)} · ${esc(m.dex)}${pendente?' · Pendente':''}</small>
+      <small>${esc(cats)}</small></td>
+      <td>${m.sinais.map(h=>h/24+'d').join(' · ')||'—'}<small>${m.alertas.length?'Alerta':painel.agentes.some(s=>s.status==='aberta'&&s.key===m.key)?'Em teste':''}</small></td>
+      <td>${fmt(m.taxaHora,4)}%</td><td class="${m.acel>=1?'alta':''}">${fmt(m.acel)}×</td>
+      <td class="${cor(m.delta)}">${m.delta==null?'—':fmt(m.delta)+'%'}</td>
       <td>${vol(m.tvl)}<small>${m.fluxo==null?"—":fmt(m.fluxo)+"%"}</small></td><td>${vol(m.m5)}</td><td>${vol(m.h1)}</td><td>${vol(m.h6)}</td><td>${vol(m.h24)}</td>
-      <td class="${m.acel>=1?'alta':''}">${fmt(m.acel)}×</td><td>${m.buys} / ${m.sells}</td>
-      <td class="${cor(m.delta)}">${m.delta==null?'—':fmt(m.delta)+'%'}</td><td>${fmt(m.fee,3)}%<small>${m.v3?'Tick '+m.v3.tick:'TVL'}</small></td>
-      <td><button data-sim="${lista.indexOf(m)}" ${fresca(m.t,Date.now())?'':'disabled'}>Simular</button></td></tr>`;
+      <td>${m.buys} / ${m.sells}</td><td>${fmt(m.fee,3)}%<small>${m.v3?'Tick '+m.v3.tick:'TVL'}</small></td>
+      <td><button data-sim="${lista.indexOf(m)}" ${fresca(m.t,Date.now())?'':'disabled'}>Simular</button>
+      ${link?'<small><a href="'+esc(link.url)+'" target="_blank" rel="noopener noreferrer">Ver na DEX ↗</a></small>':''}</td></tr>`;
     }))+(a.length>limite?'<button id="ri-mais">Mostrar mais · '+(a.length-limite)+'</button>':''):'<p>Nenhuma pool disponível com esses filtros.</p>';
+  }
+  function opcoes(id,pares){
+    const select=el(id), valor=select.value;
+    const unicas=new Map(pares);
+    if(valor && !unicas.has(valor)) unicas.set(valor,select.selectedOptions[0].text);
+    select.length=1;
+    for(const [v,t] of [...unicas].sort()) select.add(new Option(t,v));
+    select.value=valor;
+  }
+  function explicar(m){
+    const modal=el('form');
+    const max={Taxas:30,Aceleração:20,Continuidade:20,Negócios:15,Movimento:15};
+    modal.innerHTML=`<strong>NOTA INTRADAY · ${m.nota}/100</strong><h2>${esc(m.par)}</h2>
+      <p>${esc(m.dex)} · ${esc(m.key)}</p>
+      ${Object.entries(m.partes).map(([k,v])=>'<div class="ri-head"><b>'+k+'</b><span>'+v+' / '+max[k]+'</span></div><progress max="'+max[k]+'" value="'+v+'"></progress>').join('')}
+      ${m.alertas.map(([t,v])=>'<p class="queda">−'+v+' · '+t+'</p>').join('')}
+      <p>${m.sinais.length?'Perfis compatíveis · '+m.sinais.join('h, ')+'h':'Sem sinal automático nesta leitura.'}</p>
+      <p>Taxas / TVL é uma referência bruta da pool, não o rendimento da sua posição.</p>
+      <button type="button">Fechar</button>`;
+    modal.querySelector('button').onclick=()=>modal.close();
+    modal.showModal();
   }
   function render(){
     ativos=new Map(pools().map(v=>[chave(v.p),v]));
-    lista=painel.mercado.filter(m=>m.apta && ativos.has(m.key));
+    lista=classificar(painel.mercado.filter(m=>ativos.has(m.key))).map(m=>({...m,
+      cats:ScannerServidor.categoriasDaPool(ativos.get(m.key).p),mov:Math.abs(m.delta||0)}));
+    opcoes('rede',lista.map(m=>[m.rede,ativos.get(m.key).p.network]));
+    opcoes('dex',lista.map(m=>[m.dex,m.dex]));
     const abertas=painel.agentes.filter(s=>s.status==='aberta' && ativos.has(s.key));
     const fim=painel.agentes.filter(s=>s.status!=='aberta' && ativos.has(s.key));
     el('hora').textContent='Última coleta em '+data(painel.t)+' · intervalo previsto de 15 min';
-    el('resumo').innerHTML=[['Pools elegíveis',lista.length],['Acelerando ≥ 2×',lista.filter(m=>m.acel>=2).length],['Posições automáticas',abertas.length],['Capital virtual aberto',usd(abertas.length*50)]].map(([k,v])=>'<div>'+k+'<b>'+v+'</b></div>').join('');
-    el('agentes').innerHTML=posicoes(abertas);
+    el('resumo').innerHTML=[['Pools elegíveis',lista.length],['Acelerando ≥ 2×',lista.filter(m=>m.acel>=2).length],['Posições automáticas',abertas.length],['Com sinal de 1 a 3 dias',lista.filter(m=>m.sinais.length).length]].map(([k,v])=>'<div>'+k+'<b>'+v+'</b></div>').join('');
+    const ordem=el('comparar').value;
+    const valor=s=>ordem==='taxas'?s.taxas:ordem==='recente'?(fresca(s.t,Date.now())?s.variacao??-Infinity:-Infinity):resultado(s);
+    abertas.sort((a,b)=>valor(b)-valor(a));
+    const antigas=abertas.filter(s=>!s.agente);
+    el('agentes').innerHTML=posicoes(abertas.filter(s=>s.agente))+(antigas.length?
+      '<details><summary>Teste inicial · mesmo par em três prazos ('+antigas.length+')</summary>'+posicoes(antigas)+'</details>':'');
     el('passado').querySelector('div').innerHTML=[24,48,72].map(h=>{
-      const ps=fim.filter(s=>s.horas===h && s.status==='encerrada');
+      const ps=fim.filter(s=>s.agente && s.horas===h && s.status==='encerrada');
       return '<p>'+h+'h · '+ps.length+' encerradas · '+ps.filter(s=>resultado(s)>0).length+' positivas · resultado '+usd(ps.reduce((v,s)=>v+resultado(s),0))+'</p>';
     }).join('')+posicoes(fim);
     el('local').innerHTML=pessoal.length?'<h3>Minhas simulações · neste navegador</h3>'+posicoes(pessoal,true):'';
@@ -153,7 +207,14 @@ export function montar(root,pools){
   root.onclick=e=>{
     const b=e.target.closest('button');if(!b)return;
     if(b.id==='ri-atualiza') recarregar();
-    if(b.id==='ri-mais'){limite+=20;mercado();}
+    if(b.id==='ri-mais'){limite+=50;mercado();}
+    if(b.id==='ri-ver') el('titulo').scrollIntoView({block:'center'});
+    if(b.id==='ri-filtrar') b.setAttribute('aria-expanded',String(b.getAttribute('aria-expanded')!=='true'));
+    if(b.id==='ri-limpar'){
+      for(const x of root.querySelectorAll('.ri-filtros select')) x.selectedIndex=0;
+      el('busca').value='';limite=50;mercado();
+    }
+    if(b.dataset.nota!=null) explicar(lista[+b.dataset.nota]);
     if(b.dataset.sim!=null) simular(lista[+b.dataset.sim]);
     if(b.dataset.sair!=null){
       const i=+b.dataset.sair, s=pessoal[i];
@@ -167,7 +228,8 @@ export function montar(root,pools){
   };
   window.addEventListener('storage',e=>{if(e.key===id && painel){pessoal=JSON.parse(e.newValue||'[]');render();}});
   root.addEventListener('scanner-pronto',()=>{if(painel) render();});
-  el('busca').oninput=el('ordem').onchange=()=>{limite=15;mercado();};
+  el('comparar').onchange=()=>{if(painel)render();};
+  el('busca').oninput=root.querySelector('.ri-filtros').onchange=()=>{limite=50;mercado();};
   setInterval(()=>{if(root.style.display!=='none'&&!document.hidden&&!el('form').open) recarregar();},60000);
   return recarregar();
 }

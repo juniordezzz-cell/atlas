@@ -30,7 +30,27 @@
 #ri-form label{display:block;margin:14px 0}
 #ri-form :is(select,input[type=number]){display:block;width:100%;margin-top:4px}
 #ri-form button[type=submit]{background:#3567bd;color:white}
+#ri-form progress{width:100%;accent-color:#54bddd;height:8px;margin:2px 0 15px}
+#tab-intraday .ri-filtros{justify-content:flex-start;margin:12px 0;font-size:13px;gap:7px}
+#tab-intraday .ri-filtros :is(input,select){flex:1 1 135px;padding:8px}
+#tab-intraday #ri-contagem{margin:0}
+#tab-intraday #ri-mercado :is(td,th){padding:8px 10px}
+#tab-intraday #ri-mercado :is(td,th):nth-child(2){text-align:left}
+#tab-intraday .ri-nota{min-width:42px;font-size:15px;font-weight:750;padding:6px}
+#tab-intraday #ri-mercado :is(td,th):last-child{position:sticky;right:0;box-shadow:-5px 0 12px #050b1622}
+#tab-intraday #ri-mercado th:last-child{z-index:2}
+#tab-intraday #ri-mercado td:last-child button{padding:5px 8px}
+#tab-intraday #ri-mercado td:last-child small{margin-top:3px}
+#tab-intraday #ri-mercado .ri-scroll{max-height:65vh}
+#tab-intraday #ri-titulo{scroll-margin-top:80px}
+#ri-filtrar{display:none}
 @media(max-width:760px){
+ #ri-filtrar{display:inline-block;margin:8px 0}
+ #tab-intraday #ri-filtrar[aria-expanded=false]+.ri-filtros{display:none}
+ #tab-intraday #ri-resumo{margin:8px 0}
+ #tab-intraday #ri-resumo div{padding:6px 8px}
+ #tab-intraday #ri-mercado :is(td,th){padding:6px}
+ #tab-intraday #ri-mercado td:nth-child(2){max-width:140px;white-space:normal;overflow-wrap:anywhere}
  #tab-intraday #ri-resumo{grid-template-columns:1fr 1fr}
  #ri-resumo div{padding:10px}
  #ri-resumo b{font-size:18px}

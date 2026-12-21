@@ -16,16 +16,39 @@ test('prazos e capital',()=>{
   assert.throws(()=>abrir(m,100,24,5,0));
   assert.throws(()=>abrir({...m,apta:false},30,24,5,0));
 });
-test('coorte única, sem entrada vencida',()=>{
-  const r=rodada([],[m],0);
-  assert.deepEqual(r.map(x=>x.horas),[72,48,24]);
+import {avaliar,classificar} from './ranking.mjs';
+const candidatas=Array.from({length:18},(_,i)=>({...m,key:'base:'+i,base:i+'/b',par:i+'/B',m5:2e4,h6:3e5,delta:4}));
+test('múltiplas posições distintas, sem obrigar os três a entrar',()=>{
+  const r=rodada([],candidatas,0);
+  assert.equal(new Set(r.map(s=>s.key)).size,6);
+  assert.equal(new Set(r.map(s=>s.agente)).size,3);
   assert.ok(r.every(x=>x.capital===50));
-  assert.equal(rodada(r,[m],0).length,3);
-  assert.deepEqual(rodada([],[m],H),[]);
+  assert.equal(rodada([],candidatas.slice(0,1),0).length,1);
+  const depois=rodada(r,candidatas.map(x=>({...x,t:H/4})),H/4);
+  assert.equal(depois.length,12);
+  assert.equal(rodada(depois,candidatas,H/4).length,12);
+  assert.deepEqual(rodada([],candidatas,H),[]);
+});
+test('preserva teste inicial e bloqueia o mesmo par invertido em outra DEX',()=>{
+  const x=candidatas[0], y={...x,key:'base:outra',par:'B/0',base:'b/0'};
+  const antigas=[24,48,72].map(h=>abrir(x,50,h,5,0));
+  assert.deepEqual(rodada(antigas,[x,y],0),antigas);
+  assert.equal(rodada([],[x,y],0).length,1);
+});
+test('nota independente, cortes, alertas e períodos sem sinal',()=>{
+  const x=candidatas[0],fraca={...x,acel:0,m5:0,buys:0,sells:0};
+  assert.ok(avaliar(x).nota>avaliar(fraca).nota);
+  assert.deepEqual(rodada([],[fraca,{...x,apta:false}],0),[]);
+  assert.equal(classificar([x,{...x,apta:false}]).length,1);
+  assert.deepEqual(avaliar({...x,fluxo:-11}).sinais,[]);
+  assert.ok(avaliar(x).nota<=100);
+  assert.deepEqual(avaliar({...x,acel:0.5}).sinais,[72]);
 });
 test('sem duplicar receita ou inventar taxas nos buracos',()=>{
   const b=atualizar(a,{...m,t:H/4},H/4);
   assert.ok(Math.abs(b.valor-50)<1e-9 && b.taxas>0);
+  assert.ok(Math.abs(b.variacao-100*b.taxas/50)<1e-9);
+  assert.equal(atualizar(b,{...m,t:2*H},2*H).variacao,null);
   assert.deepEqual(atualizar(b,{...m,t:H/4},H/4),b);
   assert.equal(atualizar(b,{...m,t:2*H},2*H).taxas,b.taxas);
   assert.equal(atualizar(a,{...m,t:H/4,key:'b'},H/4).t,0);
