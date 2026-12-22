@@ -2020,7 +2020,7 @@ function rowHTML(p, rank){
   const tr = trendOf(p), ta = trendArrow(tr);
   return `<tr>
     <td class="favcell"><button class="favbtn ${p.fav?'on':''}" onclick="toggleFav(${p.id})" title="${p.fav?'Remover dos favoritos':'Marcar como favorita'}">${p.fav?'★':'☆'}</button></td>
-    <td class="pool"><span class="rank num">${rank}.</span> ${(()=>{ const L = window.ScannerServidor && p.servidor ? ScannerServidor.linkPool(p) : null; return L ? `<a class="poolname poollink" href="${esc(L.url)}" target="_blank" rel="noopener noreferrer" title="Abrir em ${esc(L.dominio)} (${esc(L.onde)}) — site oficial">${esc(p.pool)}<span class="ext" aria-hidden="true">↗</span></a>` : `<span class="poolname">${esc(p.pool)}</span>`; })()}<span class="feepill">${feeHTML(p)}</span>${ScannerDegraus.selo(p)}${p.servidor ? "" : '<span class="manualpill" title="Pool registrada por você no + Pool — o servidor não acompanha">manual</span>'}${sinaisHTML(p)}</td>
+    <td class="pool"><span class="rank num">${rank}.</span> ${(()=>{ const L = window.ScannerServidor && p.servidor ? ScannerServidor.linkPool(p) : null; return L ? `<a class="poolname poollink" href="${esc(L.url)}" target="_blank" rel="noopener noreferrer" title="Abrir em ${esc(L.dominio)} (${esc(L.onde)}) — site oficial">${esc(p.pool)}<span class="ext" aria-hidden="true">↗</span></a>` : `<span class="poolname">${esc(p.pool)}</span>`; })()}<span class="feepill">${feeHTML(p)}</span>${p.servidor ? "" : '<span class="manualpill" title="Pool registrada por você no + Pool — o servidor não acompanha">manual</span>'}${sinaisHTML(p)}</td>
     <td class="plat" data-label="Plataforma">
       <span class="platbadge"><span class="pdot" style="background:${PLAT_COLORS[p.platform]||'#8a94a8'}"></span>${esc(p.platform)}</span>
       <span class="net">${esc(p.network)}</span>
@@ -2208,7 +2208,6 @@ function minhaPoolCard(p, wid){
   const versoes = state.pools.filter(x=>candKey(x.platform, x.network, x.pool)===candKey(p.protocol, p.chain, par));
   const mercado = versoes.length===1 ? versoes[0] : null;
   const aprMercado = mercado ? aprOf(mercado) : null;
-  const degrau = mercado ? ScannerDegraus.daPool(mercado) : null;
   const aprMeu = r && r.dias>0 ? r.aprReal : null;
   const metrica = (rot, val, cls, dica) => h("div", {class:"rm"}, h("span", null, rot), h("b", {class:cls||null, title:dica||null}, val));
   const leitura = leituraApr(aprMeu, aprMercado);
@@ -2227,7 +2226,6 @@ function minhaPoolCard(p, wid){
       metrica("Seu APR", aprMeu!=null ? fPct(aprMeu) : "—", null, "Taxas registradas ÷ capital médio, anualizado"),
       metrica("APR do mercado", aprMercado ? (aprMercado.est?"~":"")+fPct(aprMercado.v) : "—", null, aprMercado && aprMercado.est ? "Estimado: 365 × taxa × razão" : null),
       metrica("Razão", mercado ? fRatio(ratio(mercado)) : "—", mercado ? `ratio ${ratioClass(ratio(mercado))}` : null),
-      metrica("Degrau", degrau ? ScannerDegraus.curto(degrau.n) : "—", null, degrau ? ScannerDegraus.nome(degrau.n) : null),
       metrica("Dados do mercado", mercado ? fRelDate(mercado.updatedAt).txt : "—")),
     leitura ? h("div", {class:"simnote", style:"margin-top:8px"}, leitura) : null,
     versoes.length>1 ? h("div", {class:"simnote", style:"margin-top:8px"},
@@ -2653,7 +2651,7 @@ function radarPoolCard(p){
       <button class="favbtn ${p.fav?'on':''}" onclick="event.stopPropagation();radarToggleFav(${p.id})" title="${p.fav?'Remover dos favoritos':'Favoritar'}">${p.fav?'★':'☆'}</button>
       <div class="rc-id">
         <div class="radar-name" title="${esc(p.pool)}">${esc(p.pool)}</div>
-        <div class="radar-meta"><span class="platbadge"><span class="pdot" style="background:${platColor}"></span>${esc(p.platform)}</span> · ${esc(p.network)}${ScannerDegraus.selo(p)}</div>
+        <div class="radar-meta"><span class="platbadge"><span class="pdot" style="background:${platColor}"></span>${esc(p.platform)}</span> · ${esc(p.network)}</div>
       </div>
     </div>
     <div class="rc-spark">${radarSparkline(snaps)}</div>
@@ -2684,7 +2682,7 @@ function radarRow(p){
       <button class="favbtn ${p.fav?'on':''}" onclick="event.stopPropagation();radarToggleFav(${p.id})" title="${p.fav?'Remover dos favoritos':'Favoritar'}">${p.fav?'★':'☆'}</button>
       <div class="radar-id">
         <div class="radar-name">${esc(p.pool)}</div>
-        <div class="radar-meta"><span class="platbadge"><span class="pdot" style="background:${platColor}"></span>${esc(p.platform)}</span> · ${esc(p.network)}${ScannerDegraus.selo(p)}</div>
+        <div class="radar-meta"><span class="platbadge"><span class="pdot" style="background:${platColor}"></span>${esc(p.platform)}</span> · ${esc(p.network)}</div>
       </div>
       <div class="radar-spark">${radarSparkline(snaps)}</div>
       <div class="radar-metrics">
