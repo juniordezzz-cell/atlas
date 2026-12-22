@@ -112,3 +112,9 @@ contrato, nunca o símbolo. A lista é revisada à mão.
   o ganho extra da faixa estreita, então a média absoluta é pessimista), volume fixo por pool. O 3% foi o
   melhor de três cortes testados nos mesmos dados. O teste lado a lado é que confirma ou derruba.
 - As entradas do estudo não passaram pelo filtro do Radar.
+
+## Alto giro no Intraday (22/12/2026)
+
+Exceção solicitada pelo proprietário ao piso de US$ 100 mil, apenas para observação no Intraday e na busca do Oráculo. Sólidas, Pendentes, manuais, aprovadas, perfil Tradicional e agentes mantêm regras e universo. A coleta grava `giro` no mesmo JSON do painel e não altera as séries de simulação. O filtro Perfil em Para abrir alterna Tradicional, Alto giro e Todos, sem nova aba. Link direto com `?giro=ENDEREÇO`.
+
+Na Solana, TVL de US$ 10 mil a menos de 100 mil, volume de 24 h ≥ US$ 50 mil, giro ≥ 2 e idade ≥ 7 dias. DEX e DexScreener precisam concordar sobre endereço e mints. A nota não certifica contratos. Exibimos avisos para volume extremo, TVL divergente, fluxo unilateral e a versão de ONDO via ponte. Sem inclusão nos agentes. Teste com node --test Ferramentas/scanner-pools/intraday/*.test.mjs.

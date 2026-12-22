@@ -202,3 +202,7 @@ Supabase (Edge Functions e banco). Ficam fora do roteador.
 - CoinGecko: [erros e limites](https://docs.coingecko.com/docs/common-errors-rate-limit), [changelog](https://docs.coingecko.com/changelog.md)
 - CoinPaprika: [planos da API](https://docs.coinpaprika.com/api-plans), [introdução REST](https://docs.coinpaprika.com/api-reference/rest-api/introduction)
 - DefiLlama: [Pro API](https://docs.llama.fi/pro-api), [assinatura](https://defillama.com/subscribe)
+
+### Descoberta de alto giro no Radar Intraday (22/12/2026)
+
+O coletor Node consulta Raydium pools/info/list (até 12 páginas por volume de 24 h) e Orca v2/solana/pools (até 5 páginas por volume, cursor), 100 registros por página. Confere identidade, idade e fluxo no DexScreener latest/dex/pairs/solana em lotes de 25. Cobertura limitada, falhas sinalizadas, sem novas chaves. O navegador usa AtlasDados e AtlasHttp na visão radar_intraday do Supabase, selecionando somente corpo->giro para o sino. Falha total preserva a última leitura marcada como atrasada e suspende os avisos.

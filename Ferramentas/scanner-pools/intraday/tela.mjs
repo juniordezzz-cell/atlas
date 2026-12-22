@@ -1,3 +1,4 @@
+import {visiveis,cuidado,opcoes as opcoesGiro,salvarOpcoes} from './giro.mjs';
 import {classificar} from './ranking.mjs';
 import '../../../core/atlas-dados.js';
 import {H,abrir,atualizar,resultado,fresca} from './motor.mjs';
@@ -75,6 +76,23 @@ export function montar(root,pools){
       <button role="tab" id="ri-aba-minhas" data-vista="minhas" aria-controls="ri-v-minhas">Minhas<span class="ri-longo">simulações</span> <b></b></button>
     </div>
     <div id="ri-v-abrir" role="tabpanel" aria-labelledby="ri-aba-abrir">
+    <div class="ri-head">
+      <label>Perfil <select id="ri-perfil"><option value="padrao">Tradicional</option><option value="alto">Alto giro</option><option value="todos">Todos</option></select></label>
+      <details><summary>Avisos do Oráculo</summary>
+        <label><input type="checkbox" id="ri-notificar"> Receber no sino do Atlas</label>
+        <p>Prioridade para o Hold e os símbolos abaixo. Até três destaques por vez. Preferências neste navegador.</p>
+        <label>Acompanhar <input id="ri-seguir" maxlength="160" placeholder="ONDO, AAVE, LINK"></label>
+        <button id="ri-gravar">Salvar</button> <small id="ri-salvo" role="status"></small>
+      </details>
+    </div>
+    <div id="ri-alto" hidden>
+      <p>Solana · Raydium e Orca · TVL de US$ 10 mil a menos de 100 mil · volume diário ≥ US$ 50 mil · giro ≥ 2× · pelo menos 7 dias.</p>
+      <p>Em observação. A nota mede atividade. Confira os contratos, pois símbolos podem se repetir. Essas pools ficam fora das Sólidas e dos agentes.</p>
+      <input id="ri-filtro-alto" type="search" placeholder="ONDO, plataforma ou endereço" aria-label="Buscar em Alto giro">
+      <p id="ri-total-alto" role="status"></p>
+      <div id="ri-itens-alto"></div>
+    </div>
+    <div id="ri-padrao">
     <p>Pools reais de ativos firmes (dólar, BTC, ETH, SOL, BNB, ações e tokens grandes) que passaram em todas as regras. O botão abre a pool na corretora. É um filtro, sem garantia de lucro.</p>
     <div id="ri-abrir"></div>
     <details id="ri-especulativas"><summary></summary>
@@ -96,7 +114,7 @@ export function montar(root,pools){
     <div id="ri-mercado"></div></details>
     <details><summary>Como funciona a nota Intraday?</summary>
     <p>A nota de 0 a 100 mede atividade recente. Não prevê lucro. Taxas nominais em relação ao TVL valem até 30 pontos, aceleração do volume de 5 min até 20, continuidade de 1 h e 6 h até 20, quantidade e equilíbrio dos negócios até 15 e movimento absoluto de preço em 1 h até 15.</p>
-    <p>Uma variação acima de 10% em 1 h ou uma queda de TVL superior a 10% entre coletas desconta 15 pontos por evento. Negócios em um só sentido descontam 10 e ausência de atividade desconta 20. Qualquer alerta impede novas entradas automáticas. Uma pool pendente continua pendente no Scanner.</p></details>
+    <p>Uma variação acima de 10% em 1 h ou uma queda de TVL superior a 10% entre coletas desconta 15 pontos por evento. Negócios em um só sentido descontam 10 e ausência de atividade desconta 20. Qualquer alerta impede novas entradas automáticas. Uma pool pendente continua pendente no Scanner.</p></details></div>
     </div>
     <div id="ri-v-agentes" role="tabpanel" aria-labelledby="ri-aba-agentes">
     <p><span class="ri-selo">Simulado</span> Três agentes testam o ranking com US$ 50 virtuais por posição, sem custo de rede. Nenhum dinheiro real.</p>
@@ -266,6 +284,38 @@ export function montar(root,pools){
     modal.querySelector('button').onclick=()=>modal.close();
     modal.showModal();
   }
+  const destino=new URLSearchParams(location.search).get('giro');
+  if(destino){el('perfil').value='alto';el('filtro-alto').value=destino;}
+  el('notificar').checked=opcoesGiro().ativo;
+  el('seguir').value=opcoesGiro().tokens;
+  function perfil(){
+    const valor=el('perfil').value;
+    el('padrao').hidden=valor==='alto';
+    el('alto').hidden=valor==='padrao';
+    const g=painel?.giro, busca=el('filtro-alto').value.trim().toUpperCase();
+    const itens=visiveis(g).filter(m=>[m.par,m.dex,m.addr,m.mints].some(x=>x.toUpperCase().includes(busca)));
+    if(valor==='alto')el('aba-abrir').querySelector('b').textContent=itens.length;
+    if(valor==='padrao')return;
+    el('total-alto').textContent=!g?.t?'Aguardando a primeira coleta de alto giro.':
+      (g.atrasado||Date.now()-g.t>2100000?'Dados atrasados. Avisos suspensos. ':itens.length+' pools em observação · ')+data(g.t)+
+      (g.falhas?.length?' · Cobertura parcial: '+g.falhas.join(', '):'');
+    el('itens-alto').innerHTML='<div class="ri-cards">'+itens.map(m=>
+      `<article class="ri-card"><h4>${esc(m.par)} · ${esc(m.dex)} ${m.preferida?'★':''}</h4>
+      <small>Nota ${fmt(m.nota,0)} · taxa ${fmt(m.fee,3)}%</small>
+      ${dados([['TVL',vol(m.tvl)],['Volume · 24 h',vol(m.h24)],['Giro',fmt(m.h24/m.tvl)+'×'],['Volume · 1 h',vol(m.h1)],['Aceleração',fmt(m.acel,1)+'×'],['Variação do TVL',m.fluxo==null?'—':fmt(m.fluxo)+'%']])}
+      <p class="alerta">${esc(cuidado(m))}</p>
+      <details style="overflow-wrap:anywhere"><summary>Endereços na Solana</summary>Pool · ${esc(m.addr)}<br>Tokens · ${esc(m.mints)}</details>
+      <div class="ri-pe"><a class="ri-link" href="https://dexscreener.com/solana/${esc(m.addr)}" target="_blank" rel="noopener noreferrer">Ver gráfico ↗</a>
+      ${botaoLink(m.key,m.dex,'','Ver na '+esc(m.dex))}</div></article>`).join('')+'</div>';
+  }
+  el('perfil').onchange=()=>{if(painel)oportunidades();perfil();};
+  el('filtro-alto').oninput=perfil;
+  el('gravar').onclick=()=>{
+    try{
+      salvarOpcoes({ativo:el('notificar').checked,tokens:el('seguir').value.trim().toUpperCase()});
+      el('salvo').textContent='Salvo';perfil();
+    }catch{el('salvo').textContent='Não foi possível salvar neste navegador.';}
+  };
   function render(){
     ativos=new Map(pools().map(v=>[chave(v.p),v]));
     lista=classificar(painel.mercado.filter(m=>ativos.has(m.key))).map(m=>({...m,
@@ -273,7 +323,7 @@ export function montar(root,pools){
     opcoes('rede',lista.map(m=>[m.rede,ativos.get(m.key).p.network]));
     opcoes('dex',lista.map(m=>[m.dex,m.dex]));
     el('hora').textContent='Última coleta em '+data(painel.t)+' · nova leitura a cada 15 min';
-    oportunidades();
+    oportunidades();perfil();
     const ordem=el('comparar').value;
     const valor=s=>ordem==='taxas'?s.taxas:ordem==='recente'?(fresca(s.t,Date.now())?s.variacao??-Infinity:-Infinity):resultado(s);
     const principais=painel.agentes.filter(s=>!s.regra);
@@ -316,7 +366,7 @@ export function montar(root,pools){
       if(!painel){el('hora').textContent='Dados indisponíveis. Tente atualizar em instantes.';return;}
       if(!fresca(painel.t,Date.now())) aviso('Coleta atrasada. Novas entradas suspensas até chegar uma leitura recente.');
       render();
-      lerTipos([...lista,...painel.agentes,...pessoal].filter(m=>m.key.startsWith('solana:') && dexDe(m)==='Raydium').map(m=>m.key.slice(7)))
+      lerTipos([...visiveis(painel.giro),...lista,...painel.agentes,...pessoal].filter(m=>m.key.startsWith('solana:') && dexDe(m)==='Raydium').map(m=>m.key.slice(7)))
         .then(novo=>{if(novo && painel) render();}).catch(e=>console.warn('Tipo das pools Raydium indisponível',e));
       lerIcones([...paraAbrir(lista,ativos),...painel.agentes.filter(s=>s.status==='aberta'),...pessoal].flatMap(m=>(ativos.get(m.key)?.p.tokens||[]).map(t=>t.cg)))
         .then(novo=>{if(novo && painel) render();}).catch(e=>console.warn('Ícones indisponíveis',e));

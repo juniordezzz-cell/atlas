@@ -13,6 +13,11 @@ const redes = {Solana:'solana',Base:'base','BNB Chain':'bsc',Arbitrum:'arbitrum'
 const normal = (rede,addr)=>rede==='solana'?addr:addr.toLowerCase();
 const antes = JSON.parse(readFileSync(0,'utf8'));
 const dados = await S.carregar((url,op)=>fetch(url,{...op,signal:AbortSignal.timeout(30000)}));
+// Os agentes só recebem o mercado tradicional. A descoberta roda em paralelo.
+const barradas=new Set(dados.pools.filter(r=>r.rede==='Solana'&&r.trilho==='barrada')
+  .map(r=>S.enderecoPool(S.paraPool(r))));
+const descoberta=import('./descoberta.mjs').then(mod=>mod.descobrir(antes.giro,barradas))
+  .catch(e=>{console.error('Alto giro indisponível',e.message);return {atrasado:true,falhas:['coleta'],lista:[]};});
 const alvos = new Map();
 for (const p of S.semDuplicatas(dados.pools.map(x=>S.paraPool(x)))) {
   const rede=redes[p.network], addr=S.enderecoPool(p);
@@ -62,4 +67,6 @@ for(const m of mercado){
 await enriquecer(mercado);
 const t=Date.now();
 const agentes=rodada(antes.agentes||[],mercado,t);
-console.log(JSON.stringify({t,mercado,agentes}));
+const giro=await descoberta;
+console.error('Alto giro:',giro.lista.length,'fontes incompletas:',giro.falhas);
+console.log(JSON.stringify({t,mercado,agentes,giro}));

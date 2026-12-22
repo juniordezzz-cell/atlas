@@ -68,3 +68,9 @@ nome, botão flutuante, painel flutuante e ícone pequeno seguem a identidade
 Tabela e cartões do Oráculo só exibem link/seta quando `ScannerServidor.linkPool`
 retorna destino na própria plataforma. GeckoTerminal, CoinGecko e DefiLlama não
 são destinos permitidos; sem link direto conhecido, o nome fica sem seta.
+
+## Scanner Pools · Alto giro e avisos (22/12/2026)
+
+A descoberta é uma consulta local de observação, separada da seleção por estratégia do chat. Exemplos incluem “pools de ONDO na Solana”, “alto giro” e “toda a base”. Filtra antes de exibir até oito registros da lista visível tradicional e do recorte ampliado. Nunca envia essas candidatas novas como aprovadas ao scanner-chat. Sem mudança na Edge Function, no prompt ou na memória da conta.
+
+O sino e o Oráculo global usam AtlasNotifications. Na página visível consultam o último recorte ao iniciar e a cada dois minutos. Em Para abrir → Avisos do Oráculo, habilitado por padrão, o usuário pode desligar ou informar símbolos locais por conta e navegador. O Hold local e esses símbolos priorizam resultados sem atestar identidade. Até três por vez, incluindo queda de TVL superior a 10%, duplicação do volume de 1h entre leituras recentes ou nota ≥55 sem alertas. A leitura usa ID por conta, endereço, evento e dia UTC. Dados vencem em 35 minutos. Sem envio externo nem push com o site fechado. O link filtra a lista pelo endereço. Publicar Pages e o workflow Radar Intraday. Conferir o campo giro da visão pública após a primeira rodada.

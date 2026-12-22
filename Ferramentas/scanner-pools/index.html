@@ -1429,7 +1429,7 @@
 <script src="assistente-conversa.js?v=oraculo-17"></script>
 <script src="assistente-memoria.js?v=oraculo-17"></script>
 <script src="assistente-conversas.js?v=oraculo-17"></script>
-<script src="assistente-ui.js?v=oraculo-20"></script>
+<script src="assistente-ui.js?v=oraculo-21"></script>
 <script>
 /* ============ estado + persistência ============ */
 const KEY  = "estudo_pools_liquidez_v1";
@@ -3329,6 +3329,7 @@ window.addEventListener("DOMContentLoaded",()=>{
   if(window.AtlasOraculo) AtlasOraculo.registerTool(q=>
     ScannerConversa.perguntaDePools(q) ? scannerChat.perguntar(q) : null);
 
+  if(new URLSearchParams(location.search).has("giro")) switchTab("intraday");
   apagarChavesAntigasIA();     // chaves de API de versões antigas não ficam no navegador
   checkBackupReminder();
   updateRadarBadge();
@@ -3339,6 +3340,7 @@ window.addEventListener("DOMContentLoaded",()=>{
 </script>
 <script src="battle-pools.js?v=btl-2"></script>
 
+<script src="../../core/atlas-notifications.js"></script>
 <script src="../../core/ui/atlas-shell.js"></script>
 </body>
 </html>

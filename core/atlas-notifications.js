@@ -127,11 +127,24 @@
     }, []);
   }
 
+  var giro = [];
+  // Resolve a partir do próprio script, inclusive no GitHub Pages em /atlas/.
+  if (typeof document !== 'undefined' && document.currentScript && document.currentScript.src) {
+    var urlGiro = new URL('../Ferramentas/scanner-pools/intraday/giro.mjs',document.currentScript.src);
+    import(urlGiro.href).then(function(mod){
+      mod.acompanhar(function(novos){
+        if (JSON.stringify(novos) === JSON.stringify(giro)) return;
+        giro = novos;
+        avisar();
+      });
+    }).catch(function(){ /* O sino continua atendendo os demais módulos. */ });
+  }
+
   function list() {
     var lidos = lerLidos();
     var vistos = {};
-    return brutos().map(function (a) {
-      var id = idDe(a);
+    return giro.concat(brutos()).map(function (a) {
+      var id = a.idGiro ? 'giro:' + a.idGiro : idDe(a);
       /* Dois alertas idênticos vindos de módulos diferentes já são
          distintos pelo prefixo. Idênticos de verdade (mesma origem,
          mesmo texto) são o MESMO alerta: contar duas vezes só inflaria

@@ -235,6 +235,18 @@
 
     async function submit(q){if(busy)return 'Já estou analisando sua pergunta anterior. Aguarde um instante.';busy=true;const history=g.ScannerConversa.historico(messages);messages.push({role:'user',text:q});render();try{
       await ready;
+      // Consulta explícita de descoberta. Não manda contratos não classificados à IA.
+      const ampla=/\b(alto giro|baixa liquidez|pools menores|toda a base|raydium|orca|solana)\b/i.test(q);
+      const porToken=/\b(pools?|liquidez|oportunidades)\b/i.test(q)&&(/\b[A-Z0-9]{2,12}\b/.test(q)||/\bpools? (?:de |da |do )?[a-z0-9]{2,12}\??$/i.test(q));
+      if((ampla||porToken)&&!/\b(simular|simule|explique|como|calcular|calcule|comparar|compare|histórico|historico|range|faixa|quanto|remover|bloquear|aprovar|rejeitar)\b/i.test(q)&&!/\b(exceto|excluir|sem|favoritas|conservadoras?|seguras?|evitar|menos|não)\b/i.test(q)){
+        const mod=await import('./intraday/giro.mjs');
+        const text=mod.consultar(q,await mod.carregar().catch(()=>null),contexto());
+        if(text){
+          lastIds=[];
+          messages.push({role:'assistant',text,ia:false});
+          return text;
+        }
+      }
       /* memória da conta: lida uma vez; salvar/carregar no painel atualiza */
       if(memorySupported&&logado()&&!memoriaLida){
         try{preferencias=await memory.combinar((await g.ScannerIA.memoria()).preferences);memoriaLida=true;}
