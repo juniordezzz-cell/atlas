@@ -80,7 +80,7 @@ export function montar(root,pools){
       <label>Perfil <select id="ri-perfil"><option value="padrao">Tradicional</option><option value="alto">Alto giro</option><option value="todos">Todos</option></select></label>
       <details><summary>Avisos do Oráculo</summary>
         <label><input type="checkbox" id="ri-notificar"> Receber no sino do Atlas</label>
-        <p>Prioridade para o Hold e os símbolos abaixo. Até três destaques por vez. Preferências neste navegador.</p>
+        <p>Prioridade para pools acompanhadas por endereço, depois Hold e símbolos abaixo. Até três destaques por vez. Preferências neste navegador.</p>
         <label>Acompanhar <input id="ri-seguir" maxlength="160" placeholder="ONDO, AAVE, LINK"></label>
         <button id="ri-gravar">Salvar</button> <small id="ri-salvo" role="status"></small>
       </details>
@@ -304,10 +304,24 @@ export function montar(root,pools){
       <small>Nota ${fmt(m.nota,0)} · taxa ${fmt(m.fee,3)}%</small>
       ${dados([['TVL',vol(m.tvl)],['Volume · 24 h',vol(m.h24)],['Giro',fmt(m.h24/m.tvl)+'×'],['Volume · 1 h',vol(m.h1)],['Aceleração',fmt(m.acel,1)+'×'],['Variação do TVL',m.fluxo==null?'—':fmt(m.fluxo)+'%']])}
       <p class="alerta">${esc(cuidado(m))}</p>
+      ${m.riscos.some(x=>x.includes('divergente'))?'<small>Volume 24 h · '+esc(m.dex)+' '+vol(m.volumeDex)+' · DexScreener '+vol(m.h24)+'</small>':''}
+      <button data-acompanhar="${esc(m.addr)}" aria-pressed="${m.fixa}">${m.fixa?'Deixar de acompanhar':'Acompanhar esta pool'}</button>
       <details style="overflow-wrap:anywhere"><summary>Endereços na Solana</summary>Pool · ${esc(m.addr)}<br>Tokens · ${esc(m.mints)}</details>
       <div class="ri-pe"><a class="ri-link" href="https://dexscreener.com/solana/${esc(m.addr)}" target="_blank" rel="noopener noreferrer">Ver gráfico ↗</a>
       ${botaoLink(m.key,m.dex,'','Ver na '+esc(m.dex))}</div></article>`).join('')+'</div>';
   }
+  el('itens-alto').addEventListener('click',e=>{
+    const addr=e.target.closest('[data-acompanhar]')?.dataset.acompanhar;
+    if(!addr)return;
+    const cfg=opcoesGiro(), enderecos=new Set(cfg.enderecos);
+    if(enderecos.has(addr))enderecos.delete(addr);else enderecos.add(addr);
+    try{
+      salvarOpcoes({enderecos:[...enderecos]});
+      perfil();
+      el('total-alto').textContent+=!enderecos.has(addr)?' · Prioridade removida.':
+        cfg.ativo?' · Prioridade salva no Oráculo.':' · Prioridade salva. Avisos do Oráculo desativados.';
+    }catch{el('total-alto').textContent='Não foi possível salvar neste navegador.';}
+  });
   el('perfil').onchange=()=>{if(painel)oportunidades();perfil();};
   el('filtro-alto').oninput=perfil;
   el('gravar').onclick=()=>{

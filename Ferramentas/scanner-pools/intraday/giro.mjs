@@ -5,7 +5,7 @@ const conta=()=>{
   return u?.uid||u?.email||'local';
 };
 const chave=()=> 'atlas.intraday.alertas.'+conta();
-export const opcoes=()=>({ativo:true,tokens:'',...ler(chave())});
+export const opcoes=()=>({ativo:true,tokens:'',enderecos:[],...ler(chave())});
 export function salvarOpcoes(x){
   localStorage.setItem(chave(),JSON.stringify({...opcoes(),...x}));
   window.dispatchEvent(new Event('atlas:giro'));
@@ -17,6 +17,7 @@ export function interesses(){
 }
 export function visiveis(g,agora=Date.now(),favoritos=interesses()){
   if(!g?.t||g.atrasado||agora-g.t>35*60000||g.t>agora+60000)return [];
+  const fixas=new Set(opcoes().enderecos);
   const b=ler('estudo_pools_liquidez_tokens'),dec=ler('estudo_pools_liquidez_decisoes_v1');
   return (g.lista||[]).filter(m=>{
     if(!/^[1-9A-HJ-NP-Za-km-z]{32,44}$/.test(m.addr)||!['Raydium','Orca'].includes(m.dex))return false;
@@ -24,8 +25,8 @@ export function visiveis(g,agora=Date.now(),favoritos=interesses()){
     if(m.par.split('/').some(s=>b.bloqueados?.includes(s)))return false;
     if(b.bloqueadosEnd?.some(x=>x.rede==='Solana'&&m.mints.split('/').includes(x.endereco)))return false;
     return m.tvl>=10000&&m.tvl<100000&&m.h24>=50000&&m.h24/m.tvl>=2&&m.idade>0&&m.t-m.idade>=7*86400000&&Math.abs(agora-m.t)<35*60000;
-  }).map(m=>({...m,preferida:m.par.split('/').some(s=>favoritos.has(s))}))
-    .sort((a,b)=>b.preferida-a.preferida||b.nota-a.nota||b.h24-a.h24);
+  }).map(m=>({...m,fixa:fixas.has(m.addr),preferida:fixas.has(m.addr)||m.par.split('/').some(s=>favoritos.has(s))}))
+    .sort((a,b)=>b.fixa-a.fixa||b.preferida-a.preferida||b.nota-a.nota||b.h24-a.h24);
 }
 export function cuidado(m){
   const ponte=m.mints.split('/').includes('ondohH8Vssxiqcy5u6Efi4AYN17KZrzQtv2a91dnrgW');
@@ -84,13 +85,13 @@ export function consultar(q,g,c){
     .map(p=>({par:p.pool,dex:p.platform,tvl:p.tvl,h24:p.vol24h,rede:p.network,pendente:c.trilho(p)==='caca'}));
   const palavras=new Set(s.match(/[A-Z0-9$_]+/g)||[]);
   const filtro=s.match(/\b(?:POOLS?|LIQUIDEZ|GIRO|BASE)\s+(?:D[EAO]\s+|PARA\s+)?([A-Z0-9$_]{2,18})(?:\/([A-Z0-9$_]{2,18}))?/);
-  const generico=/^(NA|NO|EM|COM|POR|DE|DA|DO|NA[S]?|SOLANA|RAYDIUM|ORCA|ETHEREUM|MENORES|ALTO|BAIXA|HOJE|PARA|QUE|TODA|TODAS|AGORA|MAIS|DISPONIVEIS|LIQUIDEZ|MAIOR|GIRO|DO|INTRADAY)$/;
+  const generico=/^(NO|EM|COM|POR|DE|DA|NA[S]?|SOLANA|RAYDIUM|ORCA|ETHEREUM|MENORES|ALTO|BAIXA|HOJE|PARA|QUE|TODA|TODAS|AGORA|MAIS|DISPONIVEIS|LIQUIDEZ|MAIOR|GIRO|DO|INTRADAY)$/;
   const candidatos=[...pequenas,...comuns];
   const tokens=[...new Set(candidatos.flatMap(m=>m.par.toUpperCase().split('/')).filter(x=>palavras.has(x)&&!['A','DE','EM','NA','DO','AS','DA','E','NO','COM','PARA','O','OS','POOL','POOLS','ORCA'].includes(x)))];
   if(filtro&&!generico.test(filtro[1])){
     for(const x of filtro.slice(1))if(x&&!tokens.includes(x))tokens.push(x);
   }
-  if(!amplo&&!sol&&!tokens.length)return '';
+  if(!amplo&&!sol&&!tokens.some(x=>pequenas.some(m=>m.par.split('/').includes(x))))return '';
   const selecionadas=candidatos.filter(m=>
     (!sol||(m.rede||'Solana')==='Solana')&&
     (!s.includes('RAYDIUM')||m.dex==='Raydium')&&(!s.includes('ORCA')||m.dex==='Orca')&&

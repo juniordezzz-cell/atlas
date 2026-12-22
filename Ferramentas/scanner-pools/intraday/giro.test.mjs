@@ -54,3 +54,10 @@ test('volume omitido só vale zero com confirmação de nenhuma negociação',()
   assert(x.riscos.includes('Sem atividade recente'));
   assert(x.riscos.some(s=>s.includes('divergente')));
 });
+test('acompanhar pelo endereço não prioriza uma cópia com o mesmo símbolo',()=>{
+  const outra={...m,addr:a,nota:90};
+  globalThis.localStorage={getItem:k=>k==='atlas.intraday.alertas.local'?JSON.stringify({enderecos:[addr]}):null};
+  const r=alertas({t,lista:[outra,m]});
+  assert.equal(r.length,1);assert(r[0].href.endsWith(addr));
+  delete globalThis.localStorage;
+});
