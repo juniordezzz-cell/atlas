@@ -275,3 +275,27 @@ tamanho, focada só em volume 24h ÷ TVL.
   a plataforma ou a rede no filtro. Nomes do Scanner: BSC = "BNB Chain",
   Hyperliquid L1 = "HyperEVM", Curve Finance = "Curve" (`REDE_SCANNER`,
   `DEX_SCANNER`).
+
+## Degrau na pirâmide de ativos (22/12/2026)
+
+Cada pool mostra o degrau dela na pirâmide do dono (Laboratório de Agentes,
+no PC): 1 ações e ouro, 2 criptos mais fortes, 3 tokens de confiança, 4 mais
+duvidosos, 5 lixo e memecoin. Também existem "Dólar" (os dois lados são moeda)
+e "Sem degrau" (um lado ainda não foi classificado).
+
+- **Só informa.** Não muda nota, ordem, trilho nem o Radar Intraday. As regras
+  de sair ou esperar por degrau continuam em teste no Laboratório.
+- **Regra:** vale o lado mais fraco do par. O ativo é reconhecido pelo contrato
+  ou pelo id da CoinGecko, nunca pelo símbolo. Memecoin confirmada pelo coletor
+  e fora da pirâmide vai para o 5.
+- **Onde aparece:** Descobrir (selo e filtro), Radar, Radar Intraday, Comparar
+  pools e Minhas pools (quando há uma só versão da pool). Clicar no selo mostra
+  o degrau de cada lado.
+- **Arquivos:** `degraus.js` (regra e tela), `degraus-dados.js` (gerado),
+  `gerar-degraus.mjs` (gera), `degraus.test.cjs`.
+- **Mudou a pirâmide? Gere de novo**, porque o site não lê o PC do dono:
+  `node Ferramentas/scanner-pools/gerar-degraus.mjs "<pasta do Laboratório>"`,
+  e suba o `?v=` dos dois scripts no `index.html`.
+- **Outras redes:** o Laboratório só conhece Solana e Base. O mesmo ativo nas
+  outras redes está na lista `OUTRAS` do gerador, conferida à mão.
+- **Cobertura em 22/12:** 300 de 401 Sólidas com degrau.

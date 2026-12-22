@@ -101,6 +101,7 @@
       [`TVL em ${per}`, dTa, dTb, fPctSigned, true],
       [`Volume em ${per}`, dVa, dVb, fPctSigned, true],
       ["Taxa", null, null, null, false, feeHTML(pa), feeHTML(pb)],
+      ["Degrau na pirâmide", null, null, null, false, ScannerDegraus.selo(pa) || "—", ScannerDegraus.selo(pb) || "—"],
     ];
     const corpo = linhas.map(([rot, va, vb, fmt, compara, ha, hb]) => {
       const ok = compara && va != null && vb != null && isFinite(va) && isFinite(vb) && va !== vb;

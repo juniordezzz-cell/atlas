@@ -178,7 +178,7 @@ export function montar(root,pools){
       return `<article class="ri-card"><header>${icones(s)}<div><h4>${esc(s.par)}</h4>
       <small>${esc(nomesRede[s.key.split(':')[0]]||'')}${dex?' · '+esc(dex):''} · faixa ±${s.faixa}%</small></div>
       <div class="ri-pnl ${ok?cor(pnl):''}">${ok?ganhoUsd(pnl):'—'}<small>${ok?fmt(100*pnl/s.capital)+'%':''}</small></div></header>
-      <div class="ri-chips"><span class="${classe}">${esc(txt)}</span><span>${manual?'Manual · '+s.horas/24+(s.horas===24?' dia':' dias'):s.agente?esc(s.agente)+' · '+s.horas/24+(s.horas===24?' dia':' dias'):'Teste inicial · '+s.horas+'h'}</span>${saiu(s)?'<span class="alerta">Saiu da lista do Scanner</span>':''}${tipoDe(s.key)==='Standard'?'<span class="alerta">Pool sem faixa</span>':''}</div>
+      <div class="ri-chips"><span class="${classe}">${esc(txt)}</span>${ativos.has(s.key)?ScannerDegraus.chip(ativos.get(s.key).p):''}<span>${manual?'Manual · '+s.horas/24+(s.horas===24?' dia':' dias'):s.agente?esc(s.agente)+' · '+s.horas/24+(s.horas===24?' dia':' dias'):'Teste inicial · '+s.horas+'h'}</span>${saiu(s)?'<span class="alerta">Saiu da lista do Scanner</span>':''}${tipoDe(s.key)==='Standard'?'<span class="alerta">Pool sem faixa</span>':''}</div>
       ${gemea(s)}
       ${dados([['Taxas est.',ok?usd(s.taxas):'—'],['Só guardar',ok?ganhoUsd(s.hold-s.capital):'—'],[s.status==='aberta'?'Sai em':'Saiu em',data(s.saida||s.fim)]])}
       <div class="ri-pe">${botaoLink(s.key,dex,'','Ver pool')}<button data-pos="${ref(s,manual)}">Detalhes</button>
@@ -209,7 +209,7 @@ export function montar(root,pools){
       return `<article class="ri-card"><header>${icones(m)}<div><h4>${esc(m.par)}</h4>
       <small>${esc(p.network)} · ${esc(m.dex)} · taxa ${fmt(m.fee,3)}%</small></div>
       <button class="ri-nota ${m.nota>=70?'alta':''}" data-nota="${i}" aria-label="Nota ${m.nota} de ${esc(m.par)}. Ver critérios">${m.nota}<small>nota</small></button></header>
-      <div class="ri-chips">${m.sinais.map(h=>'<span class="alta">'+prazos[h]+'</span>').join('')}${testes.has(m.key)?'<span>Agente testando</span>':''}${tipoDe(m.key)==='Standard'?'<span class="alerta">Pool sem faixa</span>':''}</div>
+      <div class="ri-chips">${ScannerDegraus.chip(p)}${m.sinais.map(h=>'<span class="alta">'+prazos[h]+'</span>').join('')}${testes.has(m.key)?'<span>Agente testando</span>':''}${tipoDe(m.key)==='Standard'?'<span class="alerta">Pool sem faixa</span>':''}</div>
       ${dados([['Taxas / TVL · 1 h',fmt(m.taxaHora,4)+'%'],['Volume · 1 h',vol(m.h1)],['TVL',vol(m.tvl)],['Aceleração',fmt(m.acel,1)+'×'],['Preço · 1 h',m.delta==null?'—':fmt(m.delta)+'%',cor(m.delta)],['Volume · 24 h',vol(m.h24)]])}
       ${Math.min(...f)<3?`<p class="ri-nota-linha">Se ${esc(fraco.simbolo)} cair, seus $20 viram: <b>−30% → ${usd(restoNaQueda(20,faixa,f,.3))}</b> · <b>−50% → ${usd(restoNaQueda(20,faixa,f,.5))}</b></p>`:''}
       <div class="ri-pe">${botaoLink(m.key,m.dex,'ri-principal')}<button data-sim="${i}" ${fresca(m.t,Date.now())?'':'disabled'}>Simular</button><button data-nota="${i}">Detalhes</button></div></article>`;
@@ -233,6 +233,7 @@ export function montar(root,pools){
       const marca=m.alertas.length?'Alerta':pendente?'Pendente no Scanner':m.sinais.length?'Sinal de '+m.sinais.map(h=>h/24+'d').join(', '):'';
       return `<tr><td><button class="ri-nota ${m.nota>=70?'alta':''}" data-nota="${i}" aria-label="Nota ${m.nota} de ${esc(m.par)}. Ver critérios">${m.nota}</button></td>
       <td><b>${esc(m.par)}</b><small>${esc(p.network)} · ${esc(m.dex)} · ${fmt(m.fee,3)}%</small>
+      <small>${ScannerDegraus.chip(p)}</small>
       <small>${esc(cats)}${marca?' · <span class="'+(m.alertas.length||pendente?'alerta':'alta')+'">'+marca+'</span>':''}</small></td>
       <td>${fmt(m.taxaHora,4)}%</td><td>${fmt(m.acel)}×</td>
       <td class="${cor(m.delta)}">${m.delta==null?'—':fmt(m.delta)+'%'}</td>

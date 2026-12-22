@@ -60,6 +60,26 @@
   .nota.r-y{background:rgba(245,185,66,.14); color:#f5b942}
   .nota.r-r{background:rgba(240,85,106,.14); color:#f0556a}
   .sinais{font-size:11px; color:var(--mut); margin-top:3px; font-weight:400}
+  .degrau-selo,.degrau-chip{display:inline-flex; align-items:center; gap:6px; font:600 11.5px/1.3 inherit; font-family:inherit; color:var(--txt); white-space:nowrap}
+  .degrau-selo{background:none; border:0; padding:4px; margin-left:4px; cursor:pointer; border-radius:var(--atlas-r-xs, 8px); vertical-align:middle}
+  td.pool .degrau-selo{display:flex; margin:1px 0 -4px 14px}
+  #fDegrau{width:158px}
+  .degrau-selo:hover{background:rgba(148,170,215,.14)}
+  .degrau-selo:focus-visible{outline:2px solid var(--atlas-acao,#00BFFF); outline-offset:1px}
+  .degrau-selo::before,.degrau-chip::before{content:""; width:9px; height:9px; border-radius:3px; background:var(--dg); flex:none}
+  .degrau-janela{background:#111b2c; color:var(--txt); border:0; border-radius:var(--atlas-r-lg, 20px); padding:0; width:min(400px,calc(100vw - 32px))}
+  .degrau-janela::backdrop{background:rgba(3,7,15,.65)}
+  .degrau-janela>div{padding:22px}
+  .degrau-janela h3{margin:0; font-size:19px}
+  .degrau-janela p{margin:10px 0 0; font-size:14px; line-height:1.5; color:#aabbd1}
+  .degrau-janela .degrau-qual{margin-top:4px; font-size:16px; color:var(--txt)}
+  .degrau-qual b{color:var(--dg)}
+  .degrau-janela ul{list-style:none; margin:16px 0; padding:0; display:grid; gap:8px}
+  .degrau-janela li{display:flex; align-items:center; gap:12px; padding:9px 12px; background:rgba(148,170,215,.08); border-radius:var(--atlas-r-sm, 12px)}
+  .degrau-janela li .degrau-chip{margin-left:auto; font-size:13px}
+  .degrau-ico{position:relative; overflow:hidden; width:32px; height:32px; border-radius:50%; background:#25334b; display:grid; place-items:center; font-size:10px; font-weight:700}
+  .degrau-ico img{position:absolute; inset:0; width:100%; height:100%; object-fit:cover}
+  .degrau-janela [data-fechar]{margin-top:18px; width:100%; min-height:44px; border:0; border-radius:var(--atlas-r-sm, 12px); background:rgba(148,170,215,.14); color:inherit; font:inherit; font-weight:600; cursor:pointer}
   .manualpill{font-size:10.5px; color:var(--mut); border:1px solid var(--line); border-radius:var(--atlas-r-xs, 8px); padding:1px 6px; margin-left:6px}
   .pdot{width:9px; height:9px; border-radius:50%}
 
@@ -817,6 +837,7 @@
         <option value="emissor:Robinhood">Robinhood</option>
       </optgroup>
     </select>
+    <select id="fDegrau" onchange="state.page=1; render()" aria-label="Degrau na pirâmide de ativos"></select>
     <select id="fTvlMin" onchange="state.page=1; render()">
 
 
@@ -852,6 +873,7 @@
     <b>A lógica:</b> o rendimento de fees é <code>APR = 365 × Fee × (Vol&nbsp;do&nbsp;dia / TVL)</code>, com o <b>volume das últimas 24h</b> — o volume do dia tem que passar o TVL. Pool sem taxa informada aparece como <b>taxa ?</b> e vai para o fim.
     O ranking é pela <b>Nota</b> (0 a 100): <b>taxa</b> 30% (o fee tier — 0,25% a 0,8% é o ponto bom), <b>giro</b> 30% (a Razão), <b>rendimento</b> 20% (<code>Fee × Razão</code>), <b>consistência</b> 10%, <b>profundidade</b> 5% (TVL) e <b>tendência</b> 5%. Clique no cabeçalho de outra coluna para ordenar por ela. O Guia explica os trilhos (tópico 0) e a nota (tópico 16).
     <span class="rule">Semáforo da Razão: ≥ 3×</span> verde · 1–3× amarelo · &lt;1× vermelho.
+    O <b>Degrau</b> é o lugar do par na pirâmide de ativos: 1 ações e ouro, 2 criptos mais fortes, 3 tokens de confiança, 4 mais duvidosos, 5 lixo e memecoin. Vale o lado mais fraco. Ele só informa: não muda a nota nem a ordem.
     A coluna <b>Categoria</b> é o filtro que taxa e razão não dão: <span style="color:#a97bff;font-weight:600">RWA</span>, <span style="color:#2ec785;font-weight:600">Blue-chip</span> e <span style="color:#3aa0ff;font-weight:600">Stable</span> valem o risco; <span style="color:#f5943b;font-weight:600">Memecoin</span> paga fee gordo mas o IL morde; <span style="color:#7d8aa0;font-weight:600">❓</span> = token ainda não classificado (confirme antes de entrar).
     O mínimo obrigatório de TVL é US$ 100 mil; o filtro permite elevar esse piso. Razão ≤ 0,50 elimina de todas as listas; memecoins com razão ≤ 2,00 também saem.
     </div>
@@ -1399,6 +1421,8 @@
 <!-- pools do coletor (visões scanner_* no Supabase) -->
 <script src="../../core/atlas-supabase-config.js"></script>
 <script src="servidor.js?v=sim-2"></script>
+<script src="degraus-dados.js?v=1"></script>
+<script src="degraus.js?v=1"></script>
 <script src="eficiencia.js?v=2"></script>
 <script src="assistente-dados.js?v=oraculo-17"></script>
 <script src="assistente-api.js?v=oraculo-17"></script>
@@ -1937,6 +1961,11 @@ function render(){
   if(cat.startsWith("emissor:")){ const nome = cat.slice(8); list = list.filter(p=>window.ScannerServidor && ScannerServidor.rotuloEmissor(p).includes(nome)); }
   else if(cat!=="Todas") list = list.filter(p=>{ const r = getCat(p); return cat==="Stable / Stable" ? r===cat : r.includes(cat); });
 
+  // degrau na pirâmide de ativos (degraus.js); os números das opções seguem os outros filtros
+  const fDeg = document.getElementById("fDegrau");
+  ScannerDegraus.opcoes(fDeg, list);
+  list = ScannerDegraus.filtrar(list, fDeg.value);
+
   // ordenação
   const k = state.sortKey, dir = state.sortDir==="asc"?1:-1;
   list.sort((a,b)=>{
@@ -1991,7 +2020,7 @@ function rowHTML(p, rank){
   const tr = trendOf(p), ta = trendArrow(tr);
   return `<tr>
     <td class="favcell"><button class="favbtn ${p.fav?'on':''}" onclick="toggleFav(${p.id})" title="${p.fav?'Remover dos favoritos':'Marcar como favorita'}">${p.fav?'★':'☆'}</button></td>
-    <td class="pool"><span class="rank num">${rank}.</span> ${(()=>{ const L = window.ScannerServidor && p.servidor ? ScannerServidor.linkPool(p) : null; return L ? `<a class="poolname poollink" href="${esc(L.url)}" target="_blank" rel="noopener noreferrer" title="Abrir em ${esc(L.dominio)} (${esc(L.onde)}) — site oficial">${esc(p.pool)}<span class="ext" aria-hidden="true">↗</span></a>` : `<span class="poolname">${esc(p.pool)}</span>`; })()}<span class="feepill">${feeHTML(p)}</span>${p.servidor ? "" : '<span class="manualpill" title="Pool registrada por você no + Pool — o servidor não acompanha">manual</span>'}${sinaisHTML(p)}</td>
+    <td class="pool"><span class="rank num">${rank}.</span> ${(()=>{ const L = window.ScannerServidor && p.servidor ? ScannerServidor.linkPool(p) : null; return L ? `<a class="poolname poollink" href="${esc(L.url)}" target="_blank" rel="noopener noreferrer" title="Abrir em ${esc(L.dominio)} (${esc(L.onde)}) — site oficial">${esc(p.pool)}<span class="ext" aria-hidden="true">↗</span></a>` : `<span class="poolname">${esc(p.pool)}</span>`; })()}<span class="feepill">${feeHTML(p)}</span>${ScannerDegraus.selo(p)}${p.servidor ? "" : '<span class="manualpill" title="Pool registrada por você no + Pool — o servidor não acompanha">manual</span>'}${sinaisHTML(p)}</td>
     <td class="plat" data-label="Plataforma">
       <span class="platbadge"><span class="pdot" style="background:${PLAT_COLORS[p.platform]||'#8a94a8'}"></span>${esc(p.platform)}</span>
       <span class="net">${esc(p.network)}</span>
@@ -2179,6 +2208,7 @@ function minhaPoolCard(p, wid){
   const versoes = state.pools.filter(x=>candKey(x.platform, x.network, x.pool)===candKey(p.protocol, p.chain, par));
   const mercado = versoes.length===1 ? versoes[0] : null;
   const aprMercado = mercado ? aprOf(mercado) : null;
+  const degrau = mercado ? ScannerDegraus.daPool(mercado) : null;
   const aprMeu = r && r.dias>0 ? r.aprReal : null;
   const metrica = (rot, val, cls, dica) => h("div", {class:"rm"}, h("span", null, rot), h("b", {class:cls||null, title:dica||null}, val));
   const leitura = leituraApr(aprMeu, aprMercado);
@@ -2197,6 +2227,7 @@ function minhaPoolCard(p, wid){
       metrica("Seu APR", aprMeu!=null ? fPct(aprMeu) : "—", null, "Taxas registradas ÷ capital médio, anualizado"),
       metrica("APR do mercado", aprMercado ? (aprMercado.est?"~":"")+fPct(aprMercado.v) : "—", null, aprMercado && aprMercado.est ? "Estimado: 365 × taxa × razão" : null),
       metrica("Razão", mercado ? fRatio(ratio(mercado)) : "—", mercado ? `ratio ${ratioClass(ratio(mercado))}` : null),
+      metrica("Degrau", degrau ? ScannerDegraus.curto(degrau.n) : "—", null, degrau ? ScannerDegraus.nome(degrau.n) : null),
       metrica("Dados do mercado", mercado ? fRelDate(mercado.updatedAt).txt : "—")),
     leitura ? h("div", {class:"simnote", style:"margin-top:8px"}, leitura) : null,
     versoes.length>1 ? h("div", {class:"simnote", style:"margin-top:8px"},
@@ -2622,7 +2653,7 @@ function radarPoolCard(p){
       <button class="favbtn ${p.fav?'on':''}" onclick="event.stopPropagation();radarToggleFav(${p.id})" title="${p.fav?'Remover dos favoritos':'Favoritar'}">${p.fav?'★':'☆'}</button>
       <div class="rc-id">
         <div class="radar-name" title="${esc(p.pool)}">${esc(p.pool)}</div>
-        <div class="radar-meta"><span class="platbadge"><span class="pdot" style="background:${platColor}"></span>${esc(p.platform)}</span> · ${esc(p.network)}</div>
+        <div class="radar-meta"><span class="platbadge"><span class="pdot" style="background:${platColor}"></span>${esc(p.platform)}</span> · ${esc(p.network)}${ScannerDegraus.selo(p)}</div>
       </div>
     </div>
     <div class="rc-spark">${radarSparkline(snaps)}</div>
@@ -2653,7 +2684,7 @@ function radarRow(p){
       <button class="favbtn ${p.fav?'on':''}" onclick="event.stopPropagation();radarToggleFav(${p.id})" title="${p.fav?'Remover dos favoritos':'Favoritar'}">${p.fav?'★':'☆'}</button>
       <div class="radar-id">
         <div class="radar-name">${esc(p.pool)}</div>
-        <div class="radar-meta"><span class="platbadge"><span class="pdot" style="background:${platColor}"></span>${esc(p.platform)}</span> · ${esc(p.network)}</div>
+        <div class="radar-meta"><span class="platbadge"><span class="pdot" style="background:${platColor}"></span>${esc(p.platform)}</span> · ${esc(p.network)}${ScannerDegraus.selo(p)}</div>
       </div>
       <div class="radar-spark">${radarSparkline(snaps)}</div>
       <div class="radar-metrics">
@@ -3266,6 +3297,7 @@ let iPool,iPlatform,iNetwork,iCat,iFee,iTvl,iVol,iVol30,iApr,iDate;
    abre. A linha de uma plataforma ou rede que tem pools no Scanner leva ao
    Descobrir com o filtro já posto. */
 let eficiencia = null;
+ScannerDegraus.ligar(id => state.pools.find(p => p.id === id));
 function irParaDescobrir(plataforma, rede){
   switchTab("dash");
   state.platform = plataforma || "Todas"; state.page = 1; render();
@@ -3305,7 +3337,7 @@ window.addEventListener("DOMContentLoaded",()=>{
   setInterval(()=>{ if(document.visibilityState==='visible') carregarServidor(); }, 5*60*1000);
 });
 </script>
-<script src="battle-pools.js?v=btl-1"></script>
+<script src="battle-pools.js?v=btl-2"></script>
 
 <script src="../../core/ui/atlas-shell.js"></script>
 </body>
