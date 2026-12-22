@@ -45,3 +45,12 @@ test('Oráculo pesquisa antes do limite, separa alertas e respeita rede e exclus
   assert.match(consultar('alto giro',g,c),/1 resultado/);
   assert.match(consultar('toda a base',g,c),/2 resultado/);
 });
+test('volume omitido só vale zero com confirmação de nenhuma negociação',()=>{
+  const sem={...d,volume:{h24:120000,h6:9000,h1:1000}};
+  assert.equal(conferir(p,sem,t),undefined);
+  assert.equal(conferir(p,{...sem,txns:{m5:{buys:1,sells:0}}},t),undefined);
+  const x=conferir({...p,volumeDex:60000},{...sem,txns:{m5:{buys:0,sells:0}}},t);
+  assert.equal(x.m5,0);
+  assert(x.riscos.includes('Sem atividade recente'));
+  assert(x.riscos.some(s=>s.includes('divergente')));
+});

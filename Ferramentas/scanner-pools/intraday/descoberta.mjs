@@ -8,7 +8,14 @@ export function conferir(p,d,t,prev){
   const tokens=[d.baseToken,d.quoteToken];
   if(!tokens.every(x=>mint(x?.address)&&/^[a-z0-9.$_-]{1,22}$/i.test(x.symbol))||
      tokens.map(x=>x.address).sort().join('/')!==p.mints) return;
-  const {h24,h6,h1,m5}=d.volume||{},tvl=d.liquidity?.usd,idade=d.pairCreatedAt;
+  // DexScreener omite janelas sem negócios. Ausência só vale zero
+  // quando o contador daquela mesma janela comprova a inatividade.
+  const volume=k=>{
+    const v=d.volume?.[k], n=d.txns?.[k];
+    return v==null&&n?.buys===0&&n?.sells===0?0:v;
+  };
+  const h24=volume('h24'),h6=volume('h6'),h1=volume('h1'),m5=volume('m5');
+  const tvl=d.liquidity?.usd,idade=d.pairCreatedAt;
   if(!piso(tvl,h24)||!(idade>0&&idade<=t-7*86400000)||![h6,h1,m5].every(x=>Number.isFinite(x)&&x>=0))return;
   const {buys=0,sells=0}=d.txns?.m5||{};
   const recente=prev && t-prev.t<=1800000;
@@ -17,6 +24,7 @@ export function conferir(p,d,t,prev){
     salto:!!(recente&&prev.h1>0&&h1>=2*prev.h1)};
   const {nota,alertas}=avaliar(m);
   const riscos=alertas.map(a=>a[0]);
+  if(Math.abs(h24/p.volumeDex-1)>.5) riscos.push('Volume de 24 h divergente entre fontes');
   if(h24/tvl>=20) riscos.push('Giro extremo, verificar volume');
   if(Math.abs(tvl/p.tvlDex-1)>.25) riscos.push('TVL divergente entre fontes');
   return {...m,nota,riscos};
@@ -45,7 +53,7 @@ export async function descobrir(antes={},bloqueios=new Set(),http=fetch){
           const addr=ray?r.id:r.address,tvlDex=Number(ray?r.tvl:r.tvlUsdc),fee=ray?r.feeRate*100:r.feeRate/10000;
           const ids=ray?[r.mintA?.address,r.mintB?.address]:[r.tokenA?.address,r.tokenB?.address];
           if(!mint(addr)||!ids.every(mint)||bloqueios.has(addr)||!(fee>0&&fee<=10)||!piso(tvlDex,volume(r)))continue;
-          candidatos.set(addr,{addr,dex,key:'solana:'+addr,tvlDex,fee,mints:ids.sort().join('/')});
+          candidatos.set(addr,{addr,dex,key:'solana:'+addr,tvlDex,volumeDex:volume(r),fee,mints:ids.sort().join('/')});
         }
         if(volume(rows.at(-1))<50000)break;
         if(ray&&!j.data.hasNextPage)break;
