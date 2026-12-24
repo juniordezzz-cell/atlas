@@ -1,4 +1,5 @@
-/* Degrau da pool na pirâmide de ativos do dono (22/12/2026). Só informa: não muda nota, ordem nem trilho.
+/* Degrau da pool na pirâmide de ativos do dono (22/12/2026). Não muda nota nem ordem; nos
+   degraus 1 a 4 o corte de volume/TVL é 0,40 (24/12/2026, passaRazao em servidor.js).
    A pool fica no degrau do lado MAIS FRACO. O ativo é reconhecido pelo contrato ou pelo id da
    CoinGecko que o coletor confere, nunca pelo símbolo, que qualquer um copia. */
 (function(g){
@@ -51,7 +52,7 @@
       : d.lados[0].n===d.lados[1].n ? "Os dois lados estão no mesmo degrau." : "Vale o lado mais fraco do par, porque é com ele que você pode ficar se o preço cair.";
     janela.innerHTML=`<div><h3>${esc(p.pool)}</h3><p class="degrau-qual" style="--dg:${CORES[d.n]}"><b>${curto(d.n)}</b>${d.n===FORA ? "" : " "+esc(nome(d.n))}</p>
       <ul>${d.lados.map(l=>`<li><span class="degrau-ico" aria-hidden="true">${esc(String(l.simbolo).slice(0,3))}${l.img ? `<img alt="" referrerpolicy="no-referrer" onerror="this.remove()" src="${esc(l.img)}">` : ""}</span><b>${esc(l.simbolo)}</b><span style="--dg:${CORES[l.n]}" class="degrau-chip">${curto(l.n)}</span></li>`).join("")}</ul>
-      <p>${porque}</p><p>O degrau só informa. Ele não muda a nota nem a ordem da lista.</p><button type="button" data-fechar>Fechar</button></div>`;
+      <p>${porque}</p><p>O degrau não muda a nota nem a ordem da lista. Do 1 ao 4, a pool entra no Scanner com volume/TVL a partir de 0,40; as outras precisam passar de 0,50.</p><button type="button" data-fechar>Fechar</button></div>`;
     janela.showModal();
   }
   function filtrar(lista,valor){

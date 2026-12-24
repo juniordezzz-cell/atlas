@@ -15,7 +15,7 @@ test('legado sem meme entra em Sólidas; cortes inclusivos', () => {
   const S=load();
   assert.equal(S.trilhoEfetivo(p(),{}), 'solida');
   assert.equal(S.trilhoEfetivo({...p(.5), pool:'FOO/WETH'},{}), 'oculta');
-  assert.equal(S.trilhoEfetivo(p(.4),{}), 'oculta');   // UNI é preferida: corte de 0,40
+  assert.equal(S.trilhoEfetivo(p(.39),{}), 'oculta');   // UNI é preferida: corte de 0,40
   assert.equal(S.trilhoEfetivo(p(2,true),{}), 'oculta');
   assert.equal(S.trilhoEfetivo(p(2.01,true),{}), 'caca');
 });
@@ -204,16 +204,20 @@ test('altcoin preferida com major sai de Pendentes por rendimento (12/10/2026)',
   assert.equal(S.trilhoEfetivo(q('ENA/WETH', ['token fraco: ENA sem dados de segurança']),{}), 'caca');
 });
 
-test('corte de 0,40 só no par de altcoin preferida (23/12/2026)', () => {
+test('corte de 0,40 nos degraus 1 a 4 e nas preferidas (24/12/2026)', () => {
   const S=load();
-  const q=(pool, r, tvl=805000) => ({sid:'llama:'+pool, servidor:true, network:'Ethereum', pool, tvl, vol24h:tvl*r, fee:0.3,
-    trilho:'solida', motivos:[], sinais:{memecoin:{detectada:false}, classe_par:'cauda'}});
-  for (const par of ['WETH/ONDO','ONDO/USDC','LDO/ONDO']) {
-    assert.equal(S.trilhoEfetivo(q(par, 0.45),{}), 'solida', par);
-    assert.equal(S.trilhoEfetivo(q(par, 0.39),{}), 'oculta', par);
+  const q=(pool, r, degrau, tvl=800000) => ({sid:'llama:'+pool, servidor:true, network:'Ethereum', pool, tvl, vol24h:tvl*r, fee:0.3,
+    trilho:'solida', motivos:[], sinais:{memecoin:{detectada:false}, classe_par:'cauda', degrau}});
+  for (const n of [1,2,3,4]) {
+    assert.equal(S.trilhoEfetivo(q('XYZ/USDC', 0.40, n),{}), 'solida', 'degrau '+n);
+    assert.equal(S.trilhoEfetivo(q('XYZ/USDC', 0.39, n),{}), 'oculta', 'degrau '+n);
   }
-  for (const par of ['ONDO/FOO','FOO/WETH','WETH/USDC']) assert.equal(S.trilhoEfetivo(q(par, 0.45),{}), 'oculta', par);
-  assert.equal(S.trilhoEfetivo(q('WETH/ONDO', 0.45, 99000),{}), 'oculta');   // TVL mínimo não muda
+  for (const n of [0,5,9,undefined]) {
+    assert.equal(S.trilhoEfetivo(q('XYZ/USDC', 0.50, n),{}), 'oculta', 'degrau '+n);
+    assert.equal(S.trilhoEfetivo(q('XYZ/USDC', 0.51, n),{}), 'solida', 'degrau '+n);
+  }
+  assert.equal(S.trilhoEfetivo(q('WETH/ONDO', 0.45),{}), 'solida');            // coleta antiga, sem degrau
+  assert.equal(S.trilhoEfetivo(q('XYZ/USDC', 0.45, 3, 99000),{}), 'oculta');   // TVL mínimo não muda
 });
 
 test('pool ve(3,3) que paga em AERO perde nota; sem emissão não muda (12/10/2026)', () => {

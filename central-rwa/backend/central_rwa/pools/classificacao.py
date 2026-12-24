@@ -4,9 +4,11 @@ Dados incompletos não são prova de meme nem garantia de segurança."""
 
 from __future__ import annotations
 
+import json
 import re
 from datetime import datetime
 from math import isfinite
+from pathlib import Path
 
 from . import config
 from .modelos import Candidata, Leitura, TokenInfo
@@ -28,9 +30,32 @@ def par_de_preferida(c: Candidata) -> bool:
             and all(x in config.ALTCOINS_PREFERIDAS or x in config.MAJORS for x in s))
 
 
+# Pirâmide de ativos do dono, gerada por Ferramentas/scanner-pools/gerar-degraus.mjs.
+_PIRAMIDE = json.loads(Path(__file__).with_name("degraus.json").read_text(encoding="utf-8"))
+SEM_DEGRAU = 9
+
+
+def degrau_par(c: Candidata, infos: list[TokenInfo | None]) -> int:
+    """Degrau do lado mais fraco: 0 moeda · 1 a 4 · 5 lixo e memecoin · 9 sem
+    degrau. Pelo contrato ou pelo ID da CoinGecko, nunca pelo símbolo (a mesma
+    conta de degraus.js)."""
+    memes = set((c.sinais.get("memecoin") or {}).get("ids") or [])
+    lados = []
+    for t, i in zip((c.token_a, c.token_b), list(infos) + [None, None]):
+        e = t.endereco or ""
+        n = _PIRAMIDE["contrato"].get(f"{c.rede}:{e if c.rede in ('Solana', 'Sui') else e.lower()}")
+        cg = i.coingecko_id if i else None
+        if n is None and cg:
+            n = _PIRAMIDE["cg"].get(cg, 5 if cg in memes else None)
+        lados.append(SEM_DEGRAU if n is None else n)
+    return max(lados)
+
+
 def passa_pre_corte(c: Candidata) -> bool:
-    minimo = config.RAZAO_MIN_PREFERIDA if par_de_preferida(c) else config.RAZAO_MIN
-    return isfinite(c.tvl) and isfinite(c.vol_24h) and c.tvl >= 100_000 and c.vol_24h / c.tvl > minimo
+    """TVL e a menor razão aceita. O degrau só se conhece depois da consulta
+    dos tokens: entre 0,40 e 0,50 quem decide é trilho()."""
+    return (isfinite(c.tvl) and isfinite(c.vol_24h) and c.tvl >= 100_000
+            and c.vol_24h / c.tvl >= config.RAZAO_MIN_DEGRAU)
 
 
 def motivos_barrada(c: Candidata, infos: list[TokenInfo | None], leituras: list[Leitura]) -> list[str]:
@@ -229,11 +254,12 @@ def trilho(c: Candidata, infos: list[TokenInfo | None], leituras: list[Leitura],
            if (m := sem_cadastro(t.simbolo, i, c.rede))]
     if sem:
         return "barrada", sem
-    # entre 0,40 e 0,50 só com o contrato da preferida confirmado (23/12/2026)
-    if c.vol_24h / c.tvl <= config.RAZAO_MIN and not all(
-            preferida(t.simbolo, i, c.rede) for t, i in zip((c.token_a, c.token_b), list(infos) + [None, None])
-            if (t.simbolo or "").upper() in config.ALTCOINS_PREFERIDAS):
-        return "barrada", ["razão de 24h <= 0,50 e contrato da altcoin preferida ainda não confirmado"]
+    # entre 0,40 e 0,50 só degraus 1 a 4 da pirâmide ou preferida com o contrato confirmado (24/12/2026)
+    if c.vol_24h / c.tvl <= config.RAZAO_MIN and not 1 <= degrau_par(c, infos) <= 4 and not (
+            par_de_preferida(c) and all(
+                preferida(t.simbolo, i, c.rede) for t, i in zip((c.token_a, c.token_b), list(infos) + [None, None])
+                if (t.simbolo or "").upper() in config.ALTCOINS_PREFERIDAS)):
+        return "barrada", ["razão de 24h <= 0,50 fora dos degraus 1 a 4 da pirâmide"]
     meme = c.sinais.get("memecoin") or {}
     if meme.get("detectada"):
         if c.vol_24h / c.tvl <= 2.0:

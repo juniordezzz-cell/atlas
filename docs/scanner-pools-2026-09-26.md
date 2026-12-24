@@ -14,7 +14,7 @@ Referência atual, acima dos documentos de 23/09:
 ## Comportamento implementado
 
 1. Razão = volume real de 24h / TVL. <=0,50 exclui de Descobrir e Radar
-   (<=0,40 no par de altcoin preferida, desde 23/12).
+   (menos de 0,40 nos degraus 1 a 4 da pirâmide, desde 24/12).
 2. Pools sem meme detectada entram em Sólidas por padrão. Falta de idade, holders,
    market cap ou confirmação não significa meme. Sólidas não garante segurança.
 3. Memecoin detectada vai para Pendentes de análise; <=2,00 exclui mesmo se aprovada.
@@ -284,7 +284,8 @@ no PC): 1 ações e ouro, 2 criptos mais fortes, 3 tokens de confiança, 4 mais
 duvidosos, 5 lixo e memecoin. Também existem "Dólar" (os dois lados são moeda)
 e "Sem degrau" (um lado ainda não foi classificado).
 
-- **Só informa.** Não muda nota, ordem, trilho nem o Radar Intraday. As regras
+- **Não muda** nota, ordem nem o Radar Intraday. Desde 24/12 os degraus 1 a 4
+  entram com razão a partir de 0,40 (seção abaixo). As regras
   de sair ou esperar por degrau continuam em teste no Laboratório.
 - **Regra:** vale o lado mais fraco do par. O ativo é reconhecido pelo contrato
   ou pelo id da CoinGecko, nunca pelo símbolo. Memecoin confirmada pelo coletor
@@ -301,14 +302,21 @@ e "Sem degrau" (um lado ainda não foi classificado).
   outras redes está na lista `OUTRAS` do gerador, conferida à mão.
 - **Cobertura em 22/12:** 300 de 401 Sólidas com degrau.
 
-## Corte de 0,40 nas altcoins preferidas (23/12/2026)
+## Corte de 0,40 nos degraus 1 a 4 (23 e 24/12/2026)
 
 ONDO/ETH v3 (Uniswap, Ethereum) tinha US$ 805 mil de TVL e girava 0,45: ficava
-fora pelo corte geral de 0,50. O dono aprovou baixar para **0,40 só no par de
-altcoin preferida** (`ALTCOINS_PREFERIDAS`) com moeda grande, stable ou outra
-preferida. O TVL mínimo de US$ 100 mil continua.
+fora pelo corte geral de 0,50. Em 23/12 o corte baixou para 0,40 nas altcoins
+preferidas; em 24/12 o dono estendeu para **os degraus 1 a 4 da pirâmide de
+ativos**, com 0,40 incluído. Vale o lado mais fraco do par.
 
-- **Coletor:** `RAZAO_MIN` e `RAZAO_MIN_PREFERIDA` em `config.py`. Entre 0,40 e
-  0,50 a pool só entra com o contrato da preferida confirmado.
-- **Site:** `razaoMinima(p)` em `servidor.js`, usada também pelo Oráculo.
-- **Não mudou:** Radar Intraday e Estúdio seguem com giro acima de 0,5.
+- **Seguem acima de 0,50:** degrau 5, ativo sem degrau e dólar com dólar.
+  Memecoin detectada continua precisando de razão acima de 2.
+- **Não mudou:** TVL de US$ 100 mil, segurança dos tokens, rendimento mínimo,
+  Radar Intraday e Estúdio.
+- **Coletor:** o pré-corte deixa passar a partir de 0,40 e `trilho()` decide
+  depois de consultar os tokens. O degrau (`degrau_par`) vem de `degraus.json`,
+  por contrato ou ID da CoinGecko, e é gravado em `sinais.degrau`.
+- **Site:** `passaRazao(p)` em `servidor.js`, usada também pelo Oráculo.
+- **Mudou a pirâmide?** `gerar-degraus.mjs` agora escreve os dois arquivos, o do
+  site e o do coletor. Vale na coleta seguinte à publicação.
+- As preferidas continuam na regra porque ZRO e ETHFI não estão na pirâmide.

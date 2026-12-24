@@ -1,7 +1,7 @@
 /* Copia a pirâmide de ativos do Laboratório de Agentes (PC do dono) para o Scanner.
    Uso, sempre que o dono mudar a pirâmide:
      node Ferramentas/scanner-pools/gerar-degraus.mjs "C:/caminho/Laboratorio de Agentes"
-   Só escreve degraus-dados.js. Nada do banco do Laboratório vem junto. */
+   Escreve degraus-dados.js (site) e central_rwa/pools/degraus.json (coletor). Nada do banco do Laboratório vem junto. */
 import {writeFileSync} from 'node:fs';
 import {join} from 'node:path';
 import {pathToFileURL} from 'node:url';
@@ -62,4 +62,7 @@ const ordenar=o=>Object.fromEntries(Object.entries(o).sort(([a],[b])=>a<b?-1:1))
 writeFileSync(new URL('degraus-dados.js',import.meta.url),
   '/* Gerado por gerar-degraus.mjs a partir da pirâmide do dono. Não editar à mão. */\nself.ScannerDegrausDados='+
   JSON.stringify({nomes,cg:ordenar(cg),contrato:ordenar(contrato),imagens,img:ordenar(img)},null,1)+';\n');
+// o coletor usa o degrau no corte de volume/TVL (classificacao.py)
+writeFileSync(new URL('../../central-rwa/backend/central_rwa/pools/degraus.json',import.meta.url),
+  JSON.stringify({cg:ordenar(cg),contrato:ordenar(contrato)},null,1)+'\n');
 console.log(Object.keys(cg).length+' ids e '+Object.keys(contrato).length+' contratos');

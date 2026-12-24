@@ -4,7 +4,7 @@ Autorizado pelo usuário em 26/09/2026: aplicar, documentar e subir ao GitHub.
 Este documento substitui as regras de classificação e pré-corte da spec de 23/09.
 
 - Razão = volume real de 24h / TVL. Razão <= 0,50 sai de todo o scanner
-  (desde 23/12/2026, <= 0,40 no par de altcoin preferida).
+  (desde 24/12/2026, menos de 0,40 nos degraus 1 a 4 da pirâmide).
 - Memecoin detectada vai para **Pendentes de análise** (valor interno legado `caca`).
 - Pendentes com razão <= 2,00 saem. Aprovar não contorna esse corte de elegibilidade.
 - Demais pools entram em **Sólidas** por padrão, inclusive quando faltam idade,

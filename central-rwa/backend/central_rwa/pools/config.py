@@ -8,8 +8,8 @@ import os
 import re
 from datetime import datetime, timezone
 
-# Pedido posterior: TVL >= US$ 100 mil obrigatório; razão > 0,50 (0,40 no par
-# de altcoin preferida: RAZAO_MIN_PREFERIDA, 23/12/2026).
+# Pedido posterior: TVL >= US$ 100 mil obrigatório; razão > 0,50 (0,40 ou mais
+# nos degraus 1 a 4 da pirâmide e nas preferidas: RAZAO_MIN_DEGRAU, 24/12/2026).
 # Volume absoluto não tem piso independente.
 # A GeckoTerminal libera ~6 pedidos/min por IP (medido em 23/09/2026; a
 # documentação fala em 30, mas acima de 6/min cada 429 custa 15 s). Com 10 s
@@ -159,12 +159,13 @@ MIN_EFIC_DIA: dict[str, float] = {"stable": 0.01, "grande_stable": 0.05, "grande
 # 0,16–0,24%/dia com US$ 115 mil a 3,1 mi de TVL). Mesma lista em servidor.js.
 ALTCOINS_PREFERIDAS: set[str] = {"PYTH", "RAY", "ONDO", "NEAR", "AAVE", "JUP",
                                  "ENA", "ZRO", "SKY", "AERO", "UNI", "ETHFI", "ARB", "LDO"}
-# Corte da razão volume 24h ÷ TVL. O par de altcoin preferida com major/stable
-# (ou entre preferidas) entra acima de 0,40 (23/12/2026): ONDO/ETH v3 da
-# Uniswap, US$ 805 mil de TVL, girava 0,45 e ficava de fora. O TVL mínimo é o
-# mesmo. Mesmos números em servidor.js (razaoMinima).
+# Corte da razão volume 24h ÷ TVL: mais de 0,50 no geral. Pool nos degraus 1 a
+# 4 da pirâmide do dono (degraus.json, vale o lado mais fraco) ou de altcoin
+# preferida entra com 0,40 ou mais (24/12/2026): ONDO/ETH v3 da Uniswap,
+# US$ 805 mil de TVL, girava 0,45 e ficava de fora. O TVL mínimo é o mesmo.
+# Mesmos números em servidor.js (passaRazao).
 RAZAO_MIN = 0.50
-RAZAO_MIN_PREFERIDA = 0.40
+RAZAO_MIN_DEGRAU = 0.40
 # Pool com 30 dias ou mais não precisa do rendimento mínimo (11/10/2026):
 # CAKE/WBNB, 333 dias, a 0,085%/dia ficava em Pendentes. Sem data de criação
 # (a DefiLlama não informa), a régua continua valendo.

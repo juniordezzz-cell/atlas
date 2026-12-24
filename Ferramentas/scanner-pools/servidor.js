@@ -383,9 +383,15 @@
     return t.length === 2 && t.some(function (x) { return PREFERIDAS.indexOf(x) !== -1; }) &&
       t.every(function (x) { return PREFERIDAS.indexOf(x) !== -1 || MAJORS.indexOf(x) !== -1; });
   }
-  /* corte da razão volume 24h ÷ TVL (config.py RAZAO_MIN e
-     RAZAO_MIN_PREFERIDA, 23/12/2026): 0,40 no par de preferida, 0,50 no resto */
-  function razaoMinima(p) { return parDePreferida(p) ? 0.40 : 0.50; }
+  /* corte da razão volume 24h ÷ TVL (config.py RAZAO_MIN e RAZAO_MIN_DEGRAU,
+     24/12/2026): 0,40 ou mais nos degraus 1 a 4 da pirâmide (o coletor grava
+     em sinais.degrau) e no par de preferida; mais de 0,50 no resto */
+  function passaRazao(p) {
+    var r = Number(p.tvl) > 0 ? Number(p.vol24h) / Number(p.tvl) : 0;
+    if (!Number.isFinite(r)) return false;
+    var n = Number((p.sinais || {}).degrau);
+    return r > 0.50 || (r >= 0.40 && ((n >= 1 && n <= 4) || parDePreferida(p)));
+  }
   function soPorRendimento(p) {
     return Array.isArray(p.motivos) && p.motivos.length > 0 &&
       p.motivos.every(function (m) { return /^rende .*abaixo do mínimo/.test(String(m)); });
@@ -393,7 +399,7 @@
 
   function trilhoEfetivo(p, lista, decisoes) {
     var r = Number(p.tvl) > 0 ? Number(p.vol24h) / Number(p.tvl) : 0;
-    if (!Number.isFinite(Number(p.tvl)) || Number(p.tvl) < 100000 || !Number.isFinite(r) || r <= razaoMinima(p) || p.trilho === 'barrada') return 'oculta';
+    if (!Number.isFinite(Number(p.tvl)) || Number(p.tvl) < 100000 || !passaRazao(p) || p.trilho === 'barrada') return 'oculta';
     var meme = !!((p.sinais || {}).memecoin || {}).detectada;
     if (meme && r <= 2) return 'oculta';
     var d = (decisoes || {})[chaveDecisao(p)] || (decisoes || {})[p.sid];
@@ -524,7 +530,7 @@
   g.ScannerServidor = {
     CACHE_KEY: CACHE_KEY, MARCAS_KEY: MARCAS_KEY, TOKENS_KEY: TOKENS_KEY, MIGRADO_KEY: MIGRADO_KEY, DECISOES_KEY: DECISOES_KEY,
     idNumerico: idNumerico, normPar: normPar, nomePar: nomePar, tokenAlvo: tokenAlvo,
-    paraPool: paraPool, extrairMarcas: extrairMarcas, trilhoEfetivo: trilhoEfetivo, razaoMinima: razaoMinima,
+    paraPool: paraPool, extrairMarcas: extrairMarcas, trilhoEfetivo: trilhoEfetivo, passaRazao: passaRazao,
     chaveDecisao: chaveDecisao,
     casarLocais: casarLocais, migrar: migrar,
     carregar: carregar, historico: historico, historicoDiario: historicoDiario, snapshots: snapshots,

@@ -7,7 +7,7 @@ from time import perf_counter
 
 from . import config
 from .aero import parse_aero, tokens_das_pools
-from .classificacao import categorias, classe_par, passa_pre_corte, trilho
+from .classificacao import categorias, classe_par, degrau_par, passa_pre_corte, trilho
 from .conferencia import conferir
 from .fontes import _data, parse_gecko_pools, parse_llama, parse_token_info, parse_tokens_multi
 from .fontes_diretas import parse_orca, parse_raydium
@@ -327,6 +327,7 @@ def coletar(cli, store, agora: datetime) -> dict:
         identificar(c, par_infos, meme_ids, getattr(cli, 'meme_cobertura_ate', None))
         c.sinais['categoria'] = categorias(c, par_infos)
         c.sinais['classe_par'] = classe_par(c, par_infos)
+        c.sinais['degrau'] = degrau_par(c, par_infos)   # o site usa no corte de 0,40
         cats = c.sinais['categoria']
         c.sinais['emissor'] = [
             config.emissor(t.simbolo, i.coingecko_id if i else None, c.rede) if cat == 'rwa' else None

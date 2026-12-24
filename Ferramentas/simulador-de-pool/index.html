@@ -37,7 +37,7 @@
       <div class="sim-linha" style="justify-content:space-between"><h3>Pools</h3><span class="sim-nota" id="simContagem"></span></div>
       <input class="sim-busca" id="simBusca" type="search" placeholder="Token ou par (ex.: SOL, ETH/USDC)" aria-label="Buscar pool por token ou par" autocomplete="off">
       <div class="sim-lista" id="simLista"></div>
-      <p class="sim-nota">Só aparecem pools que passaram nas regras do Scanner (TVL de pelo menos US$ 100 mil, giro acima de 0,5, ou de 0,4 nas altcoins preferidas) e têm endereço conhecido. As de <span class="pend">Pendentes de análise</span> vêm marcadas.</p>
+      <p class="sim-nota">Só aparecem pools que passaram nas regras do Scanner (TVL de pelo menos US$ 100 mil, giro acima de 0,5, ou de 0,4 nos degraus 1 a 4 da pirâmide) e têm endereço conhecido. As de <span class="pend">Pendentes de análise</span> vêm marcadas.</p>
     </aside>
 
     <main class="sim-col sim-meio">
@@ -66,7 +66,7 @@
 <script src="../../core/http.js"></script>
 <!-- pools do coletor (visões scanner_* no Supabase) e as regras do Scanner -->
 <script src="../../core/atlas-supabase-config.js"></script>
-<script src="../scanner-pools/servidor.js?v=corte-1"></script>
+<script src="../scanner-pools/servidor.js?v=corte-2"></script>
 <!-- contas comuns da bancada: tempo na faixa (tempoNaFaixa) -->
 <script src="../_comum/calculos.js?v=tnf-2"></script>
 <script src="simulador.js?v=sim-8"></script>

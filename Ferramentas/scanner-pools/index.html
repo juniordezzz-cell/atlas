@@ -875,7 +875,7 @@
     <span class="rule">Semáforo da Razão: ≥ 3×</span> verde · 1–3× amarelo · &lt;1× vermelho.
     O <b>Degrau</b> é o lugar do par na pirâmide de ativos: 1 ações e ouro, 2 criptos mais fortes, 3 tokens de confiança, 4 mais duvidosos, 5 lixo e memecoin. Vale o lado mais fraco. Ele só informa: não muda a nota nem a ordem.
     A coluna <b>Categoria</b> é o filtro que taxa e razão não dão: <span style="color:#a97bff;font-weight:600">RWA</span>, <span style="color:#2ec785;font-weight:600">Blue-chip</span> e <span style="color:#3aa0ff;font-weight:600">Stable</span> valem o risco; <span style="color:#f5943b;font-weight:600">Memecoin</span> paga fee gordo mas o IL morde; <span style="color:#7d8aa0;font-weight:600">❓</span> = token ainda não classificado (confirme antes de entrar).
-    O mínimo obrigatório de TVL é US$ 100 mil; o filtro permite elevar esse piso. Razão ≤ 0,50 elimina de todas as listas (≤ 0,40 nos pares das suas altcoins preferidas); memecoins com razão ≤ 2,00 também saem.
+    O mínimo obrigatório de TVL é US$ 100 mil; o filtro permite elevar esse piso. Razão ≤ 0,50 elimina de todas as listas (abaixo de 0,40 nos degraus 1 a 4 da sua pirâmide); memecoins com razão ≤ 2,00 também saem.
     </div>
   </details>
 </section>
@@ -954,7 +954,7 @@
         <table class="ltable">
           <thead><tr><th>Etapa</th><th>Regra</th><th>Por quê</th></tr></thead>
           <tbody>
-            <tr><td class="tk">Pré-corte</td><td>Volume real de 24h ÷ TVL > 0,50, ou > 0,40 em par das altcoins preferidas (ONDO, AAVE, UNI, ARB, LDO…) com moeda grande, stable ou outra preferida. TVL ≥ US$ 100 mil é obrigatório na coleta e na tela</td><td>Razão no corte ou abaixo elimina; TVL abaixo de US$ 100 mil elimina, inclusive pools manuais e dados em cache</td></tr>
+            <tr><td class="tk">Pré-corte</td><td>Volume real de 24h ÷ TVL > 0,50, ou 0,40 e acima nos degraus 1 a 4 da pirâmide de ativos (ações e ouro, WETH, UNI, ONDO, LDO, ARB…) e nas altcoins preferidas. Vale o lado mais fraco do par. TVL ≥ US$ 100 mil é obrigatório na coleta e na tela</td><td>Razão que não passa no corte elimina; TVL abaixo de US$ 100 mil elimina, inclusive pools manuais e dados em cache</td></tr>
             <tr><td class="tk">Segurança</td><td>Some sem exceção: honeypot, mint ou freeze ativos, desenvolvedor com mais de 20%, pool sem taxa e sem APR, APR acima de 10.000%, volume/TVL acima de 50× por 3 dias seguidos; <b>token sem cadastro na CoinGecko</b> — inclusive cópia com símbolo de stable ou blue chip (USDC, PYUSD, WETH…) e ticker de ação sem o emissor confirmado</td><td>Golpe, token que o criador pode imprimir ou congelar, volume fabricado ou token que ninguém confirma</td></tr>
             <tr><td class="tk">Sólidas</td><td>Pools elegíveis com tokens sólidos, que pagam o mínimo da classe do par, ou aprovadas individualmente por você</td><td>Lista principal; dados incompletos não garantem segurança</td></tr>
             <tr><td class="tk">Pendentes de análise</td><td>Memecoin identificada pelo ID CoinGecko (razão > 2,00); <b>token fraco</b> — valor de mercado abaixo de US$ 10 mi, menos de 30 dias, menos de 1.000 holders ou dados de segurança ainda não consultados (majors, stables e RWA confirmados isentos); <b>volume suspeito</b> — pool com menos de 30 dias girando mais de 20× o TVL; <b>rendimento abaixo do mínimo</b> da categoria do par — Stable / Stable 0,01%, blue chip ou RWA com stable 0,05%, blue chip ou RWA entre si 0,1% e qualquer par com altcoin ou meme 0,3% ao dia (tópico 6). Ação tokenizada com emissor confirmado (Robinhood, xStocks, Ondo, Coinbase, bStocks, Backpack) não tem mínimo de rendimento, nem par das altcoins preferidas — PYTH, RAY, ONDO, NEAR, AAVE e JUP — com major, stable ou outra preferida, nem pool com 30 dias de vida ou mais</td><td>Sem decisão permanece pendente; o motivo aparece embaixo do par. Meme com razão ≤ 2,00 elimina mesmo se aprovada</td></tr>
@@ -1271,7 +1271,7 @@
           <tbody>
             <tr><td class="tk">TVL</td><td>Total Value Locked. Capital total depositado na pool.</td></tr>
             <tr><td class="tk">Fee tier</td><td>Taxa cobrada por swap (0,01% a 1%). Fonte do rendimento do LP.</td></tr>
-            <tr><td class="tk">Razão (Vol/TVL)</td><td>Volume do dia (últimas 24h) ÷ TVL. Quantas vezes o capital gira por dia. Para entrar no Scanner tem que passar de 0,50 (0,40 nos pares das altcoins preferidas); acima de 1× o volume já supera o capital preso.</td></tr>
+            <tr><td class="tk">Razão (Vol/TVL)</td><td>Volume do dia (últimas 24h) ÷ TVL. Quantas vezes o capital gira por dia. Para entrar no Scanner tem que passar de 0,50 (0,40 nos degraus 1 a 4 da pirâmide); acima de 1× o volume já supera o capital preso.</td></tr>
             <tr><td class="tk">Eficiência</td><td>Fee × Razão. Rendimento real de taxas por dia. A maior parte da nota.</td></tr>
             <tr><td class="tk">Nota</td><td>0 a 100: taxa 30%, giro 30%, rendimento 20%, consistência 10%, TVL 5%, tendência 5%. Ordena as listas (tópico 16).</td></tr>
             <tr><td class="tk">APR</td><td>Annual Percentage Rate. Retorno anual sem juros compostos.</td></tr>
@@ -1341,7 +1341,7 @@
          Descobrir para o rodapé a pedido do dono (08/10/2026) -->
     <div class="foot-info">
       <div class="srv-status" id="srvStatus">Carregando pools do servidor…</div>
-      <p class="trilho-dica" id="trilhoDica">Lista principal: tokens sólidos e rendimento à altura do risco do par, mais as pools aprovadas por você. TVL ≥ US$ 100 mil e razão de 24h > 0,50 (0,40 nas altcoins preferidas). Não é garantia de segurança.</p>
+      <p class="trilho-dica" id="trilhoDica">Lista principal: tokens sólidos e rendimento à altura do risco do par, mais as pools aprovadas por você. TVL ≥ US$ 100 mil e razão de 24h > 0,50 (0,40 nos degraus 1 a 4 da pirâmide). Não é garantia de segurança.</p>
     </div>
     <div class="foot-actions">
       <span class="foot-stamp">Coleta de <b id="stamp">—</b></span>
@@ -1420,12 +1420,12 @@
 <script src="../../defi/js/data.js"></script>
 <!-- pools do coletor (visões scanner_* no Supabase) -->
 <script src="../../core/atlas-supabase-config.js"></script>
-<script src="servidor.js?v=corte-1"></script>
-<script src="degraus-dados.js?v=1"></script>
-<script src="degraus.js?v=1"></script>
+<script src="servidor.js?v=corte-2"></script>
+<script src="degraus-dados.js?v=2"></script>
+<script src="degraus.js?v=2"></script>
 <script src="eficiencia.js?v=2"></script>
-<script src="assistente-dados.js?v=oraculo-18"></script>
-<script src="assistente-api.js?v=oraculo-18"></script>
+<script src="assistente-dados.js?v=oraculo-19"></script>
+<script src="assistente-api.js?v=oraculo-19"></script>
 <script src="assistente-conversa.js?v=oraculo-17"></script>
 <script src="assistente-memoria.js?v=oraculo-17"></script>
 <script src="assistente-conversas.js?v=oraculo-17"></script>
@@ -1684,7 +1684,7 @@ function setTrilho(t){
   const d = document.getElementById("trilhoDica");
   if(d) d.textContent = t==="caca"
     ? "Memecoin, token fraco (novo ou pequeno), volume suspeito ou rendimento abaixo do mínimo da classe do par — o motivo aparece embaixo do par. ✓ aprova esta pool; ✕ rejeita e mantém fora das próximas atualizações."
-    : "Lista principal: tokens sólidos e rendimento à altura do risco do par, mais as pools aprovadas por você. TVL ≥ US$ 100 mil e razão de 24h > 0,50 (0,40 nas altcoins preferidas). Não é garantia de segurança.";
+    : "Lista principal: tokens sólidos e rendimento à altura do risco do par, mais as pools aprovadas por você. TVL ≥ US$ 100 mil e razão de 24h > 0,50 (0,40 nos degraus 1 a 4 da pirâmide). Não é garantia de segurança.";
   render();
 }
 
