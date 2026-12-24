@@ -20,8 +20,17 @@ MCAP_MIN = 10_000_000.0
 HOLDERS_MIN = 1_000
 
 
+def par_de_preferida(c: Candidata) -> bool:
+    """Altcoin preferida com major/stable ou outra preferida, só pelo símbolo:
+    o contrato é confirmado depois, em trilho()."""
+    s = [(t.simbolo or "").upper() for t in (c.token_a, c.token_b)]
+    return (any(x in config.ALTCOINS_PREFERIDAS for x in s)
+            and all(x in config.ALTCOINS_PREFERIDAS or x in config.MAJORS for x in s))
+
+
 def passa_pre_corte(c: Candidata) -> bool:
-    return isfinite(c.tvl) and isfinite(c.vol_24h) and c.tvl >= 100_000 and c.vol_24h / c.tvl > 0.50
+    minimo = config.RAZAO_MIN_PREFERIDA if par_de_preferida(c) else config.RAZAO_MIN
+    return isfinite(c.tvl) and isfinite(c.vol_24h) and c.tvl >= 100_000 and c.vol_24h / c.tvl > minimo
 
 
 def motivos_barrada(c: Candidata, infos: list[TokenInfo | None], leituras: list[Leitura]) -> list[str]:
@@ -215,11 +224,16 @@ def trilho(c: Candidata, infos: list[TokenInfo | None], leituras: list[Leitura],
     if barr:
         return "barrada", barr
     if not passa_pre_corte(c):
-        return "barrada", ["TVL abaixo de US$ 100 mil ou razão de 24h <= 0,50"]
+        return "barrada", ["TVL abaixo de US$ 100 mil ou razão de 24h abaixo do corte"]
     sem = [m for t, i in zip((c.token_a, c.token_b), list(infos) + [None, None])
            if (m := sem_cadastro(t.simbolo, i, c.rede))]
     if sem:
         return "barrada", sem
+    # entre 0,40 e 0,50 só com o contrato da preferida confirmado (23/12/2026)
+    if c.vol_24h / c.tvl <= config.RAZAO_MIN and not all(
+            preferida(t.simbolo, i, c.rede) for t, i in zip((c.token_a, c.token_b), list(infos) + [None, None])
+            if (t.simbolo or "").upper() in config.ALTCOINS_PREFERIDAS):
+        return "barrada", ["razão de 24h <= 0,50 e contrato da altcoin preferida ainda não confirmado"]
     meme = c.sinais.get("memecoin") or {}
     if meme.get("detectada"):
         if c.vol_24h / c.tvl <= 2.0:

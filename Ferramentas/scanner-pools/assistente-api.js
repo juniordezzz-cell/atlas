@@ -4,13 +4,14 @@
   const MAX=30;
   function endpoint(){const url=g.ATLAS_SUPABASE&&g.ATLAS_SUPABASE.url;return url?url.replace(/\/$/,'')+'/functions/v1/scanner-chat':null;}
   function normas(s){return String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toUpperCase();}
+  const corte=p=>g.ScannerServidor?.razaoMinima?.(p)??.5;
   function elegiveis(c,q){
     const seen=new Set(),pending=/pendent|analise|meme/.test(normas(q).toLowerCase());
     return (c.pools||[]).filter(p=>{
       const tvl=Number(p.tvl),vol=Number(p.vol24h),trilho=c.trilho(p);
-      if(p.migrada||p.arquivada||!Number.isFinite(tvl)||tvl<100000||!Number.isFinite(vol)||vol/tvl<=.5||trilho==='oculta'||(trilho!=='solida'&&!pending))return false;
+      if(p.migrada||p.arquivada||!Number.isFinite(tvl)||tvl<100000||!Number.isFinite(vol)||vol/tvl<=corte(p)||trilho==='oculta'||(trilho!=='solida'&&!pending))return false;
       const e=c.preferencias?.estrategia;
-      if(e&&(tvl<e.tvlMinUsd||vol<e.volume24hMinUsd||vol/tvl<=e.razao24hMin))return false;
+      if(e&&(tvl<e.tvlMinUsd||vol<e.volume24hMinUsd||vol/tvl<=(e.razao24hMin<=.5?corte(p):e.razao24hMin)))return false;
       if(p.trilho==='barrada'||(p.sinais?.memecoin?.detectada&&vol/tvl<=2))return false;
       if((g.ScannerConsultas?.memeExcluida(q)||(c.preferencias?.evitarMemes&&!g.ScannerConsultas?.memePermitida(q)))&&p.sinais?.memecoin?.detectada)return false;
       const nets=['solana','base','arbitrum','ethereum','bnb chain','polygon','optimism','avalanche','sui','hyperevm','robinhood'];

@@ -13,7 +13,8 @@ Referência atual, acima dos documentos de 23/09:
 
 ## Comportamento implementado
 
-1. Razão = volume real de 24h / TVL. <=0,50 exclui de Descobrir e Radar.
+1. Razão = volume real de 24h / TVL. <=0,50 exclui de Descobrir e Radar
+   (<=0,40 no par de altcoin preferida, desde 23/12).
 2. Pools sem meme detectada entram em Sólidas por padrão. Falta de idade, holders,
    market cap ou confirmação não significa meme. Sólidas não garante segurança.
 3. Memecoin detectada vai para Pendentes de análise; <=2,00 exclui mesmo se aprovada.
@@ -299,3 +300,15 @@ e "Sem degrau" (um lado ainda não foi classificado).
 - **Outras redes:** o Laboratório só conhece Solana e Base. O mesmo ativo nas
   outras redes está na lista `OUTRAS` do gerador, conferida à mão.
 - **Cobertura em 22/12:** 300 de 401 Sólidas com degrau.
+
+## Corte de 0,40 nas altcoins preferidas (23/12/2026)
+
+ONDO/ETH v3 (Uniswap, Ethereum) tinha US$ 805 mil de TVL e girava 0,45: ficava
+fora pelo corte geral de 0,50. O dono aprovou baixar para **0,40 só no par de
+altcoin preferida** (`ALTCOINS_PREFERIDAS`) com moeda grande, stable ou outra
+preferida. O TVL mínimo de US$ 100 mil continua.
+
+- **Coletor:** `RAZAO_MIN` e `RAZAO_MIN_PREFERIDA` em `config.py`. Entre 0,40 e
+  0,50 a pool só entra com o contrato da preferida confirmado.
+- **Site:** `razaoMinima(p)` em `servidor.js`, usada também pelo Oráculo.
+- **Não mudou:** Radar Intraday e Estúdio seguem com giro acima de 0,5.

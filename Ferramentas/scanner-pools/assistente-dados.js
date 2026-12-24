@@ -20,7 +20,7 @@
   /* percentual curto que não some: 0,0001% continua 0,0001%, não 0% */
   const pct=v=>{v=Number(v);if(!Number.isFinite(v))return '—';const a=Math.abs(v);return num(v,a===0?0:a<0.001?5:a<0.01?4:a<1?3:2);};
   const ve33=new Set(['Aerodrome','Velodrome','Aero','THENA','Pharaoh','Ramses']);
-  const regrasBase='TVL mínimo US$ 100.000; razão > 0,50. Meme detectada: razão > 2 e aprovação por pool; conservadora nunca admite meme. Sólidas não significa segura. Referências por lado: conservadora 30% a 60%, 3 a 9 meses; mediana 9% a 27%, cerca de 27 dias; agressiva 3% a 9%, giro de 3 a 9 dias. Essas referências não classificam automaticamente: considerar faixa, função, prazo e ativos. Em 9%, objetivo e prazo desempatarão; entre 27% e 30%, pedir contexto. Range de 6% = −6%/+6%, não −3%/+3%; faixa assimétrica mantém os limites informados. Mediana pode admitir meme em tese com prazo e saída. BTC e ETH geralmente ficam fora de agressivas; exceções exigem justificativa confirmada. SOL pode integrar os três perfis sem virar meme. Crossovers são interesses, não aprovação automática. Não há obrigação de abrir 3, 6 ou 9 pools. Taxas agregadas não são lucro líquido nem rendimento garantido da posição concentrada.';
+  const regrasBase='TVL mínimo US$ 100.000; razão > 0,50 (> 0,40 em par de altcoin preferida com moeda grande, stable ou outra preferida). Meme detectada: razão > 2 e aprovação por pool; conservadora nunca admite meme. Sólidas não significa segura. Referências por lado: conservadora 30% a 60%, 3 a 9 meses; mediana 9% a 27%, cerca de 27 dias; agressiva 3% a 9%, giro de 3 a 9 dias. Essas referências não classificam automaticamente: considerar faixa, função, prazo e ativos. Em 9%, objetivo e prazo desempatarão; entre 27% e 30%, pedir contexto. Range de 6% = −6%/+6%, não −3%/+3%; faixa assimétrica mantém os limites informados. Mediana pode admitir meme em tese com prazo e saída. BTC e ETH geralmente ficam fora de agressivas; exceções exigem justificativa confirmada. SOL pode integrar os três perfis sem virar meme. Crossovers são interesses, não aprovação automática. Não há obrigação de abrir 3, 6 ou 9 pools. Taxas agregadas não são lucro líquido nem rendimento garantido da posição concentrada.';
   function par(s){return norm(s).replace(/\s+/g,'').split(/[/\-]/).sort().join('/');}
   const razao=p=>Number(p.tvl)>0?Number(p.vol24h)/Number(p.tvl):0;
   /* taxa por dia para cada dólar: fee% × razão. É a "eficiência" do Guia. */
@@ -35,10 +35,12 @@
   }
   function memeExcluida(text){return /\b(sem|nao|exclu\w*|evit\w*|remov\w*|tir\w*)\b.{0,45}\b(memes?|memecoins?)\b/.test(norm(text));}
   function memePermitida(text){const q=norm(text);if(memeExcluida(q))return false;return /\b(com|inclu\w*|aceit\w*|permit\w*|analis\w*|avali\w*|compar\w*)\b.{0,40}\b(memes?|memecoins?)\b/.test(q);}
+  /* corte da razão: 0,40 no par de altcoin preferida, 0,50 no resto (servidor.js) */
+  const corte=p=>g.ScannerServidor?.razaoMinima?.(p)??.5;
   function eligible(c){
     const seen=new Set();
     return (c.pools||[]).filter(p=>{
-      if(p.migrada||p.arquivada||!Number.isFinite(Number(p.tvl))||p.tvl<100000||!Number.isFinite(Number(p.vol24h))||p.vol24h/p.tvl<=.5)return false;
+      if(p.migrada||p.arquivada||!Number.isFinite(Number(p.tvl))||p.tvl<100000||!Number.isFinite(Number(p.vol24h))||p.vol24h/p.tvl<=corte(p))return false;
       const meme=!!p.sinais?.memecoin?.detectada;
       if(p.trilho==='barrada'||(meme&&p.vol24h/p.tvl<=2)||c.trilho(p)==='oculta')return false;
       const key=c.identidade?c.identidade(p):(p.sid||'manual:'+p.id);
@@ -253,7 +255,7 @@
     }else if(/\b(melhor\w*|oportunidad\w*|recomend\w*|merece\w*.*atencao)\b/.test(q)&&!f.ordem){
       const e=pref?.estrategia;
       ps=ps.filter(p=>c.trilho(p)==='solida'&&(!e||(
-        p.tvl>=e.tvlMinUsd&&p.vol24h>=e.volume24hMinUsd&&p.vol24h/p.tvl>e.razao24hMin)));
+        p.tvl>=e.tvlMinUsd&&p.vol24h>=e.volume24hMinUsd&&p.vol24h/p.tvl>(e.razao24hMin<=.5?corte(p):e.razao24hMin))));
       const total=ps.length,limite=e?.maxResultados||8;
       const items=ordenar(ps,c).slice(0,limite).map(p=>({id:p.id,pool:p}));
       r={tipo:'oportunidades',items,totalElegiveis:total,texto:`${total} pool(s) examinadas após os cortes do scanner e da sua estratégia${filtro?' ('+filtro+')':''}. As ${items.length} de maior nota:\n\n${lista(items)||vazio()}\n\nNota, pares/tokens favoritos e favoritas definem a ordem; preferência não é aprovação. Taxas e volume não são lucro líquido nem garantia.`};
