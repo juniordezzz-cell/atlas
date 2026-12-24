@@ -389,9 +389,10 @@
   function passaRazao(p) {
     var r = Number(p.tvl) > 0 ? Number(p.vol24h) / Number(p.tvl) : 0;
     if (!Number.isFinite(r)) return false;
-    var n = Number((p.sinais || {}).degrau);
-    return r > 0.50 || (r >= 0.40 && ((n >= 1 && n <= 4) || parDePreferida(p)));
+    return r > 0.50 || (r >= 0.40 && (degrau1a4(p) || parDePreferida(p)));
   }
+  /* nesses degraus basta a razão: o rendimento mínimo não se aplica */
+  function degrau1a4(p) { var n = Number((p.sinais || {}).degrau); return n >= 1 && n <= 4; }
   function soPorRendimento(p) {
     return Array.isArray(p.motivos) && p.motivos.length > 0 &&
       p.motivos.every(function (m) { return /^rende .*abaixo do mínimo/.test(String(m)); });
@@ -420,7 +421,7 @@
     /* sem classe_par = classificada antes das regras de 07/10 (a pool não
        foi lida desde então): não pode ficar nas Sólidas com a regra velha */
     var regraVelha = !(p.sinais || {}).classe_par;
-    if (comMotivo && !meme && !naoVerificada && soPorRendimento(p) && (majorsComLiquidez(p) || parDePreferida(p))) return 'solida';
+    if (comMotivo && !meme && !naoVerificada && soPorRendimento(p) && (majorsComLiquidez(p) || parDePreferida(p) || degrau1a4(p))) return 'solida';
     return (meme || naoVerificada || comMotivo || regraVelha) ? 'caca' : 'solida';
   }
 

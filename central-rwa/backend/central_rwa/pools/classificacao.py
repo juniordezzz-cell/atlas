@@ -280,6 +280,9 @@ def trilho(c: Candidata, infos: list[TokenInfo | None], leituras: list[Leitura],
         return "solida", []
     if c.criada_em is not None and (agora - c.criada_em).days >= config.IDADE_SOLIDA_DIAS:
         return "solida", []   # pool madura: sem mínimo de rendimento (11/10/2026)
+    # degraus 1 a 4 da pirâmide: basta a razão de 0,40, sem mínimo de rendimento (24/12/2026)
+    if 1 <= degrau_par(c, infos) <= 4:
+        return "solida", []
     # altcoin preferida com major/stable ou outra preferida: sem mínimo (10/10/2026)
     pares = list(zip((c.token_a, c.token_b), list(infos) + [None, None]))
     pref = [preferida(t.simbolo, i, c.rede) for t, i in pares]

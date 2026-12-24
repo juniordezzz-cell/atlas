@@ -220,6 +220,16 @@ test('corte de 0,40 nos degraus 1 a 4 e nas preferidas (24/12/2026)', () => {
   assert.equal(S.trilhoEfetivo(q('XYZ/USDC', 0.45, 3, 99000),{}), 'oculta');   // TVL mínimo não muda
 });
 
+test('degraus 1 a 4 não têm rendimento mínimo (24/12/2026)', () => {
+  const S=load();
+  const q=(degrau, motivos) => ({sid:'x', servidor:true, network:'Solana', pool:'XYZ/USDC', tvl:500000, vol24h:300000, fee:0.05,
+    trilho:'caca', motivos, sinais:{memecoin:{detectada:false}, classe_par:'cauda', degrau}});
+  const rend=['rende 0.030%/dia, abaixo do mínimo de 0.3%/dia para par com altcoin ou meme'];
+  assert.equal(S.trilhoEfetivo(q(4, rend),{}), 'solida');
+  assert.equal(S.trilhoEfetivo(q(9, rend),{}), 'caca');
+  assert.equal(S.trilhoEfetivo(q(4, ['token fraco: XYZ com menos de 1.000 holders']),{}), 'caca');
+});
+
 test('pool ve(3,3) que paga em AERO perde nota; sem emissão não muda (12/10/2026)', () => {
   const S=load();
   const row=(dex, apr, reward, comp) => ({id:'llama:'+dex+reward, par:'WETH/CBBTC', dex, rede:'Base', fee:0.0085, tvl:2e6, vol_24h:4e7,

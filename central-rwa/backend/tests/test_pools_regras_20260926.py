@@ -47,6 +47,14 @@ def test_degraus_1_a_4_entram_com_040():
         assert trilho(pool(0.45), [falso, ETH], [], NOW)[0] == 'barrada'
 
 
+def test_degraus_1_a_4_nao_tem_rendimento_minimo():
+    p = pool(0.40, par='PUMP/WETH')   # 0,05% x 0,40 = 0,02%/dia
+    assert trilho(p, [info('PUMP', 'unit-pump'), ETH], [], NOW) == ('solida', [])
+    fora = pool(0.60, par='FOO/WETH')
+    t, m = trilho(fora, [info('FOO', 'foo'), ETH], [], NOW)
+    assert t == 'caca' and 'abaixo do mínimo' in m[0]
+
+
 def test_dolar_com_dolar_segue_acima_de_050():
     p = pool(0.45, par='USDC/USDT')
     assert trilho(p, [info('USDC', 'usd-coin'), info('USDT', 'tether')], [], NOW)[0] == 'barrada'

@@ -311,7 +311,8 @@ ativos**, com 0,40 incluído. Vale o lado mais fraco do par.
 
 - **Seguem acima de 0,50:** degrau 5, ativo sem degrau e dólar com dólar.
   Memecoin detectada continua precisando de razão acima de 2.
-- **Não mudou:** TVL de US$ 100 mil, segurança dos tokens, rendimento mínimo,
+- **Rendimento mínimo por dia:** não se aplica aos degraus 1 a 4; basta a razão.
+- **Não mudou:** TVL de US$ 100 mil, segurança dos tokens,
   Radar Intraday e Estúdio.
 - **Coletor:** o pré-corte deixa passar a partir de 0,40 e `trilho()` decide
   depois de consultar os tokens. O degrau (`degrau_par`) vem de `degraus.json`,
