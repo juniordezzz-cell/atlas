@@ -168,3 +168,18 @@ test("a decomposição exclui dados ausentes e reconstrói a nota", () => {
   assert.equal(linhas.reduce((s,f)=>s+f.peso*(f.proximidade??0),0)/peso,score);
   assert.deepEqual(P.comparar([],[]),{peso:0,score:null});
 });
+test("compara limiares, incluindo quedas exatas e recuperação no prazo", () => {
+  const casos = [
+    {queda: 90/100-1, hit: true},
+    {queda: -.35, hit: false},
+    {queda: -.5, hit: true},
+    {queda: 0, hit: false},
+  ];
+  assert.deepEqual(P.porQueda(casos,.1),{perda:3,alvo:0,nenhum:1,recuperou:2});
+  assert.deepEqual(P.porQueda(casos,.4),{perda:1,alvo:1,nenhum:2,recuperou:1});
+  for (const p of [.1,.2,.3,.4,.5]) {
+    const a=P.porQueda(casos,p);
+    assert.equal(a.perda+a.alvo+a.nenhum,casos.length);
+    assert.equal(a.alvo+a.recuperou,2);
+  }
+});

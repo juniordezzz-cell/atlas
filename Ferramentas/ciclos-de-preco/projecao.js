@@ -108,6 +108,18 @@ const Projecao = (() => {
       return true;
     });
   }
+  // A queda de cada caso já termina no fechamento no alvo ou no fim do prazo.
+  function porQueda(completos, perda) {
+    const resumo = { perda: 0, alvo: 0, nenhum: 0, recuperou: 0 };
+    for (const caso of completos) {
+      if (caso.queda <= -perda + Number.EPSILON) {
+        resumo.perda++;
+        if (caso.hit) resumo.recuperou++;
+      } else if (caso.hit) resumo.alvo++;
+      else resumo.nenhum++;
+    }
+    return resumo;
+  }
   function matriz(d, lista, unicos) {
     const hs = [90, 180, 365, 730, 1095];
     return [1.25, 1.5, 2, 2.5, 3, 4].map((m) => ({
@@ -187,8 +199,7 @@ const Projecao = (() => {
           (a) => a.exibir && a.p >= p && a.eventos > 0,
         )?.t ?? null,
     );
-    const contagem = { perda: 0, alvo: 0, nenhum: 0 };
-    for (const a of completos) contagem[risco(d, a.i, m, h, perda)]++;
+    const contagem = porQueda(completos, perda);
     return {
       h,
       alvo,
@@ -252,6 +263,7 @@ const Projecao = (() => {
   }
   return {
     compararErros,
+    porQueda,
     media,
     quantil,
     km,
