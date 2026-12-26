@@ -260,6 +260,7 @@
                 <th>BTC</th>
                 <th>Preço</th>
                 <th>Na faixa</th>
+                <th>Maior sequência</th>
                 <th>Alvo</th>
                 <th>Atingido em</th>
                 <th>Espera</th>
@@ -333,6 +334,8 @@
           Uma visita começa no primeiro fechamento dentro dela, incluindo os
           limites. Outra exige o número escolhido de dias consecutivos fechando
           fora. Dias na faixa soma os fechamentos internos, mesmo intercalados.
+          A maior sequência inclui só fechamentos consecutivos dentro da faixa.
+          Em caso de empate, as datas mostram a primeira sequência.
           “Inicial” indica que a série começou dentro da faixa.
         </p>
         <p>
@@ -363,10 +366,10 @@
     <script src="../../core/http.js"></script>
     <script src="../../core/atlas-dados.js?v=2"></script>
     <script src="../../assets/vendor/lightweight-charts-4.2.0/lightweight-charts.standalone.production.js"></script>
-    <script src="motor.js?v=5"></script>
+    <script src="motor.js?v=6"></script>
     <script src="projecao.js?v=5"></script>
     <script src="painel.js?v=5"></script>
-    <script src="app.js?v=5"></script>
+    <script src="app.js?v=6"></script>
     <script src="../../core/ui/atlas-shell.js"></script>
   </body>
 </html>
