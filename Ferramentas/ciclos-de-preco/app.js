@@ -363,7 +363,38 @@
   function metric(title, value) {
     return '<div class="metric">' + title + "<b>" + value + "</b></div>";
   }
+  const sensibilidade = document.createElement("details");
+  sensibilidade.innerHTML =
+    "<summary>Como a regra de reentrada muda o resultado?</summary>" +
+    "<p>Compare as mesmas datas, faixa, meta e filtros. Cada coluna de prazo conta acertos sobre visitas com acompanhamento completo. Selecione um intervalo para aplicá-lo ao estudo.</p>" +
+    '<div class="scroll"><table><thead><tr><th>Dias fora</th><th>Visitas filtradas</th><th>Mediana dos acertos</th><th>180 d</th><th>365 d</th><th>730 d</th><th>1095 d</th></tr></thead><tbody></tbody></table></div>';
+  document.querySelector(".cp .history").append(sensibilidade);
+  const linhasIntervalos = sensibilidade.querySelector("tbody");
+  function compararIntervalos() {
+    linhasIntervalos.innerHTML = "";
+    if (!study || !sensibilidade.open) return;
+    const regras = [...new Set([7, 15, 30, 60, 90, opts.gap])].sort((a,b) => a-b);
+    linhasIntervalos.innerHTML = regras.map((gap) => {
+      const ativo = gap === opts.gap;
+      const r = ativo ? study : Ciclos.estudar(data, {...opts, gap});
+      const tempos = r.prazos.map(({n, acertos}) =>
+        "<td>" + (n ? acertos + "/" + n : "—") + "</td>",
+      ).join("");
+      return '<tr><td><button data-gap="' + gap + '" aria-pressed="' + ativo + '">' +
+        gap + ' d</button></td><td>' + r.visitas.length + '</td><td>' +
+        (r.mediana == null ? "—" : fmt(r.mediana) + " d") + "</td>" + tempos + "</tr>";
+    }).join("");
+  }
+  sensibilidade.ontoggle = compararIntervalos;
+  linhasIntervalos.onclick = (e) => {
+    const gap = e.target.dataset.gap;
+    if (!gap) return;
+    $("gap").value = gap;
+    update();
+    linhasIntervalos.querySelector('[aria-pressed="true"]')?.focus({preventScroll:true});
+  };
   function render() {
+    compararIntervalos();
     const r = study;
     const quedas = r.visitas.filter((v) => v.j !== null).map((v) => v.queda);
     const dias = (n) => (n == null ? "—" : fmt(Math.round(n * 10) / 10) + " d");
@@ -463,6 +494,7 @@
   };
   function clear() {
     study = null;
+    linhasIntervalos.innerHTML = "";
     painel.limpar();
     $("summary").textContent = "—";
     $("rows").innerHTML = "";
