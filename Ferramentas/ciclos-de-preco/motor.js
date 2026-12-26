@@ -58,6 +58,7 @@ const Ciclos = (() => {
         todas.push({ i, origem, btc, preco: c, alvo: c * mult, dias: 0 });
       }
       todas.at(-1).dias++;
+      todas.at(-1).fim = i;
       ultimo = i;
     });
     const visitas = todas.filter(
@@ -91,6 +92,10 @@ const Ciclos = (() => {
     const n = tempos.length;
     return {
       toques,
+      atual: todas.at(-1)?.fim === d.length - 1 ? todas.at(-1) : null,
+      media: n ? tempos.reduce((s, t) => s + t, 0) / n : null,
+      menor: tempos[0],
+      maior: tempos.at(-1),
       dias,
       total: todas.length,
       visitas,

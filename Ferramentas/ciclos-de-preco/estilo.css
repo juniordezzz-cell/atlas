@@ -310,3 +310,139 @@
     font-size: 16px;
   }
 }
+.cp #navigation,
+.cp #clockbox {
+  margin: 0 0 14px;
+}
+.cp #navigation .bar,
+.cp #horizons,
+.cp .keys {
+  flex-wrap: wrap;
+}
+.cp #views button {
+  font-size: 13px;
+  padding: 10px 15px;
+}
+.cp #machine {
+  color: #ffce77;
+  border-color: #886333;
+}
+.cp #clockbox {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  background: #141e30;
+  padding: 12px;
+  border: 1px solid #456193;
+  border-radius: 12px;
+}
+.cp #clockbox label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  white-space: nowrap;
+}
+.cp #clockbox input {
+  margin: 0;
+  width: 150px;
+}
+.cp #clockNote {
+  color: #ffce77;
+}
+.cp #config,
+.cp #future {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.cp #future {
+  flex: 1;
+}
+.cp #visual {
+  min-width: 0;
+}
+.cp #visual svg {
+  width: 100%;
+  display: block;
+  font: 11px var(--mono);
+  fill: #a3b1c5;
+  cursor: crosshair;
+  touch-action: pan-y;
+}
+.cp #future:fullscreen {
+  background: var(--bg);
+  padding: 22px;
+  overflow: auto;
+}
+.cp #future:fullscreen svg {
+  max-height: 70vh;
+}
+.cp #cursor {
+  font: 12px var(--mono);
+  color: #dce8ff;
+  margin: 10px 0;
+}
+.cp .keys {
+  gap: 13px;
+  color: var(--txt2);
+  font: 12px var(--mono);
+}
+.cp #analysis {
+  margin-top: 12px;
+}
+.cp #analysis p,
+.cp #extra,
+.cp #result {
+  color: var(--mut);
+  font-size: 12px;
+}
+.cp #analysis button small {
+  color: #c3cfe6;
+}
+.cp #threshold {
+  padding: 0;
+  accent-color: #679bff;
+}
+.cp #config select {
+  padding: 7px 4px;
+}
+.cp #thresholdLabel {
+  color: #82adff;
+}
+.cp #result:not(:empty) {
+  background: #17233a;
+  padding: 0 12px;
+  border-radius: 12px;
+}
+.cp #horizons button {
+  padding: 6px;
+}
+.cp .central:has(#future:not([hidden])) {
+  align-self: stretch;
+}
+.cp .scenarios {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 7px;
+  margin-top: 16px;
+}
+.cp .scenarios > div {
+  border: 1px solid #2b384f;
+  background: #101b2b;
+  padding: 10px;
+  border-radius: 10px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.cp .scenarios b {
+  display: block;
+  font: 600 clamp(14px, 1.2vw, 21px) var(--mono);
+  margin: 5px 0;
+}
+.cp #walk {
+  margin: 10px 0;
+}
+.cp #validation {
+  padding: 1px 0;
+}

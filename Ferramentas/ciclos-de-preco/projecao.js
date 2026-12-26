@@ -1,0 +1,235 @@
+const Projecao = (() => {
+  const media = (a) =>
+    a.length ? a.reduce((s, v) => s + v, 0) / a.length : null;
+  function quantil(a, p) {
+    if (!a.length) return null;
+    const x = [...a].sort((a, b) => a - b),
+      k = (x.length - 1) * p,
+      i = Math.floor(k);
+    return x[i] + (x[Math.ceil(k)] - x[i]) * (k - i);
+  }
+  function perfil(d, i, idade) {
+    const v = d[i],
+      m = d.slice(Math.max(0, i - 364), i + 1),
+      s = m.slice(-31);
+    const ret = s.slice(1).map((p, k) => Math.log(p.c / s[k].c)),
+      mu = media(ret),
+      vol = media(s.map((p) => p.v));
+    return [
+      v.c,
+      v.c / Math.max(...m.map((p) => p.h)) - 1,
+      v.btc === "Sem leitura" ? null : v.btc,
+      s.length === 31 ? Math.log(v.c / s[0].c) : null,
+      idade,
+      v.fng,
+      ret.length >= 10 ? Math.sqrt(media(ret.map((r) => (r - mu) ** 2))) : null,
+      vol > 0 ? v.v / vol : null,
+    ];
+  }
+  const pesos = [20, 15, 15, 15, 10, 10, 10, 5];
+  function comparar(a, b) {
+    const dist = [
+      () => Math.abs(Math.log(a[0] / b[0])) / 0.4,
+      () => Math.abs(a[1] - b[1]) / 0.5,
+      () => (a[2] === b[2] ? 0 : 1),
+      () => Math.abs(a[3] - b[3]) / 0.6,
+      () => Math.abs(a[4] - b[4]) / Math.max(30, a[4]),
+      () => Math.abs(a[5] - b[5]) / 60,
+      () => Math.abs(a[6] - b[6]) / 0.06,
+      () => Math.abs(a[7] - b[7]) / 2,
+    ];
+    let soma = 0,
+      peso = 0;
+    pesos.forEach((p, i) => {
+      if (a[i] != null && b[i] != null) {
+        soma += p * Math.max(0, 1 - dist[i]());
+        peso += p;
+      }
+    });
+    return { score: soma / peso, peso };
+  }
+  function km(casos) {
+    let risco = casos.length,
+      s = 1;
+    const pontos = [];
+    for (const t of [...new Set(casos.map((a) => a.tempo))].sort(
+      (a, b) => a - b,
+    )) {
+      const grupo = casos.filter((a) => a.tempo === t),
+        eventos = grupo.filter((a) => a.hit).length;
+      s *= 1 - eventos / risco;
+      pontos.push({ t, p: 1 - s, risco, eventos });
+      risco -= grupo.length;
+    }
+    return pontos;
+  }
+  function evento(d, i, m, h) {
+    let min = 1,
+      neg = 0,
+      hit = null;
+    for (let k = 1; k <= Math.min(h, d.length - 1 - i); k++) {
+      const v = d[i + k],
+        r = v.c / d[i].c;
+      if (hit === null) {
+        min = Math.min(min, v.l / d[i].c);
+        if (r < 1) neg++;
+        if (r >= m * (1 - Number.EPSILON)) hit = k;
+      }
+    }
+    return {
+      tempo: hit ?? Math.min(h, d.length - 1 - i),
+      hit: hit !== null,
+      queda: min - 1,
+      neg,
+    };
+  }
+  function risco(d, i, m, h, perda) {
+    for (let k = 1; k <= h; k++) {
+      const v = d[i + k];
+      if (v.l <= d[i].c * (1 - perda)) return "perda";
+      if (v.c >= d[i].c * m * (1 - Number.EPSILON)) return "alvo";
+    }
+    return "nenhum";
+  }
+  function separar(lista, h) {
+    let fim = -1;
+    return lista.filter((a) => {
+      if (a.i <= fim) return false;
+      fim = a.i + h;
+      return true;
+    });
+  }
+  function matriz(d, lista, unicos) {
+    const hs = [90, 180, 365, 730, 1095];
+    return [1.25, 1.5, 2, 2.5, 3, 4].map((m) => ({
+      m,
+      celulas: hs.map((h) => {
+        const casos = (unicos ? separar(lista, h) : lista).filter(
+          (a) => a.i + h < d.length,
+        );
+        const n = casos.length,
+          k = casos.filter((a) => evento(d, a.i, m, h).hit).length;
+        if (!n) return { n, k, h };
+        const p = k / n,
+          z = 1.96,
+          b = 1 + (z * z) / n,
+          c = (p + (z * z) / (2 * n)) / b,
+          e = (z * Math.sqrt((p * (1 - p) + (z * z) / (4 * n)) / n)) / b;
+        return { n, k, h, lo: Math.max(0, c - e), hi: Math.min(1, c + e) };
+      }),
+    }));
+  }
+  // Só recebe candles até o corte. A realização futura entra exclusivamente na camada visual.
+  function analisar(d, estudo, o, cfg) {
+    const { h, modo, limiar, unicos, base, perda } = cfg;
+    const fim = d.length - 1,
+      hoje = d[fim],
+      atual = estudo.atual;
+    const idade = atual ? fim - atual.i : 0;
+    const alvo = base * o.mult,
+      m = alvo / hoje.c;
+    const dentro = (v) => v.c >= o.min && v.c <= o.max;
+    const ref = perfil(d, fim, atual?.dias || 0);
+    const todos = [];
+    for (const visita of estudo.visitas) {
+      if (visita.i === atual?.i) continue;
+      const i = visita.i + (modo === "sim" ? idade : 0);
+      if (i >= fim || i > visita.fim) continue;
+      if (
+        modo === "sim" &&
+        (!dentro(d[i]) || (cfg.entrada && visita.j !== null && visita.j <= i))
+      )
+        continue;
+      const dias = d.slice(visita.i, i + 1).filter(dentro).length;
+      const a = perfil(d, i, dias);
+      const c = comparar(ref, a);
+      if (modo === "sim" && c.score < limiar) continue;
+      if (
+        modo === "btc" &&
+        (hoje.btc === "Sem leitura" || hoje.btc !== d[i].btc)
+      )
+        continue;
+      todos.push({ i, ...c, perfil: a, ...evento(d, i, m, h) });
+    }
+    const separados = separar(todos, h),
+      lista = unicos ? separados : todos;
+    const completos = lista.filter((a) => a.i + h <= fim);
+    const caminhos = completos.map((a) => ({
+      i: a.i,
+      valores: d.slice(a.i, a.i + h + 1).map((v) => (hoje.c * v.c) / d[a.i].c),
+    }));
+    const faixas = [];
+    if (caminhos.length >= 5) {
+      for (let k = 0; k <= h; k++) {
+        const x = caminhos.map((a) => a.valores[k]);
+        faixas.push([0.1, 0.25, 0.5, 0.75, 0.9].map((p) => quantil(x, p)));
+      }
+    }
+    const curva = km(lista);
+    const datas = [0.25, 0.5, 0.75].map(
+      (p) =>
+        curva.find(
+          (a) => a.p >= p && a.risco >= 3 && a.eventos > 0 && lista.length >= 5,
+        )?.t ?? null,
+    );
+    const contagem = { perda: 0, alvo: 0, nenhum: 0 };
+    for (const a of completos) contagem[risco(d, a.i, m, h, perda)]++;
+    return {
+      h,
+      alvo,
+      m,
+      hoje,
+      idade,
+      ref,
+      todos,
+      lista,
+      separados,
+      completos,
+      caminhos,
+      faixas,
+      curva,
+      datas,
+      contagem,
+      matriz: cfg.validacao ? [] : matriz(d, todos, unicos),
+    };
+  }
+  // Cortes espaçados por horizonte. A seleção da faixa também usa apenas o passado.
+  function validar(d, o, h, C) {
+    const linhas = [];
+    for (let i = d.length - 1 - h; i >= 365 && linhas.length < 12; i -= h) {
+      const treino = d.slice(0, i + 1),
+        v = treino.at(-1);
+      const op = { ...o, min: v.c * 0.9, max: v.c * 1.1, lado: "", regime: "" };
+      const estudo = C.estudar(treino, op);
+      const cfg = { h, modo: "all", base: v.c, perda: 0.3, validacao: true };
+      const geral = analisar(treino, estudo, op, cfg);
+      const sim = analisar(treino, estudo, op, {
+        ...cfg,
+        modo: "sim",
+        limiar: 0.6,
+      });
+      const realizado = d[i + h].c;
+      const erro = (r) =>
+        r.faixas.length ? Math.abs(r.faixas[h][2] / realizado - 1) : null;
+      linhas.push({
+        t: v.t,
+        geral: erro(geral),
+        sim: erro(sim),
+        estavel: Math.abs(v.c / realizado - 1),
+      });
+    }
+    return linhas;
+  }
+  return {
+    media,
+    quantil,
+    km,
+    evento,
+    risco,
+    analisar,
+    separar,
+    comparar,
+    validar,
+  };
+})();
+if (typeof module !== "undefined") module.exports = Projecao;

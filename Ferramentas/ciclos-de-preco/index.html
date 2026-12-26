@@ -8,7 +8,7 @@
     <link rel="stylesheet" href="../../themes/atlas-fonts.css" />
     <link rel="stylesheet" href="../../core/ui/atlas-shell.css" />
     <link rel="stylesheet" href="../_comum/ferramenta.css?v=1" />
-    <link rel="stylesheet" href="estilo.css" />
+    <link rel="stylesheet" href="estilo.css?v=2" />
     <script src="../../core/atlas-auth.js"></script>
     <script src="../../core/atlas-secure.js"></script>
     <link rel="stylesheet" href="../../core/ui/atlas-cenario.css?v=5" />
@@ -35,6 +35,22 @@
           </button>
         </div>
       </header>
+      <div class="spread" id="navigation">
+        <nav id="views" class="bar" aria-label="Estudos">
+          <button data-view="hist" aria-pressed="true">Histórico</button>
+          <button data-view="proj">Projeção</button>
+          <button data-view="sim">Semelhantes</button>
+          <button data-view="risk">Probabilidade e risco</button>
+        </nav>
+        <button id="machine" aria-expanded="false">↶ Máquina do Tempo</button>
+      </div>
+      <div id="clockbox" hidden>
+        <label>Simular até <input type="date" required id="cut" /></label>
+        <button id="applyCut">Simular</button
+        ><button id="reveal" disabled>Revelar resultado</button>
+        <button id="today">Voltar ao presente</button
+        ><span id="clockNote"></span>
+      </div>
       <div class="desk">
         <aside id="params">
           <h2>Parâmetros</h2>
@@ -106,6 +122,45 @@
             </select></label
           >
           <button id="reset">Restaurar parâmetros</button>
+          <div id="config" hidden>
+            <hr />
+            <label
+              >Preço de referência<select id="basis">
+                <option value="last">Último fechamento</option>
+                <option value="entry">Entrada na visita atual</option>
+                <option value="user">Minha compra</option>
+              </select></label
+            >
+            <label id="costField" hidden
+              >Compra · USDT<input id="cost" inputmode="decimal"
+            /></label>
+            <label
+              >Amostra<select id="pool">
+                <option value="all">Histórico da faixa</option>
+                <option value="sim">Casos semelhantes</option>
+                <option value="btc">Mesmo regime do BTC</option>
+              </select></label
+            >
+            <label id="similarField" hidden
+              >Similaridade mínima <output id="thresholdLabel">60%</output
+              ><input type="range" id="threshold" min="0" max="100" value="60"
+            /></label>
+            <label
+              >Contagem<select id="count">
+                <option value="all">Todas as visitas</option>
+                <option value="distinct">Sem sobreposição</option>
+              </select></label
+            >
+            <label
+              >Queda desde o corte<select id="loss">
+                <option>10%</option>
+                <option>20%</option>
+                <option selected>30%</option>
+                <option>40%</option>
+                <option>50%</option>
+              </select></label
+            >
+          </div>
         </aside>
         <section class="central">
           <div class="spread">
@@ -116,6 +171,15 @@
             <div id="quote"></div>
           </div>
           <div id="status" role="status"></div>
+          <div id="future" hidden>
+            <div class="spread">
+              <h2 id="heading">Projeção</h2>
+              <div id="horizons" class="bar"></div>
+            </div>
+            <div id="visual"></div>
+            <div id="result"></div>
+            <div id="extra"></div>
+          </div>
           <div class="spread controls">
             <div id="periods" class="bar">
               <button data-n="30">1M</button><button data-n="90">3M</button
@@ -202,6 +266,58 @@
           continua em aberto.</small
         >
       </section>
+      <section id="analysis" hidden></section>
+      <details id="method" hidden>
+        <summary>Como o projetor calcula os cenários</summary>
+        <p>
+          O gráfico parte do último fechamento visível. A referência escolhida
+          define o preço-alvo. Cada trajetória aplica os retornos diários
+          acumulados de uma visita anterior ao fechamento do corte. Horizonte em
+          dias corridos. Linhas representam percentis por dia, não caminhos
+          garantidos. Com menos de cinco trajetórias completas são exibidos
+          apenas casos individuais. A faixa de 10% a 90% exige dez.
+        </p>
+        <p>
+          A visita em curso fica fora dos exemplos. Histórico e mesmo regime
+          começam no primeiro fechamento da visita. Semelhantes compara o mesmo
+          número de dias decorridos, com preço dentro da faixa, contando só os
+          fechamentos internos até então. Sem visita ativa usa o início das
+          anteriores. No modo de entrada, descarta casos semelhantes que já
+          atingiram o objetivo até essa idade. O filtro lateral de BTC considera
+          a entrada. Mesmo regime compara o BTC da entrada ao do corte.
+        </p>
+        <p>
+          Similaridade soma proximidades de preço (20%), distância da máxima em
+          até 365 dias (15%), regime do BTC (15%), retorno de 30 dias (15%),
+          dias na faixa (10%), Medo e Ganância da Alternative.me (10%),
+          volatilidade dos retornos logarítmicos (10%) e volume relativo (5%).
+          Dados ausentes redistribuem os pesos. O índice é usado com um dia de
+          atraso. Pesos exploratórios, sem calibração preditiva.
+        </p>
+        <p>
+          Sem sobreposição conserva a primeira janela e descarta as que começam
+          até seu fim, por prazo. Isso reduz repetição sem garantir
+          independência. A matriz usa somente janelas completas e intervalos de
+          Wilson de 95% aproximados, que podem subestimar a incerteza com casos
+          correlacionados. O alvo da matriz é sempre relativo ao preço no corte.
+        </p>
+        <p>
+          Kaplan–Meier incorpora observações incompletas até o último dia
+          conhecido. As datas indicam quando a incidência acumulada atingiu cada
+          nível, com ao menos cinco visitas e três ainda em acompanhamento. A
+          queda usa mínimas antes do primeiro fechamento no alvo ou até o
+          horizonte. No mesmo candle a mínima conta primeiro. Tempo abaixo do
+          preço soma fechamentos abaixo da base do caminho. Os estudos ignoram
+          taxas e não dão garantia de retorno.
+        </p>
+        <p>
+          Máquina do Tempo restringe preços e indicadores à data escolhida e
+          redefine a faixa para ±10% do fechamento de então. Revelar sobrepõe os
+          dados posteriores disponíveis, sem recalcular a amostra com eles. É
+          uma simulação retrospectiva com as séries disponíveis hoje, sujeita a
+          revisões e à escolha manual de parâmetros.
+        </p>
+      </details>
       <details>
         <summary>Como interpretar o estudo</summary>
         <p>
@@ -239,8 +355,10 @@
     <script src="../../core/http.js"></script>
     <script src="../../core/atlas-dados.js?v=2"></script>
     <script src="../../assets/vendor/lightweight-charts-4.2.0/lightweight-charts.standalone.production.js"></script>
-    <script src="motor.js"></script>
-    <script src="app.js"></script>
+    <script src="motor.js?v=2"></script>
+    <script src="projecao.js"></script>
+    <script src="painel.js"></script>
+    <script src="app.js?v=2"></script>
     <script src="../../core/ui/atlas-shell.js"></script>
   </body>
 </html>
