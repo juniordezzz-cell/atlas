@@ -159,6 +159,10 @@ const Projecao = (() => {
     const separados = separar(todos, h),
       lista = unicos ? separados : todos;
     const completos = lista.filter((a) => a.i + h <= fim);
+    const atingiram = completos.filter((a) => a.hit).length;
+    const noFim = completos.filter(
+      (a) => d[a.i + h].c / d[a.i].c >= m * (1 - Number.EPSILON),
+    ).length;
     const caminhos = completos.map((a) => ({
       i: a.i,
       valores: d.slice(a.i, a.i + h + 1).map((v) => (hoje.c * v.c) / d[a.i].c),
@@ -190,6 +194,8 @@ const Projecao = (() => {
       lista,
       separados,
       completos,
+      atingiram,
+      noFim,
       caminhos,
       faixas,
       curva,

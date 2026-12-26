@@ -211,8 +211,9 @@ function PainelCiclos({ $, fmt, pct, dt, iso, num, metric, update, recortar }) {
     const r = P.analisar(d, estudo, o, cfg);
     const real = revelado ? original.slice(corte - 1, corte + h) : [];
     ultima = { d, r, real };
-    const n = r.completos.length,
-      k = r.completos.filter((a) => a.hit).length;
+    const n = r.completos.length;
+    const proporcao = (k) =>
+      n ? k + "/" + n + (n >= 5 ? " · " + pct(k / n) : "") : "—";
     const metricas =
       metric("Referência", valor(base)) +
       metric("Alta necessária", pct(r.m - 1)) +
@@ -229,8 +230,13 @@ function PainelCiclos({ $, fmt, pct, dt, iso, num, metric, update, recortar }) {
       metric("Visitas elegíveis", r.todos.length) +
       metric("Sem sobreposição", r.separados.length) +
       metric("Janelas completas", n) +
-      metric("Atingiram o alvo", n ? k + " / " + n : "—") +
-      metric("Frequência", n >= 5 ? pct(k / n) : "Insuficiente") +
+      "<hr><h3>Fechamento no alvo ou acima</h3>" +
+      metric("Até " + h + " d", proporcao(r.atingiram)) +
+      metric("No dia " + h, proporcao(r.noFim)) +
+      (r.atingiram > r.noFim
+        ? "<small>Casos que atingiram a meta e terminaram abaixo dela · " +
+          (r.atingiram - r.noFim) + "</small>"
+        : "") +
       "</div><div><h3>Quando atingiu o alvo</h3>" +
       r.datas
         .map((t, i) =>
