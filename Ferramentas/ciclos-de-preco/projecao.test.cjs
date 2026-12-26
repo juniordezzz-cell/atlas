@@ -157,3 +157,14 @@ test("cinco percentis preservam a interpolação e a ordem das trajetórias", ()
   assert.deepEqual(r.caminhos.map(c=>c.valores[1]),[180,120,170,130,140]);
   assert.equal(P.quantil([],0.5),null);
 });
+test("a decomposição exclui dados ausentes e reconstrói a nota", () => {
+  const a = [95,-.2,"Alta",.15,20,null,.05,1];
+  const b = [96,-.3,"Baixa",.05,25,55,.04,1.1];
+  const {score, peso} = P.comparar(a,b);
+  const linhas = P.fatores(a,b);
+  assert.equal(peso,90);
+  assert.equal(linhas[5].proximidade,null);
+  assert.equal(linhas[2].proximidade,0);
+  assert.equal(linhas.reduce((s,f)=>s+f.peso*(f.proximidade??0),0)/peso,score);
+  assert.deepEqual(P.comparar([],[]),{peso:0,score:null});
+});

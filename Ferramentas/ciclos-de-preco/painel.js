@@ -209,6 +209,7 @@ function PainelCiclos({ $, fmt, pct, dt, iso, num, metric, update, recortar }) {
       unicos: $("count").value === "distinct",
     };
     const r = P.analisar(d, estudo, o, cfg);
+    if (!r.lista.some(a => a.i === destaque)) destaque = null;
     const real = revelado ? original.slice(corte - 1, corte + h) : [];
     ultima = { d, r, real };
     const n = r.completos.length;
@@ -437,12 +438,42 @@ function PainelCiclos({ $, fmt, pct, dt, iso, num, metric, update, recortar }) {
       pct(r.ref[1]) +
       " da máxima · Medo e Ganância " +
       (r.ref[5] ?? "indisponível") +
-      "</small>";
+      '</small><div id="fatores"></div>';
+    detalharCaso(r, d);
+  }
+  function detalharCaso(r, d) {
+    const caso = r.lista.find(a => a.i === destaque);
+    const destino = $("fatores");
+    if (!caso) {
+      destino.textContent = r.lista.length
+        ? "Escolha uma data na tabela para conferir os oito fatores."
+        : "Nenhum caso com estes filtros. Reduza a similaridade mínima ou amplie a faixa.";
+      return;
+    }
+    const nomes = ["Preço · USDT", "Distância do topo", "Regime BTC", "Retorno em 30 dias",
+      "Dias na faixa", "Medo e Ganância", "Volatilidade diária", "Volume relativo"];
+    function exibir(x, i) {
+      if (x == null) return "—";
+      if (i === 3) return pct(Math.expm1(x));
+      if (i === 1 || i === 6) return pct(x);
+      if (i === 7) return valor(x) + "×";
+      return i === 0 ? valor(x) : x;
+    }
+    const linhas = P.fatores(r.ref, caso.perfil).map((f,i) => [
+      nomes[i], exibir(r.ref[i], i), exibir(caso.perfil[i], i),
+      f.proximidade === null ? "—" : pct(f.peso / caso.peso),
+      f.proximidade === null ? "—" : pct(f.proximidade),
+      f.proximidade === null ? "—" : pct(f.proximidade * f.peso / caso.peso),
+    ]);
+    destino.innerHTML = "<h3>Como chegamos a " + pct(caso.score) + " de similaridade</h3>" +
+      tabela(["Fator", dt(r.hoje), dt(d[caso.i]), "Peso efetivo", "Proximidade", "Contribuição"], linhas) +
+      "<small>Fatores sem dados ficam fora da conta. A soma das contribuições dá a nota, sujeita a arredondamento. Volume relativo compara o dia à média de até 31 dias.</small>";
   }
   $("analysis").onclick = (e) => {
     if (e.target.dataset.case === undefined || !ultima) return;
     destaque = +e.target.dataset.case < 0 ? null : +e.target.dataset.case;
     grafico();
+    detalharCaso(ultima.r, ultima.d);
     $("visual").scrollIntoView({ block: "center" });
   };
   function risco(r, cfg) {
