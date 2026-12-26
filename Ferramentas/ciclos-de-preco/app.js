@@ -206,6 +206,15 @@
           text: pct(v.queda),
         });
       }
+      if (selected && v.retomada != null && v.retomada !== v.j) {
+        marks.set("retomada", {
+          time: data[v.retomada].t / 1000,
+          position: "aboveBar",
+          color: "#82ddd3",
+          shape: "circle",
+          text: "Retomada",
+        });
+      }
       if (v.j !== null)
         marks.set("j" + v.j, {
           time: data[v.j].t / 1000,
@@ -250,6 +259,11 @@
           : " · Pior queda " + pct(v.queda) + " em " + dt(data[v.diaQueda]) +
             " · Mínima de " + fmt(data[v.diaQueda].l) + " USDT após " +
             (v.diaQueda - v.i) + " d") +
+        (v.diaQueda == null ? "" : v.retomada == null
+          ? " · Ainda abaixo da entrada no corte"
+          : " · Voltou à entrada no fechamento de " + dt(data[v.retomada]) +
+            (v.retomada === v.diaQueda ? " (mesmo dia)" : " após " +
+              (v.retomada - v.diaQueda) + " d da mínima")) +
         ". Use Ajustar para voltar.";
     } else $("hint").textContent = hint;
   }
@@ -723,6 +737,8 @@
         "Data da pior queda UTC",
         "Mínima abaixo da entrada",
         "Dias até a pior queda",
+        "Retomada da entrada após a mínima UTC",
+        "Dias da mínima à retomada",
       ],
       ...study.visitas.map((v) => [
         sym + "/USDT",
@@ -743,6 +759,8 @@
         v.diaQueda == null ? "" : iso(data[v.diaQueda]),
         v.diaQueda == null ? "" : data[v.diaQueda].l,
         v.diaQueda == null ? "" : v.diaQueda - v.i,
+        v.diaQueda == null ? "" : v.retomada == null ? "Em aberto" : iso(data[v.retomada]),
+        v.retomada == null ? "" : v.retomada - v.diaQueda,
       ]),
     ];
     const a = document.createElement("a");
