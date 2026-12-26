@@ -58,7 +58,10 @@ const Projecao = (() => {
       const grupo = casos.filter((a) => a.tempo === t),
         eventos = grupo.filter((a) => a.hit).length;
       s *= 1 - eventos / risco;
-      pontos.push({ t, p: 1 - s, risco, eventos });
+      // O gráfico, os marcos de data e a tabela usam a mesma regra de exibição.
+      const exibir = casos.length >= 5 && risco >= 3;
+      const encerrados = grupo.length - eventos;
+      pontos.push({ t, p: 1 - s, risco, eventos, encerrados, exibir });
       risco -= grupo.length;
     }
     return pontos;
@@ -171,7 +174,7 @@ const Projecao = (() => {
     const datas = [0.25, 0.5, 0.75].map(
       (p) =>
         curva.find(
-          (a) => a.p >= p && a.risco >= 3 && a.eventos > 0 && lista.length >= 5,
+          (a) => a.exibir && a.p >= p && a.eventos > 0,
         )?.t ?? null,
     );
     const contagem = { perda: 0, alvo: 0, nenhum: 0 };

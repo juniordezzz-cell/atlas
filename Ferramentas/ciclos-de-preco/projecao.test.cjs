@@ -118,3 +118,12 @@ test("matriz conserva a amostra do corte ao alternar entre entrada e fechamento"
   assert.equal(daEntrada.matriz[0].celulas[0].n,1);
   assert.deepEqual(daEntrada.matriz,doCorte.matriz);
 });
+test("a curva para no último grupo com três casos e conserva encerramentos", () => {
+  const casos = [1, 2, 2, 3, 4].map((tempo, i) => ({tempo, hit: i !== 1}));
+  const pontos = P.km(casos);
+  assert.deepEqual(pontos.map(a => a.exibir), [true, true, false, false]);
+  assert.equal(pontos[1].encerrados, 1);
+  assert.equal(pontos[1].eventos, 1);
+  assert.equal(pontos.at(-1).p, 1);
+  assert.ok(P.km(casos.slice(1)).every(a => !a.exibir));
+});
