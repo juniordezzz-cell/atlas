@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="pt-BR" data-module="tools">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Ciclos de Preço — ATLAS</title>
+    <link rel="icon" href="../../assets/iconeatlas.png" />
+    <link rel="stylesheet" href="../../themes/atlas-fonts.css" />
+    <link rel="stylesheet" href="../../core/ui/atlas-shell.css" />
+    <link rel="stylesheet" href="../_comum/ferramenta.css?v=1" />
+    <link rel="stylesheet" href="estilo.css" />
+    <script src="../../core/atlas-auth.js"></script>
+    <script src="../../core/atlas-secure.js"></script>
+    <link rel="stylesheet" href="../../core/ui/atlas-cenario.css?v=5" />
+    <script type="module" src="../../core/ui/atlas-cenario.js?v=3"></script>
+  </head>
+  <body>
+    <main class="wrap cp">
+      <header class="top">
+        <div>
+          <a class="voltar" href="../../pages/ferramentas.html#sec-estudar"
+            >← Ferramentas</a
+          >
+          <h1>Ciclos de Preço</h1>
+          <p class="sub">
+            Quantas vezes o preço voltou à faixa e quanto tempo levou até o
+            alvo?
+          </p>
+        </div>
+        <div class="bar">
+          <button id="left" aria-controls="params" aria-expanded="true">
+            ☷ Parâmetros</button
+          ><button id="right" aria-controls="results" aria-expanded="true">
+            ▥ Resultados
+          </button>
+        </div>
+      </header>
+      <div class="desk">
+        <aside id="params">
+          <h2>Parâmetros</h2>
+          <form id="search">
+            <label for="asset">Ativo / USDT</label>
+            <div class="bar">
+              <input
+                id="asset"
+                value="AAVE"
+                list="symbols"
+                autocomplete="off"
+                maxlength="20"
+                required
+              /><button class="primary">Abrir</button>
+            </div>
+            <datalist id="symbols"></datalist>
+          </form>
+          <div class="bar" id="quick">
+            <button>AAVE</button><button>BTC</button><button>ETH</button
+            ><button>SOL</button>
+          </div>
+          <hr />
+          <div class="pair">
+            <label
+              >De · USDT<input id="min" inputmode="decimal" value="80" /></label
+            ><label
+              >Até · USDT<input id="max" inputmode="decimal" value="100"
+            /></label>
+          </div>
+          <div class="bar">
+            <button id="near">Preço ±10%</button
+            ><button id="pick" aria-pressed="false">No gráfico</button>
+          </div>
+          <label
+            >Valorização alvo (%)<input
+              type="number"
+              min="0.01"
+              max="100000"
+              step="any"
+              id="gain"
+              value="100"
+          /></label>
+          <div id="goals" class="bar">
+            <button data-g="50">1,5×</button><button data-g="100">2×</button
+            ><button data-g="200">3×</button><button data-g="400">5×</button>
+          </div>
+          <label
+            >Dias fora para nova visita<input
+              id="gap"
+              type="number"
+              min="1"
+              max="3650"
+              value="30"
+          /></label>
+          <label
+            >Chegada à faixa<select id="side">
+              <option value="">Ambas as direções</option>
+              <option value="Cima">De cima · suporte</option>
+              <option value="Baixo">De baixo · resistência</option>
+            </select></label
+          >
+          <label
+            >BTC na entrada<select id="reg">
+              <option value="">Todos os regimes</option>
+              <option>Alta</option>
+              <option>Baixa</option>
+              <option>Transição</option>
+              <option>Sem leitura</option>
+            </select></label
+          >
+          <button id="reset">Restaurar parâmetros</button>
+        </aside>
+        <section class="central">
+          <div class="spread">
+            <div>
+              <h2 id="pair">AAVE/USDT</h2>
+              <small>Binance Spot · Diário UTC</small>
+            </div>
+            <div id="quote"></div>
+          </div>
+          <div id="status" role="status"></div>
+          <div class="spread controls">
+            <div id="periods" class="bar">
+              <button data-n="30">1M</button><button data-n="90">3M</button
+              ><button data-n="180">6M</button><button data-n="365">1A</button
+              ><button data-n="1095">3A</button><button data-n="0">Tudo</button>
+            </div>
+            <div class="bar">
+              <button id="mode">Linha</button
+              ><button id="log" aria-pressed="true">Log</button
+              ><button
+                id="expand"
+                aria-label="Ampliar gráfico"
+                title="Ampliar gráfico"
+              >
+                ⛶
+              </button>
+            </div>
+          </div>
+          <div id="readout"></div>
+          <div id="plot">
+            <div id="chart"></div>
+            <canvas id="shade"></canvas>
+          </div>
+          <div class="spread dates">
+            <div class="bar">
+              <input type="date" id="from" aria-label="Visível desde" /><input
+                type="date"
+                id="to"
+                aria-label="Visível até"
+              />
+            </div>
+            <div class="bar">
+              <button id="minus" aria-label="Reduzir zoom">−</button
+              ><button id="plus" aria-label="Aumentar zoom">+</button
+              ><button id="fit">Ajustar</button>
+            </div>
+          </div>
+          <div class="legend">
+            <button id="bands" aria-pressed="true">
+              BTC　<span class="up">● Alta</span>　<span class="down"
+                >● Baixa</span
+              >　● Transição</button
+            ><span class="gold">━ Faixa</span><span class="blue">▲ Entrada</span
+            ><span class="up">● Alvo</span>
+          </div>
+          <small id="hint"
+            >Use a roda para ampliar e arraste para navegar. O zoom preserva o
+            estudo completo.</small
+          >
+        </section>
+        <aside id="results">
+          <h2>Resultados</h2>
+          <div id="summary" aria-live="polite"></div>
+        </aside>
+      </div>
+      <section class="history">
+        <div class="spread">
+          <div>
+            <h2>Histórico de visitas</h2>
+            <small id="coverage"></small>
+          </div>
+          <button id="export" disabled>Baixar CSV ↓</button>
+        </div>
+        <div class="scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>Entrada ↗</th>
+                <th>Veio de</th>
+                <th>BTC</th>
+                <th>Preço</th>
+                <th>Na faixa</th>
+                <th>Alvo</th>
+                <th>Atingido em</th>
+                <th>Espera</th>
+                <th>Pior queda</th>
+              </tr>
+            </thead>
+            <tbody id="rows"></tbody>
+          </table>
+        </div>
+        <small
+          >Selecione uma data para ver a visita no gráfico. A espera com +
+          continua em aberto.</small
+        >
+      </section>
+      <details>
+        <summary>Como interpretar o estudo</summary>
+        <p>
+          Um toque ocorre quando a máxima e a mínima abrangem parte da faixa.
+          Uma visita começa no primeiro fechamento dentro dela, incluindo os
+          limites. Outra exige o número escolhido de dias consecutivos fechando
+          fora. Dias na faixa soma os fechamentos internos, mesmo intercalados.
+          “Inicial” indica que a série começou dentro da faixa.
+        </p>
+        <p>
+          O alvo parte do fechamento de entrada e exige um fechamento posterior
+          igual ou superior. A pior queda usa a menor mínima do dia seguinte até
+          o dia do alvo ou o fim da série, em relação à entrada. A mediana
+          considera apenas alvos atingidos. Cada prazo exige acompanhamento
+          completo, inclusive para acertos rápidos. Os filtros usam a situação
+          na entrada. Toques e dias totais são anteriores aos filtros.
+        </p>
+        <p>
+          Alta exige BTC acima da média simples de 200 dias e média maior que 30
+          dias antes. Baixa exige as duas condições inversas. Nos outros casos
+          há transição. Sem histórico suficiente, o fundo fica sem cor. O dia
+          UTC em andamento fica de fora.
+        </p>
+        <p>
+          O histórico cobre o par disponível na Binance, sujeito a mudanças de
+          ticker. As visitas podem compartilhar a mesma alta. Frequências
+          passadas não garantem resultados futuros. Sem taxas ou alavancagem.
+          Gráfico por
+          <a href="https://www.tradingview.com/" target="_blank" rel="noopener"
+            >TradingView Lightweight Charts™</a
+          >.
+        </p>
+      </details>
+    </main>
+    <script src="../../core/http.js"></script>
+    <script src="../../core/atlas-dados.js?v=2"></script>
+    <script src="../../assets/vendor/lightweight-charts-4.2.0/lightweight-charts.standalone.production.js"></script>
+    <script src="motor.js"></script>
+    <script src="app.js"></script>
+    <script src="../../core/ui/atlas-shell.js"></script>
+  </body>
+</html>
