@@ -77,3 +77,9 @@ test("a retomada começa na pior mínima mesmo se houve recuperação antes", ()
   assert.equal(calc([90,90,98]).visitas[0].retomada,1);
   assert.equal(calc([90,105,115]).visitas[0].retomada,null);
 });
+test("dias consecutivos distinguem pausas, empates, reentradas e encerramento", () => {
+  const r = calc([80,100,101,90,91,110,111,80,90,100,120,95]);
+  assert.deepEqual(r.visitas.map(v=>[v.dias,v.recorde,v.inicioRecorde]),[[4,2,0],[4,3,7]]);
+  assert.equal(r.atual.seguidos,1);
+  assert.equal(calc([80,90,101]).atual,null);
+});

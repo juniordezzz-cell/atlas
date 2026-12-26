@@ -462,6 +462,7 @@
       "<hr><h3>Faixa completa</h3>" +
       metric("Toques diários", r.toques) +
       metric("Dias na faixa", r.dias) +
+      metric("Sequência atual", (r.atual?.seguidos ?? 0) + " d") +
       metric("Visitas totais", r.total) +
       "</div><div><h3>Alvo por prazo</h3>" +
       r.prazos
@@ -501,7 +502,9 @@
             fmt(v.preco) +
             "</td><td>" +
             v.dias +
-            " d</td><td>" +
+            ' d</td><td><details style="padding:4px;margin:0"><summary>' +
+            v.recorde + " d</summary>" + dt(data[v.inicioRecorde]) +
+            " a " + dt(data[v.inicioRecorde + v.recorde - 1]) + "</details></td><td>" +
             fmt(v.alvo) +
             "</td><td>" +
             (v.j === null ? "Em aberto" : dt(data[v.j])) +
@@ -513,10 +516,11 @@
             "</td></tr>",
         )
         .join("") ||
-      '<tr><td colspan="9">Nenhuma visita com esses parâmetros. Experimente outra faixa ou remova os filtros.</td></tr>';
+      '<tr><td colspan="10">Nenhuma visita com esses parâmetros. Experimente outra faixa ou remova os filtros.</td></tr>';
     $("export").disabled = !r.visitas.length;
   }
   $("rows").onclick = (e) => {
+    if (e.target.closest("details")) return;
     const tr = e.target.closest("tr[data-id]");
     if (tr) focus(study.visitas.find((v) => v.i === +tr.dataset.id));
   };
@@ -739,6 +743,9 @@
         "Dias até a pior queda",
         "Retomada da entrada após a mínima UTC",
         "Dias da mínima à retomada",
+        "Maior sequência (dias)",
+        "Início da sequência UTC",
+        "Fim da sequência UTC",
       ],
       ...study.visitas.map((v) => [
         sym + "/USDT",
@@ -761,6 +768,9 @@
         v.diaQueda == null ? "" : v.diaQueda - v.i,
         v.diaQueda == null ? "" : v.retomada == null ? "Em aberto" : iso(data[v.retomada]),
         v.retomada == null ? "" : v.retomada - v.diaQueda,
+        v.recorde,
+        iso(data[v.inicioRecorde]),
+        iso(data[v.inicioRecorde + v.recorde - 1]),
       ]),
     ];
     const a = document.createElement("a");

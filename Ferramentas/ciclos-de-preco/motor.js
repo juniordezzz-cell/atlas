@@ -68,10 +68,17 @@ const Ciclos = (() => {
       dias++;
       if (i - ultimo > gap) {
         const origem = !i ? "Inicial" : d[i - 1].c > max ? "Cima" : "Baixo";
-        todas.push({ i, origem, btc, preco: c, alvo: c * mult, dias: 0 });
+        todas.push({ i, origem, btc, preco: c, alvo: c * mult, dias: 0,
+          seguidos: 0, recorde: 0, inicioRecorde: i });
       }
-      todas.at(-1).dias++;
-      todas.at(-1).fim = i;
+      const visita = todas.at(-1);
+      visita.dias++;
+      visita.seguidos = i === ultimo + 1 ? visita.seguidos + 1 : 1;
+      if (visita.seguidos > visita.recorde) {
+        visita.recorde = visita.seguidos;
+        visita.inicioRecorde = i + 1 - visita.recorde;
+      }
+      visita.fim = i;
       ultimo = i;
     });
     const visitas = todas.filter(
