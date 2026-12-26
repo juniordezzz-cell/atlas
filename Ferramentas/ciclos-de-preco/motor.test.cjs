@@ -61,3 +61,11 @@ test("diagnóstico identifica o intervalo exato em UTC e rejeita datas repetidas
   assert.throws(() => C.fechadas([{...a[0], h:Infinity}]), /Preço inválido/);
   assert.equal(C.fechadas([a[0],{...a[1],h:Infinity}],C.dia).length,1);
 });
+test("marca a primeira mínima empatada e ignora o período depois do alvo", () => {
+  assert.equal(calc([90,70,70,180,40]).visitas[0].diaQueda,1);
+  assert.equal(calc([90,180]).visitas[0].diaQueda,null);
+  assert.equal(calc([90]).visitas[0].diaQueda,null);
+  const d = dados([90,180]);
+  d[1].l = 65;
+  assert.equal(C.estudar(d,{min:80,max:100,gap:7,mult:2}).visitas[0].diaQueda,1);
+});

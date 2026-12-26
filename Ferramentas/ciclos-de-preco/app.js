@@ -197,6 +197,15 @@
         shape: "arrowUp",
         text: selected ? "Entrada" : "",
       });
+      if (selected && v.diaQueda != null) {
+        marks.set("minima", {
+          time: data[v.diaQueda].t / 1000,
+          position: "belowBar",
+          color: "#ff8291",
+          shape: "circle",
+          text: pct(v.queda),
+        });
+      }
       if (v.j !== null)
         marks.set("j" + v.j, {
           time: data[v.j].t / 1000,
@@ -236,6 +245,11 @@
         v.espera +
         " dias · " +
         (v.j === null ? "Alvo em aberto" : "Alvo atingido") +
+        (v.diaQueda == null
+          ? " · Sem queda abaixo da entrada"
+          : " · Pior queda " + pct(v.queda) + " em " + dt(data[v.diaQueda]) +
+            " · Mínima de " + fmt(data[v.diaQueda].l) + " USDT após " +
+            (v.diaQueda - v.i) + " d") +
         ". Use Ajustar para voltar.";
     } else $("hint").textContent = hint;
   }
@@ -706,6 +720,9 @@
         "Espera (dias)",
         "Queda (%)",
         "Fim da série",
+        "Data da pior queda UTC",
+        "Mínima abaixo da entrada",
+        "Dias até a pior queda",
       ],
       ...study.visitas.map((v) => [
         sym + "/USDT",
@@ -723,6 +740,9 @@
         v.espera,
         100 * v.queda,
         iso(data.at(-1)),
+        v.diaQueda == null ? "" : iso(data[v.diaQueda]),
+        v.diaQueda == null ? "" : data[v.diaQueda].l,
+        v.diaQueda == null ? "" : v.diaQueda - v.i,
       ]),
     ];
     const a = document.createElement("a");
