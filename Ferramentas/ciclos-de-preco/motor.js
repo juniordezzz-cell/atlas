@@ -1,16 +1,29 @@
 const Ciclos = (() => {
   const dia = 86400000;
+  class HistoricoInvalido extends Error {}
+  const dataUTC = (t) => new Date(t).toISOString().slice(0, 10).split("-").reverse().join("/");
   function fechadas(velas, agora = Date.now()) {
-    const serie = velas.filter((v) => v.t + dia <= agora);
-    if (
-      !serie.length ||
-      serie.some(
-        (v, i) =>
-          !(v.l > 0 && v.l <= v.c && v.h >= v.c && v.o >= v.l && v.o <= v.h) ||
-          (i && v.t !== serie[i - 1].t + dia),
-      )
-    )
-      throw Error("Histórico diário incompleto ou inválido");
+    const serie = [];
+    for (const v of velas) {
+      if (!Number.isSafeInteger(v?.t) || v.t < 0 || v.t % dia || v.t > agora)
+        throw new HistoricoInvalido("Data de candle diário inválida.");
+      if (v.t + dia > agora) continue;
+      const anterior = serie.at(-1);
+      if (anterior && v.t <= anterior.t)
+        throw new HistoricoInvalido("Data repetida ou fora de ordem em " + dataUTC(v.t) + ".");
+      if (anterior && v.t > anterior.t + dia) {
+        const dias = (v.t - anterior.t) / dia - 1;
+        const inicio = dataUTC(anterior.t + dia);
+        throw new HistoricoInvalido(dias === 1
+          ? "Falta o candle de " + inicio + "."
+          : "Faltam " + dias + " candles de " + inicio + " a " + dataUTC(v.t - dia) + ".");
+      }
+      if (![v.o, v.h, v.l, v.c].every(Number.isFinite) ||
+          !(v.l > 0 && v.l <= v.c && v.h >= v.c && v.o >= v.l && v.o <= v.h))
+        throw new HistoricoInvalido("Preço inválido em " + dataUTC(v.t) + ".");
+      serie.push(v);
+    }
+    if (!serie.length) throw new HistoricoInvalido("Sem candles diários fechados.");
     return serie;
   }
   function regimes(btc) {
@@ -106,6 +119,6 @@ const Ciclos = (() => {
         : null,
     };
   }
-  return { dia, fechadas, regimes, estudar };
+  return { dia, fechadas, regimes, estudar, HistoricoInvalido };
 })();
 if (typeof module !== "undefined") module.exports = Ciclos;

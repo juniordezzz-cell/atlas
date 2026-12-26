@@ -594,8 +594,9 @@
     } catch (err) {
       if (token !== request) return;
       aviso.classList.add("gold");
+      const motivo = err instanceof Ciclos.HistoricoInvalido ? " " + err.message : "";
       aviso.textContent = "Histórico indisponível para " + s + "/USDT." +
-        mantido + " Confira o par e tente novamente.";
+        motivo + mantido + " Confira o par e tente novamente.";
       return;
     }
     // Troca o estudo apenas depois de validar todos os candles do novo par.
