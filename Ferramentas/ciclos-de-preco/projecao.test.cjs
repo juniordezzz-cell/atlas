@@ -150,3 +150,10 @@ test("distingue atingir o alvo de fechar no alvo ao fim do prazo", () => {
   assert.equal(parcial.atingiram, 0);
   assert.equal(parcial.noFim, 0);
 });
+test("cinco percentis preservam a interpolação e a ordem das trajetórias", () => {
+  const d = serie([90,180,110,90,120,130,90,170,150,90,130,110,90,140,160,90]);
+  const r = sim(d);
+  assert.deepEqual(r.faixas[1], [124,130,140,170,176]);
+  assert.deepEqual(r.caminhos.map(c=>c.valores[1]),[180,120,170,130,140]);
+  assert.equal(P.quantil([],0.5),null);
+});
