@@ -1,0 +1,672 @@
+(() => {
+  "use strict";
+  const $ = (id) => document.getElementById(id),
+    L = LightweightCharts;
+  const fmt = (n) =>
+    n.toLocaleString("pt-BR", {
+      maximumSignificantDigits: 8,
+      useGrouping: false,
+    });
+  const iso = (v) => new Date(v.t).toISOString().slice(0, 10),
+    dt = (v) => iso(v).split("-").reverse().join("/");
+  const pct = (n) => (100 * n).toFixed(1).replace(".", ",") + "%";
+  const num = (id) => Number($(id).value.trim().replace(",", "."));
+  const pressed = (id, on) => $(id).setAttribute("aria-pressed", String(on));
+  const toggle = (id) => {
+    const on = $(id).getAttribute("aria-pressed") !== "true";
+    pressed(id, on);
+    return on;
+  };
+  const color = (r) => (r === "Alta" ? "up" : r === "Baixa" ? "down" : "");
+  const buttons = (id, fn) =>
+    ($(id).onclick = (e) => {
+      if (e.target.tagName === "BUTTON") fn(e.target);
+    });
+  const hint = $("hint").textContent;
+  let data = [],
+    sym = "",
+    study,
+    opts,
+    request = 0,
+    series,
+    lines = [],
+    candles = true,
+    bands = true,
+    picking = false,
+    first,
+    segments = [],
+    frame,
+    loading = false,
+    warning = "";
+  const chart = L.createChart($("chart"), {
+    layout: {
+      background: { color: "transparent" },
+      textColor: "#a3b2c9",
+      fontSize: 11,
+    },
+    grid: { vertLines: { color: "#1b2535" }, horzLines: { color: "#1b2535" } },
+    rightPriceScale: {
+      mode: L.PriceScaleMode.Logarithmic,
+      borderVisible: false,
+      scaleMargins: { top: 0.12, bottom: 0.1 },
+    },
+    timeScale: {
+      minBarSpacing: 0.02,
+      borderVisible: false,
+      fixLeftEdge: true,
+      fixRightEdge: true,
+      lockVisibleTimeRangeOnResize: true,
+    },
+    localization: {
+      locale: "pt-BR",
+      dateFormat: "dd/MM/yyyy",
+      priceFormatter: fmt,
+    },
+    crosshair: { mode: L.CrosshairMode.Normal },
+  });
+  const axis = chart.timeScale();
+  function paint() {
+    cancelAnimationFrame(frame);
+    frame = requestAnimationFrame(() => {
+      const canvas = $("shade"),
+        w = axis.width(),
+        h = $("plot").clientHeight - axis.height();
+      if (canvas.width !== w) canvas.width = w;
+      if (canvas.height !== h) canvas.height = Math.max(0, h);
+      const ctx = canvas.getContext("2d");
+      ctx.clearRect(0, 0, w, h);
+      if (!series || !w || !data.length) return;
+      const visible = axis.getVisibleLogicalRange();
+      if (bands && visible)
+        for (const [i, j, r] of segments) {
+          const step = w / (visible.to - visible.from + 1);
+          const x = (i - visible.from) * step,
+            end = (j + 1 - visible.from) * step;
+          ctx.fillStyle =
+            { Alta: "#2ec78519", Baixa: "#f0556a19", Transição: "#95a9ce10" }[
+              r
+            ] || "transparent";
+          ctx.fillRect(x, 0, end - x, h);
+        }
+      if (study) {
+        const y = series.priceToCoordinate(opts.max);
+        ctx.fillStyle = "#f5b94226";
+        ctx.fillRect(0, y, w, series.priceToCoordinate(opts.min) - y);
+      }
+      if (first) {
+        ctx.fillStyle = "#ffd572";
+        ctx.fillRect(0, series.priceToCoordinate(first), w, 2);
+      }
+    });
+  }
+  new ResizeObserver(() => {
+    chart.resize($("plot").clientWidth, $("plot").clientHeight);
+    paint();
+  }).observe($("plot"));
+  for (const ev of [
+    "pointermove",
+    "wheel",
+    "pointerup",
+    "touchmove",
+    "dblclick",
+  ])
+    $("plot").addEventListener(ev, paint, { passive: true });
+  axis.subscribeVisibleLogicalRangeChange(paint);
+  axis.subscribeVisibleTimeRangeChange((range) => {
+    if (!range) return;
+    $("from").value = iso({ t: range.from * 1000 });
+    $("to").value = iso({ t: range.to * 1000 });
+  });
+  function read(v) {
+    $("readout").textContent = v
+      ? dt(v) +
+        "   A " +
+        fmt(v.o) +
+        "   M " +
+        fmt(v.h) +
+        "   mín " +
+        fmt(v.l) +
+        "   F " +
+        fmt(v.c) +
+        "   · BTC " +
+        v.btc
+      : "";
+  }
+  chart.subscribeCrosshairMove((p) => read(data[p.logical] || data.at(-1)));
+  function drawSeries() {
+    if (series) chart.removeSeries(series);
+    lines = [];
+    series = candles
+      ? chart.addCandlestickSeries({
+          upColor: "#2ec785",
+          downColor: "#f0556a",
+          wickUpColor: "#2ec785",
+          wickDownColor: "#f0556a",
+          borderVisible: false,
+        })
+      : chart.addLineSeries({ color: "#77a7ff", lineWidth: 2 });
+    series.setData(
+      data.map((v) =>
+        candles
+          ? { time: v.t / 1000, open: v.o, high: v.h, low: v.l, close: v.c }
+          : { time: v.t / 1000, value: v.c },
+      ),
+    );
+    read(data.at(-1));
+  }
+  function mark(selected) {
+    lines.forEach((l) => series.removePriceLine(l));
+    lines = [];
+    if (!study) {
+      series.setMarkers([]);
+      paint();
+      return;
+    }
+    function line(price, color, title = "") {
+      lines.push(
+        series.createPriceLine({
+          price,
+          color,
+          title,
+          lineWidth: 1,
+          lineStyle: L.LineStyle.Dashed,
+          axisLabelVisible: !!title,
+        }),
+      );
+    }
+    line(opts.min, "#e7ad44");
+    line(opts.max, "#e7ad44");
+    if (selected) line(selected.alvo, "#2ec785", "Alvo");
+    const marks = new Map();
+    for (const v of selected ? [selected] : study.visitas) {
+      marks.set("i" + v.i, {
+        time: data[v.i].t / 1000,
+        position: "belowBar",
+        color: "#74a4ff",
+        shape: "arrowUp",
+        text: selected ? "Entrada" : "",
+      });
+      if (v.j !== null)
+        marks.set("j" + v.j, {
+          time: data[v.j].t / 1000,
+          position: "aboveBar",
+          color: "#2ec785",
+          shape: "circle",
+          text: selected ? "Alvo" : "",
+        });
+    }
+    series.setMarkers([...marks.values()].sort((a, b) => a.time - b.time));
+    paint();
+  }
+  function range(a, b) {
+    if (!data.length) return;
+    axis.setVisibleLogicalRange({
+      from: Math.max(0, a),
+      to: Math.min(data.length - 1, b),
+    });
+    chart.priceScale("right").applyOptions({ autoScale: true });
+    paint();
+  }
+  function focus(v) {
+    document
+      .querySelectorAll("#rows tr")
+      .forEach((tr) =>
+        tr.classList.toggle("active", !!v && tr.dataset.id === String(v.i)),
+      );
+    mark(v);
+    if (v) {
+      const pad = Math.max(10, Math.round(v.espera * 0.08));
+      range(v.i - pad, (v.j ?? data.length - 1) + pad);
+      $("plot").scrollIntoView({ block: "center", behavior: "smooth" });
+      $("hint").textContent =
+        "Visita de " +
+        dt(data[v.i]) +
+        " · " +
+        v.espera +
+        " dias · " +
+        (v.j === null ? "Alvo em aberto" : "Alvo atingido") +
+        ". Use Ajustar para voltar.";
+    } else $("hint").textContent = hint;
+  }
+  buttons("periods", (b) => {
+    if (data.length) {
+      focus();
+      range(
+        +b.dataset.n ? data.length - Number(b.dataset.n) : 0,
+        data.length - 1,
+      );
+    }
+  });
+  $("fit").onclick = () => {
+    if (data.length) {
+      focus();
+      range(0, data.length - 1);
+    }
+  };
+  for (const id of ["from", "to"])
+    $(id).onchange = () => {
+      if (!data.length) return;
+      let a = ($("from").valueAsNumber - data[0].t) / Ciclos.dia,
+        b = ($("to").valueAsNumber - data[0].t) / Ciclos.dia;
+      if (!(a >= 0 && b >= a && b < data.length)) {
+        $("hint").textContent =
+          "Escolha duas datas válidas dentro do histórico, em ordem.";
+        return;
+      }
+      range(a, b);
+      $("hint").textContent = hint;
+    };
+  for (const [id, f] of [
+    ["plus", 0.65],
+    ["minus", 1.6],
+  ])
+    $(id).onclick = () => {
+      const r = axis.getVisibleLogicalRange();
+      if (!r) return;
+      const n = Math.min(data.length, Math.max(4, (r.to - r.from) * f)),
+        start = Math.max(0, Math.min(data.length - n, (r.from + r.to - n) / 2));
+      range(start, start + n - 1);
+    };
+  $("log").onclick = () => {
+    chart
+      .priceScale("right")
+      .applyOptions({ mode: toggle("log") ? 1 : 0, autoScale: true });
+    paint();
+  };
+  $("bands").onclick = () => {
+    bands = toggle("bands");
+    paint();
+  };
+  $("mode").onclick = () => {
+    if (!data.length) return;
+    const before = axis.getVisibleLogicalRange();
+    candles = !candles;
+    $("mode").textContent = candles ? "Linha" : "Velas";
+    drawSeries();
+    focus();
+    if (before) axis.setVisibleLogicalRange(before);
+  };
+  $("expand").onclick = async () => {
+    try {
+      if (document.fullscreenElement) await document.exitFullscreen();
+      else await $("plot").parentElement.requestFullscreen();
+    } catch {
+      $("hint").textContent =
+        "Tela cheia indisponível. Recolha os painéis laterais para ampliar.";
+    }
+  };
+  for (const id of ["left", "right"])
+    $(id).onclick = () => {
+      const panel = $($(id).getAttribute("aria-controls"));
+      panel.hidden = !panel.hidden;
+      $(id).setAttribute("aria-expanded", String(!panel.hidden));
+      if (!panel.hidden && innerWidth <= 800)
+        panel.scrollIntoView({ block: "center" });
+    };
+  function pick(active) {
+    first = null;
+    paint();
+    picking = active;
+    pressed("pick", active);
+    $("hint").textContent = active
+      ? "Clique nos dois limites da faixa no gráfico. Esc cancela."
+      : hint;
+    $("plot").style.cursor = active ? "crosshair" : "";
+  }
+  $("pick").onclick = () => {
+    if (data.length) {
+      pick(!picking);
+      if (picking) $("plot").scrollIntoView({ block: "center" });
+    }
+  };
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") pick(false);
+  });
+  $("plot").addEventListener(
+    "click",
+    (p) => {
+      if (!picking || !series) return;
+      const rect = $("plot").getBoundingClientRect();
+      const y = p.clientY - rect.top;
+      if (
+        p.clientX - rect.left > axis.width() ||
+        y > rect.height - axis.height()
+      )
+        return;
+      const price = series.coordinateToPrice(y);
+      if (!(price > 0)) return;
+      if (!first) {
+        first = price;
+        paint();
+        $("hint").textContent =
+          "Primeiro limite " + fmt(price) + " · Clique no outro limite.";
+        return;
+      }
+      $("min").value = fmt(Math.min(first, price));
+      $("max").value = fmt(Math.max(first, price));
+      pick(false);
+      update();
+    },
+    true,
+  );
+  function metric(title, value) {
+    return '<div class="metric">' + title + "<b>" + value + "</b></div>";
+  }
+  function render() {
+    const r = study;
+    $("summary").innerHTML =
+      "<div><strong>" +
+      r.atingiram +
+      " / " +
+      r.visitas.length +
+      "</strong><small>visitas atingiram " +
+      fmt(opts.mult) +
+      "× até hoje</small>" +
+      metric("Em aberto", r.visitas.length - r.atingiram) +
+      metric(
+        "Espera mediana",
+        r.mediana === null ? "—" : fmt(r.mediana) + " d",
+      ) +
+      metric(
+        "Pior queda",
+        r.visitas.length
+          ? '<span class="down">' +
+              pct(Math.min(...r.visitas.map((v) => v.queda))) +
+              "</span>"
+          : "—",
+      ) +
+      "<hr><h3>Faixa completa</h3>" +
+      metric("Toques diários", r.toques) +
+      metric("Dias na faixa", r.dias) +
+      metric("Visitas totais", r.total) +
+      "</div><div><h3>Alvo por prazo</h3>" +
+      r.prazos
+        .map(
+          ({ n, acertos, h }) =>
+            metric(
+              h + " dias",
+              n ? acertos + "/" + n + " · " + pct(acertos / n) : "—",
+            ) +
+            '<div class="track"><i style="width:' +
+            (n ? (100 * acertos) / n : 0) +
+            '%"></i></div>',
+        )
+        .join("") +
+      "<p>Somente prazos completos. Várias entradas podem depender da mesma alta.</p>" +
+      (r.visitas.length < 10
+        ? '<small class="gold">Amostra pequena</small>'
+        : "") +
+      "</div>";
+    $("rows").innerHTML =
+      r.visitas
+        .slice()
+        .reverse()
+        .map(
+          (v) =>
+            '<tr data-id="' +
+            v.i +
+            '"><td><button>' +
+            dt(data[v.i]) +
+            " ↗</button></td><td>" +
+            v.origem +
+            '</td><td class="' +
+            color(v.btc) +
+            '">' +
+            v.btc +
+            "</td><td>" +
+            fmt(v.preco) +
+            "</td><td>" +
+            v.dias +
+            " d</td><td>" +
+            fmt(v.alvo) +
+            "</td><td>" +
+            (v.j === null ? "Em aberto" : dt(data[v.j])) +
+            "</td><td>" +
+            v.espera +
+            (v.j === null ? "+" : "") +
+            ' d</td><td class="down">' +
+            pct(v.queda) +
+            "</td></tr>",
+        )
+        .join("") ||
+      '<tr><td colspan="9">Nenhuma visita com esses parâmetros. Experimente outra faixa ou remova os filtros.</td></tr>';
+    $("export").disabled = !r.visitas.length;
+  }
+  $("rows").onclick = (e) => {
+    const tr = e.target.closest("tr[data-id]");
+    if (tr) focus(study.visitas.find((v) => v.i === +tr.dataset.id));
+  };
+  function clear() {
+    study = null;
+    $("summary").textContent = "—";
+    $("rows").innerHTML = "";
+    $("export").disabled = true;
+  }
+  function update() {
+    if (!data.length || loading) return;
+    pick(false);
+    opts = {
+      min: num("min"),
+      max: num("max"),
+      mult: 1 + num("gain") / 100,
+      gap: num("gap"),
+      lado: $("side").value,
+      regime: $("reg").value,
+    };
+    for (const b of $("goals").children)
+      b.setAttribute("aria-pressed", +b.dataset.g === num("gain"));
+    if (!(
+      $("gain").checkValidity() &&
+      $("gap").checkValidity() &&
+      opts.min > 0 &&
+      opts.max > opts.min &&
+      Number.isFinite(opts.max * opts.mult) &&
+      opts.mult > 1 &&
+      opts.gap >= 1
+    )) {
+      clear();
+      mark();
+      $("status").textContent =
+        "Confira os limites positivos em ordem crescente, a valorização e os dias fora.";
+      return;
+    }
+    $("status").textContent = warning;
+    study = Ciclos.estudar(data, opts);
+    render();
+    mark();
+  }
+  for (const id of ["min", "max", "gap", "gain", "side", "reg"])
+    $(id).oninput = update;
+  buttons("goals", (b) => {
+    $("gain").value = b.dataset.g;
+    update();
+  });
+  function near() {
+    if (!data.length) return;
+    const p = data.at(-1).c;
+    $("min").value = fmt(p * 0.9);
+    $("max").value = fmt(p * 1.1);
+  }
+  $("near").onclick = () => {
+    near();
+    update();
+  };
+  function defaults() {
+    if (sym === "AAVE") {
+      $("min").value = 80;
+      $("max").value = 100;
+    } else near();
+    $("gap").value = 30;
+    $("gain").value = 100;
+    $("reg").value = "";
+    $("side").value = "";
+    update();
+  }
+  $("reset").onclick = defaults;
+  $("symbols").innerHTML =
+    "AAVE BTC ETH SOL LINK UNI BNB XRP ADA AVAX DOGE DOT LTC NEAR SUI ARB OP TRX HYPE PEPE"
+      .split(" ")
+      .map((s) => '<option value="' + s + '"></option>')
+      .join("");
+  $("search").onsubmit = (e) => {
+    e.preventDefault();
+    load($("asset").value);
+  };
+  buttons("quick", (b) => load(b.textContent));
+  async function load(raw) {
+    const s = raw
+      .trim()
+      .toUpperCase()
+      .replace(/\/?USDT$/, "");
+    const token = ++request;
+    loading = true;
+    pick(false);
+    clear();
+    data = [];
+    segments = [];
+    lines = [];
+    if (series) {
+      chart.removeSeries(series);
+      series = null;
+    }
+    paint();
+    read();
+    $("quote").textContent = "";
+    $("coverage").textContent = "";
+    $("pair").textContent = "Histórico diário";
+    for (const b of $("quick").children) b.setAttribute("aria-pressed", false);
+    if (!/^[A-Z0-9]{2,15}$/.test(s)) {
+      loading = false;
+      $("status").textContent = "Informe o símbolo do ativo, por exemplo LINK.";
+      return;
+    }
+    $("asset").value = s;
+    $("pair").textContent = s + "/USDT";
+    $("status").textContent = "Carregando histórico diário…";
+    try {
+      const fetchDaily = async (name) =>
+        Ciclos.fechadas((await AtlasDados.velasLongas(name, "1d", 0)).velas);
+      const prices = await fetchDaily(s);
+      if (token !== request) return;
+      const btc =
+        s === "BTC" ? prices : await fetchDaily("BTC").catch(() => []);
+      if (token !== request) return;
+      const map = Ciclos.regimes(btc);
+      data = prices.map((v) => ({ ...v, btc: map.get(v.t) || "Sem leitura" }));
+      data.forEach((v, i) => {
+        if (!i || v.btc !== data[i - 1].btc) segments.push([i, i, v.btc]);
+        else segments.at(-1)[1] = i;
+      });
+      sym = s;
+      loading = false;
+      const v = data.at(-1);
+      warning = [
+        !btc.length ? "BTC indisponível. Regimes sem leitura." : "",
+        Date.now() - v.t >= 2 * Ciclos.dia
+          ? "Último fechamento disponível em " +
+            dt(v) +
+            ". Série desatualizada."
+          : "",
+        s === "LUNA"
+          ? "LUNA atual. O histórico da antiga LUNA não está incluído."
+          : "",
+      ]
+        .filter(Boolean)
+        .join(" ");
+      $("quote").innerHTML =
+        fmt(v.c) +
+        "<small>" +
+        dt(v) +
+        ' · BTC <span class="' +
+        color(v.btc) +
+        '">' +
+        v.btc +
+        "</span></small>";
+      $("coverage").textContent =
+        s +
+        "/USDT · " +
+        dt(data[0]) +
+        " a " +
+        dt(v) +
+        " · " +
+        data.length +
+        " candles fechados";
+      for (const b of $("quick").children)
+        b.setAttribute("aria-pressed", b.textContent === s);
+      for (const id of ["from", "to"]) {
+        $(id).min = iso(data[0]);
+        $(id).max = iso(v);
+      }
+      drawSeries();
+      defaults();
+      range(0, data.length - 1);
+    } catch (err) {
+      if (token !== request) return;
+      console.error(err);
+      loading = false;
+      data = [];
+      clear();
+      $("status").textContent =
+        "Histórico indisponível ou incompleto para " +
+        s +
+        "/USDT. Confira o par e clique em Abrir para tentar novamente.";
+    }
+  }
+  $("export").onclick = () => {
+    if (!study) return;
+    const csv = [
+      [
+        "Par",
+        "De",
+        "Até",
+        "Dias fora",
+        "Multiplicador",
+        "Data UTC",
+        "Origem",
+        "BTC",
+        "Preço",
+        "Dias na faixa",
+        "Alvo",
+        "Data alvo",
+        "Espera (dias)",
+        "Queda (%)",
+        "Fim da série",
+      ],
+      ...study.visitas.map((v) => [
+        sym + "/USDT",
+        opts.min,
+        opts.max,
+        opts.gap,
+        opts.mult,
+        iso(data[v.i]),
+        v.origem,
+        v.btc,
+        v.preco,
+        v.dias,
+        v.alvo,
+        v.j === null ? "Em aberto" : iso(data[v.j]),
+        v.espera,
+        100 * v.queda,
+        iso(data.at(-1)),
+      ]),
+    ];
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(
+      new Blob(
+        [
+          "\ufeff" +
+            csv
+              .map((row) =>
+                row.map((x) => (typeof x === "number" ? fmt(x) : x)).join(";"),
+              )
+              .join("\r\n"),
+        ],
+        { type: "text/csv;charset=utf-8" },
+      ),
+    );
+    a.download = "Atlas-Ciclos-" + sym + ".csv";
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+  };
+  load("AAVE");
+})();

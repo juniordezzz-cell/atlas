@@ -33,6 +33,8 @@
      ORDEM ALFABÉTICA (pedido do dono); a página de cards continua agrupada
      por seção. O teste confere que as duas têm as mesmas ferramentas. */
   L.FERRAMENTAS = [
+    { slug: "ciclos-de-preco", nome: "Ciclos de Preço", href: "Ferramentas/ciclos-de-preco/index.html",
+      icon: '<path d="M3 5h18M3 19h18M3 15l5-6 5 6 8-8"/>' },
     { slug: "comparador-de-ativos", nome: "Comparador de Ativos", href: "Ferramentas/comparador-de-ativos/index.html",
       icon: '<path d="M12 4v16M5 8h14"/><path d="m5 8-3 6h6zM19 8l-3 6h6z"/>' },
     { slug: "conversor", nome: "Conversor e Câmbio", href: "Ferramentas/conversor/index.html",
@@ -86,6 +88,7 @@
     "juros-compostos":        { modulo: "m9",  aula: "aportes regulares e simulação não é previsão" },
     "comparador-de-ativos":   { modulo: "m9",  aula: "diversificar de verdade e correlação" },
     "medo-e-ganancia":        { modulo: "m9",  aula: "quedas e a matemática da recuperação" },
+    "ciclos-de-preco":        { modulo: "m9",  aula: "quedas e a matemática da recuperação" },
     "radar-de-baleias":       { modulo: "m9",  aula: "o tamanho da posição e o mapa de risco", c3: { modulo: "d11", nome: "Derivativos", aula: "perpétuos, funding e liquidação" } },
     "simulador-de-trade":     { modulo: "m9",  aula: "o tamanho da posição e o mapa de risco" },
     "lucro-cripto":           { modulo: "m9",  aula: "o tamanho da posição e o mapa de risco" },

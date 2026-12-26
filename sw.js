@@ -206,7 +206,8 @@
    sem corte). */
 /* v114 = Radar: estrela em Movimentos e Do Claude; Minhas na nuvem
    (atlas_users/{uid}/radar/minhas, junção entre aparelhos). */
-var VERSAO = "atlas-v114";
+/* v115 = Ciclos de Preço no hub de ferramentas e na navegação. */
+var VERSAO = "atlas-v115";
 var CACHE = VERSAO;
 
 /* A casca: o que precisa existir para o ATLAS abrir sem rede. Não é o

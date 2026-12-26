@@ -1,0 +1,54 @@
+const test = require("node:test"),
+  assert = require("node:assert/strict"),
+  C = require("./motor.js");
+const dados = (ps) =>
+  ps.map((c, i) => ({
+    t: i * C.dia,
+    c,
+    o: c,
+    h: c + 1,
+    l: c - 1,
+    btc: "Alta",
+  }));
+const calc = (p, o = {}) =>
+  C.estudar(dados(p), { min: 80, max: 100, gap: 2, mult: 2, ...o });
+test("separa pavios, fechamentos e reentradas após exatamente N dias", () => {
+  const r = calc([101, 100, 79, 80, 70, 70, 90, 180]);
+  assert.deepEqual([r.toques, r.dias, r.total], [5, 3, 2]);
+  assert.deepEqual(
+    r.visitas.map((v) => v.origem),
+    ["Cima", "Baixo"],
+  );
+  assert.equal(r.visitas[0].j, null);
+  assert.equal(r.visitas[1].espera, 1);
+  assert.equal(calc([101, 100, 79, 80], { lado: "Baixo" }).visitas.length, 0);
+});
+test("queda inclui o candle do alvo e exclui o da entrada", () => {
+  const v = calc([90, 75, 179, 180, 20]).visitas[0];
+  assert.equal(v.queda, 74 / 90 - 1);
+  assert.equal(v.espera, 3);
+  assert.equal(calc([90, 180]).visitas[0].queda, 0);
+});
+test("prazo completo, inclusive o último dia", () => {
+  const a = [80, ...Array(179).fill(110), 160];
+  assert.equal(calc(a).prazos[0].acertos, 1);
+  assert.equal(calc(a.slice(1)).prazos[0].n, 0);
+  assert.equal(calc([80, 160]).prazos[0].n, 0);
+  assert.equal(calc([80, ...Array(180).fill(110)]).prazos[0].n, 1);
+});
+test("BTC usa 230 fechamentos sem consultar o futuro", () => {
+  const b = dados(Array.from({ length: 230 }, (_, i) => i + 5));
+  assert.deepEqual([...C.regimes(b).values()], ["Alta"]);
+  assert.deepEqual(
+    [...C.regimes(dados(b.map((v) => v.c).reverse())).values()],
+    ["Baixa"],
+  );
+  assert.equal(calc([80, 90], { regime: "Baixa" }).mediana, null);
+});
+test("exclui dia aberto, rejeita lacunas e limites invertidos", () => {
+  assert.equal(C.fechadas(dados([80, 81]), C.dia).length, 1);
+  assert.throws(() =>
+    C.fechadas(dados([80, 81, 82]).filter((_, i) => i !== 1)),
+  );
+  assert.throws(() => calc([80], { min: 101 }));
+});
