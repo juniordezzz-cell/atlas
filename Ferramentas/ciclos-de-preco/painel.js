@@ -506,6 +506,18 @@ function PainelCiclos({ $, fmt, pct, dt, iso, num, metric, update, recortar }) {
   };
   function risco(r, cfg) {
     const n = r.completos.length;
+    const riscos = [10, 20, 30, 40, 50].map((nivel) => {
+      const perda = nivel / 100;
+      const a = P.porQueda(r.completos, perda);
+      return [
+        '<button data-loss="' + nivel + '" aria-pressed="' + (perda === cfg.perda) + '">−' + nivel + '%</button>',
+        valor(r.hoje.c * (1 - perda)),
+        n ? a.perda : "—",
+        n ? a.alvo : "—",
+        n ? a.nenhum : "—",
+        a.perda ? a.recuperou + " / " + a.perda : "—",
+      ];
+    });
     $("visual").innerHTML =
       "<h3>O que veio primeiro em " +
       h +
@@ -528,8 +540,17 @@ function PainelCiclos({ $, fmt, pct, dt, iso, num, metric, update, recortar }) {
             '"></i></div>',
         )
         .join("") +
+      "<h3>Quanto caiu antes de atingir o alvo?</h3>" +
+      tabela(["Queda", "USDT", "Queda antes", "Alvo antes", "Nenhum", "Depois no alvo"], riscos) +
+      "<small>A última coluna mostra quantas das visitas que caíram primeiro ainda fecharam no alvo dentro do prazo. A mínima do dia conta antes do fechamento. Selecione uma queda para atualizar o gráfico acima.</small>" +
       "<h3>Incidência acumulada · Kaplan–Meier</h3>" +
       curva(r);
+    $("visual").querySelectorAll("[data-loss]").forEach((b) => {
+      b.onclick = () => {
+        $("loss").value = b.dataset.loss + "%";
+        update();
+      };
+    });
     $("extra").innerHTML =
       "<small>Em observação conta as visitas no início do dia. Sem alvo conta os acompanhamentos encerrados naquele dia por fim do prazo ou do histórico. A curva exige cinco visitas iniciais e pelo menos três em observação.</small>";
     $("analysis").innerHTML =
