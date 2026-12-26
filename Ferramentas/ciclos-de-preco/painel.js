@@ -29,6 +29,21 @@ function PainelCiclos({ $, fmt, pct, dt, iso, num, metric, update, recortar }) {
     risk: "Probabilidade e risco",
   };
   const hist = document.querySelector(".cp .history");
+  const prazo = $("deadline");
+  let inicio = null;
+  if (prazo) prazo.onchange = () => {
+    if (inicio === null) return;
+    const dias = (prazo.valueAsNumber - inicio) / dia;
+    if (!Number.isInteger(dias) || dias < 1 || dias > 1825) {
+      prazo.value = iso({ t: inicio + h * dia });
+      $("duration").textContent = "Escolha de 1 a 1.825 dias após o corte. Prazo mantido em " + h + " d.";
+      return;
+    }
+    h = dias;
+    destaque = null;
+    layout();
+    update();
+  };
   function layout() {
     const basico = aba === "hist";
     document
@@ -97,6 +112,11 @@ function PainelCiclos({ $, fmt, pct, dt, iso, num, metric, update, recortar }) {
     layout();
   }
   function limpar() {
+    inicio = null;
+    if (prazo) {
+      prazo.disabled = true;
+      $("duration").textContent = "";
+    }
     ultima = null;
     for (const id of ["visual", "extra", "result", "analysis"])
       $(id).innerHTML = "";
@@ -171,6 +191,14 @@ function PainelCiclos({ $, fmt, pct, dt, iso, num, metric, update, recortar }) {
       return;
     }
     limpar();
+    if (prazo) {
+      inicio = d.at(-1).t;
+      prazo.disabled = false;
+      prazo.min = iso({t: inicio + dia});
+      prazo.max = iso({t: inicio + 1825 * dia});
+      prazo.value = iso({t: inicio + h * dia});
+      $("duration").textContent = "De " + dt(d.at(-1)) + " · " + h + (h === 1 ? " dia" : " dias");
+    }
     const hoje = d.at(-1),
       base =
         $("basis").value === "user"
