@@ -52,3 +52,12 @@ test("exclui dia aberto, rejeita lacunas e limites invertidos", () => {
   );
   assert.throws(() => calc([80], { min: 101 }));
 });
+test("diagnóstico identifica o intervalo exato em UTC e rejeita datas repetidas", () => {
+  const a = dados([80,81,82,83]);
+  assert.throws(() => C.fechadas([a[0],a[3]]), /2 candles de 02\/01\/1970 a 03\/01\/1970/);
+  assert.throws(() => C.fechadas([a[0],a[2]]), /Falta o candle de 02\/01\/1970/);
+  assert.throws(() => C.fechadas([a[0],a[0]]), /repetida/);
+  assert.throws(() => C.fechadas([{...a[0], t:1}]), C.HistoricoInvalido);
+  assert.throws(() => C.fechadas([{...a[0], h:Infinity}]), /Preço inválido/);
+  assert.equal(C.fechadas([a[0],{...a[1],h:Infinity}],C.dia).length,1);
+});
