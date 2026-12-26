@@ -48,7 +48,6 @@
     first,
     segments = [],
     frame,
-    loading = false,
     warning = "";
   const chart = L.createChart($("chart"), {
     layout: {
@@ -470,7 +469,7 @@
     $("export").disabled = true;
   }
   function update() {
-    if (!data.length || loading) return;
+    if (!data.length) return;
     pick(false);
     opts = {
       min: num("min"),
@@ -544,38 +543,31 @@
     load($("asset").value);
   };
   buttons("quick", (b) => load(b.textContent));
+  painel.iniciar([]);
+  if (!$("assetStatus")) {
+    const el = document.createElement("small");
+    el.id = "assetStatus";
+    el.setAttribute("role", "status");
+    $("search").append(el);
+  }
+  $("pair").textContent = "Histórico diário";
   async function load(raw) {
     const s = raw
       .trim()
       .toUpperCase()
       .replace(/\/?USDT$/, "");
     const token = ++request;
-    loading = true;
-    original = [];
-    painel.iniciar([]);
-    pick(false);
-    clear();
-    data = [];
-    segments = [];
-    lines = [];
-    if (series) {
-      chart.removeSeries(series);
-      series = null;
-    }
-    paint();
-    read();
-    $("quote").textContent = "";
-    $("coverage").textContent = "";
-    $("pair").textContent = "Histórico diário";
-    for (const b of $("quick").children) b.setAttribute("aria-pressed", false);
+    const aviso = $("assetStatus");
+    const mantido = sym ? " Estudo mantido em " + sym + "/USDT." : "";
+    aviso.classList.remove("gold");
     if (!/^[A-Z0-9]{2,15}$/.test(s)) {
-      loading = false;
-      $("status").textContent = "Informe o símbolo do ativo, por exemplo LINK.";
+      aviso.classList.add("gold");
+      aviso.textContent = "Informe um símbolo, por exemplo LINK." + mantido;
       return;
     }
     $("asset").value = s;
-    $("pair").textContent = s + "/USDT";
-    $("status").textContent = "Carregando histórico diário…";
+    aviso.textContent = "Carregando " + s + "/USDT…" + mantido;
+    let proxima;
     try {
       const fetchDaily = async (name) =>
         Ciclos.fechadas((await AtlasDados.velasLongas(name, "1d", 0)).velas);
@@ -594,26 +586,25 @@
           p.v,
         ]),
       );
-      original = prices.map((v) => ({
+      proxima = prices.map((v) => ({
         ...v,
         btc: map.get(v.t) || "Sem leitura",
         fng: sentimentos.get(v.t / Ciclos.dia),
       }));
-      sym = s;
-      loading = false;
-      painel.iniciar(original);
-      recortar(original.length);
     } catch (err) {
       if (token !== request) return;
-      console.error(err);
-      loading = false;
-      data = [];
-      clear();
-      $("status").textContent =
-        "Histórico indisponível ou incompleto para " +
-        s +
-        "/USDT. Confira o par e clique em Abrir para tentar novamente.";
+      aviso.classList.add("gold");
+      aviso.textContent = "Histórico indisponível para " + s + "/USDT." +
+        mantido + " Confira o par e tente novamente.";
+      return;
     }
+    // Troca o estudo apenas depois de validar todos os candles do novo par.
+    aviso.textContent = "";
+    original = proxima;
+    sym = s;
+    $("pair").textContent = s + "/USDT";
+    painel.iniciar(original);
+    recortar(original.length);
   }
   function recortar(n) {
     data = original.slice(0, n);
