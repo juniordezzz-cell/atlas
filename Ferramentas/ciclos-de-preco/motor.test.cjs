@@ -69,3 +69,11 @@ test("marca a primeira mínima empatada e ignora o período depois do alvo", () 
   d[1].l = 65;
   assert.equal(C.estudar(d,{min:80,max:100,gap:7,mult:2}).visitas[0].diaQueda,1);
 });
+test("a retomada começa na pior mínima mesmo se houve recuperação antes", () => {
+  const a = calc([90,75,91,60,65,90,180]).visitas[0];
+  assert.equal(a.diaQueda,3);
+  assert.equal(a.retomada,5);
+  assert.equal(calc([90,75,91,60,65]).visitas[0].retomada,null);
+  assert.equal(calc([90,90,98]).visitas[0].retomada,1);
+  assert.equal(calc([90,105,115]).visitas[0].retomada,null);
+});
