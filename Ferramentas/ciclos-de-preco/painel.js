@@ -414,7 +414,7 @@ function PainelCiclos({ $, fmt, pct, dt, iso, num, metric, update, recortar }) {
     $("extra").innerHTML =
       "<small>A tabela acompanha episódios até o alvo ou o último dia observado. A linha só aparece com cinco visitas ou mais.</small>";
     $("analysis").innerHTML =
-      "<h2>Frequência de valorização desde o corte</h2><p>Acertos / janelas completas · intervalo de Wilson de 95% quando há ao menos cinco casos. Selecione uma célula para estudar a meta.</p>" +
+      "<h2>Frequência de valorização desde o corte</h2><p>Base de todas as metas · " + valor(r.hoje.c) + " USDT. A matriz inclui visitas que já tinham atingido uma meta anterior. Selecione uma célula para usar o fechamento do corte como referência.</p><small>Acertos / janelas completas · intervalo de Wilson de 95% a partir de cinco casos.</small>" +
       tabela(
         ["Meta", "90 d", "180 d", "365 d", "730 d", "1095 d"],
         r.matriz.map(({ m, celulas }) => [

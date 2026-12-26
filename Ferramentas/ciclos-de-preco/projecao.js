@@ -130,16 +130,14 @@ const Projecao = (() => {
       m = alvo / hoje.c;
     const dentro = (v) => v.c >= o.min && v.c <= o.max;
     const ref = perfil(d, fim, atual?.dias || 0);
-    const todos = [];
+    // A matriz sempre parte do corte, inclusive quando a meta lateral
+    // é relativa à entrada. Trocar a meta não deve mudar suas linhas.
+    const candidatos = [];
     for (const visita of estudo.visitas) {
       if (visita.i === atual?.i) continue;
       const i = visita.i + (modo === "sim" ? idade : 0);
       if (i >= fim || i > visita.fim) continue;
-      if (
-        modo === "sim" &&
-        (!dentro(d[i]) || (cfg.entrada && visita.j !== null && visita.j <= i))
-      )
-        continue;
+      if (modo === "sim" && !dentro(d[i])) continue;
       const dias = d.slice(visita.i, i + 1).filter(dentro).length;
       const a = perfil(d, i, dias);
       const c = comparar(ref, a);
@@ -149,8 +147,12 @@ const Projecao = (() => {
         (hoje.btc === "Sem leitura" || hoje.btc !== d[i].btc)
       )
         continue;
-      todos.push({ i, ...c, perfil: a, ...evento(d, i, m, h) });
+      const jaAtingiu = visita.j !== null && visita.j <= i;
+      candidatos.push({ i, ...c, perfil: a, jaAtingiu, ...evento(d, i, m, h) });
     }
+    const todos = modo === "sim" && cfg.entrada
+      ? candidatos.filter(a => !a.jaAtingiu)
+      : candidatos;
     const separados = separar(todos, h),
       lista = unicos ? separados : todos;
     const completos = lista.filter((a) => a.i + h <= fim);
@@ -190,7 +192,7 @@ const Projecao = (() => {
       curva,
       datas,
       contagem,
-      matriz: cfg.validacao ? [] : matriz(d, todos, unicos),
+      matriz: cfg.validacao ? [] : matriz(d, candidatos, unicos),
     };
   }
   // Cortes espaçados por horizonte. A seleção da faixa também usa apenas o passado.

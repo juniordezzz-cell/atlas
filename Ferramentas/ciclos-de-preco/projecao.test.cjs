@@ -107,3 +107,14 @@ test("validação repete cortes sem alterar a série e com benchmark de preço c
   assert.equal(linhas[0].estavel, 0);
   assert.equal(JSON.stringify(d), antes);
 });
+test("matriz conserva a amostra do corte ao alternar entre entrada e fechamento", () => {
+  const d = serie([80,100,...Array(90).fill(115),90,91]);
+  const op = {...o,mult:1.25};
+  const estudo = C.estudar(d,op);
+  const calcular = entrada => P.analisar(d,estudo,op,{...cfg,modo:"sim",entrada,base:entrada?90:91});
+  const daEntrada=calcular(true), doCorte=calcular(false);
+  assert.equal(daEntrada.lista.length,0);
+  assert.equal(doCorte.lista.length,1);
+  assert.equal(daEntrada.matriz[0].celulas[0].n,1);
+  assert.deepEqual(daEntrada.matriz,doCorte.matriz);
+});
