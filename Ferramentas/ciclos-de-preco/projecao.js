@@ -2,9 +2,11 @@ const Projecao = (() => {
   const media = (a) =>
     a.length ? a.reduce((s, v) => s + v, 0) / a.length : null;
   function quantil(a, p) {
-    if (!a.length) return null;
-    const x = [...a].sort((a, b) => a - b),
-      k = (x.length - 1) * p,
+    return interpolar([...a].sort((a, b) => a - b), p);
+  }
+  function interpolar(x, p) {
+    if (!x.length) return null;
+    const k = (x.length - 1) * p,
       i = Math.floor(k);
     return x[i] + (x[Math.ceil(k)] - x[i]) * (k - i);
   }
@@ -170,8 +172,8 @@ const Projecao = (() => {
     const faixas = [];
     if (caminhos.length >= 5) {
       for (let k = 0; k <= h; k++) {
-        const x = caminhos.map((a) => a.valores[k]);
-        faixas.push([0.1, 0.25, 0.5, 0.75, 0.9].map((p) => quantil(x, p)));
+        const x = caminhos.map((a) => a.valores[k]).sort((a, b) => a - b);
+        faixas.push([0.1, 0.25, 0.5, 0.75, 0.9].map((p) => interpolar(x, p)));
       }
     }
     const curva = km(lista);
