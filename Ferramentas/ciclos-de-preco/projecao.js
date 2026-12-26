@@ -225,7 +225,21 @@ const Projecao = (() => {
     }
     return linhas;
   }
+  function compararErros(linhas, metodo) {
+    const pares = linhas.filter(
+      (a) => Number.isFinite(a[metodo]) && Number.isFinite(a.estavel),
+    );
+    const n = pares.length;
+    const melhor = pares.filter((a) => a[metodo] < a.estavel).length;
+    const igual = pares.filter((a) => a[metodo] === a.estavel).length;
+    return {
+      n, melhor, igual,
+      modelo: media(pares.map((a) => a[metodo])),
+      constante: media(pares.map((a) => a.estavel)),
+    };
+  }
   return {
+    compararErros,
     media,
     quantil,
     km,

@@ -127,3 +127,15 @@ test("a curva para no último grupo com três casos e conserva encerramentos", (
   assert.equal(pontos.at(-1).p, 1);
   assert.ok(P.km(casos.slice(1)).every(a => !a.exibir));
 });
+test("validação compara somente datas em comum e preserva erros zero", () => {
+  const linhas = [
+    {estavel: 0.25, geral: 0, sim: null},
+    {estavel: 0.5, geral: 0.5, sim: 0.75},
+    {estavel: 7, geral: null, sim: null},
+  ];
+  assert.deepEqual(P.compararErros(linhas, "geral"), {
+    n: 2, melhor: 1, igual: 1, modelo: 0.25, constante: 0.375,
+  });
+  assert.equal(P.compararErros(linhas, "sim").constante, 0.5);
+  assert.equal(P.compararErros([], "sim").modelo, null);
+});

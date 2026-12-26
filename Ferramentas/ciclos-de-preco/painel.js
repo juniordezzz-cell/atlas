@@ -296,7 +296,26 @@ function PainelCiclos({ $, fmt, pct, dt, iso, num, metric, update, recortar }) {
       $("walk").onclick = () => {
         const linhas = P.validar(d, o, h, Ciclos);
         const erro = (x) => (x === null ? "—" : pct(x));
+        const resumo = ["geral", "sim"].map((metodo) => {
+          const a = P.compararErros(linhas, metodo);
+          return [
+            metodo === "geral" ? "Mediana geral" : "Semelhantes",
+            a.n + " de " + linhas.length,
+            erro(a.modelo),
+            erro(a.constante),
+            a.n ? a.melhor + " de " + a.n : "—",
+            a.n ? a.igual : "—",
+          ];
+        });
         $("validation").innerHTML =
+          (linhas.length
+            ? "<h3>Erro médio nos mesmos cortes</h3>" +
+              tabela(
+                ["Método", "Cobertura", "Método · erro", "Preço constante · erro", "Errou menos", "Empates"],
+                resumo,
+              ) +
+              "<small>Cada linha compara o método com manter o preço inicial apenas nas datas em que ambos têm resultado. As datas podem variar entre as linhas.</small>"
+            : "") +
           "<p>Erro absoluto percentual do preço final em até 12 cortes anteriores, separados por " +
           h +
           " dias. Menor é melhor. Faixa de ±10% em cada corte, todas as visitas, similaridade mínima de 60%. Traço indica menos de cinco casos completos.</p>" +
