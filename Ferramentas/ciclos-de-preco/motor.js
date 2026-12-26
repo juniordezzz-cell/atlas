@@ -47,6 +47,20 @@ const Ciclos = (() => {
     });
     return mapa;
   }
+  // Janela móvel inclusiva. Empates conservam a primeira concentração.
+  function concentracao(visitas) {
+    const dias = visitas.filter(v => v.j != null).map(v => v.j).sort((a,b) => a-b);
+    if (dias.length < 2) return null;
+    let inicio = 0, maior = 0, fim = 0;
+    for (let i = 0; i < dias.length; i++) {
+      while (dias[i] - dias[inicio] >= 90) inicio++;
+      if (i - inicio + 1 > maior) {
+        maior = i - inicio + 1;
+        fim = i;
+      }
+    }
+    return { n: maior, de: dias[fim-maior+1], ate: dias[fim], datas: new Set(dias).size };
+  }
   function estudar(d, { min, max, gap, mult, lado, regime }) {
     if (!(
       min > 0 &&
@@ -129,11 +143,12 @@ const Ciclos = (() => {
       visitas,
       prazos,
       atingiram: n,
+      concentracao: concentracao(visitas),
       mediana: n
         ? (tempos[Math.floor((n - 1) / 2)] + tempos[Math.floor(n / 2)]) / 2
         : null,
     };
   }
-  return { dia, fechadas, regimes, estudar, HistoricoInvalido };
+  return { dia, fechadas, regimes, estudar, concentracao, HistoricoInvalido };
 })();
 if (typeof module !== "undefined") module.exports = Ciclos;

@@ -83,3 +83,9 @@ test("dias consecutivos distinguem pausas, empates, reentradas e encerramento", 
   assert.equal(r.atual.seguidos,1);
   assert.equal(calc([80,90,101]).atual,null);
 });
+test("concentração preserva acertos simultâneos e exclui o 91º dia", () => {
+  const agrupar = a => C.concentracao(a.map(j => ({j})));
+  assert.equal(agrupar([null, 2]), null);
+  assert.deepEqual(agrupar([91, 1, null, 1, 90]), { n:3, de:1, ate:90, datas:3 });
+  assert.deepEqual(agrupar([2, 2, 93, 93]), { n:2, de:2, ate:2, datas:2 });
+});

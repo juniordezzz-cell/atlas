@@ -424,6 +424,13 @@
   function render() {
     compararIntervalos();
     const r = study;
+    const grupo = r.concentracao;
+    const concentrados = grupo && grupo.n >= 2
+      ? '<p id="cluster"><span class="gold">' + grupo.n + " de " + r.atingiram +
+        " acertos em até 90 dias</span><br>" +
+        (grupo.de === grupo.ate ? dt(data[grupo.de]) : dt(data[grupo.de]) + " a " + dt(data[grupo.ate])) +
+        ". Várias visitas podem refletir a mesma alta.</p>"
+      : "";
     const quedas = r.visitas.filter((v) => v.j !== null).map((v) => v.queda);
     const dias = (n) => (n == null ? "—" : fmt(Math.round(n * 10) / 10) + " d");
     $("summary").innerHTML =
@@ -477,7 +484,9 @@
             '%"></i></div>',
         )
         .join("") +
-      "<p>Somente prazos completos. Várias entradas podem depender da mesma alta.</p>" +
+      "<p>A tabela de prazos usa apenas períodos completos.</p>" +
+      (grupo ? metric("Datas distintas de acerto", grupo.datas) : "") +
+      concentrados +
       (r.visitas.length < 10
         ? '<small class="gold">Amostra pequena</small>'
         : "") +
