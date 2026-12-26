@@ -1,0 +1,109 @@
+const test = require("node:test"),
+  assert = require("node:assert/strict"),
+  C = require("./motor.js"),
+  P = require("./projecao.js");
+const serie = (ps) =>
+  ps.map((c, i) => ({ t: i * C.dia, c, l: c, h: c, o: c, btc: "Alta", v: 10 }));
+const o = { min: 80, max: 100, gap: 1, mult: 2 };
+const cfg = { base: 90, perda: 0.3, h: 2, modo: "all", limiar: 0 };
+const sim = (d, c = {}) => P.analisar(d, C.estudar(d, o), o, { ...cfg, ...c });
+test("Kaplan–Meier inclui censura e processa empates antes da saída", () => {
+  const a = P.km([
+    { tempo: 2, hit: false },
+    { tempo: 2, hit: true },
+    { tempo: 4, hit: true },
+    { tempo: 5, hit: false },
+  ]);
+  assert.deepEqual(
+    a.map((v) => [v.t, v.risco, v.p]),
+    [
+      [2, 4, 0.25],
+      [4, 2, 0.625],
+      [5, 1, 0.625],
+    ],
+  );
+});
+test("tempo médio, mediano, menor e maior", () => {
+  const s = C.estudar(
+    serie([90, 180, 90, 120, 180, 90, 110, 110, 110, 180]),
+    o,
+  );
+  assert.deepEqual([s.media, s.mediana, s.menor, s.maior], [7 / 3, 2, 1, 4]);
+});
+test("mesmo candle prioriza a mínima, alvo ainda confirmado pelo fechamento", () => {
+  const d = serie([90, 180]);
+  d[1].l = 60;
+  assert.equal(P.risco(d, 0, 2, 1, 0.3), "perda");
+  assert.equal(P.evento(d, 0, 2, 1).hit, true);
+  assert.equal(P.risco(serie([90, 180, 40]), 0, 2, 2, 0.3), "alvo");
+  assert.equal(P.risco(serie([90, 120]), 0, 2, 1, 0.3), "nenhum");
+});
+test("sem sobreposição usa janelas que não compartilham o dia final", () => {
+  assert.deepEqual(
+    P.separar(
+      [0, 1, 2, 3, 4, 6].map((i) => ({ i })),
+      2,
+    ).map((v) => v.i),
+    [0, 3, 6],
+  );
+});
+test("corte exclui visita atual, admite poucos casos mas não publica percentis", () => {
+  const d = serie([90, 180, 120, 90, 110, 90]);
+  const r = sim(d);
+  assert.equal(r.lista.length, 2);
+  assert.equal(r.faixas.length, 0);
+  assert.equal(r.contagem.alvo, 1);
+  assert.equal(r.contagem.nenhum, 1);
+  assert.deepEqual(r.datas, [null, null, null]);
+});
+test("alterar o futuro não interfere no corte e a trajetória parte do último fechamento", () => {
+  const ps = [...Array(6).fill([80, 160, 120]).flat(), 90];
+  const dados = serie(ps.concat([40, 50, 60])),
+    n = ps.length;
+  const antes = sim(dados.slice(0, n));
+  dados[n].c = 500;
+  assert.deepEqual(antes, sim(dados.slice(0, n)));
+  assert.deepEqual(
+    antes.faixas.map((f) => f[2]),
+    [90, 180, 135],
+  );
+  assert.deepEqual(antes.datas, [1, 1, 1]);
+});
+test("semelhantes exige a mesma idade e descarta quem saiu antes", () => {
+  const d = serie([90, 110, 90, 90, 120, 90, 90]);
+  const r = sim(d, { modo: "sim" });
+  assert.deepEqual(
+    r.todos.map((v) => v.i),
+    [3],
+  );
+  assert.equal(r.idade, 1);
+});
+test("preço de compra muda o retorno necessário e não o preço inicial do caminho", () => {
+  const r = sim(serie([90, 150, 140, 90]), { base: 70 });
+  assert.equal(r.alvo, 140);
+  assert.equal(r.caminhos[0].valores[0], 90);
+  assert.equal(r.contagem.alvo, 1);
+});
+test("filtra regime e normaliza pesos sem sentimento ou volume", () => {
+  const d = serie([90, 120, 90, 170, 90]);
+  d[0].btc = "Baixa";
+  assert.deepEqual(
+    sim(d, { modo: "btc" }).lista.map((a) => a.i),
+    [2],
+  );
+  const p = [90, -0.1, "Alta", null, 1, null, null, null];
+  assert.deepEqual(P.comparar(p, p), { score: 1, peso: 60 });
+});
+test("matriz usa prazos completos e respeita o último dia", () => {
+  const r = sim(serie([90, ...Array(89).fill(120), 180, 90]));
+  assert.equal(r.matriz[2].celulas[0].k, 1);
+  assert.equal(r.matriz[2].celulas[1].n, 0);
+});
+test("validação repete cortes sem alterar a série e com benchmark de preço constante", () => {
+  const d = serie([...Array(660)].map((_, i) => (i % 3 === 0 ? 90 : 140)));
+  const antes = JSON.stringify(d);
+  const linhas = P.validar(d, o, 30, C);
+  assert.equal(linhas.length, 9);
+  assert.equal(linhas[0].estavel, 0);
+  assert.equal(JSON.stringify(d), antes);
+});

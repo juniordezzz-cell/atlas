@@ -23,6 +23,18 @@
       if (e.target.tagName === "BUTTON") fn(e.target);
     });
   const hint = $("hint").textContent;
+  let original = [];
+  const painel = PainelCiclos({
+    $,
+    fmt,
+    pct,
+    dt,
+    iso,
+    num,
+    metric,
+    update,
+    recortar,
+  });
   let data = [],
     sym = "",
     study,
@@ -354,6 +366,8 @@
   }
   function render() {
     const r = study;
+    const quedas = r.visitas.filter((v) => v.j !== null).map((v) => v.queda);
+    const dias = (n) => (n == null ? "—" : fmt(Math.round(n * 10) / 10) + " d");
     $("summary").innerHTML =
       "<div><strong>" +
       r.atingiram +
@@ -361,14 +375,26 @@
       r.visitas.length +
       "</strong><small>visitas atingiram " +
       fmt(opts.mult) +
-      "× até hoje</small>" +
+      "× até o corte</small>" +
       metric("Em aberto", r.visitas.length - r.atingiram) +
+      metric(
+        "Visita atual",
+        r.atual ? dias(data.length - 1 - r.atual.i) : "Fora da faixa",
+      ) +
+      "<h3>Alvos atingidos</h3>" +
+      metric("Espera média", dias(r.media)) +
       metric(
         "Espera mediana",
         r.mediana === null ? "—" : fmt(r.mediana) + " d",
       ) +
+      metric("Mín. / máx.", dias(r.menor) + " / " + dias(r.maior)) +
+      metric("Queda média", quedas.length ? pct(Projecao.media(quedas)) : "—") +
       metric(
-        "Pior queda",
+        "Queda mediana",
+        quedas.length ? pct(Projecao.quantil(quedas, 0.5)) : "—",
+      ) +
+      metric(
+        "Pior · inclui abertos",
         r.visitas.length
           ? '<span class="down">' +
               pct(Math.min(...r.visitas.map((v) => v.queda))) +
@@ -438,6 +464,7 @@
   };
   function clear() {
     study = null;
+    painel.limpar();
     $("summary").textContent = "—";
     $("rows").innerHTML = "";
     $("export").disabled = true;
@@ -474,6 +501,7 @@
     study = Ciclos.estudar(data, opts);
     render();
     mark();
+    painel.render(data, study, opts, original);
   }
   for (const id of ["min", "max", "gap", "gain", "side", "reg"])
     $(id).oninput = update;
@@ -492,7 +520,7 @@
     update();
   };
   function defaults() {
-    if (sym === "AAVE") {
+    if (sym === "AAVE" && data.length === original.length) {
       $("min").value = 80;
       $("max").value = 100;
     } else near();
@@ -502,7 +530,10 @@
     $("side").value = "";
     update();
   }
-  $("reset").onclick = defaults;
+  $("reset").onclick = () => {
+    painel.reset();
+    defaults();
+  };
   $("symbols").innerHTML =
     "AAVE BTC ETH SOL LINK UNI BNB XRP ADA AVAX DOGE DOT LTC NEAR SUI ARB OP TRX HYPE PEPE"
       .split(" ")
@@ -520,6 +551,8 @@
       .replace(/\/?USDT$/, "");
     const token = ++request;
     loading = true;
+    original = [];
+    painel.iniciar([]);
     pick(false);
     clear();
     data = [];
@@ -546,60 +579,30 @@
     try {
       const fetchDaily = async (name) =>
         Ciclos.fechadas((await AtlasDados.velasLongas(name, "1d", 0)).velas);
-      const prices = await fetchDaily(s);
+      const [prices, indice] = await Promise.all([
+        fetchDaily(s),
+        AtlasDados.medoGanancia().catch(() => null),
+      ]);
       if (token !== request) return;
       const btc =
         s === "BTC" ? prices : await fetchDaily("BTC").catch(() => []);
       if (token !== request) return;
       const map = Ciclos.regimes(btc);
-      data = prices.map((v) => ({ ...v, btc: map.get(v.t) || "Sem leitura" }));
-      data.forEach((v, i) => {
-        if (!i || v.btc !== data[i - 1].btc) segments.push([i, i, v.btc]);
-        else segments.at(-1)[1] = i;
-      });
+      const sentimentos = new Map(
+        (indice?.serie || []).map((p) => [
+          Math.floor(p.t / Ciclos.dia) + 1,
+          p.v,
+        ]),
+      );
+      original = prices.map((v) => ({
+        ...v,
+        btc: map.get(v.t) || "Sem leitura",
+        fng: sentimentos.get(v.t / Ciclos.dia),
+      }));
       sym = s;
       loading = false;
-      const v = data.at(-1);
-      warning = [
-        !btc.length ? "BTC indisponível. Regimes sem leitura." : "",
-        Date.now() - v.t >= 2 * Ciclos.dia
-          ? "Último fechamento disponível em " +
-            dt(v) +
-            ". Série desatualizada."
-          : "",
-        s === "LUNA"
-          ? "LUNA atual. O histórico da antiga LUNA não está incluído."
-          : "",
-      ]
-        .filter(Boolean)
-        .join(" ");
-      $("quote").innerHTML =
-        fmt(v.c) +
-        "<small>" +
-        dt(v) +
-        ' · BTC <span class="' +
-        color(v.btc) +
-        '">' +
-        v.btc +
-        "</span></small>";
-      $("coverage").textContent =
-        s +
-        "/USDT · " +
-        dt(data[0]) +
-        " a " +
-        dt(v) +
-        " · " +
-        data.length +
-        " candles fechados";
-      for (const b of $("quick").children)
-        b.setAttribute("aria-pressed", b.textContent === s);
-      for (const id of ["from", "to"]) {
-        $(id).min = iso(data[0]);
-        $(id).max = iso(v);
-      }
-      drawSeries();
-      defaults();
-      range(0, data.length - 1);
+      painel.iniciar(original);
+      recortar(original.length);
     } catch (err) {
       if (token !== request) return;
       console.error(err);
@@ -611,6 +614,54 @@
         s +
         "/USDT. Confira o par e clique em Abrir para tentar novamente.";
     }
+  }
+  function recortar(n) {
+    data = original.slice(0, n);
+    segments = [];
+    data.forEach((v, i) => {
+      if (!i || v.btc !== data[i - 1].btc) segments.push([i, i, v.btc]);
+      else segments.at(-1)[1] = i;
+    });
+    const v = data.at(-1),
+      s = sym;
+    warning = [
+      v.btc === "Sem leitura" ? "BTC sem leitura no corte." : "",
+      n === original.length && Date.now() - v.t >= 2 * Ciclos.dia
+        ? "Último fechamento disponível em " + dt(v) + ". Série desatualizada."
+        : "",
+      s === "LUNA"
+        ? "LUNA atual. O histórico da antiga LUNA não está incluído."
+        : "",
+    ]
+      .filter(Boolean)
+      .join(" ");
+    $("quote").innerHTML =
+      fmt(v.c) +
+      "<small>" +
+      dt(v) +
+      ' · BTC <span class="' +
+      color(v.btc) +
+      '">' +
+      v.btc +
+      "</span></small>";
+    $("coverage").textContent =
+      s +
+      "/USDT · " +
+      dt(data[0]) +
+      " a " +
+      dt(v) +
+      " · " +
+      data.length +
+      " candles fechados";
+    for (const b of $("quick").children)
+      b.setAttribute("aria-pressed", b.textContent === s);
+    for (const id of ["from", "to"]) {
+      $(id).min = iso(data[0]);
+      $(id).max = iso(v);
+    }
+    drawSeries();
+    defaults();
+    range(0, data.length - 1);
   }
   $("export").onclick = () => {
     if (!study) return;

@@ -1,0 +1,752 @@
+function PainelCiclos({ $, fmt, pct, dt, iso, num, metric, update, recortar }) {
+  const P = Projecao,
+    dia = Ciclos.dia;
+  let aba = "hist",
+    h = 180,
+    total = 0,
+    corte = 0,
+    revelado = false,
+    destaque = null,
+    zoom = 1,
+    ultima = null;
+  const valor = (x) => (x == null ? "—" : fmt(+x.toPrecision(5)));
+  const dtN = (v, k) => dt({ t: v.t + k * dia });
+  const espera = (n) => (n == null ? "—" : valor(n) + " d");
+  const classe = (t, c) => '<span class="' + c + '">' + t + "</span>";
+  const tabela = (titulos, linhas) =>
+    '<div class="scroll"><table><thead><tr>' +
+    titulos.map((t) => "<th>" + t + "</th>").join("") +
+    "</tr></thead><tbody>" +
+    linhas
+      .map(
+        (l) => "<tr>" + l.map((c) => "<td>" + c + "</td>").join("") + "</tr>",
+      )
+      .join("") +
+    "</tbody></table></div>";
+  const titulos = {
+    proj: "Projeção de preço",
+    sim: "Trajetórias semelhantes",
+    risk: "Probabilidade e risco",
+  };
+  const hist = document.querySelector(".cp .history");
+  function layout() {
+    const basico = aba === "hist";
+    document
+      .querySelectorAll("#views button")
+      .forEach((b) => b.setAttribute("aria-pressed", b.dataset.view === aba));
+    document
+      .querySelectorAll(
+        ".cp .central > :is(.controls,#readout,#plot,.dates,.legend,#hint),#pick",
+      )
+      .forEach((el) => (el.hidden = !basico));
+    hist.hidden = !basico;
+    for (const id of ["future", "config", "analysis", "method"])
+      $(id).hidden = basico;
+    $("heading").textContent = titulos[aba] || "";
+    $("costField").hidden = $("basis").value !== "user";
+    $("similarField").hidden = $("pool").value !== "sim";
+    $("thresholdLabel").textContent = $("threshold").value + "%";
+    $("pool").disabled = aba === "sim";
+    for (const b of $("horizons").children)
+      b.setAttribute("aria-pressed", +b.dataset.days === h);
+  }
+  function mudar(nome) {
+    aba = nome;
+    destaque = null;
+    if (aba === "sim") $("pool").value = "sim";
+    layout();
+    update();
+  }
+  $("views").onclick = (e) => {
+    if (e.target.dataset.view) mudar(e.target.dataset.view);
+  };
+  $("horizons").innerHTML = [30, 90, 180, 365, 730, 1095, 1825]
+    .map(
+      (n, i) =>
+        '<button data-days="' +
+        n +
+        '">' +
+        ["30D", "90D", "6M", "1A", "2A", "3A", "5A"][i] +
+        "</button>",
+    )
+    .join("");
+  $("horizons").onclick = (e) => {
+    if (e.target.dataset.days) {
+      h = +e.target.dataset.days;
+      destaque = null;
+      layout();
+      update();
+    }
+  };
+  for (const id of ["loss", "pool", "basis", "threshold", "cost", "count"])
+    $(id).oninput = () => {
+      destaque = null;
+      layout();
+      update();
+    };
+  function reset() {
+    $("basis").value = "last";
+    $("cost").value = "";
+    $("threshold").value = 60;
+    $("pool").value = aba === "sim" ? "sim" : "all";
+    $("count").value = "all";
+    $("loss").value = "30%";
+    zoom = 1;
+    destaque = null;
+    h = 180;
+    layout();
+  }
+  function limpar() {
+    ultima = null;
+    for (const id of ["visual", "extra", "result", "analysis"])
+      $(id).innerHTML = "";
+  }
+  function iniciar(d) {
+    total = corte = d.length;
+    revelado = false;
+    $("machine").disabled = total < 2;
+    $("clockbox").hidden = true;
+    $("machine").setAttribute("aria-expanded", false);
+    $("clockNote").textContent = "";
+    $("reveal").disabled = true;
+    if (total > 1) {
+      $("cut").min = iso(d[0]);
+      $("cut").max = iso(d.at(-2));
+      $("cut").value = iso(d[Math.max(0, total - 366)]);
+    }
+    reset();
+  }
+  $("machine").onclick = () => {
+    if (corte < total) {
+      $("cut").focus();
+      return;
+    }
+    $("clockbox").hidden = !$("clockbox").hidden;
+    $("machine").setAttribute("aria-expanded", !$("clockbox").hidden);
+  };
+  $("applyCut").onclick = () => {
+    if (!$("cut").value || !$("cut").checkValidity()) {
+      $("cut").reportValidity();
+      return;
+    }
+    const n =
+      1 + Math.round(($("cut").valueAsNumber - Date.parse($("cut").min)) / dia);
+    if (n < 1 || n >= total) return;
+    corte = n;
+    revelado = false;
+    $("reveal").disabled = false;
+    $("reveal").textContent = "Revelar resultado";
+    $("clockNote").textContent =
+      "Corte em " +
+      $("cut").value.split("-").reverse().join("/") +
+      " · Futuro oculto";
+    aba = "proj";
+    reset();
+    recortar(n);
+  };
+  $("today").onclick = () => {
+    corte = total;
+    revelado = false;
+    $("clockbox").hidden = true;
+    $("machine").setAttribute("aria-expanded", false);
+    $("clockNote").textContent = "";
+    $("reveal").disabled = true;
+    reset();
+    recortar(total);
+  };
+  $("reveal").onclick = () => {
+    revelado = !revelado;
+    $("reveal").textContent = revelado
+      ? "Ocultar resultado"
+      : "Revelar resultado";
+    $("clockNote").textContent =
+      "Corte em " +
+      dt({ t: Date.parse($("cut").min) + (corte - 1) * dia }) +
+      (revelado ? " · Resultado visível" : " · Futuro oculto");
+    mudar("proj");
+  };
+  function render(d, estudo, o, original) {
+    if (aba === "hist") {
+      limpar();
+      return;
+    }
+    limpar();
+    const hoje = d.at(-1),
+      base =
+        $("basis").value === "user"
+          ? num("cost")
+          : $("basis").value === "entry"
+            ? estudo.atual?.preco
+            : hoje.c;
+    function erro(txt) {
+      $("summary").textContent = "—";
+      $("visual").textContent = txt;
+    }
+    if (!(base > 0 && Number.isFinite(base * o.mult)))
+      return erro(
+        $("basis").value === "entry"
+          ? "Sem visita ativa. Use o último fechamento ou informe sua compra."
+          : "Informe um preço de compra positivo.",
+      );
+    if (base * o.mult <= hoje.c)
+      return erro(
+        "O fechamento já alcançou esse alvo. Aumente a meta ou troque a referência.",
+      );
+    if (
+      $("basis").value === "entry" &&
+      d.slice(estudo.atual.i).some((v) => v.c >= base * o.mult)
+    )
+      return erro(
+        "Esta visita já atingiu a meta. Use o último fechamento para estudar um novo alvo.",
+      );
+    const cfg = {
+      h,
+      base,
+      entrada: $("basis").value === "entry",
+      perda: parseInt($("loss").value) / 100,
+      modo: $("pool").value,
+      limiar: num("threshold") / 100,
+      unicos: $("count").value === "distinct",
+    };
+    const r = P.analisar(d, estudo, o, cfg);
+    const real = revelado ? original.slice(corte - 1, corte + h) : [];
+    ultima = { d, r, real };
+    const n = r.completos.length,
+      k = r.completos.filter((a) => a.hit).length;
+    const metricas =
+      metric("Referência", valor(base)) +
+      metric("Alta necessária", pct(r.m - 1)) +
+      metric("Horizonte", h + " d") +
+      metric("Visita atual", estudo.atual ? espera(r.idade) : "Fora da faixa");
+    $("summary").innerHTML =
+      '<div><strong class="gold">' +
+      valor(r.alvo) +
+      "</strong><small>Alvo em USDT · " +
+      valor(o.mult) +
+      "×</small>" +
+      metricas +
+      "<hr><h3>Amostra no corte</h3>" +
+      metric("Visitas elegíveis", r.todos.length) +
+      metric("Sem sobreposição", r.separados.length) +
+      metric("Janelas completas", n) +
+      metric("Atingiram o alvo", n ? k + " / " + n : "—") +
+      metric("Frequência", n >= 5 ? pct(k / n) : "Insuficiente") +
+      "</div><div><h3>Quando atingiu o alvo</h3>" +
+      r.datas
+        .map((t, i) =>
+          metric(["25%", "50%", "75%"][i], t === null ? "—" : dtN(hoje, t)),
+        )
+        .join("") +
+      "<small>Kaplan–Meier · datas indicativas</small><h3>Até o alvo ou o prazo</h3>" +
+      metric(
+        "Queda média",
+        n ? pct(P.media(r.completos.map((a) => a.queda))) : "—",
+      ) +
+      metric(
+        "Dias abaixo da base",
+        n ? espera(P.media(r.completos.map((a) => a.neg))) : "—",
+      ) +
+      '<p class="gold">' +
+      (r.separados.length < 10 ? "Poucas janelas sem sobreposição. " : "") +
+      "Uma mesma alta pode explicar várias visitas.</p></div>";
+    if (aba === "risk") risco(r, cfg);
+    else {
+      grafico();
+      $("extra").innerHTML =
+        "<p>" +
+        n +
+        " trajetórias completas até " +
+        dtN(hoje, h) +
+        " · " +
+        (n < 5
+          ? "Amostra insuficiente para percentis. Tente um prazo menor ou amplie a faixa."
+          : "Faixas históricas por dia. O preço final pode ficar abaixo do alvo mesmo após atingi-lo.") +
+        "</p>";
+      if (aba === "sim") semelhantes(r, d);
+      else projecao(r);
+    }
+    if (real.length > 1) {
+      const fim = real.length - 1,
+        a = P.evento(real, 0, r.m, fim);
+      const med = r.faixas[fim]?.[2];
+      $("result").innerHTML =
+        "<h3>Resultado observado · " +
+        dt(real.at(-1)) +
+        "</h3>" +
+        metric(
+          "Realizado em " + fim + " d",
+          valor(real.at(-1).c) + " USDT · " + pct(real.at(-1).c / hoje.c - 1),
+        ) +
+        metric(
+          "Primeiro fechamento no alvo",
+          a.hit ? dtN(hoje, a.tempo) : "Não atingido",
+        ) +
+        metric("Queda até o alvo ou fim", pct(a.queda)) +
+        (med
+          ? metric(
+              "Erro absoluto da mediana",
+              pct(Math.abs(med / real.at(-1).c - 1)),
+            )
+          : "") +
+        (fim < h ? "<small>Horizonte ainda incompleto.</small>" : "");
+      $("result").insertAdjacentHTML(
+        "beforeend",
+        '<button id="walk">Validar em outros cortes anteriores</button><div id="validation"></div>',
+      );
+      $("walk").onclick = () => {
+        const linhas = P.validar(d, o, h, Ciclos);
+        const erro = (x) => (x === null ? "—" : pct(x));
+        $("validation").innerHTML =
+          "<p>Erro absoluto percentual do preço final em até 12 cortes anteriores, separados por " +
+          h +
+          " dias. Menor é melhor. Faixa de ±10% em cada corte, todas as visitas, similaridade mínima de 60%. Traço indica menos de cinco casos completos.</p>" +
+          (linhas.length
+            ? tabela(
+                ["Corte", "Preço constante", "Mediana geral", "Semelhantes"],
+                linhas.map((a) => [
+                  dt(a),
+                  erro(a.estavel),
+                  erro(a.geral),
+                  erro(a.sim),
+                ]),
+              )
+            : "Histórico curto para este prazo.");
+      };
+    }
+  }
+  function projecao(r) {
+    const prazos = [
+      ...new Set([30, 90, 180, 365, 730, 1095, h].filter((n) => n <= h)),
+    ];
+    $("analysis").innerHTML =
+      "<h2>Preço no fim de cada prazo · USDT</h2><p>Mesmas janelas completas do horizonte selecionado. Os percentis descrevem a dispersão dos retornos históricos.</p>" +
+      (r.faixas.length
+        ? tabela(
+            ["Data", "Dias", "P10", "P25", "Mediana", "P75", "P90"],
+            prazos.map((k) => [
+              dtN(r.hoje, k),
+              k,
+              ...r.faixas[k].map((x, i) =>
+                r.completos.length < 10 && (i === 0 || i === 4)
+                  ? "—"
+                  : valor(x),
+              ),
+            ]),
+          )
+        : "<small>São necessárias cinco janelas completas. Veja os casos disponíveis na aba Semelhantes.</small>");
+  }
+  function semelhantes(r, d) {
+    const linhas = r.lista
+      .slice()
+      .sort((a, b) => b.score - a.score)
+      .map((a) => [
+        '<button data-case="' + a.i + '">' + dt(d[a.i]) + " ↗</button>",
+        pct(a.score),
+        a.peso + "%",
+        valor(d[a.i].c),
+        d[a.i].btc,
+        a.perfil[4],
+        pct(a.perfil[1]),
+        a.perfil[5] ?? "—",
+        a.i + h < d.length ? pct(d[a.i + h].c / d[a.i].c - 1) : "Parcial",
+        a.hit ? espera(a.tempo) : "—",
+      ]);
+    $("analysis").innerHTML =
+      '<div class="spread"><h2>Casos ordenados por similaridade</h2><button data-case="-1">Mostrar todos</button></div><p>Comparação após ' +
+      r.idade +
+      " dias. Similaridade mede proximidade, não chance de lucro. Cobertura indica o peso dos dados disponíveis. Clique em uma data para destacar o caminho.</p>" +
+      tabela(
+        [
+          "Data",
+          "Similaridade",
+          "Cobertura",
+          "Preço",
+          "BTC",
+          "Dias na faixa",
+          "Do topo",
+          "Medo",
+          "Retorno",
+          "Até o alvo",
+        ],
+        linhas,
+      );
+    $("extra").innerHTML +=
+      "<small>No corte · " +
+      r.hoje.btc +
+      " no BTC · " +
+      pct(r.ref[1]) +
+      " da máxima · Medo e Ganância " +
+      (r.ref[5] ?? "indisponível") +
+      "</small>";
+  }
+  $("analysis").onclick = (e) => {
+    if (e.target.dataset.case === undefined || !ultima) return;
+    destaque = +e.target.dataset.case < 0 ? null : +e.target.dataset.case;
+    grafico();
+    $("visual").scrollIntoView({ block: "center" });
+  };
+  function risco(r, cfg) {
+    const n = r.completos.length;
+    $("visual").innerHTML =
+      "<h3>O que veio primeiro em " +
+      h +
+      " dias?</h3>" +
+      ["alvo", "perda", "nenhum"]
+        .map(
+          (k, i) =>
+            metric(
+              [
+                "Fechamento no alvo",
+                "Queda de " + pct(cfg.perda),
+                "Nenhum dos dois",
+              ][i],
+              n ? r.contagem[k] + " / " + n : "—",
+            ) +
+            '<div class="track"><i style="width:' +
+            (n ? (100 * r.contagem[k]) / n : 0) +
+            "%;background:" +
+            ["#2ec785", "#f0556a", "#8795b3"][i] +
+            '"></i></div>',
+        )
+        .join("") +
+      "<h3>Incidência acumulada · Kaplan–Meier</h3>" +
+      curva(r);
+    $("extra").innerHTML =
+      "<small>A tabela acompanha episódios até o alvo ou o último dia observado. A linha só aparece com cinco visitas ou mais.</small>";
+    $("analysis").innerHTML =
+      "<h2>Frequência de valorização desde o corte</h2><p>Acertos / janelas completas · intervalo de Wilson de 95% quando há ao menos cinco casos. Selecione uma célula para estudar a meta.</p>" +
+      tabela(
+        ["Meta", "90 d", "180 d", "365 d", "730 d", "1095 d"],
+        r.matriz.map(({ m, celulas }) => [
+          "+" + Math.round((m - 1) * 100) + "%",
+          ...celulas.map((c) =>
+            !c.n
+              ? "—"
+              : '<button data-m="' +
+                m +
+                '" data-h="' +
+                c.h +
+                '" style="background:rgba(63,121,232,' +
+                (0.09 + (0.38 * c.k) / c.n) +
+                ')">' +
+                c.k +
+                "/" +
+                c.n +
+                (c.n >= 5
+                  ? " · " +
+                    pct(c.k / c.n) +
+                    "<br><small>" +
+                    pct(c.lo) +
+                    " – " +
+                    pct(c.hi) +
+                    "</small>"
+                  : "") +
+                "</button>",
+          ),
+        ]),
+      );
+    $("analysis")
+      .querySelectorAll("[data-m]")
+      .forEach(
+        (b) =>
+          (b.onclick = () => {
+            h = +b.dataset.h;
+            $("basis").value = "last";
+            $("gain").value = (+b.dataset.m - 1) * 100;
+            layout();
+            update();
+          }),
+      );
+  }
+  function curva(r) {
+    const last = r.curva.at(-1);
+    if (!last) return "<p>Nenhum caso elegível.</p>";
+    let path = "M45 170";
+    for (const a of r.curva)
+      path += "H" + (45 + (505 * a.t) / h) + "V" + (170 - 145 * a.p);
+    const svg =
+      r.lista.length >= 5
+        ? '<svg viewBox="0 0 590 200"><path stroke="#334158" d="M45 25H550M45 97H550M45 170H550"/><path fill="none" stroke="#79a7ff" stroke-width="3" d="' +
+          path +
+          '"/><text x="0" y="30">100%</text><text x="6" y="101">50%</text><text x="15" y="173">0%</text><text x="45" y="192">0 d</text><text x="510" y="192">' +
+          h +
+          " d</text></svg>"
+        : "";
+    return (
+      svg +
+      tabela(
+        ["Dia", "Em observação", "Alvos", "Acumulada"],
+        r.curva.map((a) => [
+          a.t,
+          a.risco,
+          a.eventos,
+          r.lista.length >= 5 && a.risco >= 3 ? pct(a.p) : "—",
+        ]),
+      )
+    );
+  }
+  function grafico() {
+    if (!ultima || aba === "risk") return;
+    const { d, r, real } = ultima;
+    const box = $("visual"),
+      w = Math.max(300, box.clientWidth),
+      height = Math.min(530, Math.max(330, w * 0.57)),
+      bottom = height - 34,
+      right = w - 64;
+    const back = Math.min(
+      d.length - 1,
+      Math.round(Math.min(365, h * 0.72) * zoom),
+    );
+    const hist = d.slice(-back - 1).map((v) => v.c),
+      realizado = real.map((v) => v.c);
+    const x = (k) => 8 + ((k + back) * (right - 8)) / (back + h);
+    const show = r.faixas.length > 0 && aba === "proj",
+      outer = r.completos.length >= 10;
+    const exemplos = r.lista
+      .filter((a) => destaque == null || a.i === destaque)
+      .sort((a, b) => b.score - a.score)
+      .slice(0, 12)
+      .map((a) => ({
+        i: a.i,
+        path: d.slice(a.i, a.i + h + 1).map((v) => (r.hoje.c * v.c) / d[a.i].c),
+      }));
+    const valores = show
+      ? r.faixas.flatMap((v) => (outer ? v : v.slice(1, 4)))
+      : exemplos.flatMap((a) => a.path);
+    const ext = [...hist, ...realizado, ...valores, r.alvo].map(Math.log);
+    const hi = Math.max(...ext),
+      lo = Math.min(...ext),
+      y = (v) =>
+        40 + ((hi - Math.log(v)) * (bottom - 54)) / Math.max(hi - lo, 0.00001);
+    const label = (xx, yy, t, color = "#9caac0", anchor = "start") =>
+      '<text x="' +
+      xx +
+      '" y="' +
+      yy +
+      '" text-anchor="' +
+      anchor +
+      '" fill="' +
+      color +
+      '">' +
+      t +
+      "</text>";
+    const pts = (a, start = 0) =>
+      a.map((v, i) => x(i + start).toFixed(2) + "," + y(v).toFixed(2));
+    const line = (a, start, c, stroke, dash = "") =>
+      '<polyline fill="none" stroke="' +
+      c +
+      '" stroke-width="' +
+      stroke +
+      '" stroke-dasharray="' +
+      dash +
+      '" points="' +
+      pts(a, start).join(" ") +
+      '"/>';
+    let s =
+      '<rect x="' +
+      x(0) +
+      '" y="26" width="' +
+      (right - x(0)) +
+      '" height="' +
+      (bottom - 26) +
+      '" fill="#4e83ec0c"/>';
+    for (let i = 0; i <= 5; i++) {
+      const v = Math.exp(lo + ((hi - lo) * i) / 5);
+      s +=
+        '<path d="M8 ' +
+        y(v) +
+        "H" +
+        right +
+        '" stroke="#253145"/>' +
+        label(right + 5, y(v) + 4, valor(v));
+    }
+    if (show) {
+      const q = (i) => r.faixas.map((v) => v[i]);
+      const area = (a, b, fill) =>
+        '<polygon fill="' +
+        fill +
+        '" points="' +
+        pts(q(a))
+          .concat(pts(q(b)).reverse())
+          .join(" ") +
+        '"/>';
+      if (outer) s += area(0, 4, "#6399ff18");
+      s +=
+        area(1, 3, "#629bff32") +
+        line(q(1), 0, "#fa8495", 1.4, "5 4") +
+        line(q(3), 0, "#3ed69c", 1.4, "5 4") +
+        line(q(2), 0, "#79afff", 2.4);
+    } else
+      exemplos.forEach(
+        (a, i) =>
+          (s += line(
+            a.path,
+            0,
+            ["#73a9ff", "#54d2b4", "#bb93ff", "#f68d9d", "#b8c5e3", "#baba72"][
+              i % 6
+            ],
+            destaque == null ? 1.4 : 2.5,
+          )),
+      );
+    s += line(hist, -back, "#e3edf8", 1.8) + line(realizado, 0, "#ffb053", 2.4);
+    s +=
+      '<path stroke="#f5b942" stroke-dasharray="5 5" d="M8 ' +
+      y(r.alvo) +
+      "H" +
+      right +
+      '"/>' +
+      label(
+        right - 3,
+        y(r.alvo) - 5,
+        "Alvo " + valor(r.alvo),
+        "#ffcf68",
+        "end",
+      );
+    s +=
+      '<path d="M' +
+      x(0) +
+      " 24V" +
+      bottom +
+      '" stroke="#92a2bf" stroke-dasharray="3 4"/>' +
+      label(x(0), 16, "CORTE", "#cedafa", x(0) < 38 ? "start" : "middle") +
+      '<circle cx="' +
+      x(0) +
+      '" cy="' +
+      y(r.hoje.c) +
+      '" r="4" fill="#fff"/>';
+    if (show)
+      r.datas.forEach((t, i) => {
+        if (t != null)
+          s +=
+            '<path stroke="#8fbcff" opacity=".6" stroke-dasharray="2 4" d="M' +
+            x(t) +
+            " 25V" +
+            bottom +
+            '"/>' +
+            label(
+              x(t),
+              12 + i * 11,
+              ["25%", "50%", "75%"][i],
+              "#9ec4ff",
+              "middle",
+            );
+      });
+    s +=
+      label(
+        x(0),
+        height - 9,
+        dt(r.hoje),
+        "#c3cfe6",
+        x(0) < 42 ? "start" : "middle",
+      ) + label(right, height - 9, dtN(r.hoje, h), "#c3cfe6", "end");
+    if (x(0) > 125) s += label(8, height - 9, dtN(r.hoje, -back));
+    if (right - x(0) > 210)
+      s += label(
+        x(Math.floor(h / 2)),
+        height - 9,
+        dtN(r.hoje, Math.floor(h / 2)),
+        "#9caac0",
+        "middle",
+      );
+    box.innerHTML =
+      '<div class="spread"><small>USDT · Escala logarítmica</small><div class="bar"><button id="less">−</button><button id="more">+</button><button id="full">⛶</button></div></div><svg role="img" aria-label="Histórico e trajetórias a partir do corte" viewBox="0 0 ' +
+      w +
+      " " +
+      height +
+      '">' +
+      s +
+      '<path id="guide" stroke="#a1acc4" stroke-dasharray="2 4"/></svg><div id="cursor"></div><div class="bar keys">━ Histórico ' +
+      (show
+        ? '<span class="down">┄ P25</span><span class="blue">━ Mediana</span><span class="up">┄ P75</span>' +
+          (outer ? " · P10–90" : "")
+        : " · " + exemplos.length + " caminhos, inclusive parciais") +
+      (real.length ? ' <span class="gold">━ Realizado</span>' : "") +
+      "</div>";
+    if (show)
+      box.insertAdjacentHTML(
+        "beforeend",
+        '<div class="scenarios">' +
+          [1, 2, 3]
+            .map(
+              (i) =>
+                "<div><small>" +
+                ["Adverso · P25", "Central · P50", "Otimista · P75"][i - 1] +
+                '</small><b class="' +
+                ["down", "blue", "up"][i - 1] +
+                '">' +
+                valor(r.faixas[h][i]) +
+                "</b><small>" +
+                pct(r.faixas[h][i] / r.hoje.c - 1) +
+                "</small></div>",
+            )
+            .join("") +
+          "</div>",
+      );
+    if (!show && destaque != null && exemplos.length)
+      box.insertAdjacentHTML(
+        "beforeend",
+        "<p>Trajetória a partir de " +
+          dt(d[destaque]) +
+          " · " +
+          (exemplos[0].path.length - 1) +
+          " dias observados</p>",
+      );
+    const hover = (k) => {
+      $("guide").setAttribute("d", "M" + x(k) + " 26V" + bottom);
+      $("cursor").textContent =
+        dtN(r.hoje, k) +
+        " · " +
+        (k <= 0
+          ? valor(hist[back + k])
+          : show
+            ? "P25 " +
+              valor(r.faixas[k][1]) +
+              " · P50 " +
+              valor(r.faixas[k][2]) +
+              " · P75 " +
+              valor(r.faixas[k][3])
+            : exemplos.filter((a) => a.path[k]).length + " caminhos") +
+        (k > 0 && realizado[k] ? " · Real " + valor(realizado[k]) : "");
+    };
+    hover(h);
+    const svg = box.querySelector("svg");
+    svg.onpointermove = (e) =>
+      hover(
+        Math.min(
+          h,
+          Math.max(
+            -back,
+            Math.round(
+              ((e.clientX - svg.getBoundingClientRect().left - 8) *
+                (h + back)) /
+                (right - 8) -
+                back,
+            ),
+          ),
+        ),
+      );
+    function ampliar(f) {
+      zoom = Math.min(5, Math.max(0.12, zoom * f));
+      grafico();
+    }
+    $("less").onclick = () => ampliar(1.45);
+    $("more").onclick = () => ampliar(0.7);
+    svg.onwheel = (e) => {
+      e.preventDefault();
+      ampliar(e.deltaY > 0 ? 1.2 : 0.83);
+    };
+    $("full").onclick = () =>
+      document.fullscreenElement
+        ? document.exitFullscreen()
+        : box.parentElement.requestFullscreen();
+  }
+  let largura = 0;
+  new ResizeObserver(() => {
+    const w = $("visual").clientWidth;
+    if (w && w !== largura) {
+      largura = w;
+      grafico();
+    }
+  }).observe($("visual"));
+  return { iniciar, limpar, render, reset };
+}
