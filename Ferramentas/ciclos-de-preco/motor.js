@@ -79,9 +79,13 @@ const Ciclos = (() => {
     );
     for (const v of visitas) {
       let fundo = v.preco;
+      v.diaQueda = null;
       v.j = null;
       for (let k = v.i + 1; k < d.length; k++) {
-        fundo = Math.min(fundo, d[k].l);
+        if (d[k].l < fundo) {
+          fundo = d[k].l;
+          v.diaQueda = k;
+        }
         if (d[k].c >= v.alvo - Number.EPSILON * v.alvo) {
           v.j = k;
           break;
