@@ -269,7 +269,7 @@ function PainelCiclos({ $, fmt, pct, dt, iso, num, metric, update, recortar }) {
           : "Faixas históricas por dia. O preço final pode ficar abaixo do alvo mesmo após atingi-lo.") +
         "</p>";
       if (aba === "sim") semelhantes(r, d);
-      else projecao(r);
+      else projecao(r, d, real, cfg, o);
     }
     if (real.length > 1) {
       const fim = real.length - 1,
@@ -339,12 +339,45 @@ function PainelCiclos({ $, fmt, pct, dt, iso, num, metric, update, recortar }) {
       };
     }
   }
-  function projecao(r) {
+  function exportarCaminhos(r, d, real, cfg, o) {
+    const par = $("pair").textContent;
+    const amostra = $("pool").selectedOptions[0].textContent;
+    const colunas = [
+      "Par", "Corte UTC", "Dia", "Data UTC", "USDT no corte", "Alvo USDT",
+      "Faixa mínima", "Faixa máxima", "Dias fora", "Direção", "BTC na entrada",
+      "Amostra", "Similaridade mínima (%)", "Sem sobreposição", "Janelas completas",
+      "P10", "P25", "Mediana", "P75", "P90",
+      ...r.caminhos.map((a) => "Trajetória de " + iso(d[a.i])),
+    ];
+    if (real.length) colunas.push("Realizado USDT");
+    const linhas = [colunas.join(";")];
+    for (let k = 0; k <= r.h; k++) {
+      const faixa = r.faixas[k] ? [...r.faixas[k]] : Array(5).fill("");
+      if (r.completos.length < 10) faixa[0] = faixa[4] = "";
+      const linha = [
+        par, iso(r.hoje), k, iso({t:r.hoje.t + k * dia}), r.hoje.c, r.alvo,
+        o.min, o.max, o.gap, o.lado || "Ambas", o.regime || "Todos",
+        amostra, cfg.modo === "sim" ? cfg.limiar * 100 : "",
+        cfg.unicos ? "Sim" : "Não", r.completos.length,
+        ...faixa, ...r.caminhos.map((a) => a.valores[k]),
+      ];
+      if (real.length) linha.push(real[k]?.c ?? "");
+      linhas.push(linha.map((v) => typeof v === "number" ? fmt(v) : v).join(";"));
+    }
+    const link = document.createElement("a");
+    link.href = URL.createObjectURL(new Blob(["\ufeff", linhas.join("\r\n")], {
+      type: "text/csv;charset=utf-8",
+    }));
+    link.download = "Atlas-Projecao-" + par.split("/")[0] + "-" + iso(r.hoje) + "-" + r.h + "d.csv";
+    link.click();
+    setTimeout(() => URL.revokeObjectURL(link.href), 5000);
+  }
+  function projecao(r, d, real, cfg, o) {
     const prazos = [
       ...new Set([30, 90, 180, 365, 730, 1095, h].filter((n) => n <= h)),
     ];
     $("analysis").innerHTML =
-      "<h2>Preço no fim de cada prazo · USDT</h2><p>Mesmas janelas completas do horizonte selecionado. Os percentis descrevem a dispersão dos retornos históricos.</p>" +
+      '<div class="spread"><h2>Preço no fim de cada prazo · USDT</h2><button id="exportPaths">Baixar trajetórias diárias ↓ CSV</button></div><p>O arquivo contém uma coluna por trajetória completa, em USDT. Os percentis descrevem a dispersão dos retornos históricos.</p>' +
       (r.faixas.length
         ? tabela(
             ["Data", "Dias", "P10", "P25", "Mediana", "P75", "P90"],
@@ -359,6 +392,8 @@ function PainelCiclos({ $, fmt, pct, dt, iso, num, metric, update, recortar }) {
             ]),
           )
         : "<small>São necessárias cinco janelas completas. Veja os casos disponíveis na aba Semelhantes.</small>");
+    $("exportPaths").disabled = !r.caminhos.length;
+    $("exportPaths").onclick = () => exportarCaminhos(r, d, real, cfg, o);
   }
   function semelhantes(r, d) {
     const linhas = r.lista
