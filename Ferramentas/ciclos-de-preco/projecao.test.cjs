@@ -139,3 +139,14 @@ test("validação compara somente datas em comum e preserva erros zero", () => {
   assert.equal(P.compararErros(linhas, "sim").constante, 0.5);
   assert.equal(P.compararErros([], "sim").modelo, null);
 });
+test("distingue atingir o alvo de fechar no alvo ao fim do prazo", () => {
+  const d = serie([90, 180, 115, 90, 110, 180, 90, 185]);
+  const r = sim(d, {base:185});
+  assert.equal(r.lista.length, 3);
+  assert.equal(r.completos.length, 2);
+  assert.equal(r.atingiram, 2);
+  assert.equal(r.noFim, 1);
+  const parcial = sim(serie([90, 185]), {base:185});
+  assert.equal(parcial.atingiram, 0);
+  assert.equal(parcial.noFim, 0);
+});
