@@ -412,7 +412,7 @@ function PainelCiclos({ $, fmt, pct, dt, iso, num, metric, update, recortar }) {
       "<h3>Incidência acumulada · Kaplan–Meier</h3>" +
       curva(r);
     $("extra").innerHTML =
-      "<small>A tabela acompanha episódios até o alvo ou o último dia observado. A linha só aparece com cinco visitas ou mais.</small>";
+      "<small>Em observação conta as visitas no início do dia. Sem alvo conta os acompanhamentos encerrados naquele dia por fim do prazo ou do histórico. A curva exige cinco visitas iniciais e pelo menos três em observação.</small>";
     $("analysis").innerHTML =
       "<h2>Frequência de valorização desde o corte</h2><p>Base de todas as metas · " + valor(r.hoje.c) + " USDT. A matriz inclui visitas que já tinham atingido uma meta anterior. Selecione uma célula para usar o fechamento do corte como referência.</p><small>Acertos / janelas completas · intervalo de Wilson de 95% a partir de cinco casos.</small>" +
       tabela(
@@ -459,13 +459,19 @@ function PainelCiclos({ $, fmt, pct, dt, iso, num, metric, update, recortar }) {
       );
   }
   function curva(r) {
-    const last = r.curva.at(-1);
-    if (!last) return "<p>Nenhum caso elegível.</p>";
+    if (!r.curva.length) return "<p>Nenhum caso elegível.</p>";
+    const pontos = r.curva.filter((a) => a.exibir);
+    const ultimo = pontos.at(-1);
+    const aviso = !ultimo
+      ? "Menos de cinco visitas. Veja as contagens por dia."
+      : pontos.length < r.curva.length
+        ? "Curva até o dia " + ultimo.t + ". Restaram menos de três visitas em observação."
+        : "";
     let path = "M45 170";
-    for (const a of r.curva)
+    for (const a of pontos)
       path += "H" + (45 + (505 * a.t) / h) + "V" + (170 - 145 * a.p);
     const svg =
-      r.lista.length >= 5
+      ultimo
         ? '<svg viewBox="0 0 590 200"><path stroke="#334158" d="M45 25H550M45 97H550M45 170H550"/><path fill="none" stroke="#79a7ff" stroke-width="3" d="' +
           path +
           '"/><text x="0" y="30">100%</text><text x="6" y="101">50%</text><text x="15" y="173">0%</text><text x="45" y="192">0 d</text><text x="510" y="192">' +
@@ -474,13 +480,15 @@ function PainelCiclos({ $, fmt, pct, dt, iso, num, metric, update, recortar }) {
         : "";
     return (
       svg +
+      (aviso ? '<p class="gold">' + aviso + '</p>' : '') +
       tabela(
-        ["Dia", "Em observação", "Alvos", "Acumulada"],
+        ["Dia", "Em observação", "Alvos", "Sem alvo", "Acumulada"],
         r.curva.map((a) => [
           a.t,
           a.risco,
           a.eventos,
-          r.lista.length >= 5 && a.risco >= 3 ? pct(a.p) : "—",
+          a.encerrados,
+          a.exibir ? pct(a.p) : "—",
         ]),
       )
     );
