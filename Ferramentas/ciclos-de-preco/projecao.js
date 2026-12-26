@@ -29,7 +29,7 @@ const Projecao = (() => {
     ];
   }
   const pesos = [20, 15, 15, 15, 10, 10, 10, 5];
-  function comparar(a, b) {
+  function fatores(a, b) {
     const dist = [
       () => Math.abs(Math.log(a[0] / b[0])) / 0.4,
       () => Math.abs(a[1] - b[1]) / 0.5,
@@ -40,15 +40,19 @@ const Projecao = (() => {
       () => Math.abs(a[6] - b[6]) / 0.06,
       () => Math.abs(a[7] - b[7]) / 2,
     ];
-    let soma = 0,
-      peso = 0;
-    pesos.forEach((p, i) => {
-      if (a[i] != null && b[i] != null) {
-        soma += p * Math.max(0, 1 - dist[i]());
-        peso += p;
-      }
-    });
-    return { score: soma / peso, peso };
+    return pesos.map((peso, i) => ({
+      peso,
+      proximidade: a[i] == null || b[i] == null ? null : Math.max(0, 1 - dist[i]()),
+    }));
+  }
+  function comparar(a, b) {
+    let soma = 0, peso = 0;
+    for (const f of fatores(a, b)) {
+      if (f.proximidade === null) continue;
+      soma += f.peso * f.proximidade;
+      peso += f.peso;
+    }
+    return { score: peso ? soma / peso : null, peso };
   }
   function km(casos) {
     let risco = casos.length,
@@ -256,6 +260,7 @@ const Projecao = (() => {
     analisar,
     separar,
     comparar,
+    fatores,
     validar,
   };
 })();
