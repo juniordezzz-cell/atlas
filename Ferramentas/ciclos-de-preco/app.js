@@ -473,16 +473,28 @@
       return;
     }
     const linhas = Ciclos.porAno(data, study.visitas).map(({ano,n,prazos}) =>
-      "<tr><td>" + ano + "</td><td>" + n + "</td>" +
+      '<tr><td><button data-year="' + ano + '" aria-label="Mostrar ' + ano +
+      ' no gráfico">' + ano + " ↗</button></td><td>" + n + "</td>" +
       prazos.map(p => "<td>" + (p.n ? p.acertos + "/" + p.n : "—") + "</td>").join("") + "</tr>"
     );
     anual.lastElementChild.innerHTML =
-      "<p>Acertos sobre visitas com prazo completo. O ano é o da entrada em UTC, mesmo quando o alvo veio depois. Traço indica que nenhuma visita completou o prazo.</p>" +
+      "<p>Selecione um ano para vê-lo no gráfico. Os acertos usam visitas com prazo completo, agrupadas pelo ano de entrada em UTC. O alvo pode vir depois. Traço indica que nenhuma visita completou o prazo.</p>" +
       '<div class="scroll"><table><thead><tr><th>Ano</th><th>Visitas</th>' +
       study.prazos.map(p => "<th>" + p.h + " d</th>").join("") +
       "</tr></thead><tbody>" + linhas.join("") + "</tbody></table></div>";
   }
   anual.ontoggle = mostrarAnos;
+  anual.onclick = e => {
+    const botao = e.target.closest("button[data-year]");
+    if (!botao || !data.length) return;
+    const ano = Number(botao.dataset.year);
+    const inicio = (Date.UTC(ano, 0, 1) - data[0].t) / Ciclos.dia;
+    const fim = (Date.UTC(ano + 1, 0, 1) - data[0].t) / Ciclos.dia - 1;
+    focus();
+    range(inicio, fim);
+    $("plot").scrollIntoView({block:"center"});
+    $("fit").focus({preventScroll:true});
+  };
   const restante = document.createElement("details");
   restante.id = "remaining";
   document.querySelector(".cp .history").prepend(restante);
