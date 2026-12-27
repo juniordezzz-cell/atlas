@@ -111,6 +111,7 @@
     });
   }
   new ResizeObserver(() => {
+    if (!$("plot").clientWidth || !$("plot").clientHeight) return;
     chart.resize($("plot").clientWidth, $("plot").clientHeight);
     paint();
   }).observe($("plot"));
@@ -122,11 +123,15 @@
     "dblclick",
   ])
     $("plot").addEventListener(ev, paint, { passive: true });
-  axis.subscribeVisibleLogicalRangeChange(paint);
-  axis.subscribeVisibleTimeRangeChange((range) => {
-    if (!range) return;
-    $("from").value = iso({ t: range.from * 1000 });
-    $("to").value = iso({ t: range.to * 1000 });
+  axis.subscribeVisibleLogicalRangeChange((range) => {
+    paint();
+    if (!range || !data.length) return;
+    // Durante a troca do corte, a escala pode ainda apontar para a série antiga.
+    const inicio = Math.max(0,Math.floor(range.from + 1e-7));
+    const fim = Math.min(data.length - 1,Math.ceil(range.to - 1e-7));
+    if (inicio > fim) return;
+    $("from").value = iso(data[inicio]);
+    $("to").value = iso(data[fim]);
   });
   function read(v) {
     $("readout").textContent = v
@@ -346,18 +351,31 @@
     first = null;
     paint();
     picking = active;
-    pressed("pick", active);
-    $("hint").textContent = active
+    pressed("pick", active === true);
+    pressed("pickCut", active === "date");
+    $("hint").textContent = active === "date"
+      ? "Clique em um candle para escolher o corte. Esc cancela."
+      : active
       ? "Clique nos dois limites da faixa no gráfico. Esc cancela."
       : hint;
     $("plot").style.cursor = active ? "crosshair" : "";
   }
   $("pick").onclick = () => {
     if (data.length) {
-      pick(!picking);
+      pick(picking !== true);
       if (picking) $("plot").scrollIntoView({ block: "center" });
     }
   };
+  $("pickCut").onclick = () => {
+    if (!data.length) return;
+    if (picking === "date") return pick(false);
+    document.querySelector('[data-view="hist"]').click();
+    pick("date");
+    $("plot").scrollIntoView({block:"center"});
+  };
+  $("machine").addEventListener("click", () => {
+    if ($("clockbox").hidden && picking === "date") pick(false);
+  });
   document.addEventListener("keydown", (e) => {
     if (e.key === "Escape") pick(false);
   });
@@ -372,6 +390,21 @@
         y > rect.height - axis.height()
       )
         return;
+      if (picking === "date") {
+        const logico = axis.coordinateToLogical(p.clientX - rect.left);
+        if (logico === null) return;
+        const candle = data[Math.round(logico)];
+        if (!candle || iso(candle) > $("cut").max) {
+          $("hint").textContent = "Escolha um candle anterior ao último fechamento.";
+          return;
+        }
+        $("cut").value = iso(candle);
+        pick(false);
+        $("hint").textContent = "Data selecionada · " + dt(candle) + ". Clique em Simular para aplicar.";
+        $("clockbox").scrollIntoView({block:"center"});
+        $("applyCut").focus({preventScroll:true});
+        return;
+      }
       const price = series.coordinateToPrice(y);
       if (!(price > 0)) return;
       if (!first) {
@@ -752,6 +785,8 @@
       $(id).min = iso(data[0]);
       $(id).max = iso(v);
     }
+    $("from").value = iso(data[0]);
+    $("to").value = iso(v);
     drawSeries();
     if (modo === "corte") near();
     if (modo) update();
