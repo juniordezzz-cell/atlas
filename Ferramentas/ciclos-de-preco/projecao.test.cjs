@@ -205,6 +205,20 @@ test("a decomposição exclui dados ausentes e reconstrói a nota", () => {
   assert.equal(linhas.reduce((s,f)=>s+f.peso*(f.proximidade??0),0)/peso,score);
   assert.deepEqual(P.comparar([],[]),{peso:0,score:null});
 });
+test("volta à base pode ocorrer no mesmo candle, sem alvo ou fora do prazo", () => {
+  const d = serie([100,200,60, 100,70,100, 100,60,80, 100,200,50]);
+  d[1].l = 70;
+  const completos = [0,3,6,9].map(i=>({i,...P.evento(d,i,2,2)}));
+  const r = P.retornoAposQueda(d,completos,0.3);
+  assert.deepEqual(r.casos, [
+    {i:0,queda:1,volta:1,alvo:1},
+    {i:3,queda:4,volta:5,alvo:null},
+    {i:6,queda:7,volta:null,alvo:null},
+  ]);
+  assert.equal(r.voltaram,2);
+  assert.equal(r.mediana,0.5);
+  assert.equal(P.retornoAposQueda(d,completos,0.5).mediana,null);
+});
 test("compara limiares, incluindo quedas exatas e recuperação no prazo", () => {
   const casos = [
     {queda: 90/100-1, hit: true},
