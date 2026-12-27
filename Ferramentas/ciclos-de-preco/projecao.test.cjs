@@ -7,6 +7,16 @@ const serie = (ps) =>
 const o = { min: 80, max: 100, gap: 1, mult: 2 };
 const cfg = { base: 90, perda: 0.3, h: 2, modo: "all", limiar: 0 };
 const sim = (d, c = {}) => P.analisar(d, C.estudar(d, o), o, { ...cfg, ...c });
+test("comparação direta mantém só cortes em comum e inclui erros zero", () => {
+  const linhas = [
+    {geral:0,sim:0.5}, {geral:0.25,sim:0}, {geral:0,sim:0},
+    {geral:1,sim:null}, {geral:null,sim:1},
+  ];
+  assert.deepEqual(P.cortesComuns(linhas), {
+    n:3, geral:1, sim:1, empates:1, erroGeral:0.25/3, erroSim:0.5/3,
+  });
+  assert.equal(P.cortesComuns(linhas.slice(3)).erroGeral,null);
+});
 test("faixa realizada ignora corte, inclui fronteiras e limita ao período revelado", () => {
   const faixas = Array.from({length:6}, (_, i) => [0, 80+i, 90+i, 100+i, 110+i]);
   const real = serie([90,81,102,82,105]);

@@ -311,6 +311,16 @@ const Projecao = (() => {
     }
     return linhas;
   }
+  function cortesComuns(linhas) {
+    const pares = linhas.filter(a => Number.isFinite(a.geral) && Number.isFinite(a.sim));
+    const geral = pares.filter(a => a.geral < a.sim).length;
+    const sim = pares.filter(a => a.sim < a.geral).length;
+    return {
+      n: pares.length, geral, sim, empates: pares.length - geral - sim,
+      erroGeral: media(pares.map(a => a.geral)),
+      erroSim: media(pares.map(a => a.sim)),
+    };
+  }
   function compararErros(linhas, metodo) {
     const pares = linhas.filter(
       (a) => Number.isFinite(a[metodo]) && Number.isFinite(a.estavel),
@@ -325,6 +335,7 @@ const Projecao = (() => {
     };
   }
   return {
+    cortesComuns,
     avaliarFaixa,
     retornoAposQueda,
     alvoNoDia,

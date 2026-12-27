@@ -412,6 +412,14 @@ function PainelCiclos({ $, fmt, pct, dt, iso, num, metric, visitaAtual, update, 
       );
       $("walk").onclick = () => {
         const linhas = P.validar(d, o, h, Ciclos);
+        const comuns = P.cortesComuns(linhas);
+        const confronto = comuns.n
+          ? metric("Cortes em comum", comuns.n + " de " + linhas.length) +
+            metric("Erro médio · geral", pct(comuns.erroGeral)) +
+            metric("Erro médio · semelhantes", pct(comuns.erroSim)) +
+            "<small>Menor erro por corte · geral " + comuns.geral + " · semelhantes " +
+            comuns.sim + " · empates " + comuns.empates + ". Comparação antes do arredondamento.</small>"
+          : "<small>Nenhum corte com estimativa dos dois métodos neste prazo.</small>";
         const erro = (x) => (x === null ? "—" : pct(x));
         const resumo = ["geral", "sim"].map((metodo) => {
           const a = P.compararErros(linhas, metodo);
@@ -431,7 +439,8 @@ function PainelCiclos({ $, fmt, pct, dt, iso, num, metric, visitaAtual, update, 
                 ["Método", "Cobertura", "Método · erro", "Preço constante · erro", "Errou menos", "Empates"],
                 resumo,
               ) +
-              "<small>Cada linha compara o método com manter o preço inicial apenas nas datas em que ambos têm resultado. As datas podem variar entre as linhas.</small>"
+              "<small>Cada linha compara o método com manter o preço inicial apenas nas datas em que ambos têm resultado. As datas podem variar entre as linhas.</small>" +
+              "<h3>Geral e semelhantes nas mesmas datas</h3>" + confronto
             : "") +
           "<p>Erro absoluto percentual do preço final em até 12 cortes anteriores, separados por " +
           h +
