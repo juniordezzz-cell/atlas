@@ -145,8 +145,12 @@ const Ciclos = (() => {
       .map((v) => v.espera)
       .sort((a, b) => a - b);
     const n = tempos.length;
+    const fora = d.length - 1 - ultimo;
     return {
       toques,
+      reentrada: Number.isFinite(fora) && fora > 0
+        ? { ultimo, fora, faltam: Math.max(0, gap - fora) }
+        : null,
       atual: todas.at(-1)?.fim === d.length - 1 ? todas.at(-1) : null,
       media: n ? tempos.reduce((s, t) => s + t, 0) / n : null,
       menor: tempos[0],

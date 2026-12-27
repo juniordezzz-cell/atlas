@@ -31,6 +31,14 @@ test("extremos visíveis usam pavios, primeira ocorrência e fechamentos das pon
   assert.equal(r.baixa,d[2]);
   assert.equal(r.variacao,120/100-1);
 });
+test("reentrada usa fechamentos consecutivos fora antes dos filtros de entrada", () => {
+  assert.equal(calc([79,101]).reentrada,null);
+  assert.equal(calc([90]).reentrada,null);
+  assert.deepEqual(calc([90,101],{lado:"Cima"}).reentrada,{ultimo:0,fora:1,faltam:1});
+  assert.deepEqual(calc([90,101,79]).reentrada,{ultimo:0,fora:2,faltam:0});
+  assert.equal(calc([90,101,90]).total,1);
+  assert.equal(calc([90,101,79,90]).total,2);
+});
 test("separa pavios, fechamentos e reentradas após exatamente N dias", () => {
   const r = calc([101, 100, 79, 80, 70, 70, 90, 180]);
   assert.deepEqual([r.toques, r.dias, r.total], [5, 3, 2]);
