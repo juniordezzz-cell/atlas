@@ -273,6 +273,7 @@ function PainelCiclos({ $, fmt, pct, dt, iso, num, metric, update, recortar }) {
         "Esta visita já atingiu a meta. Use o último fechamento para estudar um novo alvo.",
       );
     const cfg = {
+      matriz: aba === "risk",
       h,
       base,
       alvoFixo,

@@ -94,6 +94,14 @@ test("filtra regime e normaliza pesos sem sentimento ou volume", () => {
   const p = [90, -0.1, "Alta", null, 1, null, null, null];
   assert.deepEqual(P.comparar(p, p), { score: 1, peso: 60 });
 });
+test("matriz compartilha máximos de fechamento e pode ser omitida fora de Risco", () => {
+  const d = serie([90, 225, ...Array(89).fill(115), 360, ...Array(89).fill(115)]);
+  d[2].h = 500;
+  const r = sim(d);
+  assert.deepEqual(r.matriz.map(l => l.celulas[0].k), [1,1,1,1,0,0]);
+  assert.deepEqual(r.matriz.map(l => l.celulas[1].k), [1,1,1,1,1,1]);
+  assert.deepEqual(sim(d, { matriz: false }), { ...r, matriz: [] });
+});
 test("matriz usa prazos completos e respeita o último dia", () => {
   const r = sim(serie([90, ...Array(89).fill(120), 180, 90]));
   assert.equal(r.matriz[2].celulas[0].k, 1);
