@@ -12,6 +12,17 @@ const dados = (ps) =>
   }));
 const calc = (p, o = {}) =>
   C.estudar(dados(p), { min: 80, max: 100, gap: 2, mult: 2, ...o });
+test("toques da janela contam pavios nos limites e excluem os dias fora da tela", () => {
+  const d = dados([90,79,80,100,101,120,90]);
+  const faixa = { min:80, max:100 };
+  const r = C.extremos(d,1,5,faixa);
+  assert.equal(r.toques,4);
+  assert.equal(r.dentro,2);
+  const todas = C.extremos(d,0,6,faixa);
+  const estudo = C.estudar(d,{...faixa, gap:1, mult:2});
+  assert.equal(todas.toques,estudo.toques);
+  assert.equal(todas.dentro,estudo.dias);
+});
 test("extremos visíveis usam pavios, primeira ocorrência e fechamentos das pontas", () => {
   const d = dados([300,100,80,80,120,30]);
   d[2].h = 160;
