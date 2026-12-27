@@ -159,6 +159,13 @@ test("validação repete cortes sem alterar a série e com benchmark de preço c
   const linhas = P.validar(d, o, 30, C);
   assert.equal(linhas.length, 9);
   assert.equal(linhas[0].estavel, 0);
+  for (const [modo, campo] of [["all","geral"],["sim","sim"]]) {
+    const treino = d.slice(0,-30);
+    const base = treino.at(-1).c;
+    const op = {...o,min:base*0.9,max:base*1.1};
+    const r = P.analisar(treino,C.estudar(treino,op),op,{...cfg,h:30,modo,limiar:0.6,base});
+    assert.equal(linhas[0][campo],Math.abs(r.faixas[30][2]/d.at(-1).c-1));
+  }
   assert.equal(JSON.stringify(d), antes);
 });
 test("matriz conserva a amostra do corte ao alternar entre entrada e fechamento", () => {

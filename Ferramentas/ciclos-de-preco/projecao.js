@@ -193,8 +193,8 @@ const Projecao = (() => {
     return linhas;
   }
   // Só recebe candles até o corte. A realização futura entra exclusivamente na camada visual.
-  function analisar(d, estudo, o, cfg) {
-    const { h, modo, limiar, unicos, base, perda } = cfg;
+  function selecionar(d, estudo, o, cfg) {
+    const { h, modo, limiar, unicos, base } = cfg;
     const fim = d.length - 1,
       hoje = d[fim],
       atual = estudo.atual;
@@ -237,6 +237,12 @@ const Projecao = (() => {
     const separados = separar(todos, h),
       lista = unicos ? separados : todos;
     const completos = lista.filter((a) => a.i + h <= fim);
+    return { fim, alvo, m, hoje, idade, ref, triagem, candidatos, todos, lista, separados, completos };
+  }
+  function analisar(d, estudo, o, cfg) {
+    const { h, modo, unicos, perda } = cfg;
+    const { fim, alvo, m, hoje, idade, ref, triagem, candidatos, todos, lista, separados, completos } =
+      selecionar(d, estudo, o, cfg);
     const compararAmostra = (visitas) => {
       const validas = visitas.filter(a => a.i + h <= fim);
       return frequencia(validas.filter(a => a.hit).length, validas.length);
@@ -292,20 +298,18 @@ const Projecao = (() => {
         v = treino.at(-1);
       const op = { ...o, min: v.c * 0.9, max: v.c * 1.1, lado: "", regime: "" };
       const estudo = C.estudar(treino, op);
-      const cfg = { h, modo: "all", base: v.c, perda: 0.3, validacao: true };
-      const geral = analisar(treino, estudo, op, cfg);
-      const sim = analisar(treino, estudo, op, {
-        ...cfg,
-        modo: "sim",
-        limiar: 0.6,
-      });
       const realizado = d[i + h].c;
-      const erro = (r) =>
-        r.faixas.length ? Math.abs(r.faixas[h][2] / realizado - 1) : null;
+      // Mesma seleção do projetor, sem construir os caminhos intermediários.
+      const erro = (modo) => {
+        const { completos } = selecionar(treino, estudo, op, { h, modo, base: v.c, limiar: 0.6 });
+        if (completos.length < 5) return null;
+        const finais = completos.map(a => (v.c * treino[a.i + h].c) / treino[a.i].c);
+        return Math.abs(quantil(finais, 0.5) / realizado - 1);
+      };
       linhas.push({
         t: v.t,
-        geral: erro(geral),
-        sim: erro(sim),
+        geral: erro("all"),
+        sim: erro("sim"),
         estavel: Math.abs(v.c / realizado - 1),
       });
     }
