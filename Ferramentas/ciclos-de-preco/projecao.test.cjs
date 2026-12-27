@@ -190,3 +190,13 @@ test("um alvo fixo usa o fechamento do corte para medir a alta necessária", () 
   assert.equal(r.m, 188.5/95);
   assert.equal(r.atingiram, 1);
 });
+test("comparação de sobreposição mantém o prazo e só considera janelas completas", () => {
+  const d = serie([90,120,90,180,90,130,110,100,90]);
+  const r = sim(d,{h:3});
+  const unico = sim(d,{h:3,unicos:true});
+  assert.deepEqual(r.amostras,unico.amostras);
+  assert.deepEqual(r.amostras.map(a=>[a.k,a.n]),[[2,3],[1,2]]);
+  assert.equal(unico.atingiram,unico.amostras[1].k);
+  assert.equal(r.amostras[0].n,r.completos.length);
+  assert.ok(r.amostras[0].lo<2/3 && r.amostras[0].hi>2/3);
+});

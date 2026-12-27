@@ -312,6 +312,12 @@ function PainelCiclos({ $, fmt, pct, dt, iso, num, metric, update, recortar }) {
         ? "<small>Casos que atingiram a meta e terminaram abaixo dela · " +
           (r.atingiram - r.noFim) + "</small>"
         : "") +
+      '<hr><h3>Efeito da sobreposição</h3><small>Acertos até ' + h + ' d · prazos completos</small>' +
+      r.amostras.map(({k,n,lo,hi},i) =>
+        metric(i ? "Separadas" : "Todas", n ? k+"/"+n+(n>=5?" · "+pct(k/n):"") : "—") +
+        (n>=5 ? "<small>Wilson 95% · "+pct(lo)+" a "+pct(hi)+"</small>" : "")
+      ).join("") +
+      '<p>Períodos separados ainda podem compartilhar o mesmo ciclo de mercado. Os intervalos são aproximados.</p>' +
       "</div><div><h3>Quando atingiu o alvo</h3>" +
       r.datas
         .map((t, i) =>
