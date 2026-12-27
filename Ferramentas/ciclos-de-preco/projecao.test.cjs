@@ -106,6 +106,9 @@ test("cobertura mede os pesos em comum e só filtra semelhantes", () => {
   assert.equal(r.lista[0].peso, 65);
   assert.equal(r.matriz[0].celulas[0].n, 1);
   const sem = sim(d, { ...opts, cobertura: 80 });
+  assert.deepEqual(sem.triagem, { anteriores:1, naFaixa:1, cobertura:0, similares:0 });
+  assert.deepEqual(r.triagem, { anteriores:1, naFaixa:1, cobertura:1, similares:1 });
+  assert.equal(sim(d).triagem, null);
   assert.equal(sem.lista.length, 0);
   assert.equal(sem.matriz[0].celulas[0].n, 0);
   assert.deepEqual(sim(d, { cobertura: 100 }), sim(d));
