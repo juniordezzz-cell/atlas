@@ -19,10 +19,12 @@ async function binance(path){
 }
 function catalogar(itens){
   if(itens.length!==500 || new Set(itens.map(a=>a.id)).size!==500) throw Error('Catálogo incompleto')
-  return itens.sort((a,b)=>a.market_cap_rank-b.market_cap_rank).map((a,i)=>{
-    if(a.market_cap_rank!==i+1 || !a.name || !a.symbol || !a.id) throw Error('Posições inconsistentes')
+  // As posições informadas podem estar defasadas em relação à capitalização.
+  // Ordenar a mesma coleta em USD e manter a posição da fonte para auditoria.
+  return [...itens].sort((a,b)=>b.market_cap-a.market_cap||a.id.localeCompare(b.id)).map((a,i)=>{
+    if(!Number.isFinite(a.market_cap)||a.market_cap<=0||!a.name||!a.symbol||!a.id)throw Error('Dados de mercado inválidos')
     const s=a.symbol.toUpperCase()
-    return {id:a.id,nome:a.name,s,rank:i+1,cap:a.market_cap,par:Object.hasOwn(pares,a.id)&&pares[a.id]===s?s:null}
+    return {id:a.id,nome:a.name,s,rank:i+1,rankFonte:a.market_cap_rank,cap:a.market_cap,par:Object.hasOwn(pares,a.id)&&pares[a.id]===s?s:null}
   })
 }
 async function historico(s,antigo){
@@ -49,17 +51,23 @@ async function historico(s,antigo){
 async function gerar(){
   const antigo=fs.existsSync('mercado.json')?JSON.parse(fs.readFileSync('mercado.json')):null
   let lista,coleta
-  try{
+  for(let tentativa=0;tentativa<2;tentativa++)try{
+    if(tentativa)await pausa(30000)
     const itens=[]
     for(const p of [1,2]){
       if(p===2)await pausa(7000)
       itens.push(...await obter('https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&order=market_cap_desc&per_page=250&page='+p+'&sparkline=false'))
     }
     lista=catalogar(itens);coleta=new Date().toISOString()
+    console.log('Catálogo renovado',coleta)
+    break
   }catch(e){
     console.warn(e.message)
+    if(!tentativa&&!bloqueadas.has('api.coingecko.com'))continue
     if(!antigo)throw e
+    console.warn('::warning::Mantido o catálogo de '+antigo.coleta)
     lista=antigo.lista.map(a=>({...a,par:Object.hasOwn(pares,a.id)&&pares[a.id]===a.s?a.s:null}));coleta=antigo.coleta
+    break
   }
   const ativos=lista.filter(a=>a.par)
   const series={},fila=ativos.slice()
