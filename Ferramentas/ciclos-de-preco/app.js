@@ -129,9 +129,21 @@
     const inicio = Math.max(0,Math.floor(range.from + 1e-7));
     const fim = Math.min(data.length - 1,Math.ceil(range.to - 1e-7));
     if (inicio > fim) return;
-    $("from").value = iso(data[inicio]);
-    $("to").value = iso(data[fim]);
+    exibirPeriodo(inicio, fim);
   });
+  function exibirPeriodo(inicio, fim) {
+    const de = iso(data[inicio]), ate = iso(data[fim]);
+    const quantidade = fim - inicio + 1;
+    const periodo = fim !== data.length - 1 ? -1 : inicio === 0 ? 0 : quantidade;
+    for (const b of $("periods").children) {
+      const ativo = String(Number(b.dataset.n) === periodo);
+      if (b.getAttribute("aria-pressed") !== ativo) b.setAttribute("aria-pressed", ativo);
+    }
+    if ($("from").value !== de) $("from").value = de;
+    if ($("to").value !== ate) $("to").value = ate;
+    const texto = "Na tela · " + quantidade + " de " + data.length + " candles";
+    if ($("visibleCount").textContent !== texto) $("visibleCount").textContent = texto;
+  }
   function read(v) {
     $("readout").textContent = v
       ? dt(v) +
@@ -806,8 +818,7 @@
       $(id).min = iso(data[0]);
       $(id).max = iso(v);
     }
-    $("from").value = iso(data[0]);
-    $("to").value = iso(v);
+    exibirPeriodo(0, data.length - 1);
     drawSeries();
     if (modo === "corte") near();
     if (modo) update();
