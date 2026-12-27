@@ -883,20 +883,19 @@ function PainelCiclos({ $, fmt, pct, dt, iso, num, metric, update, recortar }) {
               "middle",
             );
       });
-    s +=
-      label(
-        x(0),
-        height - 9,
-        dt(r.hoje),
-        "#c3cfe6",
-        x(0) < 42 ? "start" : "middle",
-      ) + label(right, height - 9, dtN(r.hoje, h), "#c3cfe6", "end");
-    if (x(0) > 125) s += label(8, height - 9, dtN(r.hoje, -back));
-    if (right - x(0) > 210)
+    // Datas em fonte monoespaçada ocupam cerca de 66 px. Reserve espaço
+    // para as duas pontas antes de incluir datas auxiliares.
+    const curto = right - x(0) < 115;
+    const ancora = curto ? "end" : x(0) < 46 ? "start" : "middle";
+    s += label(x(0), height - 9, dt(r.hoje), "#c3cfe6", ancora) +
+      label(curto ? w - 5 : right, height - 9, dtN(r.hoje, h), "#c3cfe6", "end");
+    if (x(0) > (curto ? 160 : 125)) s += label(8, height - 9, dtN(r.hoje, -back));
+    const meio = Math.floor(h / 2);
+    if (x(meio) - x(0) > (ancora === "start" ? 115 : 80) && right - x(meio) > 115)
       s += label(
-        x(Math.floor(h / 2)),
+        x(meio),
         height - 9,
-        dtN(r.hoje, Math.floor(h / 2)),
+        dtN(r.hoje, meio),
         "#9caac0",
         "middle",
       );
