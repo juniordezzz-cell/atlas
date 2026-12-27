@@ -900,7 +900,7 @@ function PainelCiclos({ $, fmt, pct, dt, iso, num, metric, update, recortar }) {
       s +
       '<path id="guide" stroke="#a1acc4" stroke-dasharray="2 4"/><circle id="dot" r="4" fill="#9ac4ff" stroke="#07101f"/></svg>' +
       '<input type="range" id="dayCursor" step="1" aria-label="Dia no gráfico" aria-describedby="cursor">' +
-      '<div id="cursor"></div><div class="bar keys">━ Histórico ' +
+      '<div id="cursor"></div><small id="dayHits"></small><div class="bar keys">━ Histórico ' +
       (show
         ? '<span class="down">┄ P25</span><span class="blue">━ Mediana</span><span class="up">┄ P75</span>' +
           (outer ? " · P10–90" : "")
@@ -944,6 +944,15 @@ function PainelCiclos({ $, fmt, pct, dt, iso, num, metric, update, recortar }) {
       controle.value = k;
       controle.setAttribute("aria-valuetext",dtN(r.hoje,k));
       ultima.dia = k;
+      const mostrarAcertos = k > 0 && aba === "proj" && r.completos.length > 0;
+      $("dayHits").hidden = !mostrarAcertos;
+      if (mostrarAcertos) {
+        const { atingiram, noDia, n } = P.alvoNoDia(d, r.completos, r.m, k);
+        const razao = x => x + "/" + n + (n >= 5 ? " (" + pct(x / n) + ")" : "");
+        $("dayHits").textContent = "Alvo até o dia " + k + " · " + razao(atingiram) +
+          " · No alvo ou acima nesse dia · " + razao(noDia) +
+          " · Janelas completas de " + h + " d";
+      }
       const preco = k <= 0 ? hist[back+k] : show ? r.faixas[k][2] : individual?.path[k];
       $("dot").setAttribute("visibility", preco == null ? "hidden" : "visible");
       if (preco != null) {

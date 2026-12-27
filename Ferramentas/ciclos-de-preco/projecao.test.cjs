@@ -7,6 +7,15 @@ const serie = (ps) =>
 const o = { min: 80, max: 100, gap: 1, mult: 2 };
 const cfg = { base: 90, perda: 0.3, h: 2, modo: "all", limiar: 0 };
 const sim = (d, c = {}) => P.analisar(d, C.estudar(d, o), o, { ...cfg, ...c });
+test("cursor distingue toque por fechamento e permanência com amostra fixa", () => {
+  const d = serie([90,180,120,90,120,180,90,110,120,90,180]);
+  const r = sim(d, {base:180});
+  const dia = k => P.alvoNoDia(d,r.completos,r.m,k);
+  assert.deepEqual(dia(1), { atingiram:1, noDia:1, n:3 });
+  assert.deepEqual(dia(2), { atingiram:2, noDia:1, n:3 });
+  assert.equal(dia(2).atingiram,r.atingiram);
+  assert.equal(dia(2).noDia,r.noFim);
+});
 test("tempo até o alvo exclui insucessos e acertos em janelas incompletas", () => {
   const r = sim(serie([90,180,120,90,120,180,90,110,120,90,180]), { base: 180 });
   assert.equal(r.lista.filter(a => a.hit).length, 3);

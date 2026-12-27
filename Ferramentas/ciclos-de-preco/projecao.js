@@ -1,6 +1,15 @@
 const Projecao = (() => {
   const media = (a) =>
     a.length ? a.reduce((s, v) => s + v, 0) / a.length : null;
+  // A amostra é fixa no horizonte escolhido, mesmo ao consultar um dia anterior.
+  function alvoNoDia(d, completos, m, dia) {
+    let atingiram = 0, noDia = 0;
+    for (const a of completos) {
+      if (a.hit && a.tempo <= dia) atingiram++;
+      if (d[a.i + dia].c / d[a.i].c >= m * (1 - Number.EPSILON)) noDia++;
+    }
+    return { atingiram, noDia, n: completos.length };
+  }
   function tempoAteAlvo(completos) {
     const dias = completos.filter(a => a.hit).map(a => a.tempo);
     return { n: dias.length, media: media(dias), mediana: quantil(dias, 0.5) };
@@ -194,10 +203,7 @@ const Projecao = (() => {
       const validas = visitas.filter(a => a.i + h <= fim);
       return frequencia(validas.filter(a => a.hit).length, validas.length);
     };
-    const atingiram = completos.filter((a) => a.hit).length;
-    const noFim = completos.filter(
-      (a) => d[a.i + h].c / d[a.i].c >= m * (1 - Number.EPSILON),
-    ).length;
+    const { atingiram, noDia: noFim } = alvoNoDia(d, completos, m, h);
     const caminhos = completos.map((a) => ({
       i: a.i,
       valores: d.slice(a.i, a.i + h + 1).map((v) => (hoje.c * v.c) / d[a.i].c),
@@ -280,6 +286,7 @@ const Projecao = (() => {
     };
   }
   return {
+    alvoNoDia,
     tempoAteAlvo,
     compararErros,
     porQueda,
