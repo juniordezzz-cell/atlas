@@ -469,6 +469,21 @@ function PainelCiclos({ $, fmt, pct, dt, iso, num, metric, update, recortar }) {
         : "<small>São necessárias cinco janelas completas. Veja os casos disponíveis na aba Semelhantes.</small>");
     $("exportPaths").disabled = !r.caminhos.length;
     $("exportPaths").onclick = () => exportarCaminhos(r, d, real, cfg, o);
+    const linhas = r.lista.map(a => {
+      const prazo = Math.min(h,d.length-1-a.i);
+      const retorno = d[a.i+prazo].c / d[a.i].c - 1;
+      return [
+        '<button data-case="' + a.i + '" aria-pressed="' + (destaque===a.i) + '">' + dt(d[a.i]) + ' ↗</button>',
+        dt(d[a.i+prazo]), prazo === h ? "Completa" : "Parcial · " + prazo + " d",
+        pct(retorno), valor(r.hoje.c * (1 + retorno)), pct(a.queda),
+        a.hit ? espera(a.tempo) : prazo < h ? "Em aberto" : "Não atingiu",
+      ];
+    });
+    if (linhas.length) $("analysis").insertAdjacentHTML("beforeend",
+      '<details id="paths"><summary>Ver as ' + linhas.length + ' trajetórias do estudo</summary>' +
+      '<p>Selecione uma data para sobrepor o caminho ao gráfico. Cada retorno parte do fechamento no corte. Casos parciais terminam no último dado disponível e ficam fora dos percentis. A queda vai até o alvo ou o fim da observação.</p>' +
+      '<button data-case="-1">Remover destaque</button>' +
+      tabela(["Início","Fim","Janela","Retorno","Final · USDT","Queda","Até o alvo"],linhas) + '</details>');
   }
   function semelhantes(r, d) {
     const linhas = r.lista
@@ -547,7 +562,11 @@ function PainelCiclos({ $, fmt, pct, dt, iso, num, metric, update, recortar }) {
     if (e.target.dataset.case === undefined || !ultima) return;
     destaque = +e.target.dataset.case < 0 ? null : +e.target.dataset.case;
     grafico();
-    detalharCaso(ultima.r, ultima.d);
+    if (aba === "sim") detalharCaso(ultima.r, ultima.d);
+    else {
+      $("analysis").querySelectorAll("tbody [data-case]").forEach(b=>
+        b.setAttribute("aria-pressed", +b.dataset.case === destaque));
+    }
     $("visual").scrollIntoView({ block: "center" });
   };
   function risco(r, cfg) {
@@ -708,6 +727,8 @@ function PainelCiclos({ $, fmt, pct, dt, iso, num, metric, update, recortar }) {
     const valores = show
       ? r.faixas.flatMap((v) => (outer ? v : v.slice(1, 4)))
       : exemplos.flatMap((a) => a.path);
+    const sobreposto = show && destaque != null ? exemplos[0] : null;
+    if (sobreposto) valores.push(...sobreposto.path);
     const ext = [...hist, ...realizado, ...valores, r.alvo].map(Math.log);
     const hi = Math.max(...ext),
       lo = Math.min(...ext),
@@ -771,6 +792,7 @@ function PainelCiclos({ $, fmt, pct, dt, iso, num, metric, update, recortar }) {
         line(q(1), 0, "#fa8495", 1.4, "5 4") +
         line(q(3), 0, "#3ed69c", 1.4, "5 4") +
         line(q(2), 0, "#79afff", 2.4);
+      if (sobreposto) s += line(sobreposto.path, 0, "#d7a5ff", 2);
     } else
       exemplos.forEach(
         (a, i) =>
@@ -879,10 +901,10 @@ function PainelCiclos({ $, fmt, pct, dt, iso, num, metric, update, recortar }) {
             .join("") +
           "</div>",
       );
-    if (!show && destaque != null && exemplos.length)
+    if (destaque != null && exemplos.length)
       box.insertAdjacentHTML(
         "beforeend",
-        "<p>Trajetória a partir de " +
+        "<p>" + (show ? '<span style="color:#d7a5ff">━ </span>' : "") + "Trajetória a partir de " +
           dt(d[destaque]) +
           " · " +
           (exemplos[0].path.length - 1) +
@@ -921,6 +943,9 @@ function PainelCiclos({ $, fmt, pct, dt, iso, num, metric, update, recortar }) {
                 : valor(preco) + " USDT · " + pct(preco/r.hoje.c - 1) +
                   " · Caso de " + dt(d[individual.i+k])
               : exemplos.filter((a) => a.path[k]).length + " caminhos") +
+        (k > 0 && sobreposto ? (sobreposto.path[k] == null
+          ? " · Caso sem dados nesta data"
+          : " · Caso " + dt(d[sobreposto.i+k]) + " · " + valor(sobreposto.path[k]) + " USDT") : "") +
         (k > 0 && realizado[k] ? " · Real " + valor(realizado[k]) : "");
     };
     controle.oninput = () => hover(controle.valueAsNumber);
