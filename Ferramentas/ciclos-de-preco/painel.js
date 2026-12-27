@@ -449,9 +449,11 @@ function PainelCiclos({ $, fmt, pct, dt, iso, num, metric, update, recortar }) {
       "Amostra", "Similaridade mínima (%)", "Sem sobreposição", "Janelas completas",
       "P10", "P25", "Mediana", "P75", "P90", "Cobertura mínima (%)",
       ...r.caminhos.map((a) => "Trajetória de " + iso(d[a.i])),
+      "Primeiros acertos no dia", "Acertos até o dia", "Fechamentos no alvo ou acima no dia",
     ];
     if (real.length) colunas.push("Realizado USDT");
     const linhas = [colunas.join(";")];
+    let anteriores = 0;
     for (let k = 0; k <= r.h; k++) {
       const faixa = r.faixas[k] ? [...r.faixas[k]] : Array(5).fill("");
       if (r.completos.length < 10) faixa[0] = faixa[4] = "";
@@ -462,6 +464,13 @@ function PainelCiclos({ $, fmt, pct, dt, iso, num, metric, update, recortar }) {
         cfg.unicos ? "Sim" : "Não", r.completos.length,
         ...faixa, cfg.modo === "sim" ? cfg.cobertura : "", ...r.caminhos.map((a) => a.valores[k]),
       ];
+      if (k > 0 && r.completos.length) {
+        const { atingiram, noDia } = P.alvoNoDia(d, r.completos, r.m, k);
+        linha.push(atingiram - anteriores, atingiram, noDia);
+        anteriores = atingiram;
+      } else {
+        linha.push("", "", "");
+      }
       if (real.length) linha.push(real[k]?.c ?? "");
       linhas.push(linha.map((v) => typeof v === "number" ? fmt(v) : v).join(";"));
     }
@@ -478,7 +487,7 @@ function PainelCiclos({ $, fmt, pct, dt, iso, num, metric, update, recortar }) {
       ...new Set([30, 90, 180, 365, 730, 1095, h].filter((n) => n <= h)),
     ];
     $("analysis").innerHTML =
-      '<div class="spread"><h2>Preço no fim de cada prazo · USDT</h2><button id="exportPaths">Baixar trajetórias diárias ↓ CSV</button></div><p>O arquivo contém uma coluna por trajetória completa, em USDT. Os percentis descrevem a dispersão dos retornos históricos.</p>' +
+      '<div class="spread"><h2>Preço no fim de cada prazo · USDT</h2><button id="exportPaths">Baixar trajetórias diárias ↓ CSV</button></div><p>O CSV inclui cada trajetória em USDT, primeiros acertos, acertos acumulados e fechamentos no alvo ou acima. As contagens usam as mesmas janelas completas em todos os dias.</p>' +
       (r.faixas.length
         ? tabela(
             ["Data", "Dias", "P10", "P25", "Mediana", "P75", "P90"],
