@@ -120,6 +120,15 @@ const Projecao = (() => {
     }
     return resumo;
   }
+  function frequencia(k,n) {
+    if (!n) return {n,k};
+    const p = k / n,
+      z = 1.96,
+      b = 1 + (z * z) / n,
+      c = (p + (z * z) / (2 * n)) / b,
+      e = (z * Math.sqrt((p * (1 - p) + (z * z) / (4 * n)) / n)) / b;
+    return {n,k,lo: k === 0 ? 0 : Math.max(0,c-e),hi:k === n ? 1 : Math.min(1,c+e)};
+  }
   function matriz(d, lista, unicos) {
     const hs = [90, 180, 365, 730, 1095];
     return [1.25, 1.5, 2, 2.5, 3, 4].map((m) => ({
@@ -130,13 +139,7 @@ const Projecao = (() => {
         );
         const n = casos.length,
           k = casos.filter((a) => evento(d, a.i, m, h).hit).length;
-        if (!n) return { n, k, h };
-        const p = k / n,
-          z = 1.96,
-          b = 1 + (z * z) / n,
-          c = (p + (z * z) / (2 * n)) / b,
-          e = (z * Math.sqrt((p * (1 - p) + (z * z) / (4 * n)) / n)) / b;
-        return { n, k, h, lo: Math.max(0, c - e), hi: Math.min(1, c + e) };
+        return {h,...frequencia(k,n)};
       }),
     }));
   }
@@ -177,6 +180,10 @@ const Projecao = (() => {
     const separados = separar(todos, h),
       lista = unicos ? separados : todos;
     const completos = lista.filter((a) => a.i + h <= fim);
+    const compararAmostra = (visitas) => {
+      const validas = visitas.filter(a => a.i + h <= fim);
+      return frequencia(validas.filter(a => a.hit).length, validas.length);
+    };
     const atingiram = completos.filter((a) => a.hit).length;
     const noFim = completos.filter(
       (a) => d[a.i + h].c / d[a.i].c >= m * (1 - Number.EPSILON),
@@ -211,6 +218,7 @@ const Projecao = (() => {
       lista,
       separados,
       completos,
+      amostras: [compararAmostra(todos),compararAmostra(separados)],
       atingiram,
       noFim,
       caminhos,
