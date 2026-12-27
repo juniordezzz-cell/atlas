@@ -1,0 +1,21 @@
+const test=require('node:test'),assert=require('node:assert/strict')
+const M=require('./mercado.js')
+const serie=c=>({ini:0,c,l:c.map(x=>x*.9)})
+const o={fim:6,h:2,m:2,separar:true}
+test('só janelas completas, primeiro fechamento, mínima antes da meta e censura',()=>{
+  const v=serie([2,10,8,20,10,11,12,100])
+  const r=M.analisar(v,new Map(),o)
+  assert.deepEqual([r.n,r.k,r.media,r.mediana,r.taxa],[2,1,2,2,0.5])
+  assert.ok(Math.abs(r.pior+.28)<1e-9)
+  assert.deepEqual(r,M.analisar(serie(v.c.slice(0,7)),new Map(),o))
+  assert.equal(M.analisar(v,new Map(),{...o,inicio:2}).media,null)
+})
+test('regime considera só o dia da entrada e semelhantes precisam de histórico',()=>{
+  const v=serie([2,10,8,20,10,11,12]),btc=new Map([[1,'Alta']])
+  assert.equal(M.analisar(v,btc,{...o,regime:'Alta'}).taxa,1)
+  assert.equal(M.analisar(v,btc,{...o,modo:'sim'}).n,0)
+  assert.equal(M.analisar(v,btc,{...o,fim:7}),null)
+})
+test('médias ausentes ficam por último nos dois sentidos',()=>{
+  for(const asc of [true,false])assert.equal(M.ordenar([{x:null},{x:1}],'x',asc)[0].x,1)
+})
