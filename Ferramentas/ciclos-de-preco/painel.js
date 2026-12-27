@@ -375,27 +375,27 @@ function PainelCiclos({ $, fmt, pct, dt, iso, num, metric, update, recortar }) {
     if (real.length > 1) {
       const fim = real.length - 1,
         a = P.evento(real, 0, r.m, fim);
-      const med = r.faixas[fim]?.[2];
+      const med = r.faixas[fim]?.[2], parcial = fim < h;
       $("result").innerHTML =
-        "<h3>Resultado observado · " +
-        dt(real.at(-1)) +
-        "</h3>" +
+        (parcial
+          ? '<h3 class="gold">Resultado parcial · ' + fim + " de " + h + " dias</h3>" +
+            "<small>Dados até " + dt(real.at(-1)) + " · Prazo até " + dtN(hoje, h) + "</small>"
+          : "<h3>Resultado observado · " + dt(real.at(-1)) + "</h3>") +
         metric(
           "Realizado em " + fim + " d",
           valor(real.at(-1).c) + " USDT · " + pct(real.at(-1).c / hoje.c - 1),
         ) +
         metric(
           "Primeiro fechamento no alvo",
-          a.hit ? dtN(hoje, a.tempo) : "Não atingido",
+          a.hit ? dtN(hoje, a.tempo) : parcial ? "Em aberto" : "Não atingido no prazo",
         ) +
         metric("Queda até o alvo ou fim", pct(a.queda)) +
         (med
           ? metric(
-              "Erro absoluto da mediana",
+              parcial ? "Erro da mediana no dia " + fim : "Erro absoluto da mediana",
               pct(Math.abs(med / real.at(-1).c - 1)),
             )
-          : "") +
-        (fim < h ? "<small>Horizonte ainda incompleto.</small>" : "");
+          : "");
       $("result").insertAdjacentHTML(
         "beforeend",
         '<button id="walk">Validar em outros cortes anteriores</button><div id="validation"></div>',
@@ -1027,7 +1027,9 @@ function PainelCiclos({ $, fmt, pct, dt, iso, num, metric, update, recortar }) {
         (k > 0 && sobreposto ? (sobreposto.path[k] == null
           ? " · Caso sem dados nesta data"
           : " · Caso " + dt(d[sobreposto.i+k]) + " · " + valor(sobreposto.path[k]) + " USDT") : "") +
-        (k > 0 && realizado[k] ? " · Real " + valor(realizado[k]) : "");
+        (k > 0 && realizado.length
+          ? k < realizado.length ? " · Real " + valor(realizado[k]) : " · Sem fechamento observado"
+          : "");
     };
     controle.oninput = () => hover(controle.valueAsNumber);
     hover(Math.max(-back,ultima.dia ?? h));
