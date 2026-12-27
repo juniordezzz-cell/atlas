@@ -131,7 +131,20 @@
     if (inicio > fim) return;
     exibirPeriodo(inicio, fim);
   });
+  let periodoVisivel = null;
+  function mostrarExtremos() {
+    if (!$("visibleStats").open || !periodoVisivel) return;
+    const { inicio, fim } = periodoVisivel;
+    const { baixa, alta, variacao } = Ciclos.extremos(data, inicio, fim);
+    $("visiblePrices").innerHTML =
+      metric("Mínima · " + dt(baixa), fmt(baixa.l) + " USDT") +
+      metric("Máxima · " + dt(alta), fmt(alta.h) + " USDT") +
+      metric("Variação entre fechamentos", inicio === fim ? "—" : pct(variacao));
+  }
+  $("visibleStats").ontoggle = mostrarExtremos;
   function exibirPeriodo(inicio, fim) {
+    periodoVisivel = { inicio, fim };
+    mostrarExtremos();
     const de = iso(data[inicio]), ate = iso(data[fim]);
     const quantidade = fim - inicio + 1;
     const periodo = fim !== data.length - 1 ? -1 : inicio === 0 ? 0 : quantidade;

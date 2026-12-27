@@ -12,6 +12,14 @@ const dados = (ps) =>
   }));
 const calc = (p, o = {}) =>
   C.estudar(dados(p), { min: 80, max: 100, gap: 2, mult: 2, ...o });
+test("extremos visíveis usam pavios, primeira ocorrência e fechamentos das pontas", () => {
+  const d = dados([300,100,80,80,120,30]);
+  d[2].h = 160;
+  const r = C.extremos(d,1,4);
+  assert.equal(r.alta,d[2]);
+  assert.equal(r.baixa,d[2]);
+  assert.equal(r.variacao,120/100-1);
+});
 test("separa pavios, fechamentos e reentradas após exatamente N dias", () => {
   const r = calc([101, 100, 79, 80, 70, 70, 90, 180]);
   assert.deepEqual([r.toques, r.dias, r.total], [5, 3, 2]);

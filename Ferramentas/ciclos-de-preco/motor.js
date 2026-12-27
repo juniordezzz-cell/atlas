@@ -26,6 +26,14 @@ const Ciclos = (() => {
     if (!serie.length) throw new HistoricoInvalido("Sem candles diários fechados.");
     return serie;
   }
+  function extremos(d, inicio, fim) {
+    let baixa = d[inicio], alta = baixa;
+    for (let i = inicio + 1; i <= fim; i++) {
+      if (d[i].l < baixa.l) baixa = d[i];
+      if (d[i].h > alta.h) alta = d[i];
+    }
+    return { baixa, alta, variacao: d[fim].c / d[inicio].c - 1 };
+  }
   function regimes(btc) {
     const mapa = new Map(),
       medias = [];
@@ -170,6 +178,6 @@ const Ciclos = (() => {
     });
     return {idade, atingiu, casos, prazos};
   }
-  return { dia, fechadas, regimes, estudar, restante, concentracao, HistoricoInvalido };
+  return { dia, fechadas, regimes, estudar, restante, concentracao, extremos, HistoricoInvalido };
 })();
 if (typeof module !== "undefined") module.exports = Ciclos;
