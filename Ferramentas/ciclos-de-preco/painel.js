@@ -850,7 +850,9 @@ function PainelCiclos({ $, fmt, pct, dt, iso, num, metric, update, recortar }) {
       height +
       '">' +
       s +
-      '<path id="guide" stroke="#a1acc4" stroke-dasharray="2 4"/></svg><div id="cursor"></div><div class="bar keys">━ Histórico ' +
+      '<path id="guide" stroke="#a1acc4" stroke-dasharray="2 4"/><circle id="dot" r="4" fill="#9ac4ff" stroke="#07101f"/></svg>' +
+      '<input type="range" id="dayCursor" step="1" aria-label="Dia no gráfico" aria-describedby="cursor">' +
+      '<div id="cursor"></div><div class="bar keys">━ Histórico ' +
       (show
         ? '<span class="down">┄ P25</span><span class="blue">━ Mediana</span><span class="up">┄ P75</span>' +
           (outer ? " · P10–90" : "")
@@ -886,13 +888,27 @@ function PainelCiclos({ $, fmt, pct, dt, iso, num, metric, update, recortar }) {
           (exemplos[0].path.length - 1) +
           " dias observados</p>",
       );
+    const controle = $("dayCursor");
+    controle.min = -back;
+    controle.max = h;
+    const individual = !show && exemplos.length === 1 ? exemplos[0] : null;
     const hover = (k) => {
+      controle.value = k;
+      controle.setAttribute("aria-valuetext",dtN(r.hoje,k));
+      ultima.dia = k;
+      const preco = k <= 0 ? hist[back+k] : show ? r.faixas[k][2] : individual?.path[k];
+      $("dot").setAttribute("visibility", preco == null ? "hidden" : "visible");
+      if (preco != null) {
+        $("dot").setAttribute("cx",x(k));
+        $("dot").setAttribute("cy",y(preco));
+      }
       $("guide").setAttribute("d", "M" + x(k) + " 26V" + bottom);
       $("cursor").textContent =
         dtN(r.hoje, k) +
+        (k === 0 ? " · Corte" : " · " + (k>0 ? "+" : "") + k + " d") +
         " · " +
         (k <= 0
-          ? valor(hist[back + k])
+          ? valor(preco) + " USDT"
           : show
             ? "P25 " +
               valor(r.faixas[k][1]) +
@@ -900,10 +916,15 @@ function PainelCiclos({ $, fmt, pct, dt, iso, num, metric, update, recortar }) {
               valor(r.faixas[k][2]) +
               " · P75 " +
               valor(r.faixas[k][3])
-            : exemplos.filter((a) => a.path[k]).length + " caminhos") +
+            : individual
+              ? preco == null ? "Além do histórico disponível"
+                : valor(preco) + " USDT · " + pct(preco/r.hoje.c - 1) +
+                  " · Caso de " + dt(d[individual.i+k])
+              : exemplos.filter((a) => a.path[k]).length + " caminhos") +
         (k > 0 && realizado[k] ? " · Real " + valor(realizado[k]) : "");
     };
-    hover(h);
+    controle.oninput = () => hover(controle.valueAsNumber);
+    hover(Math.max(-back,ultima.dia ?? h));
     const svg = box.querySelector("svg");
     svg.onpointermove = (e) =>
       hover(
@@ -912,7 +933,7 @@ function PainelCiclos({ $, fmt, pct, dt, iso, num, metric, update, recortar }) {
           Math.max(
             -back,
             Math.round(
-              ((e.clientX - svg.getBoundingClientRect().left - 8) *
+              (((e.clientX - svg.getBoundingClientRect().left) * w / svg.getBoundingClientRect().width - 8) *
                 (h + back)) /
                 (right - 8) -
                 back,

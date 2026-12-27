@@ -446,3 +446,15 @@
 .cp #validation {
   padding: 1px 0;
 }
+.cp #dayCursor {
+  display:block;
+  width:calc(100% - 56px);
+  height:27px;
+  margin:0;
+  padding:0;
+  accent-color:#85b1ff;
+  cursor:ew-resize;
+}
+.cp #dayCursor:focus-visible {
+  outline:2px solid #85b1ff;
+}
