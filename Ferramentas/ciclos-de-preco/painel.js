@@ -65,7 +65,7 @@ function PainelCiclos({ $, fmt, pct, dt, iso, num, metric, visitaAtual, update, 
       .forEach((b) => b.setAttribute("aria-pressed", b.dataset.view === aba));
     document
       .querySelectorAll(
-        ".cp .central > :is(.controls,#readout,#plot,.dates,.legend,#hint),#pick",
+        ".cp .central > :is(.controls,#readout,#plot,.dates,#visibleStats,.legend,#hint),#pick",
       )
       .forEach((el) => (el.hidden = !basico));
     hist.hidden = !basico;
@@ -73,6 +73,7 @@ function PainelCiclos({ $, fmt, pct, dt, iso, num, metric, visitaAtual, update, 
       $(id).hidden = basico;
     $("heading").textContent = titulos[aba] || "";
     $("costField").hidden = $("basis").value !== "user";
+    $("loss").closest("label").hidden = aba !== "risk";
     $("similarField").hidden = $("pool").value !== "sim";
     $("weightField").hidden = $("similarField").hidden;
     $("thresholdLabel").textContent = $("threshold").value + "%";
