@@ -709,7 +709,9 @@ function PainelCiclos({ $, fmt, pct, dt, iso, num, metric, visitaAtual, update, 
     $("analysis").innerHTML =
       "<h2>Frequência de valorização desde o corte</h2><p>Base de todas as metas · " + valor(r.hoje.c) + " USDT. A matriz inclui visitas que já tinham atingido uma meta anterior. Selecione uma célula para usar o fechamento do corte como referência.</p><small>Acertos / janelas completas · intervalo de Wilson de 95% a partir de cinco casos.</small>" +
       tabela(
-        ["Meta", "90 d", "180 d", "365 d", "730 d", "1095 d"],
+        ["Meta", ...r.matriz[0].celulas.map(c => c.h === h
+          ? '<span class="gold" aria-current="true">' + h + " d</span>"
+          : c.h + " d")],
         r.matriz.map(({ m, celulas, fixo }) => [
           fixo ? '<span class="gold">' + fmt(r.alvo) + " USDT</span><br>+" + pct(m - 1)
             : "+" + Math.round((m - 1) * 100) + "%",
