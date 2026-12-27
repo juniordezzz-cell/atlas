@@ -32,7 +32,7 @@ function PainelCiclos({ $, fmt, pct, dt, iso, num, metric, update, recortar }) {
   // O estudo do presente fica só em memória e nunca entra no cálculo passado.
   let presente = null;
   const campos = [
-    "gain", "gap", "side", "reg", "pool", "threshold", "loss", "count",
+    "gain", "gap", "side", "reg", "pool", "threshold", "minWeight", "loss", "count",
     "basis", "cost", "targetMode", "targetPrice", "min", "max",
   ];
   function guardarPresente() {
@@ -74,6 +74,7 @@ function PainelCiclos({ $, fmt, pct, dt, iso, num, metric, update, recortar }) {
     $("heading").textContent = titulos[aba] || "";
     $("costField").hidden = $("basis").value !== "user";
     $("similarField").hidden = $("pool").value !== "sim";
+    $("weightField").hidden = $("similarField").hidden;
     $("thresholdLabel").textContent = $("threshold").value + "%";
     $("pool").disabled = aba === "sim";
     for (const b of $("horizons").children)
@@ -107,7 +108,7 @@ function PainelCiclos({ $, fmt, pct, dt, iso, num, metric, update, recortar }) {
       update();
     }
   };
-  for (const id of ["loss", "pool", "basis", "threshold", "cost", "count", "targetMode", "targetPrice"])
+  for (const id of ["loss", "pool", "basis", "threshold", "minWeight", "cost", "count", "targetMode", "targetPrice"])
     $(id).oninput = () => {
       destaque = null;
       layout();
@@ -119,6 +120,7 @@ function PainelCiclos({ $, fmt, pct, dt, iso, num, metric, update, recortar }) {
     $("basis").value = "last";
     $("cost").value = "";
     $("threshold").value = 60;
+    $("minWeight").value = "0";
     $("pool").value = aba === "sim" ? "sim" : "all";
     $("count").value = "all";
     $("loss").value = "30%";
@@ -128,6 +130,7 @@ function PainelCiclos({ $, fmt, pct, dt, iso, num, metric, update, recortar }) {
     layout();
   }
   function limpar() {
+    $("weightNote").textContent = "";
     inicio = null;
     if (prazo) {
       prazo.disabled = true;
@@ -283,9 +286,15 @@ function PainelCiclos({ $, fmt, pct, dt, iso, num, metric, update, recortar }) {
       perda: parseInt($("loss").value) / 100,
       modo: $("pool").value,
       limiar: num("threshold") / 100,
+      cobertura: num("minWeight"),
       unicos: $("count").value === "distinct",
     };
     const r = P.analisar(d, estudo, o, cfg);
+    if (cfg.modo === "sim") {
+      const teto = P.comparar(r.ref, r.ref).peso;
+      $("weightNote").textContent = "Peso disponível no corte · " + teto + "%" +
+        (cfg.cobertura > teto ? ". Reduza a cobertura para incluir casos." : "");
+    }
     if (!r.lista.some(a => a.i === destaque)) destaque = null;
     const real = revelado ? original.slice(corte - 1, corte + h) : [];
     ultima = { d, r, real };
@@ -430,7 +439,7 @@ function PainelCiclos({ $, fmt, pct, dt, iso, num, metric, update, recortar }) {
       "Par", "Corte UTC", "Dia", "Data UTC", "USDT no corte", "Alvo USDT",
       "Faixa mínima", "Faixa máxima", "Dias fora", "Direção", "BTC na entrada",
       "Amostra", "Similaridade mínima (%)", "Sem sobreposição", "Janelas completas",
-      "P10", "P25", "Mediana", "P75", "P90",
+      "P10", "P25", "Mediana", "P75", "P90", "Cobertura mínima (%)",
       ...r.caminhos.map((a) => "Trajetória de " + iso(d[a.i])),
     ];
     if (real.length) colunas.push("Realizado USDT");
@@ -443,7 +452,7 @@ function PainelCiclos({ $, fmt, pct, dt, iso, num, metric, update, recortar }) {
         o.min, o.max, o.gap, o.lado || "Ambas", o.regime || "Todos",
         amostra, cfg.modo === "sim" ? cfg.limiar * 100 : "",
         cfg.unicos ? "Sim" : "Não", r.completos.length,
-        ...faixa, ...r.caminhos.map((a) => a.valores[k]),
+        ...faixa, cfg.modo === "sim" ? cfg.cobertura : "", ...r.caminhos.map((a) => a.valores[k]),
       ];
       if (real.length) linha.push(real[k]?.c ?? "");
       linhas.push(linha.map((v) => typeof v === "number" ? fmt(v) : v).join(";"));
@@ -545,7 +554,7 @@ function PainelCiclos({ $, fmt, pct, dt, iso, num, metric, update, recortar }) {
     if (!caso) {
       destino.textContent = r.lista.length
         ? "Escolha uma data na tabela para conferir os oito fatores."
-        : "Nenhum caso com estes filtros. Reduza a similaridade mínima ou amplie a faixa.";
+        : "Nenhum caso com estes filtros. Reduza a cobertura ou a similaridade mínima, ou amplie a faixa.";
       return;
     }
     const nomes = ["Preço · USDT", "Distância do topo", "Regime BTC", "Retorno em 30 dias",

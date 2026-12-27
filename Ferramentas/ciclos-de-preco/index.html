@@ -153,6 +153,15 @@
               >Similaridade mínima <output id="thresholdLabel">60%</output
               ><input type="range" id="threshold" min="0" max="100" value="60"
             /></label>
+            <label id="weightField" hidden>Cobertura dos fatores
+              <select id="minWeight">
+                <option value="0">Qualquer cobertura</option>
+                <option value="80">Pelo menos 80%</option>
+                <option value="90">Pelo menos 90%</option>
+                <option value="100">100% · Todos os fatores</option>
+              </select>
+              <small id="weightNote"></small>
+            </label>
             <label
               >Contagem<select id="count">
                 <option value="all">Todas as visitas</option>
@@ -380,8 +389,8 @@
     <script src="../../core/atlas-dados.js?v=2"></script>
     <script src="../../assets/vendor/lightweight-charts-4.2.0/lightweight-charts.standalone.production.js"></script>
     <script src="motor.js?v=8"></script>
-    <script src="projecao.js?v=8"></script>
-    <script src="painel.js?v=12"></script>
+    <script src="projecao.js?v=9"></script>
+    <script src="painel.js?v=13"></script>
     <script src="app.js?v=14"></script>
     <script src="../../core/ui/atlas-shell.js"></script>
   </body>

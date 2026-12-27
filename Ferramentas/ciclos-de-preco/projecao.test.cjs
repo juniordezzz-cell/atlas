@@ -84,6 +84,17 @@ test("preço de compra muda o retorno necessário e não o preço inicial do cam
   assert.equal(r.caminhos[0].valores[0], 90);
   assert.equal(r.contagem.alvo, 1);
 });
+test("cobertura mede os pesos em comum e só filtra semelhantes", () => {
+  const d = serie([90, ...Array(99).fill(180), 90]);
+  const opts = { modo: "sim", cobertura: 65 };
+  const r = sim(d, opts);
+  assert.equal(r.lista[0].peso, 65);
+  assert.equal(r.matriz[0].celulas[0].n, 1);
+  const sem = sim(d, { ...opts, cobertura: 80 });
+  assert.equal(sem.lista.length, 0);
+  assert.equal(sem.matriz[0].celulas[0].n, 0);
+  assert.deepEqual(sim(d, { cobertura: 100 }), sim(d));
+});
 test("filtra regime e normaliza pesos sem sentimento ou volume", () => {
   const d = serie([90, 120, 90, 170, 90]);
   d[0].btc = "Baixa";
