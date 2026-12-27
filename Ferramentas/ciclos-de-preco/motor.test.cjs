@@ -89,3 +89,19 @@ test("concentração preserva acertos simultâneos e exclui o 91º dia", () => {
   assert.deepEqual(agrupar([91, 1, null, 1, 90]), { n:3, de:1, ate:90, datas:3 });
   assert.deepEqual(agrupar([2, 2, 93, 93]), { n:2, de:2, ate:2, datas:2 });
 });
+test("espera adicional parte do mesmo dia e conserva a meta de cada entrada", () => {
+  const op = {min:80,max:100,gap:2,mult:2};
+  const analisar = ps => {
+    const d=dados(ps);
+    return C.restante(d,C.estudar(d,op),op);
+  };
+  const r=analisar([80,84,90,160,180,95,190,90,120,130,92,96,93]);
+  assert.equal(r.idade,2);
+  assert.deepEqual(r.casos.map(c=>[c.alvo,c.restante]),[[160,1]]);
+  assert.equal(r.prazos[0].n,0);
+  assert.equal(analisar([90,180,90]).atingiu,true);
+  assert.equal(analisar([90,110]),null);
+  const aberto=analisar([90,89,...Array(90).fill(105),95,93]);
+  assert.equal(aberto.casos[0].restante,null);
+  assert.deepEqual(aberto.prazos[0],{h:90,n:1,k:0});
+});
