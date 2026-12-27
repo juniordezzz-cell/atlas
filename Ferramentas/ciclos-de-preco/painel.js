@@ -61,7 +61,7 @@ function PainelCiclos({ $, fmt, pct, dt, iso, num, metric, visitaAtual, update, 
     $("gainField").hidden = porPreco;
     $("goals").hidden = porPreco;
     document
-      .querySelectorAll("#views button")
+      .querySelectorAll("#views [data-view]")
       .forEach((b) => b.setAttribute("aria-pressed", b.dataset.view === aba));
     document
       .querySelectorAll(
@@ -1110,5 +1110,8 @@ function PainelCiclos({ $, fmt, pct, dt, iso, num, metric, visitaAtual, update, 
       grafico();
     }
   }).observe($("visual"));
-  return { iniciar, limpar, render, reset };
+  return { iniciar, limpar, render, reset, configurar(dias) {
+    h=dias;
+    layout();
+  } };
 }
