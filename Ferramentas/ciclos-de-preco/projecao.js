@@ -172,8 +172,8 @@ const Projecao = (() => {
       e = (z * Math.sqrt((p * (1 - p) + (z * z) / (4 * n)) / n)) / b;
     return {n,k,lo: k === 0 ? 0 : Math.max(0,c-e),hi:k === n ? 1 : Math.min(1,c+e)};
   }
-  function matriz(d, lista, unicos, alvoFixo) {
-    const hs = [90, 180, 365, 730, 1095];
+  function matriz(d, lista, unicos, alvoFixo, prazo) {
+    const hs = [...new Set([90, 180, 365, 730, 1095, prazo])].sort((a,b) => a-b);
     const linhas = [1.25, 1.5, 2, 2.5, 3, 4].map(m => ({ m, celulas: [] }));
     if (alvoFixo != null) {
       const m = alvoFixo / d.at(-1).c;
@@ -293,7 +293,7 @@ const Projecao = (() => {
       curva,
       datas,
       contagem,
-      matriz: cfg.validacao || cfg.matriz === false ? [] : matriz(d, candidatos, unicos, cfg.alvoFixo),
+      matriz: cfg.validacao || cfg.matriz === false ? [] : matriz(d, candidatos, unicos, cfg.alvoFixo, h),
     };
   }
   // Cortes espaçados por horizonte. A seleção da faixa também usa apenas o passado.
