@@ -531,7 +531,18 @@
   };
   function visitaAtual(d, estudo) {
     const v = estudo.atual;
-    if (!v) return metric("Visita atual", "Fora da faixa");
+    if (!v) {
+      const r = estudo.reentrada;
+      return metric("Visita atual", "Fora da faixa") +
+        (!r ? "<small>Ainda sem fechamento na faixa até o corte.</small>" :
+          '<details class="reentry"><summary>' + r.fora + ' d fora da faixa</summary>' +
+          metric("Último fechamento dentro", dt(d[r.ultimo])) +
+          "<small>" + (r.faltam
+            ? "Uma volta no próximo fechamento prolonga a visita anterior. Para separar uma nova visita, " +
+              (r.faltam === 1 ? "falta 1 fechamento fora." : "faltam " + r.faltam + " fechamentos seguidos fora.")
+            : "O próximo fechamento na faixa inicia uma nova visita.") +
+          " A contagem antecede os filtros de entrada.</small></details>");
+    }
     const candles = d.length - v.i;
     return '<details class="currentVisit"><summary>Visita atual · ' + (candles - 1) +
       ' d desde a entrada</summary>' +
