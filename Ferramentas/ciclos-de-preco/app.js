@@ -135,11 +135,15 @@
   function mostrarExtremos() {
     if (!$("visibleStats").open || !periodoVisivel) return;
     const { inicio, fim } = periodoVisivel;
-    const { baixa, alta, variacao } = Ciclos.extremos(data, inicio, fim);
+    const { baixa, alta, variacao, toques, dentro } = Ciclos.extremos(data, inicio, fim, study && opts);
+    const total = fim - inicio + 1;
     $("visiblePrices").innerHTML =
       metric("Mínima · " + dt(baixa), fmt(baixa.l) + " USDT") +
       metric("Máxima · " + dt(alta), fmt(alta.h) + " USDT") +
-      metric("Variação entre fechamentos", inicio === fim ? "—" : pct(variacao));
+      metric("Variação entre fechamentos", inicio === fim ? "—" : pct(variacao)) +
+      (study ? metric("Candles que tocaram a faixa", toques + " de " + total) +
+        metric("Fecharam dentro", dentro + " de " + total) +
+        "<small>Cada candle conta uma vez. Os toques incluem os fechamentos dentro da faixa e independem dos filtros de entrada.</small>" : "");
   }
   $("visibleStats").ontoggle = mostrarExtremos;
   function exibirPeriodo(inicio, fim) {
@@ -639,6 +643,7 @@
   };
   function clear() {
     study = null;
+    mostrarExtremos();
     restante.hidden = true;
     linhasIntervalos.innerHTML = "";
     painel.limpar();
@@ -676,6 +681,7 @@
     }
     $("status").textContent = warning;
     study = Ciclos.estudar(data, opts);
+    mostrarExtremos();
     render();
     mark();
     painel.render(data, study, opts, original);

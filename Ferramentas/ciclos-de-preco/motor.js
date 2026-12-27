@@ -26,13 +26,18 @@ const Ciclos = (() => {
     if (!serie.length) throw new HistoricoInvalido("Sem candles diários fechados.");
     return serie;
   }
-  function extremos(d, inicio, fim) {
+  function extremos(d, inicio, fim, faixa) {
     let baixa = d[inicio], alta = baixa;
-    for (let i = inicio + 1; i <= fim; i++) {
+    let toques = 0, dentro = 0;
+    for (let i = inicio; i <= fim; i++) {
       if (d[i].l < baixa.l) baixa = d[i];
       if (d[i].h > alta.h) alta = d[i];
+      if (faixa && d[i].h >= faixa.min && d[i].l <= faixa.max) {
+        toques++;
+        if (d[i].c >= faixa.min && d[i].c <= faixa.max) dentro++;
+      }
     }
-    return { baixa, alta, variacao: d[fim].c / d[inicio].c - 1 };
+    return { baixa, alta, variacao: d[fim].c / d[inicio].c - 1, toques, dentro };
   }
   function regimes(btc) {
     const mapa = new Map(),
