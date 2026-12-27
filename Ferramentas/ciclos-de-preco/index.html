@@ -85,6 +85,10 @@
               <label>Pesquisar<input id="query" placeholder="Nome ou símbolo" type="search"></label>
               <label>Exibição<select id="rankingMode"><option value="table">Indicadores</option><option value="heat">Mapa de múltiplos</option></select></label>
               <details><summary>Filtros avançados</summary>
+                <label>Grupo de estudo<select id="groupLab">
+                  <option value="">Todos</option><option>DeFi</option><option>Layer 1</option><option>Layer 2</option><option>RWA</option>
+                </select></label>
+                <small>Grupos selecionados manualmente, com cobertura parcial.</small>
                 <label>Histórico mínimo (anos)<input id="minYears" type="number" min="0" max="20" value="0"></label>
                 <label>Mínimo de janelas<input id="minCases" type="number" min="0" value="0"></label>
                 <label>Frequência mínima (%)<input id="minRate" type="number" min="0" max="100" value="0"></label>

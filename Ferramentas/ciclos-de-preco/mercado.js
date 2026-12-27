@@ -60,6 +60,22 @@ const Mercado = (() => {
     const r=evento(v,i,h,o.m)
     return {...r,dias:h,completo:h===o.h,retorno:v.c[i+h]/v.c[i]-1}
   }
-  return {dia,regimes,analisar,ordenar,evento,revelar}
+  function recuperacao(v,casos,h){
+    let total=0,n=0,quedas=0
+    for(const caso of casos){
+      const inicio=caso.t-v.ini
+      const limite=inicio+(caso.tempo??h)
+      let fundo=inicio
+      for(let j=inicio+1;j<=limite;j++)
+        if(v.l[j]<(fundo===inicio?v.c[inicio]:v.l[fundo]))fundo=j
+      if(fundo===inicio)continue
+      quedas++
+      for(let j=fundo;j<=limite;j++){
+        if(v.c[j]>=v.c[inicio]){total+=j-fundo;n++;break}
+      }
+    }
+    return {n,quedas,media:n?total/n:null}
+  }
+  return {dia,regimes,analisar,ordenar,evento,revelar,recuperacao}
 })()
 if(typeof module!=='undefined')module.exports=Mercado

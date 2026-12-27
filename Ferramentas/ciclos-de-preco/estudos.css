@@ -25,6 +25,11 @@
 #lab .asset{text-align:left;max-width:200px;white-space:normal;overflow-wrap:anywhere}
 #lab .asset small{display:block}
 #lab .fav{color:var(--amber)}
+#lab details small{display:block;margin-top:10px}
+#lab .scroll td.asset{text-align:left}
+#lab .tiles{clear:both;padding-top:10px}
+#lab #comparePicked{margin:8px 0}
+#lab #pairFilters label{min-width:0}
 #lab #labBody{min-width:0}
 #lab #chapters button{width:100%;text-align:left;white-space:normal;margin-bottom:5px}
 #lab #articles p{max-width:78ch;font-size:14px;color:var(--txt2)}

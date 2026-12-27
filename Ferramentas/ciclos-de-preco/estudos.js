@@ -4,7 +4,7 @@ function EstudosAtlas({$,fmt,pct,load}){
   const date=t=>new Date(t*M.dia).toISOString().slice(0,10)
   const br=t=>date(t).split('-').reverse().join('/')
   const option=(v,t)=>`<option value="${esc(v)}">${esc(t)}</option>`
-  const rate=x=>x==null?'—':pct(x)
+  const rate=x=>x==null?'—':x>-1&&x<-.9995?'&gt; −100%':pct(x)
   const days=x=>x==null?'—':fmt(+x.toFixed(1))+' d'
   const tiles=items=>'<div class="tiles">'+items.map(([a,b])=>`<div><small>${a}</small><b>${b}</b></div>`).join('')+'</div>'
   const notice=t=>$('labMessage').textContent=t
@@ -72,10 +72,10 @@ function EstudosAtlas({$,fmt,pct,load}){
   async function catalog(){
     let b
     const valido=x=>x?.versao===1&&x.lista?.length===500&&x.series?.BTC&&Number.isInteger(x.fim)&&
-      x.lista.every(a=>!a.par||/^[A-Z0-9]{2,15}$/.test(a.par))
+      x.lista.every(a=>!a.par||(a.s===a.par&&/^[A-Z0-9]{2,15}$/.test(a.par)))
     try{
       b=await AtlasDados.pedir('ciclos','https://raw.githubusercontent.com/juniordezzz-cell/atlas/ciclos-dados/mercado.json',{timeout:9000})
-      if(!valido(b)||b.fim<20813)throw Error('Base incompleta')
+      if(!valido(b))throw Error('Base incompleta')
     }catch{
       b=await AtlasDados.pedir('atlas','mercado.json?v=1',{timeout:20000})
       if(!valido(b))throw Error('Catálogo inválido')
@@ -88,10 +88,17 @@ function EstudosAtlas({$,fmt,pct,load}){
     for(const id of ['coinA','coinB'])$(id).innerHTML=options
     $('coinA').value='PENDLE';$('coinB').value='UNI'
   }
+  const grupos={
+    DeFi:'AAVE UNI PENDLE CRV COMP MORPHO LDO JUP RAY GMX SNX SUSHI CAKE DYDX CVX YFI MKR SKY INJ ORCA COW KMNO',
+    'Layer 1':'BTC ETH SOL BNB ADA AVAX NEAR DOT ATOM SUI APT LTC DOGE BCH TRX ICP ALGO XLM HBAR SEI TON FTM FIL XTZ ZEC DASH ETC',
+    'Layer 2':'ARB OP STRK MNT ZK IMX LINEA',
+    RWA:'ONDO PAXG XAUT SYRUP CFG'
+  }
   function screen(){
     const o=settings(),u=$('universe').value,q=$('query').value.trim().toLowerCase()
     const pool=base.lista.filter(a=>u.startsWith('l')?current().ids.includes(a.id):a.rank<=+u)
-    const found=pool.filter(a=>[a.nome,a.s,a.id].some(x=>x.toLowerCase().includes(q)))
+    const grupo=grupos[$('groupLab').value]?.split(' ')
+    const found=pool.filter(a=>(!grupo||grupo.includes(a.par))&&[a.nome,a.s,a.id].some(x=>x.toLowerCase().includes(q)))
     rows=found.map(a=>{
       const v=base.series[a.par]
       const padrao=o.fim===base.fim&&o.h===365&&o.m===2&&!o.separar&&!o.regime&&o.modo==='all'
@@ -114,7 +121,7 @@ function EstudosAtlas({$,fmt,pct,load}){
       }).join('')
     }
     const cols=heat?{rank:'Top',s:'Ativo',x2:'2×',x3:'3×',x4:'4×',x5:'5×',x10:'10×'}:
-      {rank:'Top',s:'Ativo',taxa:'Frequência',media:'Média',mediana:'Mediana',queda:'Queda média',pior:'Pior queda',n:'Janelas',consistencia:'Consistência',score:'Score ⓘ'}
+      {rank:'Top',s:'Ativo',taxa:'Frequência',media:'Média',mediana:'Mediana',queda:'Queda média',pior:'Pior queda',n:'Janelas',consistencia:'Consistência',score:'Score'}
     if(!Object.hasOwn(cols,key)){key=heat?'x2':'taxa';asc=false}
     const shown=M.ordenar(rows.filter(a=>a.n||$('showMissing').checked||q||u.startsWith('l')),key,asc)
     const headers=Object.entries(cols).map(([id,t])=>`<th><button data-sort="${id}" aria-pressed="${key===id}">${t} ${key===id?(asc?'↑':'↓'):'↕'}</button></th>`)
@@ -185,7 +192,11 @@ function EstudosAtlas({$,fmt,pct,load}){
     const metrics=[['Primeiro fechamento',(_,j)=>br(Math.max(inicio,series[j].ini))],
       ['Janelas completas',r=>r.n],['Atingiram '+fmt(o.m)+'× em até '+o.h+' d',r=>r.n?r.k+'/'+r.n+(r.n>=5?' · '+rate(r.taxa):''):'—'],
       ['Tempo médio até a meta',r=>days(r.media)],['Mediana até a meta',r=>days(r.mediana)],
-      ['Queda média até meta ou prazo',r=>rate(r.queda)],['Pior queda',r=>rate(r.pior)]]
+      ['Queda média até meta ou prazo',r=>rate(r.queda)],['Pior queda',r=>rate(r.pior)],
+      ['Volta média da mínima à entrada',(r,j)=>{
+        const a=M.recuperacao(series[j],r.casos,o.h)
+        return a.quedas?days(a.media)+' · '+a.n+'/'+a.quedas+' recuperadas':'—'
+      }]]
     target.innerHTML=`<div id="pairStage"><div class="spread"><h2>${symbols.join(' × ')}</h2>
       <div class="bar"><button id="pairFit">Ajustar</button><button id="pairFull">Tela cheia</button></div></div>
       <div id="pairPlot"></div><div id="pairLegend"></div></div>
@@ -219,11 +230,14 @@ function EstudosAtlas({$,fmt,pct,load}){
     if(!tab||!base||tab==='guide')return
     const o=settings()
     $('customBox').hidden=$('multiple').value!=='custom'
-    $('labDate').textContent=(base.reserva?'Cópia local · ':'')+'Fechamento UTC · '+br(o.fim)+
+    $('labDate').textContent=(cut!=null?'SIMULAÇÃO · ':'')+(base.reserva?'Cópia local · ':'')+'Fechamento UTC · '+br(o.fim)+
       (base.fim<Math.floor(Date.now()/M.dia)-1?' · Base desatualizada':'')
     $('labSource').textContent='Top 500 por capitalização · CoinGecko '+base.coleta.slice(0,10)+' · Binance spot USDT · '+Object.keys(base.series).length+' séries. Frequências históricas não garantem resultados futuros.'
     $('samplingNote').textContent=(o.separar?'Janelas separadas, sem dias em comum.':'A cada 30 dias. Os períodos podem se sobrepor.')+(o.modo==='sim'?' Mesmo regime BTC e proximidade no retorno e na distância do topo.':'')
-    if(!(o.m>=1.01&&o.m<=100)){target.textContent='Escolha um multiplicador entre 1,01 e 100.';return}
+    if(!(o.m>=1.01&&o.m<=100)||!(o.h>=1&&o.h<=1825)){
+      if(plot){plot.remove();plot=null}
+      target.textContent='Escolha um prazo válido e um multiplicador entre 1,01 e 100.';return
+    }
     if(tab==='compare')compare(o)
     else {
       screen()
@@ -231,7 +245,7 @@ function EstudosAtlas({$,fmt,pct,load}){
       selection()
     }
   }
-  const rules=['term','multiple','customM','sampling','trend','distinctLab','minYears','minCases','minRate','maxFall','rankingMode']
+  const rules=['term','multiple','customM','sampling','trend','distinctLab','minYears','minCases','minRate','maxFall','rankingMode','groupLab']
   $('rankApply').onclick=()=>{
     const t=$('rankCut').valueAsNumber/M.dia
     if(!base||!Number.isInteger(t)||!$('rankCut').checkValidity())return notice('Selecione uma data válida antes do último fechamento.')
@@ -244,18 +258,23 @@ function EstudosAtlas({$,fmt,pct,load}){
   }
   $('clearAdvanced').onclick=()=>{
     revealed=false
+    $('groupLab').value=''
     for(const id of ['minYears','minCases','minRate','maxFall'])$(id).value=$(id).defaultValue
     render()
   }
   function selectList(i){
     revealed=false
     active=i;menus('l'+i);$('query').value=''
-    if(current().rules)rules.forEach((id,k)=>{$(id)[$(id).type==='checkbox'?'checked':'value']=current().rules[k]})
+    if(Array.isArray(current().rules))rules.forEach((id,k)=>{
+      const el=$(id),v=current().rules[k]
+      if(el.type==='checkbox')el.checked=v===true
+      else if(typeof v==='string'&&(!el.options||[...el.options].some(x=>x.value===v)))el.value=v
+    })
     save();render()
   }
   function add(l){
     if(!validList(l)||lists.some(a=>a.nome.toLowerCase()===l.nome.toLowerCase()))return notice('Use um nome único de até 32 caracteres e até 500 IDs.')
-    lists.push({nome:l.nome,ids:[...new Set(l.ids)]});selectList(lists.length-1)
+    lists.push({nome:l.nome,ids:[...new Set(l.ids)],rules:l.rules});selectList(lists.length-1)
   }
   $('createList').onclick=()=>{add({nome:$('listName').value.trim(),ids:[]});$('listName').value=''}
   $('dropList').onclick=()=>{

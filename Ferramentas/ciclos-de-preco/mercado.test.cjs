@@ -25,6 +25,10 @@ test('score exige cinco casos, penaliza falhas e respeita o corte',()=>{
   assert.equal(M.analisar(v,new Map(),o).score,null)
   assert.ok(r.score>M.analisar(v,new Map(),{...opt,m:3}).score)
 })
+test('volta desde a pior mínima só inclui recuperações observadas',()=>{
+  const v=serie([100,60,110,100,80,90])
+  assert.deepEqual(M.recuperacao(v,[{t:0},{t:3}],2),{n:1,quedas:2,media:1})
+})
 test('revelação distingue atraso, acerto parcial e ausência de acompanhamento',()=>{
   const v=serie([50,100,80,200,90])
   assert.equal(M.revelar(v,{...o,fim:4}),null)
