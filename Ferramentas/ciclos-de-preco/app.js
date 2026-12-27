@@ -930,6 +930,10 @@
         "Maior sequência (dias)",
         "Início da sequência UTC",
         "Fim da sequência UTC",
+        "Filtro de chegada",
+        "Filtro BTC na entrada",
+        "Início da série UTC",
+        "Fonte das velas",
       ],
       ...study.visitas.map((v) => [
         sym + "/USDT",
@@ -955,6 +959,10 @@
         v.recorde,
         iso(data[v.inicioRecorde]),
         iso(data[v.inicioRecorde + v.recorde - 1]),
+        opts.lado || "Ambas",
+        opts.regime || "Todos",
+        iso(data[0]),
+        "Binance · 1d",
       ]),
     ];
     const a = document.createElement("a");
