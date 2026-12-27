@@ -2,11 +2,10 @@
   "use strict";
   const $ = (id) => document.getElementById(id),
     L = LightweightCharts;
-  const fmt = (n) =>
-    n.toLocaleString("pt-BR", {
-      maximumSignificantDigits: 8,
-      useGrouping: false,
-    });
+  const fmt = new Intl.NumberFormat("pt-BR", {
+    maximumSignificantDigits: 8,
+    useGrouping: false,
+  }).format;
   const iso = (v) => new Date(v.t).toISOString().slice(0, 10),
     dt = (v) => iso(v).split("-").reverse().join("/");
   const pct = (n) => (100 * n).toFixed(1).replace(".", ",") + "%";
