@@ -53,6 +53,13 @@ const Mercado = (() => {
       return (asc?1:-1)*(typeof x==='string'?x.localeCompare(y):x-y)||a.rank-b.rank
     })
   }
-  return {dia,regimes,analisar,ordenar,evento}
+  function revelar(v,o){
+    const i=o.fim-v.ini
+    if(i<0||i>=v.c.length-1)return null
+    const h=Math.min(o.h,v.c.length-1-i)
+    const r=evento(v,i,h,o.m)
+    return {...r,dias:h,completo:h===o.h,retorno:v.c[i+h]/v.c[i]-1}
+  }
+  return {dia,regimes,analisar,ordenar,evento,revelar}
 })()
 if(typeof module!=='undefined')module.exports=Mercado

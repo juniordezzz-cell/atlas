@@ -74,6 +74,12 @@
             <label>BTC na entrada<select id="trend"><option value="">Todos</option><option>Alta</option><option>Baixa</option><option>Transição</option></select></label>
             <label class="check"><input type="checkbox" id="distinctLab"> Sem sobreposição</label>
             <small id="samplingNote"></small>
+            <details id="rankClock"><summary>↶ Máquina do Tempo</summary>
+              <label>Fechamento UTC<input type="date" id="rankCut"></label>
+              <button id="rankApply">Simular</button>
+              <button id="rankToday">Presente</button>
+              <small>A composição e as posições do catálogo são atuais, inclusive nos cortes passados. Há viés de sobrevivência.</small>
+            </details>
             <div id="rankFilters">
               <hr><label>Universo<select id="universe"></select></label>
               <label>Pesquisar<input id="query" placeholder="Nome ou símbolo" type="search"></label>

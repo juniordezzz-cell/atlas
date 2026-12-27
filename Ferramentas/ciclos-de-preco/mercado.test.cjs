@@ -25,6 +25,15 @@ test('score exige cinco casos, penaliza falhas e respeita o corte',()=>{
   assert.equal(M.analisar(v,new Map(),o).score,null)
   assert.ok(r.score>M.analisar(v,new Map(),{...opt,m:3}).score)
 })
+test('revelação distingue atraso, acerto parcial e ausência de acompanhamento',()=>{
+  const v=serie([50,100,80,200,90])
+  assert.equal(M.revelar(v,{...o,fim:4}),null)
+  assert.equal(M.revelar(v,{...o,fim:1}).tempo,2)
+  const r=M.revelar(v,{...o,fim:2,h:4})
+  assert.equal(r.completo,false)
+  assert.equal(r.tempo,1)
+  assert.equal(r.dias,2)
+})
 test('médias ausentes ficam por último nos dois sentidos',()=>{
   for(const asc of [true,false])assert.equal(M.ordenar([{x:null},{x:1}],'x',asc)[0].x,1)
 })

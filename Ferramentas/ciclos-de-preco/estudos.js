@@ -9,7 +9,7 @@ function EstudosAtlas({$,fmt,pct,load}){
   const tiles=items=>'<div class="tiles">'+items.map(([a,b])=>`<div><small>${a}</small><b>${b}</b></div>`).join('')+'</div>'
   const notice=t=>$('labMessage').textContent=t
   let base,btc,tab='',pending,key='taxa',asc=false,rows=[]
-  let plot,selected=[]
+  let plot,selected=[],cut=null,revealed=false
   const store='atlas.ciclos.listas.v1'
   let lists=[{nome:'Favoritos',ids:[]}]
   function validList(l){
@@ -66,7 +66,7 @@ function EstudosAtlas({$,fmt,pct,load}){
   $('term').value='365'
   for(const op of $('multiple').options)if(op.value!=='custom'){op.value=op.text;op.text+='×'}
   function settings(){
-    return {fim:base.fim,m:$('multiple').value==='custom'?+$('customM').value:+$('multiple').value,h:+$('term').value,
+    return {fim:cut??base.fim,m:$('multiple').value==='custom'?+$('customM').value:+$('multiple').value,h:+$('term').value,
       modo:$('sampling').value,regime:$('trend').value,separar:$('distinctLab').checked}
   }
   async function catalog(){
@@ -82,6 +82,8 @@ function EstudosAtlas({$,fmt,pct,load}){
       b.reserva=true
     }
     base=b;btc=M.regimes(base,Ciclos)
+    $('rankCut').max=date(b.fim-1);$('rankCut').min=date(b.series.BTC.ini)
+    $('rankCut').value=date(b.fim-365)
     const options=b.lista.filter(a=>a.par&&b.series[a.par]).sort((a,b)=>a.s.localeCompare(b.s)).map(a=>option(a.s,a.s+' · '+a.nome)).join('')
     for(const id of ['coinA','coinB'])$(id).innerHTML=options
     $('coinA').value='PENDLE';$('coinB').value='UNI'
@@ -115,18 +117,42 @@ function EstudosAtlas({$,fmt,pct,load}){
       {rank:'Top',s:'Ativo',taxa:'Frequência',media:'Média',mediana:'Mediana',queda:'Queda média',pior:'Pior queda',n:'Janelas',consistencia:'Consistência',score:'Score ⓘ'}
     if(!Object.hasOwn(cols,key)){key=heat?'x2':'taxa';asc=false}
     const shown=M.ordenar(rows.filter(a=>a.n||$('showMissing').checked||q||u.startsWith('l')),key,asc)
-    const head=Object.entries(cols).map(([id,t])=>`<th><button data-sort="${id}" aria-pressed="${key===id}">${t} ${key===id?(asc?'↑':'↓'):'↕'}</button></th>`).join('')
+    const headers=Object.entries(cols).map(([id,t])=>`<th><button data-sort="${id}" aria-pressed="${key===id}">${t} ${key===id?(asc?'↑':'↓'):'↕'}</button></th>`)
+    if(revealed)headers.splice(2,0,'<th>Realizado · '+fmt(o.m)+'×</th>')
+    const head=headers.join('')
+    const outcomes=new Map()
+    if(revealed&&cut!=null)for(const a of shown)if(a.n)outcomes.set(a.s,M.revelar(base.series[a.par],o))
+    const resultCell=a=>{
+      const v=outcomes.get(a.s)
+      if(!revealed)return ''
+      if(!v)return '<td>—</td>'
+      return '<td>'+ (v.tempo?'Atingiu em '+v.tempo+' d':v.completo?'Não atingiu':'Em aberto')+
+        '<small> · '+rate(v.retorno)+' em '+v.dias+' d</small></td>'
+    }
     const body=shown.map(a=>`<tr>
       <td>${a.par&&base.series[a.par]?`<input type="checkbox" aria-label="Comparar ${a.s}" data-pair="${a.s}" ${selected.includes(a.s)?'checked':''}>`:''} ${a.rank}</td><td class="asset"><button data-star="${esc(a.id)}" class="fav" aria-label="Favoritar ${esc(a.s)}" aria-pressed="${current().ids.includes(a.id)}">${current().ids.includes(a.id)?'★':'☆'}</button>
       ${a.par&&base.series[a.par]?`<button class="link" data-open="${a.s}">${a.s} ↗</button>`:esc(a.s)}
       <small>${esc(a.nome)}${a.status?' · '+a.status:''}</small></td>
-      ${heat?(a.mapa||'<td colspan="5">—</td>'):`<td>${a.n?`<b>${a.k}/${a.n}</b>${a.n>=5?' · '+rate(a.taxa):''}`:'—'}</td>
+      ${resultCell(a)}${heat?(a.mapa||'<td colspan="5">—</td>'):`<td>${a.n?`<b>${a.k}/${a.n}</b>${a.n>=5?' · '+rate(a.taxa):''}`:'—'}</td>
       <td>${days(a.media)}</td><td>${days(a.mediana)}</td><td>${rate(a.queda)}</td><td>${rate(a.pior)}</td><td>${a.n??'—'}</td>
       <td>${rate(a.consistencia)}</td><td>${a.score==null?'—':fmt(+a.score.toFixed(1))}</td>`}</tr>`).join('')
     target.innerHTML=tiles([['Universo',pool.length],['Com janelas',valid.length],['Com 5 ou mais',valid.filter(a=>a.n>=5).length],['Objetivo',fmt(o.m)+'× · '+o.h+' d']])+
       `<div class="spread"><small>★ ${esc(current().nome)} · ${current().ids.length} ativos</small><small>Selecione o ativo para estudar sua faixa de ±10% no Histórico.</small></div>`+
+      (cut==null?'':replaySummary(valid,shown,outcomes,o))+
       (body?`<div class="scroll"><table><thead><tr>${head}</tr></thead><tbody>${body}</tbody></table></div>`:'<p>Sem resultados. Verifique os filtros, inclua ativos sem histórico ou adicione símbolos em Minhas listas.</p>')+
       '<small>Tempo apenas entre acertos. Queda até o alvo ou fim. Menos de cinco janelas mostram só a contagem. As entradas do ranking seguem calendário, não visitas à faixa.</small> <button data-help="score">Score experimental · metodologia</button>'
+  }
+  function replaySummary(valid,shown,outcomes,o){
+    const aviso=`<p class="gold">Corte em ${br(o.fim)} · Catálogo atual, com viés de sobrevivência. Só os preços até o corte entram na classificação.</p>`
+    if(!revealed)return aviso+'<button id="rankReveal">Revelar resultado</button>'
+    const contar=lista=>{
+      const fim=lista.map(a=>outcomes.get(a.s)).filter(r=>r?.completo)
+      return fim.length?fim.filter(r=>r.tempo).length+' / '+fim.length:'Em aberto'
+    }
+    const top=shown.filter(a=>a.n).slice(0,10)
+    return aviso+'<button id="rankReveal">Ocultar resultado</button>'+
+      tiles([['Acertos · primeiros '+top.length,contar(top)],['Acertos · todos os elegíveis',contar(valid)]])+
+      '<small>Ordem atual da tabela. A comparação usa apenas prazos completos após o corte. O retorno da linha é o do último fechamento observado dentro do prazo.</small>'
   }
   function selection(){
     $('comparePicked').textContent='Comparar · '+(selected.join(' × ')||'marque dois ativos')
@@ -206,15 +232,23 @@ function EstudosAtlas({$,fmt,pct,load}){
     }
   }
   const rules=['term','multiple','customM','sampling','trend','distinctLab','minYears','minCases','minRate','maxFall','rankingMode']
+  $('rankApply').onclick=()=>{
+    const t=$('rankCut').valueAsNumber/M.dia
+    if(!base||!Number.isInteger(t)||!$('rankCut').checkValidity())return notice('Selecione uma data válida antes do último fechamento.')
+    cut=t;revealed=false;notice('');render()
+  }
+  $('rankToday').onclick=()=>{cut=null;revealed=false;notice('');render()}
   $('saveRules').onclick=()=>{
     current().rules=rules.map(id=>$(id).type==='checkbox'?$(id).checked:$(id).value)
     save();notice('Critérios guardados em '+current().nome)
   }
   $('clearAdvanced').onclick=()=>{
+    revealed=false
     for(const id of ['minYears','minCases','minRate','maxFall'])$(id).value=$(id).defaultValue
     render()
   }
   function selectList(i){
+    revealed=false
     active=i;menus('l'+i);$('query').value=''
     if(current().rules)rules.forEach((id,k)=>{$(id)[$(id).type==='checkbox'?'checked':'value']=current().rules[k]})
     save();render()
@@ -254,6 +288,7 @@ function EstudosAtlas({$,fmt,pct,load}){
     e.target.value=''
   }
   target.onclick=e=>{
+    if(e.target.id==='rankReveal'){revealed=!revealed;render();return}
     if(e.target.dataset.pair){
       const s=e.target.dataset.pair
       if(e.target.checked&&selected.length===2){e.target.checked=false;notice('Desmarque um dos dois ativos antes de escolher outro.');return}
@@ -266,8 +301,9 @@ function EstudosAtlas({$,fmt,pct,load}){
     }
     const b=e.target.closest('button');if(!b)return
     const {sort,star,open}=b.dataset
-    if(sort){asc=key===sort?!asc:['rank','s','media','mediana'].includes(sort);key=sort;render()}
+    if(sort){revealed=false;asc=key===sort?!asc:['rank','s','media','mediana'].includes(sort);key=sort;render()}
     if(star){
+      revealed=false
       const ids=current().ids
       if(ids.includes(star))ids.splice(ids.indexOf(star),1)
       else if(ids.length<500)ids.push(star)
@@ -277,12 +313,15 @@ function EstudosAtlas({$,fmt,pct,load}){
     if(open){const o=settings();document.querySelector('[data-view=hist]').click();load(open,o);$('navigation').scrollIntoView()}
   }
   $('labConfig').addEventListener('input',e=>{
+    if(e.target.id==='rankCut')return
+    revealed=false
     if(['universe','listChoice','listName','symbolsList','importList'].includes(e.target.id))return
     notice('');render()
   })
   $('views').addEventListener('click',async e=>{
     const b=e.target.closest('button');if(!b)return
     tab=b.dataset.extra||''
+    revealed=false
     root.classList.toggle('labOpen',!!tab);$('lab').hidden=!tab
     $('guide').hidden=tab!=='guide'
     $('guide').nextElementSibling.hidden=tab==='guide'
