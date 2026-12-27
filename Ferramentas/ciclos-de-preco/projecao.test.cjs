@@ -7,6 +7,13 @@ const serie = (ps) =>
 const o = { min: 80, max: 100, gap: 1, mult: 2 };
 const cfg = { base: 90, perda: 0.3, h: 2, modo: "all", limiar: 0 };
 const sim = (d, c = {}) => P.analisar(d, C.estudar(d, o), o, { ...cfg, ...c });
+test("faixa realizada ignora corte, inclui fronteiras e limita ao período revelado", () => {
+  const faixas = Array.from({length:6}, (_, i) => [0, 80+i, 90+i, 100+i, 110+i]);
+  const real = serie([90,81,102,82,105]);
+  assert.deepEqual(P.avaliarFaixa(faixas,real), {dias:4, abaixo:1, dentro:2, acima:1});
+  assert.equal(P.avaliarFaixa([],real), null);
+  assert.equal(P.avaliarFaixa(faixas,real.slice(0,1)), null);
+});
 test("cursor distingue toque por fechamento e permanência com amostra fixa", () => {
   const d = serie([90,180,120,90,120,180,90,110,120,90,180]);
   const r = sim(d, {base:180});
