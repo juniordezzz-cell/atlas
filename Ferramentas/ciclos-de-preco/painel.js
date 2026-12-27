@@ -144,15 +144,29 @@ function PainelCiclos({ $, fmt, pct, dt, iso, num, metric, update, recortar }) {
     $("machine").disabled = total < 2;
     $("clockbox").hidden = true;
     $("machine").setAttribute("aria-expanded", false);
-    $("clockNote").textContent = "";
-    $("reveal").disabled = true;
     if (total > 1) {
       $("cut").min = iso(d[0]);
       $("cut").max = iso(d.at(-2));
       $("cut").value = iso(d[Math.max(0, total - 366)]);
     }
+    atualizarRelogio();
     reset();
   }
+  function atualizarRelogio() {
+    const ativo = corte < total;
+    const data = Date.parse($("cut").min) + (corte - 1) * dia;
+    const pendente = ativo && $("cut").valueAsNumber !== data;
+    $("reveal").disabled = !ativo || (pendente && !revelado);
+    $("reveal").textContent = revelado ? "Ocultar resultado" : "Revelar resultado";
+    const estado = ativo
+      ? "Corte em " + dt({ t: data }) + (revelado ? " · Resultado visível" : " · Futuro oculto")
+      : "Estudo no presente";
+    const aviso = !$("cut").validity.valid
+      ? "Escolha uma data válida."
+      : pendente || !ativo ? "Simular aplica a data e redefine a faixa para ±10%." : "";
+    $("clockNote").textContent = estado + (aviso ? " · " + aviso : "");
+  }
+  $("cut").oninput = atualizarRelogio;
   $("machine").onclick = () => {
     if (corte < total) {
       $("cut").focus();
@@ -172,12 +186,7 @@ function PainelCiclos({ $, fmt, pct, dt, iso, num, metric, update, recortar }) {
     if (corte === total) presente = guardarPresente();
     corte = n;
     revelado = false;
-    $("reveal").disabled = false;
-    $("reveal").textContent = "Revelar resultado";
-    $("clockNote").textContent =
-      "Corte em " +
-      $("cut").value.split("-").reverse().join("/") +
-      " · Futuro oculto · Faixa de ±10% no corte";
+    atualizarRelogio();
     aba = "proj";
     // Descartar preços específicos do presente, mantendo o prazo em dias.
     if ($("targetMode").value === "price" || !$("gain").checkValidity() || !num("gain"))
@@ -196,8 +205,7 @@ function PainelCiclos({ $, fmt, pct, dt, iso, num, metric, update, recortar }) {
     revelado = false;
     $("clockbox").hidden = true;
     $("machine").setAttribute("aria-expanded", false);
-    $("clockNote").textContent = "";
-    $("reveal").disabled = true;
+    atualizarRelogio();
     if (!presente) return;
     h = presente.h;
     campos.forEach((id, i) => { $(id).value = presente.valores[i]; });
@@ -209,13 +217,7 @@ function PainelCiclos({ $, fmt, pct, dt, iso, num, metric, update, recortar }) {
   };
   $("reveal").onclick = () => {
     revelado = !revelado;
-    $("reveal").textContent = revelado
-      ? "Ocultar resultado"
-      : "Revelar resultado";
-    $("clockNote").textContent =
-      "Corte em " +
-      dt({ t: Date.parse($("cut").min) + (corte - 1) * dia }) +
-      (revelado ? " · Resultado visível" : " · Futuro oculto");
+    atualizarRelogio();
     mudar("proj");
   };
   function render(d, estudo, o, original) {

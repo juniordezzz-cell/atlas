@@ -399,6 +399,7 @@
           return;
         }
         $("cut").value = iso(candle);
+        $("cut").dispatchEvent(new Event("input"));
         pick(false);
         $("hint").textContent = "Data selecionada · " + dt(candle) + ". Clique em Simular para aplicar.";
         $("clockbox").scrollIntoView({block:"center"});
