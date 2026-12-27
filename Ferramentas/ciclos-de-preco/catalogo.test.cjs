@@ -1,13 +1,17 @@
 const test=require('node:test'),assert=require('node:assert/strict')
 const {catalogar}=require('./atualizar.cjs')
 test('catálogo não associa siglas homônimas e rejeita páginas repetidas',()=>{
-  const itens=Array.from({length:500},(_,i)=>({market_cap_rank:i+1,name:'Token',symbol:'uni',id:'item-'+i}))
+  const itens=Array.from({length:500},(_,i)=>({market_cap:500-i,market_cap_rank:i+1,name:'Token',symbol:'uni',id:'item-'+i}))
   itens[0].id='uniswap'
   const a=catalogar(itens)
   assert.equal(a[0].par,'UNI')
   assert.equal(a[1].par,null)
   assert.throws(()=>catalogar(itens.slice(1)))
   assert.throws(()=>catalogar([...itens.slice(0,499),itens[0]]))
+  itens[1].market_cap_rank=1
+  assert.equal(catalogar(itens)[1].rank,2)
+  itens[1].market_cap=null
+  assert.throws(()=>catalogar(itens))
 })
 test('base publicada tem 500 posições e fechamentos diários válidos até o corte',()=>{
   const b=require('./mercado.json')
