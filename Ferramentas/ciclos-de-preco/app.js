@@ -31,6 +31,7 @@
     iso,
     num,
     metric,
+    visitaAtual,
     update,
     recortar,
   });
@@ -528,6 +529,20 @@
     update();
     linhasIntervalos.querySelector('[aria-pressed="true"]')?.focus({preventScroll:true});
   };
+  function visitaAtual(d, estudo) {
+    const v = estudo.atual;
+    if (!v) return metric("Visita atual", "Fora da faixa");
+    const candles = d.length - v.i;
+    return '<details class="currentVisit"><summary>Visita atual · ' + (candles - 1) +
+      ' d desde a entrada</summary>' +
+      metric("Entrada", dt(d[v.i])) +
+      metric("Fecharam na faixa", v.dias + " de " + candles) +
+      metric("Fecharam fora", candles - v.dias) +
+      metric("Sequência atual", v.seguidos + " d") +
+      "<small>A entrada conta como primeiro fechamento e dia zero da espera." +
+      (estudo.visitas.includes(v) ? "" : " Esta visita está fora dos filtros de entrada.") +
+      "</small></details>";
+  }
   function render() {
     compararIntervalos();
     renderRestante();
@@ -550,10 +565,7 @@
       fmt(opts.mult) +
       "× até o corte</small>" +
       metric("Em aberto", r.visitas.length - r.atingiram) +
-      metric(
-        "Visita atual",
-        r.atual ? dias(data.length - 1 - r.atual.i) : "Fora da faixa",
-      ) +
+      visitaAtual(data, r) +
       "<h3>Alvos atingidos</h3>" +
       metric("Espera média", dias(r.media)) +
       metric(
