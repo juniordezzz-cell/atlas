@@ -725,13 +725,15 @@
     try {
       const fetchDaily = async (name) =>
         Ciclos.fechadas((await AtlasDados.velasLongas(name, "1d", 0)).velas);
-      const [prices, indice] = await Promise.all([
-        fetchDaily(s),
-        AtlasDados.medoGanancia().catch(() => null),
-      ]);
+      const indicePendente = AtlasDados.medoGanancia().catch(() => null);
+      // A Binance compartilha a pausa por falha entre pares. Priorize o
+      // ativo e só então carregue BTC, sem aguardar a fonte de sentimento.
+      const prices = await fetchDaily(s);
       if (token !== request) return;
-      const btc =
-        s === "BTC" ? prices : await fetchDaily("BTC").catch(() => []);
+      const [indice, btc] = await Promise.all([
+        indicePendente,
+        s === "BTC" ? prices : fetchDaily("BTC").catch(() => []),
+      ]);
       if (token !== request) return;
       const map = Ciclos.regimes(btc);
       const sentimentos = new Map(
