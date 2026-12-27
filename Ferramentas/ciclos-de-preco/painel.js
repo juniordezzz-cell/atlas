@@ -900,7 +900,12 @@ function PainelCiclos({ $, fmt, pct, dt, iso, num, metric, update, recortar }) {
         "middle",
       );
     box.innerHTML =
-      '<div class="spread"><small>USDT · Escala logarítmica</small><div class="bar"><button id="less">−</button><button id="more">+</button><button id="full">⛶</button></div></div><svg role="img" aria-label="Histórico e trajetórias a partir do corte" viewBox="0 0 ' +
+      '<div class="spread"><small>USDT · Escala logarítmica</small><div class="bar">' +
+      '<button id="less" aria-label="Reduzir zoom" title="Mostrar mais histórico">−</button>' +
+      '<button id="more" aria-label="Aumentar zoom" title="Mostrar menos histórico">+</button>' +
+      '<button id="resetZoom">Restaurar zoom</button>' +
+      '<button id="full" aria-label="Alternar tela cheia" title="Alternar tela cheia">⛶</button></div></div>' +
+      '<svg role="img" aria-label="Histórico e trajetórias a partir do corte" viewBox="0 0 ' +
       w +
       " " +
       height +
@@ -1009,15 +1014,19 @@ function PainelCiclos({ $, fmt, pct, dt, iso, num, metric, update, recortar }) {
           ),
         ),
       );
-    function ampliar(f) {
-      zoom = Math.min(5, Math.max(0.12, zoom * f));
+    function ajustarZoom(novo) {
+      const foco = box.contains(document.activeElement) ? document.activeElement.id : "";
+      zoom = Math.min(5, Math.max(0.12, novo));
       grafico();
+      if (foco) $(foco)?.focus({ preventScroll: true });
     }
-    $("less").onclick = () => ampliar(1.45);
-    $("more").onclick = () => ampliar(0.7);
+    $("less").onclick = () => ajustarZoom(zoom * 1.45);
+    $("more").onclick = () => ajustarZoom(zoom * 0.7);
+    $("resetZoom").onclick = () => ajustarZoom(1);
     svg.onwheel = (e) => {
+      if (e.ctrlKey || e.metaKey || !e.deltaY) return;
       e.preventDefault();
-      ampliar(e.deltaY > 0 ? 1.2 : 0.83);
+      ajustarZoom(zoom * (e.deltaY > 0 ? 1.2 : 0.83));
     };
     $("full").onclick = () =>
       document.fullscreenElement
