@@ -183,3 +183,10 @@ test("compara limiares, incluindo quedas exatas e recuperação no prazo", () =>
     assert.equal(a.alvo+a.recuperou,2);
   }
 });
+test("um alvo fixo usa o fechamento do corte para medir a alta necessária", () => {
+  const d = serie([90, 180, 120, 95]);
+  const r = sim(d, {base: 94, alvoFixo: 188.5});
+  assert.equal(r.alvo, 188.5);
+  assert.equal(r.m, 188.5/95);
+  assert.equal(r.atingiram, 1);
+});

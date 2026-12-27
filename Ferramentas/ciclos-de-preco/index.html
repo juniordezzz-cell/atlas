@@ -85,7 +85,13 @@
             <button id="near">Preço ±10%</button
             ><button id="pick" aria-pressed="false">No gráfico</button>
           </div>
-          <label
+          <label id="targetModeField" hidden>Definir alvo por
+            <select id="targetMode"><option value="gain">Valorização (%)</option><option value="price">Preço em USDT</option></select>
+          </label>
+          <label id="targetPriceField" hidden>Preço-alvo · USDT
+            <input id="targetPrice" inputmode="decimal" placeholder="Ex. 188,50" autocomplete="off">
+          </label>
+          <label id="gainField"
             >Valorização alvo (%)<input
               type="number"
               min="0.01"
@@ -279,6 +285,9 @@
       <details id="method" hidden>
         <summary>Como o projetor calcula os cenários</summary>
         <p>
+          Ao definir o preço-alvo em USDT, a meta fica fixa ao mudar o preço de
+          referência. A alta necessária sempre parte do fechamento no corte.
+          A aba Histórico mantém sua meta percentual.
           O gráfico parte do último fechamento visível. A referência escolhida
           define o preço-alvo. Cada trajetória aplica os retornos diários
           acumulados de uma visita anterior ao fechamento do corte. Horizonte em
@@ -370,9 +379,9 @@
     <script src="../../core/atlas-dados.js?v=2"></script>
     <script src="../../assets/vendor/lightweight-charts-4.2.0/lightweight-charts.standalone.production.js"></script>
     <script src="motor.js?v=7"></script>
-    <script src="projecao.js?v=5"></script>
-    <script src="painel.js?v=5"></script>
-    <script src="app.js?v=7"></script>
+    <script src="projecao.js?v=6"></script>
+    <script src="painel.js?v=6"></script>
+    <script src="app.js?v=8"></script>
     <script src="../../core/ui/atlas-shell.js"></script>
   </body>
 </html>
