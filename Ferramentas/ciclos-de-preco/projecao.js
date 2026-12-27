@@ -1,6 +1,10 @@
 const Projecao = (() => {
   const media = (a) =>
     a.length ? a.reduce((s, v) => s + v, 0) / a.length : null;
+  function tempoAteAlvo(completos) {
+    const dias = completos.filter(a => a.hit).map(a => a.tempo);
+    return { n: dias.length, media: media(dias), mediana: quantil(dias, 0.5) };
+  }
   function quantil(a, p) {
     return interpolar([...a].sort((a, b) => a - b), p);
   }
@@ -276,6 +280,7 @@ const Projecao = (() => {
     };
   }
   return {
+    tempoAteAlvo,
     compararErros,
     porQueda,
     media,

@@ -7,6 +7,12 @@ const serie = (ps) =>
 const o = { min: 80, max: 100, gap: 1, mult: 2 };
 const cfg = { base: 90, perda: 0.3, h: 2, modo: "all", limiar: 0 };
 const sim = (d, c = {}) => P.analisar(d, C.estudar(d, o), o, { ...cfg, ...c });
+test("tempo até o alvo exclui insucessos e acertos em janelas incompletas", () => {
+  const r = sim(serie([90,180,120,90,120,180,90,110,120,90,180]), { base: 180 });
+  assert.equal(r.lista.filter(a => a.hit).length, 3);
+  assert.deepEqual(P.tempoAteAlvo(r.completos), { n: 2, media: 1.5, mediana: 1.5 });
+  assert.deepEqual(P.tempoAteAlvo([{hit:false,tempo:2}]), { n: 0, media: null, mediana: null });
+});
 test("Kaplan–Meier inclui censura e processa empates antes da saída", () => {
   const a = P.km([
     { tempo: 2, hit: false },
