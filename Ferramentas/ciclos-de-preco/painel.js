@@ -299,6 +299,7 @@ function PainelCiclos({ $, fmt, pct, dt, iso, num, metric, update, recortar }) {
     const real = revelado ? original.slice(corte - 1, corte + h) : [];
     ultima = { d, r, real };
     const n = r.completos.length;
+    const tempos = P.tempoAteAlvo(r.completos);
     const proporcao = (k) =>
       n ? k + "/" + n + (n >= 5 ? " · " + pct(k / n) : "") : "—";
     const metricas =
@@ -330,7 +331,14 @@ function PainelCiclos({ $, fmt, pct, dt, iso, num, metric, update, recortar }) {
         (n>=5 ? "<small>Wilson 95% · "+pct(lo)+" a "+pct(hi)+"</small>" : "")
       ).join("") +
       '<p>Períodos separados ainda podem compartilhar o mesmo ciclo de mercado. Os intervalos são aproximados.</p>' +
-      "</div><div><h3>Quando atingiu o alvo</h3>" +
+      "</div><div><h3>Tempo até o primeiro acerto</h3>" +
+      (tempos.n
+        ? metric("Média", espera(tempos.media)) +
+          metric("Mediana", espera(tempos.mediana)) +
+          "<small>Só os acertos em janelas completas · " + tempos.n + " de " + n +
+          ". O tempo começa na data de comparação.</small>"
+        : "<small>" + (n ? "Nenhum acerto no prazo." : "Sem janelas completas.") + "</small>") +
+      "<h3>Datas estimadas até o alvo</h3>" +
       r.datas
         .map((t, i) =>
           metric(["25%", "50%", "75%"][i], t === null ? "—" : dtN(hoje, t)),
