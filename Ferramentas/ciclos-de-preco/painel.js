@@ -1,4 +1,4 @@
-function PainelCiclos({ $, fmt, pct, dt, iso, num, metric, update, recortar }) {
+function PainelCiclos({ $, fmt, pct, dt, iso, num, metric, visitaAtual, update, recortar }) {
   const P = Projecao,
     dia = Ciclos.dia;
   let aba = "hist",
@@ -306,7 +306,7 @@ function PainelCiclos({ $, fmt, pct, dt, iso, num, metric, update, recortar }) {
       metric("Referência", valor(base)) +
       metric("Alta necessária", pct(r.m - 1)) +
       metric("Horizonte", h + " d") +
-      metric("Visita atual", estudo.atual ? espera(r.idade) : "Fora da faixa");
+      visitaAtual(d, estudo);
     $("summary").innerHTML =
       '<div><strong class="gold">' +
       fmt(r.alvo) +
