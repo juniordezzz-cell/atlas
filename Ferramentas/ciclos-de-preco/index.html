@@ -9,6 +9,7 @@
     <link rel="stylesheet" href="../../core/ui/atlas-shell.css" />
     <link rel="stylesheet" href="../_comum/ferramenta.css?v=1" />
     <link rel="stylesheet" href="estilo.css?v=4" />
+    <link rel="stylesheet" href="estudos.css?v=1" />
     <script src="../../core/atlas-auth.js"></script>
     <script src="../../core/atlas-secure.js"></script>
     <link rel="stylesheet" href="../../core/ui/atlas-cenario.css?v=5" />
@@ -41,8 +42,49 @@
           <button data-view="proj">Projeção</button>
           <button data-view="sim">Semelhantes</button>
           <button data-view="risk">Probabilidade e risco</button>
+          <button data-extra="rank">Ranking</button>
         </nav>
         <button id="machine" aria-expanded="false">↶ Máquina do Tempo</button>
+      </div>
+      <div id="lab" hidden>
+        <div class="labGrid">
+          <aside id="labConfig">
+            <h2>Critérios</h2>
+            <label>Objetivo<select id="multiple">
+              <option>2</option><option>3</option><option>4</option><option>5</option><option>10</option>
+              <option value="custom">Personalizado</option>
+            </select></label>
+            <label hidden id="customBox">Multiplicador<input id="customM" type="number" min="1.01" max="100" step="any" value="2.5"></label>
+            <label>Prazo em dias<select id="term"></select></label>
+            <label>Entradas<select id="sampling">
+              <option value="all">A cada 30 dias</option><option value="sim">Cenário semelhante</option>
+            </select></label>
+            <label>BTC na entrada<select id="trend"><option value="">Todos</option><option>Alta</option><option>Baixa</option><option>Transição</option></select></label>
+            <label class="check"><input type="checkbox" id="distinctLab"> Sem sobreposição</label>
+            <small id="samplingNote"></small>
+            <div id="rankFilters">
+              <hr><label>Universo<select id="universe"></select></label>
+              <label>Pesquisar<input id="query" placeholder="Nome ou símbolo" type="search"></label>
+              <label class="check"><input type="checkbox" id="showMissing"> Incluir sem histórico</label>
+              <details id="lists"><summary>Minhas listas</summary>
+                <label>Editar lista<select id="listChoice"></select></label>
+                <label>Nova lista<input id="listName" maxlength="32" placeholder="Ex. DeFi"></label>
+                <div class="bar"><button id="createList">Criar</button><button id="dropList">Excluir</button></div>
+                <label>Adicionar símbolos ou IDs<input id="symbolsList" placeholder="UNI, PENDLE, SOL"></label>
+                <button id="addList">Adicionar</button>
+                <button id="exportList">Exportar JSON</button>
+                <label>Importar lista<input type="file" id="importList" accept=".json"></label>
+                <small>Listas salvas neste navegador. Use a estrela da tabela para editar a lista selecionada.</small>
+              </details>
+            </div>
+          </aside>
+          <section id="labBody">
+            <div class="spread"><h2 id="labTitle">Ranking histórico</h2><small id="labDate"></small></div>
+            <div id="labMessage" role="status"></div>
+            <div id="labContent"></div>
+            <small id="labSource"></small>
+          </section>
+        </div>
       </div>
       <div id="clockbox" hidden>
         <label>Simular até <input type="date" required id="cut" /></label>
@@ -395,8 +437,10 @@
     <script src="../../assets/vendor/lightweight-charts-4.2.0/lightweight-charts.standalone.production.js"></script>
     <script src="motor.js?v=12"></script>
     <script src="projecao.js?v=18"></script>
-    <script src="painel.js?v=28"></script>
-    <script src="app.js?v=23"></script>
+    <script src="painel.js?v=29"></script>
+    <script src="mercado.js?v=1"></script>
+    <script src="estudos.js?v=1"></script>
+    <script src="app.js?v=24"></script>
     <script src="../../core/ui/atlas-shell.js"></script>
   </body>
 </html>

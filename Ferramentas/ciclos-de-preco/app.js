@@ -794,7 +794,7 @@
     $("search").append(el);
   }
   $("pair").textContent = "Histórico diário";
-  async function load(raw) {
+  async function load(raw, estudoLab) {
     const s = raw
       .trim()
       .toUpperCase()
@@ -851,6 +851,20 @@
     $("pair").textContent = s + "/USDT";
     painel.iniciar(original);
     recortar(original.length);
+    if (estudoLab) {
+      const {m,h,regime,fim} = estudoLab;
+      if (fim * Ciclos.dia < original.at(-1).t && fim * Ciclos.dia >= original[0].t) {
+        $("machine").click();
+        $("cut").value = iso({t:fim*Ciclos.dia});
+        $("applyCut").click();
+      }
+      document.querySelector('[data-view="hist"]').click();
+      near();
+      $("gain").value = +((m-1)*100).toFixed(8);
+      $("reg").value = regime;
+      painel.configurar(h);
+      update();
+    }
   }
   function recortar(n, modo) {
     data = original.slice(0, n);
@@ -984,4 +998,5 @@
     setTimeout(() => URL.revokeObjectURL(a.href), 5000);
   };
   load("AAVE");
+  EstudosAtlas({$,fmt,pct,load});
 })();
