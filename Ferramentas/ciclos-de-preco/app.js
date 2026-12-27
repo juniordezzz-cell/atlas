@@ -461,6 +461,28 @@
     "<p id='criteria'></p>" +
     '<div class="scroll"><table><thead><tr><th>Dias fora</th><th>Visitas filtradas</th><th>Mediana dos acertos</th><th>180 d</th><th>365 d</th><th>730 d</th><th>1095 d</th></tr></thead><tbody></tbody></table></div>';
   document.querySelector(".cp .history").append(sensibilidade);
+  const anual = document.createElement("details");
+  anual.id = "annual";
+  anual.hidden = true;
+  anual.innerHTML = "<summary>Acertos por ano de entrada</summary><div></div>";
+  sensibilidade.after(anual);
+  function mostrarAnos() {
+    anual.hidden = !study?.visitas.length;
+    if (anual.hidden || !anual.open) {
+      anual.lastElementChild.replaceChildren();
+      return;
+    }
+    const linhas = Ciclos.porAno(data, study.visitas).map(({ano,n,prazos}) =>
+      "<tr><td>" + ano + "</td><td>" + n + "</td>" +
+      prazos.map(p => "<td>" + (p.n ? p.acertos + "/" + p.n : "—") + "</td>").join("") + "</tr>"
+    );
+    anual.lastElementChild.innerHTML =
+      "<p>Acertos sobre visitas com prazo completo. O ano é o da entrada em UTC, mesmo quando o alvo veio depois. Traço indica que nenhuma visita completou o prazo.</p>" +
+      '<div class="scroll"><table><thead><tr><th>Ano</th><th>Visitas</th>' +
+      study.prazos.map(p => "<th>" + p.h + " d</th>").join("") +
+      "</tr></thead><tbody>" + linhas.join("") + "</tbody></table></div>";
+  }
+  anual.ontoggle = mostrarAnos;
   const restante = document.createElement("details");
   restante.id = "remaining";
   document.querySelector(".cp .history").prepend(restante);
@@ -555,6 +577,7 @@
       "</small></details>";
   }
   function render() {
+    mostrarAnos();
     compararIntervalos();
     renderRestante();
     const r = study;
@@ -666,6 +689,7 @@
   };
   function clear() {
     study = null;
+    mostrarAnos();
     mostrarExtremos();
     restante.hidden = true;
     linhasIntervalos.innerHTML = "";

@@ -31,6 +31,14 @@ test("extremos visíveis usam pavios, primeira ocorrência e fechamentos das pon
   assert.equal(r.baixa,d[2]);
   assert.equal(r.variacao,120/100-1);
 });
+test("ano da visita usa entrada UTC e respeita prazos incompletos", () => {
+  const d = dados([90,180,...Array(180).fill(120),90,180]);
+  d.forEach(v=>{v.t+=Date.UTC(2023,11,31)});
+  const r = C.estudar(d,{min:80,max:100,gap:2,mult:2});
+  const anos = C.porAno(d,r.visitas);
+  assert.deepEqual(anos.map(a=>[a.ano,a.n,a.prazos[0].acertos,a.prazos[0].n]),
+    [[2023,1,1,1],[2024,1,0,0]]);
+});
 test("reentrada usa fechamentos consecutivos fora antes dos filtros de entrada", () => {
   assert.equal(calc([79,101]).reentrada,null);
   assert.equal(calc([90]).reentrada,null);

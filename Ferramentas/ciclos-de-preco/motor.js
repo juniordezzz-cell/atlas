@@ -74,6 +74,27 @@ const Ciclos = (() => {
     }
     return { n: maior, de: dias[fim-maior+1], ate: dias[fim], datas: new Set(dias).size };
   }
+  function porAno(d, visitas) {
+    const anos = new Map();
+    for (const v of visitas) {
+      const ano = new Date(d[v.i].t).getUTCFullYear();
+      if (!anos.has(ano)) anos.set(ano, []);
+      anos.get(ano).push(v);
+    }
+    return Array.from(anos, ([ano, grupo]) => ({
+      ano, n: grupo.length, prazos: porPrazo(grupo, d.length),
+    }));
+  }
+  function porPrazo(visitas, tamanho) {
+    return [180, 365, 730, 1095].map((h) => {
+      const validas = visitas.filter((v) => v.i + h < tamanho);
+      return {
+        h,
+        n: validas.length,
+        acertos: validas.filter((v) => v.j !== null && v.espera <= h).length,
+      };
+    });
+  }
   function estudar(d, { min, max, gap, mult, lado, regime }) {
     if (!(
       min > 0 &&
@@ -132,14 +153,7 @@ const Ciclos = (() => {
       v.espera = (v.j ?? d.length - 1) - v.i;
       v.queda = fundo / v.preco - 1;
     }
-    const prazos = [180, 365, 730, 1095].map((h) => {
-      const validas = visitas.filter((v) => v.i + h < d.length);
-      return {
-        h,
-        n: validas.length,
-        acertos: validas.filter((v) => v.j !== null && v.espera <= h).length,
-      };
-    });
+    const prazos = porPrazo(visitas, d.length);
     const tempos = visitas
       .filter((v) => v.j !== null)
       .map((v) => v.espera)
@@ -187,6 +201,6 @@ const Ciclos = (() => {
     });
     return {idade, atingiu, casos, prazos};
   }
-  return { dia, fechadas, regimes, estudar, restante, concentracao, extremos, HistoricoInvalido };
+  return { dia, fechadas, regimes, estudar, restante, concentracao, extremos, porAno, HistoricoInvalido };
 })();
 if (typeof module !== "undefined") module.exports = Ciclos;
