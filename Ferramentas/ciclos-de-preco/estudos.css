@@ -26,6 +26,14 @@
 #lab .asset small{display:block}
 #lab .fav{color:var(--amber)}
 #lab #labBody{min-width:0}
+#lab #pairFilters{display:grid;gap:12px}
+#lab #pairPlot{height:clamp(300px,39vh,510px);margin:10px 0}
+#lab #pairStage:fullscreen{background:#09111e;padding:20px;overflow:auto}
+#lab #pairStage:fullscreen #pairPlot{height:78vh}
+#lab #pairLegend{font-variant-numeric:tabular-nums;min-height:24px}
+#lab #comparePicked{float:right}
+#lab button:disabled{opacity:.55}
+#lab #pairFilters{grid-column:1/-1}
 @media(max-width:850px){
   #lab .labGrid{grid-template-columns:minmax(0,1fr)}
   #lab aside,#lab #rankFilters{grid-template-columns:repeat(2,minmax(0,1fr))}

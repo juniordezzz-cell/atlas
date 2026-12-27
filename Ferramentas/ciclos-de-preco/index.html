@@ -42,6 +42,7 @@
           <button data-view="proj">Projeção</button>
           <button data-view="sim">Semelhantes</button>
           <button data-view="risk">Probabilidade e risco</button>
+          <button data-extra="compare">Comparar</button>
           <button data-extra="rank">Ranking</button>
         </nav>
         <button id="machine" aria-expanded="false">↶ Máquina do Tempo</button>
@@ -50,6 +51,12 @@
         <div class="labGrid">
           <aside id="labConfig">
             <h2>Critérios</h2>
+            <div id="pairFilters" hidden>
+              <label>Ativo A<select id="coinA"></select></label>
+              <label>Ativo B<select id="coinB"></select></label>
+              <label>Período<select id="shared"><option value="common">Em comum</option><option value="full">Histórico de cada ativo</option></select></label>
+              <label>Gráfico<select id="chartType"><option value="return">Retorno percentual</option><option value="base">Base 100</option><option value="projection">Projeção mediana</option><option value="loss">Queda desde o topo</option></select></label>
+            </div>
             <label>Objetivo<select id="multiple">
               <option>2</option><option>3</option><option>4</option><option>5</option><option>10</option>
               <option value="custom">Personalizado</option>
