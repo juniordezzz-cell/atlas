@@ -25,6 +25,7 @@ function EstudosAtlas({$,fmt,pct,load}){
   function setupGuide(){
     const topics=[
       ['intro','Por onde começar','Escolha o prazo e a meta no Ranking. Confira o número de janelas antes de ordenar pelo tempo médio. Marque dois ativos, abra Comparar e clique na sigla para investigar a faixa no Histórico.'],
+      ['score','Score experimental','De 0 a 100 pontos, disponível com cinco janelas. Soma 35 × frequência, 25 × fração do prazo poupada em média nos acertos (zero sem acertos), 20 × parcela preservada na queda média, 10 × consistência × frequência e 10 × qualidade. Consistência é um menos a diferença absoluta das taxas nas duas metades cronológicas. Qualidade chega ao máximo em dez janelas, descontando sobreposição pelo fator mínimo entre 1 e 30 / (prazo + 1). O score não é uma probabilidade. Os filtros do mapa usam a meta principal.'],
       ['hist','Histórico e faixa','Um toque ocorre quando o intervalo da mínima à máxima cruza a faixa. A visita começa no primeiro fechamento dentro dela. Se o intervalo for 30, uma nova visita exige pelo menos 30 fechamentos seguidos fora. A entrada é o dia zero. O zoom altera apenas a leitura do trecho visível.'],
       ['proj','Projeção e alvo','Escolha um percentual ou um preço em USDT. Cada trajetória histórica é reescalada ao fechamento do corte. A mediana diária é o centro das trajetórias. A faixa P25–P75 cobre a metade central dos preços históricos. Ela exige cinco janelas completas. P10–P90 exige dez.'],
       ['sim','Semelhantes','A aba compara visitas na mesma idade. A nota agrega preço, distância do topo, BTC, retorno, permanência, sentimento, volatilidade e volume. Cobertura mede o peso dos fatores disponíveis. Clique em uma data para conferir o cálculo. Uma nota alta não mede a chance de lucro.'],
@@ -92,24 +93,40 @@ function EstudosAtlas({$,fmt,pct,load}){
     rows=found.map(a=>{
       const v=base.series[a.par]
       const padrao=o.fim===base.fim&&o.h===365&&o.m===2&&!o.separar&&!o.regime&&o.modo==='all'
-      const result=(padrao&&base.padrao?.[a.par])||M.analisar(v,btc,o)
+      const pronto=padrao&&base.padrao?.[a.par]
+      const result=pronto&&'score' in pronto?pronto:M.analisar(v,btc,o)
       const status=!a.par?'Sem par validado':!result?'Sem série no corte':!result.n?'Sem janelas elegíveis':result.n<5?'Amostra pequena':''
       return {...a,...result,status}
     })
+    const heat=$('rankingMode').value==='heat',metas=[2,3,4,5,10]
+    const filtro=a=>(o.fim-(base.series[a.par]?.ini??o.fim))>=365*+$('minYears').value&&
+      (a.n||0)>=+$('minCases').value&&(a.taxa||0)*100>=+$('minRate').value&&
+      -(a.queda||0)*100<=+$('maxFall').value
+    rows=rows.filter(filtro)
     const valid=rows.filter(a=>a.n)
+    if(heat)for(const a of valid){
+      a.mapa=metas.map(m=>{
+        const r=m===o.m?a:M.analisar(base.series[a.par],btc,{...o,m})
+        a['x'+m]=r.taxa
+        return '<td style="background:rgba(54,174,149,'+(0.03+r.taxa*.48)+')">'+r.k+'/'+r.n+(r.n>=5?' · '+rate(r.taxa):'')+'</td>'
+      }).join('')
+    }
+    const cols=heat?{rank:'Top',s:'Ativo',x2:'2×',x3:'3×',x4:'4×',x5:'5×',x10:'10×'}:
+      {rank:'Top',s:'Ativo',taxa:'Frequência',media:'Média',mediana:'Mediana',queda:'Queda média',pior:'Pior queda',n:'Janelas',consistencia:'Consistência',score:'Score ⓘ'}
+    if(!Object.hasOwn(cols,key)){key=heat?'x2':'taxa';asc=false}
     const shown=M.ordenar(rows.filter(a=>a.n||$('showMissing').checked||q||u.startsWith('l')),key,asc)
-    const cols={rank:'Top',s:'Ativo',taxa:'Frequência',media:'Média',mediana:'Mediana',queda:'Queda média',pior:'Pior queda',n:'Janelas'}
     const head=Object.entries(cols).map(([id,t])=>`<th><button data-sort="${id}" aria-pressed="${key===id}">${t} ${key===id?(asc?'↑':'↓'):'↕'}</button></th>`).join('')
     const body=shown.map(a=>`<tr>
       <td>${a.par&&base.series[a.par]?`<input type="checkbox" aria-label="Comparar ${a.s}" data-pair="${a.s}" ${selected.includes(a.s)?'checked':''}>`:''} ${a.rank}</td><td class="asset"><button data-star="${esc(a.id)}" class="fav" aria-label="Favoritar ${esc(a.s)}" aria-pressed="${current().ids.includes(a.id)}">${current().ids.includes(a.id)?'★':'☆'}</button>
       ${a.par&&base.series[a.par]?`<button class="link" data-open="${a.s}">${a.s} ↗</button>`:esc(a.s)}
       <small>${esc(a.nome)}${a.status?' · '+a.status:''}</small></td>
-      <td>${a.n?`<b>${a.k}/${a.n}</b>${a.n>=5?' · '+rate(a.taxa):''}`:'—'}</td>
-      <td>${days(a.media)}</td><td>${days(a.mediana)}</td><td>${rate(a.queda)}</td><td>${rate(a.pior)}</td><td>${a.n??'—'}</td></tr>`).join('')
+      ${heat?(a.mapa||'<td colspan="5">—</td>'):`<td>${a.n?`<b>${a.k}/${a.n}</b>${a.n>=5?' · '+rate(a.taxa):''}`:'—'}</td>
+      <td>${days(a.media)}</td><td>${days(a.mediana)}</td><td>${rate(a.queda)}</td><td>${rate(a.pior)}</td><td>${a.n??'—'}</td>
+      <td>${rate(a.consistencia)}</td><td>${a.score==null?'—':fmt(+a.score.toFixed(1))}</td>`}</tr>`).join('')
     target.innerHTML=tiles([['Universo',pool.length],['Com janelas',valid.length],['Com 5 ou mais',valid.filter(a=>a.n>=5).length],['Objetivo',fmt(o.m)+'× · '+o.h+' d']])+
       `<div class="spread"><small>★ ${esc(current().nome)} · ${current().ids.length} ativos</small><small>Selecione o ativo para estudar sua faixa de ±10% no Histórico.</small></div>`+
       (body?`<div class="scroll"><table><thead><tr>${head}</tr></thead><tbody>${body}</tbody></table></div>`:'<p>Sem resultados. Verifique os filtros, inclua ativos sem histórico ou adicione símbolos em Minhas listas.</p>')+
-      '<small>Tempo apenas entre acertos. Queda até o alvo ou fim. Menos de cinco janelas mostram só a contagem. As entradas do ranking seguem calendário, não visitas à faixa.</small>'
+      '<small>Tempo apenas entre acertos. Queda até o alvo ou fim. Menos de cinco janelas mostram só a contagem. As entradas do ranking seguem calendário, não visitas à faixa.</small> <button data-help="score">Score experimental · metodologia</button>'
   }
   function selection(){
     $('comparePicked').textContent='Comparar · '+(selected.join(' × ')||'marque dois ativos')
@@ -188,8 +205,19 @@ function EstudosAtlas({$,fmt,pct,load}){
       selection()
     }
   }
+  const rules=['term','multiple','customM','sampling','trend','distinctLab','minYears','minCases','minRate','maxFall','rankingMode']
+  $('saveRules').onclick=()=>{
+    current().rules=rules.map(id=>$(id).type==='checkbox'?$(id).checked:$(id).value)
+    save();notice('Critérios guardados em '+current().nome)
+  }
+  $('clearAdvanced').onclick=()=>{
+    for(const id of ['minYears','minCases','minRate','maxFall'])$(id).value=$(id).defaultValue
+    render()
+  }
   function selectList(i){
-    active=i;menus('l'+i);$('query').value='';save();render()
+    active=i;menus('l'+i);$('query').value=''
+    if(current().rules)rules.forEach((id,k)=>{$(id)[$(id).type==='checkbox'?'checked':'value']=current().rules[k]})
+    save();render()
   }
   function add(l){
     if(!validList(l)||lists.some(a=>a.nome.toLowerCase()===l.nome.toLowerCase()))return notice('Use um nome único de até 32 caracteres e até 500 IDs.')

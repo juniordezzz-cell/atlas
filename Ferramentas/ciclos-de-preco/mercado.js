@@ -34,9 +34,16 @@ const Mercado = (() => {
     }
     const dias=casos.filter(x=>x.tempo!==null).map(x=>x.tempo).sort((a,b)=>a-b)
     const n=casos.length,k=dias.length
-    return {n,k,taxa:n?k/n:null, media:k?dias.reduce((s,x)=>s+x,0)/k:null,
+    const metade=Math.floor(n/2)
+    const recentes=casos.slice(0,metade).filter(x=>x.tempo!==null).length
+    const consistencia=n>=5?1-Math.abs(recentes/metade-(k-recentes)/(n-metade)):null
+    const media=k?dias.reduce((s,x)=>s+x,0)/k:null
+    const queda=n?casos.reduce((s,x)=>s+x.queda,0)/n:null
+    const qualidade=Math.min(1,n*(separar?1:Math.min(1,30/(h+1)))/10)
+    const score=n>=5?35*k/n+25*(k?1-media/h:0)+20*(1+queda)+10*consistencia*k/n+10*qualidade:null
+    return {n,k,taxa:n?k/n:null,media,score,consistencia,
       mediana:k?(dias[Math.floor((k-1)/2)]+dias[Math.floor(k/2)])/2:null,
-      queda:n?casos.reduce((s,x)=>s+x.queda,0)/n:null,
+      queda,
       pior:n?Math.min(...casos.map(x=>x.queda)):null,casos}
   }
   function ordenar(rows,key,asc){

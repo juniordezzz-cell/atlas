@@ -77,6 +77,14 @@
             <div id="rankFilters">
               <hr><label>Universo<select id="universe"></select></label>
               <label>Pesquisar<input id="query" placeholder="Nome ou símbolo" type="search"></label>
+              <label>Exibição<select id="rankingMode"><option value="table">Indicadores</option><option value="heat">Mapa de múltiplos</option></select></label>
+              <details><summary>Filtros avançados</summary>
+                <label>Histórico mínimo (anos)<input id="minYears" type="number" min="0" max="20" value="0"></label>
+                <label>Mínimo de janelas<input id="minCases" type="number" min="0" value="0"></label>
+                <label>Frequência mínima (%)<input id="minRate" type="number" min="0" max="100" value="0"></label>
+                <label>Queda média máxima (%)<input id="maxFall" type="number" min="0" max="100" value="100"></label>
+                <button id="clearAdvanced">Limpar filtros</button>
+              </details>
               <label class="check"><input type="checkbox" id="showMissing"> Incluir sem histórico</label>
               <details id="lists"><summary>Minhas listas</summary>
                 <label>Editar lista<select id="listChoice"></select></label>
@@ -84,6 +92,7 @@
                 <div class="bar"><button id="createList">Criar</button><button id="dropList">Excluir</button></div>
                 <label>Adicionar símbolos ou IDs<input id="symbolsList" placeholder="UNI, PENDLE, SOL"></label>
                 <button id="addList">Adicionar</button>
+                <button id="saveRules">Salvar critérios na lista</button>
                 <button id="exportList">Exportar JSON</button>
                 <label>Importar lista<input type="file" id="importList" accept=".json"></label>
                 <small>Listas salvas neste navegador. Use a estrela da tabela para editar a lista selecionada.</small>

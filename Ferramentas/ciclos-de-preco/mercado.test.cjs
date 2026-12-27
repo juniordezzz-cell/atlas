@@ -16,6 +16,15 @@ test('regime considera só o dia da entrada e semelhantes precisam de histórico
   assert.equal(M.analisar(v,btc,{...o,modo:'sim'}).n,0)
   assert.equal(M.analisar(v,btc,{...o,fim:7}),null)
 })
+test('score exige cinco casos, penaliza falhas e respeita o corte',()=>{
+  const opt={...o,fim:17}
+  const v=serie(Array.from({length:6},()=>[10,20,21]).flat())
+  const r=M.analisar(v,new Map(),opt)
+  assert.equal(r.consistencia,1)
+  assert.ok(r.score>70&&r.score<=100)
+  assert.equal(M.analisar(v,new Map(),o).score,null)
+  assert.ok(r.score>M.analisar(v,new Map(),{...opt,m:3}).score)
+})
 test('médias ausentes ficam por último nos dois sentidos',()=>{
   for(const asc of [true,false])assert.equal(M.ordenar([{x:null},{x:1}],'x',asc)[0].x,1)
 })
