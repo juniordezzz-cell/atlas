@@ -718,7 +718,10 @@ function PainelCiclos({ $, fmt, pct, dt, iso, num, metric, visitaAtual, update, 
           ...celulas.map((c) =>
             !c.n
               ? "—"
-              : '<button ' + (fixo ? 'data-fixed="true" ' : '') + 'data-m="' +
+              : '<button aria-pressed="' + (c.h === h && $("basis").value === "last" &&
+                  Math.abs(m - r.m) <= Number.EPSILON * m) +
+                '" title="' + fmt(fixo ? r.alvo : r.hoje.c * m) + ' USDT em até ' + c.h +
+                ' dias" ' + (fixo ? 'data-fixed="true" ' : '') + 'data-m="' +
                 m +
                 '" data-h="' +
                 c.h +
@@ -746,12 +749,20 @@ function PainelCiclos({ $, fmt, pct, dt, iso, num, metric, visitaAtual, update, 
       .forEach(
         (b) =>
           (b.onclick = () => {
+            const scroll = b.closest(".scroll");
+            const esquerda = scroll.scrollLeft;
             h = +b.dataset.h;
             $("targetMode").value = b.dataset.fixed ? "price" : "gain";
             $("basis").value = "last";
             if (!b.dataset.fixed) $("gain").value = (+b.dataset.m - 1) * 100;
             layout();
             update();
+            const ativa = $("analysis").querySelector('[data-m][aria-pressed="true"]');
+            if (ativa) {
+              ativa.closest(".scroll").scrollLeft = esquerda;
+              ativa.focus({ preventScroll: true });
+              ativa.scrollIntoView({ block: "nearest", inline: "nearest" });
+            }
           }),
       );
   }
