@@ -176,15 +176,23 @@ const Projecao = (() => {
     // A matriz sempre parte do corte, inclusive quando a meta lateral
     // é relativa à entrada. Trocar a meta não deve mudar suas linhas.
     const candidatos = [];
+    const triagem = { anteriores: 0, naFaixa: 0, cobertura: 0, similares: 0 };
     for (const visita of estudo.visitas) {
       if (visita.i === atual?.i) continue;
+      triagem.anteriores++;
       const i = visita.i + (modo === "sim" ? idade : 0);
       if (i >= fim || i > visita.fim) continue;
       if (modo === "sim" && !dentro(d[i])) continue;
+      triagem.naFaixa++;
       const dias = d.slice(visita.i, i + 1).filter(dentro).length;
       const a = perfil(d, i, dias);
       const c = comparar(ref, a);
-      if (modo === "sim" && (c.score < limiar || c.peso < (cfg.cobertura ?? 0))) continue;
+      if (modo === "sim") {
+        if (c.peso < (cfg.cobertura ?? 0)) continue;
+        triagem.cobertura++;
+        if (c.score < limiar) continue;
+        triagem.similares++;
+      }
       if (
         modo === "btc" &&
         (hoje.btc === "Sem leitura" || hoje.btc !== d[i].btc)
@@ -230,6 +238,7 @@ const Projecao = (() => {
       hoje,
       idade,
       ref,
+      triagem: modo === "sim" ? triagem : null,
       todos,
       lista,
       separados,

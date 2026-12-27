@@ -521,6 +521,19 @@ function PainelCiclos({ $, fmt, pct, dt, iso, num, metric, update, recortar }) {
       tabela(["Início","Fim","Janela","Retorno","Final · USDT","Queda","Até o alvo"],linhas) + '</details>');
   }
   function semelhantes(r, d) {
+    const t = r.triagem;
+    const etapas = [
+      ["Visitas anteriores após filtros de entrada", t.anteriores],
+      ["Na faixa no dia equivalente e com seguimento", t.naFaixa],
+      ["Com a cobertura exigida", t.cobertura],
+      ["Com a similaridade exigida", t.similares],
+      ["Elegíveis para a meta escolhida", r.todos.length],
+      ["Após a regra de sobreposição", r.lista.length],
+      ["Com " + h + " dias completos", r.completos.length],
+    ];
+    const funil = etapas.map(([nome, n], i) => [
+      nome, n, i ? etapas[i - 1][1] - n : "—",
+    ]);
     const linhas = r.lista
       .slice()
       .sort((a, b) => b.score - a.score)
@@ -540,6 +553,10 @@ function PainelCiclos({ $, fmt, pct, dt, iso, num, metric, update, recortar }) {
       '<div class="spread"><h2>Casos ordenados por similaridade</h2><button data-case="-1">Mostrar todos</button></div><p>Comparação após ' +
       r.idade +
       " dias. Similaridade mede proximidade, não chance de lucro. Cobertura indica o peso dos dados disponíveis. Clique em uma data para destacar o caminho.</p>" +
+      '<details id="selection"' + (r.lista.length ? "" : " open") + '><summary>Como a amostra foi selecionada · ' +
+      r.completos.length + " de " + t.anteriores + " visitas anteriores com prazo completo</summary>" +
+      tabela(["Etapa", "Restam", "Excluídas nesta etapa"], funil) +
+      "<small>Cada visita sai na primeira condição que falha. As parciais aparecem nos caminhos e ficam fora dos percentis.</small></details>" +
       tabela(
         [
           "Data",
