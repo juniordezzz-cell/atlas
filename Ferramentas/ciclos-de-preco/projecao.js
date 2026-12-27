@@ -131,17 +131,23 @@ const Projecao = (() => {
   }
   function matriz(d, lista, unicos) {
     const hs = [90, 180, 365, 730, 1095];
-    return [1.25, 1.5, 2, 2.5, 3, 4].map((m) => ({
-      m,
-      celulas: hs.map((h) => {
-        const casos = (unicos ? separar(lista, h) : lista).filter(
-          (a) => a.i + h < d.length,
-        );
-        const n = casos.length,
-          k = casos.filter((a) => evento(d, a.i, m, h).hit).length;
-        return {h,...frequencia(k,n)};
-      }),
-    }));
+    const linhas = [1.25, 1.5, 2, 2.5, 3, 4].map(m => ({ m, celulas: [] }));
+    for (const h of hs) {
+      const casos = unicos ? separar(lista, h) : lista;
+      const maximos = [];
+      for (const { i } of casos) {
+        if (i + h >= d.length) continue;
+        // Todas as metas usam o mesmo maior fechamento dentro do prazo.
+        let max = d[i + 1].c;
+        for (let j = i + 2; j <= i + h; j++) max = Math.max(max, d[j].c);
+        maximos.push(max / d[i].c);
+      }
+      for (const { m, celulas } of linhas) {
+        const k = maximos.filter(x => x >= m * (1 - Number.EPSILON)).length;
+        celulas.push({ h, ...frequencia(k, maximos.length) });
+      }
+    }
+    return linhas;
   }
   // Só recebe candles até o corte. A realização futura entra exclusivamente na camada visual.
   function analisar(d, estudo, o, cfg) {
@@ -226,7 +232,7 @@ const Projecao = (() => {
       curva,
       datas,
       contagem,
-      matriz: cfg.validacao ? [] : matriz(d, candidatos, unicos),
+      matriz: cfg.validacao || cfg.matriz === false ? [] : matriz(d, candidatos, unicos),
     };
   }
   // Cortes espaçados por horizonte. A seleção da faixa também usa apenas o passado.
