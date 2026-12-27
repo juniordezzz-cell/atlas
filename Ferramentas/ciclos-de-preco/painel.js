@@ -356,7 +356,7 @@ function PainelCiclos({ $, fmt, pct, dt, iso, num, metric, update, recortar }) {
       '<p class="gold">' +
       (r.separados.length < 10 ? "Poucas janelas sem sobreposição. " : "") +
       "Uma mesma alta pode explicar várias visitas.</p></div>";
-    if (aba === "risk") risco(r, cfg);
+    if (aba === "risk") risco(r, cfg, d);
     else {
       grafico();
       $("extra").innerHTML =
@@ -621,8 +621,23 @@ function PainelCiclos({ $, fmt, pct, dt, iso, num, metric, update, recortar }) {
     }
     $("visual").scrollIntoView({ block: "center" });
   };
-  function risco(r, cfg) {
+  function risco(r, cfg, d) {
     const n = r.completos.length;
+    const volta = P.retornoAposQueda(d, r.completos, cfg.perda);
+    const total = volta.casos.length;
+    const recuperacao = total
+      ? metric("Voltaram à base", volta.voltaram + " / " + total) +
+        metric("Voltaram sem atingir o alvo", volta.voltaram - r.contagem.recuperou) +
+        metric("Sem retorno no prazo", total - volta.voltaram) +
+        metric("Mediana entre retornos", espera(volta.mediana)) +
+        "<small>Da primeira mínima no limite até o primeiro fechamento no preço inicial da trajetória ou acima. Zero dias indica volta no mesmo candle. O prazo continua a contar do início da trajetória.</small>" +
+        '<details id="recoveries"><summary>Conferir datas das recuperações</summary>' +
+        tabela(["Início", "Queda", "Volta à base", "Espera", "Alvo"], volta.casos.map(a => [
+          dt(d[a.i]), dt(d[a.queda]), a.volta === null ? "Sem retorno" : dt(d[a.volta]),
+          a.volta === null ? "—" : espera(a.volta - a.queda),
+          a.alvo === null ? "—" : dt(d[a.alvo]),
+        ])) + "</details>"
+      : "<small>" + (n ? "Nenhuma janela completa caiu até esse nível antes do alvo ou do prazo." : "Sem janelas completas.") + "</small>";
     const riscos = [10, 20, 30, 40, 50].map((nivel) => {
       const perda = nivel / 100;
       const a = P.porQueda(r.completos, perda);
@@ -660,6 +675,7 @@ function PainelCiclos({ $, fmt, pct, dt, iso, num, metric, update, recortar }) {
       "<h3>Quanto caiu antes de atingir o alvo?</h3>" +
       tabela(["Queda", "USDT", "Queda antes", "Alvo antes", "Nenhum", "Depois no alvo"], riscos) +
       "<small>A última coluna mostra quantas das visitas que caíram primeiro ainda fecharam no alvo dentro do prazo. A mínima do dia conta antes do fechamento. Selecione uma queda para atualizar o gráfico acima.</small>" +
+      "<h3>Recuperação após queda de " + pct(cfg.perda) + "</h3>" + recuperacao +
       "<h3>Incidência acumulada · Kaplan–Meier</h3>" +
       curva(r);
     $("visual").querySelectorAll("[data-loss]").forEach((b) => {

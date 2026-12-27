@@ -122,6 +122,24 @@ const Projecao = (() => {
     });
   }
   // A queda de cada caso já termina no fechamento no alvo ou no fim do prazo.
+  function retornoAposQueda(d, completos, perda) {
+    const casos = [];
+    for (const { i, tempo, hit } of completos) {
+      const base = d[i].c;
+      let queda = null, volta = null;
+      for (let j = i + 1; j <= i + tempo; j++) {
+        if (queda === null && d[j].l / base - 1 <= -perda + Number.EPSILON)
+          queda = j;
+        if (queda !== null && d[j].c >= base) {
+          volta = j;
+          break;
+        }
+      }
+      if (queda !== null) casos.push({ i, queda, volta, alvo: hit ? i + tempo : null });
+    }
+    const dias = casos.filter(a => a.volta !== null).map(a => a.volta - a.queda);
+    return { casos, voltaram: dias.length, mediana: quantil(dias, 0.5) };
+  }
   function porQueda(completos, perda) {
     const resumo = { perda: 0, alvo: 0, nenhum: 0, recuperou: 0 };
     for (const caso of completos) {
@@ -295,6 +313,7 @@ const Projecao = (() => {
     };
   }
   return {
+    retornoAposQueda,
     alvoNoDia,
     tempoAteAlvo,
     compararErros,
