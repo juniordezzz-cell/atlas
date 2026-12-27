@@ -10,6 +10,18 @@ const Projecao = (() => {
     }
     return { atingiram, noDia, n: completos.length };
   }
+  // Avaliação posterior à revelação. O dia zero é a própria referência.
+  function avaliarFaixa(faixas, real) {
+    const dias = Math.min(faixas.length, real.length) - 1;
+    if (dias < 1) return null;
+    let abaixo = 0, acima = 0;
+    for (let i = 1; i <= dias; i++) {
+      const preco = real[i].c;
+      if (preco < faixas[i][1]) abaixo++;
+      else if (preco > faixas[i][3]) acima++;
+    }
+    return { dias, abaixo, dentro: dias - abaixo - acima, acima };
+  }
   function tempoAteAlvo(completos) {
     const dias = completos.filter(a => a.hit).map(a => a.tempo);
     return { n: dias.length, media: media(dias), mediana: quantil(dias, 0.5) };
@@ -313,6 +325,7 @@ const Projecao = (() => {
     };
   }
   return {
+    avaliarFaixa,
     retornoAposQueda,
     alvoNoDia,
     tempoAteAlvo,

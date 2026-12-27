@@ -376,6 +376,7 @@ function PainelCiclos({ $, fmt, pct, dt, iso, num, metric, update, recortar }) {
       const fim = real.length - 1,
         a = P.evento(real, 0, r.m, fim);
       const med = r.faixas[fim]?.[2], parcial = fim < h;
+      const faixa = P.avaliarFaixa(r.faixas, real);
       $("result").innerHTML =
         (parcial
           ? '<h3 class="gold">Resultado parcial · ' + fim + " de " + h + " dias</h3>" +
@@ -396,6 +397,15 @@ function PainelCiclos({ $, fmt, pct, dt, iso, num, metric, update, recortar }) {
               pct(Math.abs(med / real.at(-1).c - 1)),
             )
           : "");
+      if (faixa) {
+        $("result").insertAdjacentHTML("beforeend",
+          '<details id="observedBand"><summary>Faixa P25–P75 · ' + faixa.dentro +
+          " de " + faixa.dias + " fechamentos dentro</summary>" +
+          metric("Abaixo de P25", faixa.abaixo) +
+          metric("Entre P25 e P75", faixa.dentro) +
+          metric("Acima de P75", faixa.acima) +
+          "<small>Cada fechamento após o corte é comparado com a faixa daquele dia, incluindo os limites. A contagem descreve uma única trajetória.</small></details>");
+      }
       $("result").insertAdjacentHTML(
         "beforeend",
         '<button id="walk">Validar em outros cortes anteriores</button><div id="validation"></div>',
