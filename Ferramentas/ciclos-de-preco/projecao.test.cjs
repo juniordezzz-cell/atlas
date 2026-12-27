@@ -148,6 +148,17 @@ test("matriz compartilha máximos de fechamento e pode ser omitida fora de Risco
   assert.deepEqual(r.matriz.map(l => l.celulas[1].k), [1,1,1,1,1,1]);
   assert.deepEqual(sim(d, { matriz: false }), { ...r, matriz: [] });
 });
+test("matriz converte meta fixa pelo corte e evita duplicar metas existentes", () => {
+  const d = serie([90,171,...Array(89).fill(120),90]);
+  const r = sim(d,{base:75,alvoFixo:171});
+  assert.equal(r.matriz.length,7);
+  assert.equal(r.matriz[0].fixo,true);
+  assert.equal(r.matriz[0].celulas[0].k,1);
+  const dupla = sim(d,{alvoFixo:180});
+  assert.equal(dupla.matriz.length,6);
+  assert.equal(dupla.matriz[2].fixo,true);
+  assert.equal(dupla.matriz[2].celulas[0].k,0);
+});
 test("matriz usa prazos completos e respeita o último dia", () => {
   const r = sim(serie([90, ...Array(89).fill(120), 180, 90]));
   assert.equal(r.matriz[2].celulas[0].k, 1);

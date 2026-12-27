@@ -710,12 +710,13 @@ function PainelCiclos({ $, fmt, pct, dt, iso, num, metric, visitaAtual, update, 
       "<h2>Frequência de valorização desde o corte</h2><p>Base de todas as metas · " + valor(r.hoje.c) + " USDT. A matriz inclui visitas que já tinham atingido uma meta anterior. Selecione uma célula para usar o fechamento do corte como referência.</p><small>Acertos / janelas completas · intervalo de Wilson de 95% a partir de cinco casos.</small>" +
       tabela(
         ["Meta", "90 d", "180 d", "365 d", "730 d", "1095 d"],
-        r.matriz.map(({ m, celulas }) => [
-          "+" + Math.round((m - 1) * 100) + "%",
+        r.matriz.map(({ m, celulas, fixo }) => [
+          fixo ? '<span class="gold">' + fmt(r.alvo) + " USDT</span><br>+" + pct(m - 1)
+            : "+" + Math.round((m - 1) * 100) + "%",
           ...celulas.map((c) =>
             !c.n
               ? "—"
-              : '<button data-m="' +
+              : '<button ' + (fixo ? 'data-fixed="true" ' : '') + 'data-m="' +
                 m +
                 '" data-h="' +
                 c.h +
@@ -744,9 +745,9 @@ function PainelCiclos({ $, fmt, pct, dt, iso, num, metric, visitaAtual, update, 
         (b) =>
           (b.onclick = () => {
             h = +b.dataset.h;
-            $("targetMode").value = "gain";
+            $("targetMode").value = b.dataset.fixed ? "price" : "gain";
             $("basis").value = "last";
-            $("gain").value = (+b.dataset.m - 1) * 100;
+            if (!b.dataset.fixed) $("gain").value = (+b.dataset.m - 1) * 100;
             layout();
             update();
           }),
