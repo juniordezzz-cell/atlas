@@ -149,6 +149,27 @@ const Ciclos = (() => {
         : null,
     };
   }
-  return { dia, fechadas, regimes, estudar, concentracao, HistoricoInvalido };
+  // O relógio de cada visita começa na entrada original. O denominador
+  // exige seguimento integral a partir do dia equivalente ao corte.
+  function restante(d, estudo, {min, max}) {
+    const atual = estudo.atual;
+    if (!atual) return null;
+    const idade = d.length - 1 - atual.i;
+    const atingiu = d.slice(atual.i + 1).some(v => v.c >= atual.alvo - Number.EPSILON * atual.alvo);
+    const casos = [];
+    if (!atingiu) for (const v of estudo.visitas) {
+      const corte = v.i + idade;
+      if (v.i === atual.i || corte >= d.length - 1 || corte > v.fim) continue;
+      if (d[corte].c < min || d[corte].c > max || (v.j !== null && v.j <= corte)) continue;
+      casos.push({ i:v.i, corte, alvo:v.alvo, restante:v.j === null ? null : v.j - corte,
+        observado:d.length - 1 - corte });
+    }
+    const prazos = [90,180,365,730].map(h=>{
+      const validos = casos.filter(a=>a.observado >= h);
+      return {h,n:validos.length,k:validos.filter(a=>a.restante !== null && a.restante<=h).length};
+    });
+    return {idade, atingiu, casos, prazos};
+  }
+  return { dia, fechadas, regimes, estudar, restante, concentracao, HistoricoInvalido };
 })();
 if (typeof module !== "undefined") module.exports = Ciclos;

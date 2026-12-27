@@ -397,6 +397,32 @@
     "<p>Compare as mesmas datas, faixa, meta e filtros. Cada coluna de prazo conta acertos sobre visitas com acompanhamento completo. Selecione um intervalo para aplicá-lo ao estudo.</p>" +
     '<div class="scroll"><table><thead><tr><th>Dias fora</th><th>Visitas filtradas</th><th>Mediana dos acertos</th><th>180 d</th><th>365 d</th><th>730 d</th><th>1095 d</th></tr></thead><tbody></tbody></table></div>';
   document.querySelector(".cp .history").append(sensibilidade);
+  const restante = document.createElement("details");
+  restante.id = "remaining";
+  document.querySelector(".cp .history").prepend(restante);
+  function renderRestante() {
+    const r = Ciclos.restante(data, study, opts);
+    restante.hidden = !r || r.atingiu;
+    restante.innerHTML = "";
+    if (restante.hidden) return;
+    const prazos = r.prazos.map(p =>
+      '<td>' + (p.n ? p.k + "/" + p.n : "—") + '</td>',
+    ).join("");
+    const linhas = r.casos.map(c =>
+      "<tr><td>" + dt(data[c.i]) + "</td><td>" + dt(data[c.corte]) +
+      "</td><td>" + fmt(data[c.corte].c) + "</td><td>" + fmt(c.alvo) +
+      "</td><td>" + (c.restante === null ? "Em aberto · " + c.observado + " d" :
+        c.restante + " d") + "</td></tr>",
+    ).join("");
+    restante.innerHTML = "<summary>Quanto ainda demorou para atingir a meta? · " +
+      r.casos.length + " casos após " + r.idade + " dias</summary>" +
+      "<p>Visita de " + dt(data[study.atual.i]) + " · Alvo original de " +
+      fmt(study.atual.alvo) + " USDT. A comparação usa apenas visitas que fecharam na faixa no mesmo dia de acompanhamento, sem ter atingido a própria meta. Cada alvo parte da respectiva entrada.</p>" +
+      (linhas ? '<div class="scroll"><table><thead><tr><th>Prazo adicional</th><th>90 d</th><th>180 d</th><th>365 d</th><th>730 d</th></tr></thead><tbody><tr><td>Acertos / casos completos</td>' +
+        prazos + '</tr></tbody></table></div><div class="scroll"><table><thead><tr><th>Entrada</th><th>Dia comparado</th><th>Fechamento</th><th>Alvo</th><th>Espera adicional</th></tr></thead><tbody>' +
+        linhas + "</tbody></table></div><small>Casos em aberto mostram só o tempo observado. Uma mesma alta pode explicar vários resultados.</small>" :
+        "<small>Não há visitas anteriores comparáveis com os filtros atuais.</small>");
+  }
   const linhasIntervalos = sensibilidade.querySelector("tbody");
   function compararIntervalos() {
     linhasIntervalos.innerHTML = "";
@@ -423,6 +449,7 @@
   };
   function render() {
     compararIntervalos();
+    renderRestante();
     const r = study;
     const grupo = r.concentracao;
     const concentrados = grupo && grupo.n >= 2
@@ -535,6 +562,7 @@
   };
   function clear() {
     study = null;
+    restante.hidden = true;
     linhasIntervalos.innerHTML = "";
     painel.limpar();
     $("summary").textContent = "—";
