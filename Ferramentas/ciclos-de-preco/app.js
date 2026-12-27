@@ -547,7 +547,7 @@
     opts = {
       min: num("min"),
       max: num("max"),
-      mult: 1 + num("gain") / 100,
+      mult: $("targetPriceField")?.hidden === false ? 2 : 1 + num("gain") / 100,
       gap: num("gap"),
       lado: $("side").value,
       regime: $("reg").value,
@@ -555,7 +555,7 @@
     for (const b of $("goals").children)
       b.setAttribute("aria-pressed", +b.dataset.g === num("gain"));
     if (!(
-      $("gain").checkValidity() &&
+      ($("targetPriceField")?.hidden === false || $("gain").checkValidity()) &&
       $("gap").checkValidity() &&
       opts.min > 0 &&
       opts.max > opts.min &&

@@ -46,6 +46,11 @@ function PainelCiclos({ $, fmt, pct, dt, iso, num, metric, update, recortar }) {
   };
   function layout() {
     const basico = aba === "hist";
+    const porPreco = !basico && $("targetMode").value === "price";
+    $("targetModeField").hidden = basico;
+    $("targetPriceField").hidden = !porPreco;
+    $("gainField").hidden = porPreco;
+    $("goals").hidden = porPreco;
     document
       .querySelectorAll("#views button")
       .forEach((b) => b.setAttribute("aria-pressed", b.dataset.view === aba));
@@ -93,13 +98,15 @@ function PainelCiclos({ $, fmt, pct, dt, iso, num, metric, update, recortar }) {
       update();
     }
   };
-  for (const id of ["loss", "pool", "basis", "threshold", "cost", "count"])
+  for (const id of ["loss", "pool", "basis", "threshold", "cost", "count", "targetMode", "targetPrice"])
     $(id).oninput = () => {
       destaque = null;
       layout();
       update();
     };
   function reset() {
+    $("targetMode").value = "gain";
+    $("targetPrice").value = "";
     $("basis").value = "last";
     $("cost").value = "";
     $("threshold").value = 60;
@@ -216,13 +223,25 @@ function PainelCiclos({ $, fmt, pct, dt, iso, num, metric, update, recortar }) {
           ? "Sem visita ativa. Use o último fechamento ou informe sua compra."
           : "Informe um preço de compra positivo.",
       );
+    const alvoFixo = $("targetMode").value === "price" ? num("targetPrice") : null;
+    if (alvoFixo !== null) {
+      const preco = alvoFixo;
+      if (!Number.isFinite(preco) || preco <= Math.max(hoje.c,base) ||
+          !Number.isFinite(preco / base)) {
+        return erro("Informe um alvo em USDT acima do fechamento e da referência (" +
+          fmt(Math.max(hoje.c,base)) + " USDT).");
+      }
+      o = { ...o, mult: preco / base };
+      // Os casos de entrada exigem o primeiro acerto para o múltiplo escolhido.
+      if ($("basis").value === "entry") estudo = Ciclos.estudar(d,o);
+    }
     if (base * o.mult <= hoje.c)
       return erro(
         "O fechamento já alcançou esse alvo. Aumente a meta ou troque a referência.",
       );
     if (
       $("basis").value === "entry" &&
-      d.slice(estudo.atual.i).some((v) => v.c >= base * o.mult)
+      d.slice(estudo.atual.i).some((v) => v.c >= (alvoFixo ?? base * o.mult))
     )
       return erro(
         "Esta visita já atingiu a meta. Use o último fechamento para estudar um novo alvo.",
@@ -230,6 +249,7 @@ function PainelCiclos({ $, fmt, pct, dt, iso, num, metric, update, recortar }) {
     const cfg = {
       h,
       base,
+      alvoFixo,
       entrada: $("basis").value === "entry",
       perda: parseInt($("loss").value) / 100,
       modo: $("pool").value,
@@ -250,7 +270,7 @@ function PainelCiclos({ $, fmt, pct, dt, iso, num, metric, update, recortar }) {
       metric("Visita atual", estudo.atual ? espera(r.idade) : "Fora da faixa");
     $("summary").innerHTML =
       '<div><strong class="gold">' +
-      valor(r.alvo) +
+      fmt(r.alvo) +
       "</strong><small>Alvo em USDT · " +
       valor(o.mult) +
       "×</small>" +
@@ -591,6 +611,7 @@ function PainelCiclos({ $, fmt, pct, dt, iso, num, metric, update, recortar }) {
         (b) =>
           (b.onclick = () => {
             h = +b.dataset.h;
+            $("targetMode").value = "gain";
             $("basis").value = "last";
             $("gain").value = (+b.dataset.m - 1) * 100;
             layout();

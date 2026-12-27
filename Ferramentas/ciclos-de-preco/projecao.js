@@ -147,7 +147,7 @@ const Projecao = (() => {
       hoje = d[fim],
       atual = estudo.atual;
     const idade = atual ? fim - atual.i : 0;
-    const alvo = base * o.mult,
+    const alvo = cfg.alvoFixo ?? base * o.mult,
       m = alvo / hoje.c;
     const dentro = (v) => v.c >= o.min && v.c <= o.max;
     const ref = perfil(d, fim, atual?.dias || 0);
