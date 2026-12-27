@@ -59,7 +59,7 @@ async function gerar(){
   }catch(e){
     console.warn(e.message)
     if(!antigo)throw e
-    lista=antigo.lista;coleta=antigo.coleta
+    lista=antigo.lista.map(a=>({...a,par:Object.hasOwn(pares,a.id)&&pares[a.id]===a.s?a.s:null}));coleta=antigo.coleta
   }
   const ativos=lista.filter(a=>a.par)
   const series={},fila=ativos.slice()
@@ -74,6 +74,11 @@ async function gerar(){
   const n=Object.keys(series).length
   if(n<ativos.length*.8||!series.BTC||!series.AAVE||!series.UNI||!series.PENDLE)throw Error('Cobertura insuficiente, preservar última base')
   const base={versao:1,coleta,fim,lista,series:Object.fromEntries(Object.entries(series).sort())}
+  const M=require('./mercado.js'),btc=M.regimes(base,C)
+  base.padrao=Object.fromEntries(Object.entries(series).map(([s,v])=>{
+    const {casos,...resumo}=M.analisar(v,btc,{fim,h:365,m:2})
+    return [s,resumo]
+  }))
   fs.writeFileSync('mercado.json',JSON.stringify(base))
   console.log('Fechamento UTC',fim,'Pares',n,'de',ativos.length)
 }

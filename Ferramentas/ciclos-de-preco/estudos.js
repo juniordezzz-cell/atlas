@@ -69,8 +69,17 @@ function EstudosAtlas({$,fmt,pct,load}){
       modo:$('sampling').value,regime:$('trend').value,separar:$('distinctLab').checked}
   }
   async function catalog(){
-    const b=await AtlasDados.pedir('atlas','mercado.json?v=1',{timeout:20000})
-    if(b?.versao!==1||b.lista.length!==500||!b.series.BTC)throw Error('Catálogo inválido')
+    let b
+    const valido=x=>x?.versao===1&&x.lista?.length===500&&x.series?.BTC&&Number.isInteger(x.fim)&&
+      x.lista.every(a=>!a.par||/^[A-Z0-9]{2,15}$/.test(a.par))
+    try{
+      b=await AtlasDados.pedir('ciclos','https://raw.githubusercontent.com/juniordezzz-cell/atlas/ciclos-dados/mercado.json',{timeout:9000})
+      if(!valido(b)||b.fim<20813)throw Error('Base incompleta')
+    }catch{
+      b=await AtlasDados.pedir('atlas','mercado.json?v=1',{timeout:20000})
+      if(!valido(b))throw Error('Catálogo inválido')
+      b.reserva=true
+    }
     base=b;btc=M.regimes(base,Ciclos)
     const options=b.lista.filter(a=>a.par&&b.series[a.par]).sort((a,b)=>a.s.localeCompare(b.s)).map(a=>option(a.s,a.s+' · '+a.nome)).join('')
     for(const id of ['coinA','coinB'])$(id).innerHTML=options
@@ -82,7 +91,8 @@ function EstudosAtlas({$,fmt,pct,load}){
     const found=pool.filter(a=>[a.nome,a.s,a.id].some(x=>x.toLowerCase().includes(q)))
     rows=found.map(a=>{
       const v=base.series[a.par]
-      const result=M.analisar(v,btc,o)
+      const padrao=o.fim===base.fim&&o.h===365&&o.m===2&&!o.separar&&!o.regime&&o.modo==='all'
+      const result=(padrao&&base.padrao?.[a.par])||M.analisar(v,btc,o)
       const status=!a.par?'Sem par validado':!result?'Sem série no corte':!result.n?'Sem janelas elegíveis':result.n<5?'Amostra pequena':''
       return {...a,...result,status}
     })
@@ -166,7 +176,8 @@ function EstudosAtlas({$,fmt,pct,load}){
     if(!tab||!base||tab==='guide')return
     const o=settings()
     $('customBox').hidden=$('multiple').value!=='custom'
-    $('labDate').textContent='Fechamento UTC · '+br(o.fim)
+    $('labDate').textContent=(base.reserva?'Cópia local · ':'')+'Fechamento UTC · '+br(o.fim)+
+      (base.fim<Math.floor(Date.now()/M.dia)-1?' · Base desatualizada':'')
     $('labSource').textContent='Top 500 por capitalização · CoinGecko '+base.coleta.slice(0,10)+' · Binance spot USDT · '+Object.keys(base.series).length+' séries. Frequências históricas não garantem resultados futuros.'
     $('samplingNote').textContent=(o.separar?'Janelas separadas, sem dias em comum.':'A cada 30 dias. Os períodos podem se sobrepor.')+(o.modo==='sim'?' Mesmo regime BTC e proximidade no retorno e na distância do topo.':'')
     if(!(o.m>=1.01&&o.m<=100)){target.textContent='Escolha um multiplicador entre 1,01 e 100.';return}

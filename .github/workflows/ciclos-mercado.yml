@@ -1,0 +1,45 @@
+name: Ciclos de Preço · base diária
+on:
+  schedule:
+    - cron: '23 2 * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/ciclos-mercado.yml', 'Ferramentas/ciclos-de-preco/atualizar.cjs', 'Ferramentas/ciclos-de-preco/pares.json']
+permissions:
+  contents: write
+concurrency: ciclos-mercado
+jobs:
+  atualizar:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: Ferramentas/ciclos-de-preco
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+      - name: Recuperar último histórico válido
+        run: |
+          if git ls-remote --exit-code origin refs/heads/ciclos-dados; then
+            git fetch --depth=1 origin refs/heads/ciclos-dados
+            git show FETCH_HEAD:mercado.json > mercado.json
+            echo "BASE=$(git rev-parse FETCH_HEAD)" >> "$GITHUB_ENV"
+          fi
+      - run: node atualizar.cjs
+      - run: node --test *.test.cjs
+      - name: Publicar somente a base na branch de dados
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          blob=$(git hash-object -w mercado.json)
+          tree=$(printf '100644 blob %s\tmercado.json\n' "$blob" | git mktree)
+          if [ -n "$BASE" ]; then
+            commit=$(git commit-tree "$tree" -p "$BASE" -m "Fechamentos diários do Atlas")
+          else
+            commit=$(git commit-tree "$tree" -m "Base de ciclos do Atlas")
+          fi
+          git push origin "$commit:refs/heads/ciclos-dados"
