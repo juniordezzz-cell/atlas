@@ -82,6 +82,11 @@
   color: #a6c6ff;
   background: var(--accent-bg);
 }
+.cp #analysis button[data-m][aria-pressed="true"] {
+  border-color: var(--amber);
+  box-shadow: inset 0 0 0 1px var(--amber);
+  color: var(--amber);
+}
 .cp button.primary {
   background: #4677ef;
   color: white;
