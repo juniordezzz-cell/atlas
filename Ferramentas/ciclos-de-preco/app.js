@@ -680,7 +680,7 @@
     painel.iniciar(original);
     recortar(original.length);
   }
-  function recortar(n) {
+  function recortar(n, modo) {
     data = original.slice(0, n);
     segments = [];
     data.forEach((v, i) => {
@@ -725,7 +725,9 @@
       $(id).max = iso(v);
     }
     drawSeries();
-    defaults();
+    if (modo === "corte") near();
+    if (modo) update();
+    else defaults();
     range(0, data.length - 1);
   }
   $("export").onclick = () => {

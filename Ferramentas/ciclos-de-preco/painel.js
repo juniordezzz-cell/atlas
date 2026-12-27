@@ -29,6 +29,15 @@ function PainelCiclos({ $, fmt, pct, dt, iso, num, metric, update, recortar }) {
     risk: "Probabilidade e risco",
   };
   const hist = document.querySelector(".cp .history");
+  // O estudo do presente fica só em memória e nunca entra no cálculo passado.
+  let presente = null;
+  const campos = [
+    "gain", "gap", "side", "reg", "pool", "threshold", "loss", "count",
+    "basis", "cost", "targetMode", "targetPrice", "min", "max",
+  ];
+  function guardarPresente() {
+    return { h, valores: campos.map(id => $(id).value) };
+  }
   const prazo = $("deadline");
   let inicio = null;
   if (prazo) prazo.onchange = () => {
@@ -129,6 +138,7 @@ function PainelCiclos({ $, fmt, pct, dt, iso, num, metric, update, recortar }) {
       $(id).innerHTML = "";
   }
   function iniciar(d) {
+    presente = null;
     total = corte = d.length;
     revelado = false;
     $("machine").disabled = total < 2;
@@ -159,6 +169,7 @@ function PainelCiclos({ $, fmt, pct, dt, iso, num, metric, update, recortar }) {
     const n =
       1 + Math.round(($("cut").valueAsNumber - Date.parse($("cut").min)) / dia);
     if (n < 1 || n >= total) return;
+    if (corte === total) presente = guardarPresente();
     corte = n;
     revelado = false;
     $("reveal").disabled = false;
@@ -166,10 +177,19 @@ function PainelCiclos({ $, fmt, pct, dt, iso, num, metric, update, recortar }) {
     $("clockNote").textContent =
       "Corte em " +
       $("cut").value.split("-").reverse().join("/") +
-      " · Futuro oculto";
+      " · Futuro oculto · Faixa de ±10% no corte";
     aba = "proj";
-    reset();
-    recortar(n);
+    // Descartar preços específicos do presente, mantendo o prazo em dias.
+    if ($("targetMode").value === "price" || !$("gain").checkValidity() || !num("gain"))
+      $("gain").value = 100;
+    if (!$("gap").checkValidity() || !num("gap")) $("gap").value = 30;
+    $("basis").value = "last";
+    $("cost").value = "";
+    $("targetMode").value = "gain";
+    $("targetPrice").value = "";
+    destaque = null;
+    layout();
+    recortar(n, "corte");
   };
   $("today").onclick = () => {
     corte = total;
@@ -178,8 +198,14 @@ function PainelCiclos({ $, fmt, pct, dt, iso, num, metric, update, recortar }) {
     $("machine").setAttribute("aria-expanded", false);
     $("clockNote").textContent = "";
     $("reveal").disabled = true;
-    reset();
-    recortar(total);
+    if (!presente) return;
+    h = presente.h;
+    campos.forEach((id, i) => { $(id).value = presente.valores[i]; });
+    presente = null;
+    destaque = null;
+    if (aba === "sim" && $("pool").value !== "sim") aba = "proj";
+    layout();
+    recortar(total, "presente");
   };
   $("reveal").onclick = () => {
     revelado = !revelado;
