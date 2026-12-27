@@ -171,7 +171,7 @@ const Projecao = (() => {
       const dias = d.slice(visita.i, i + 1).filter(dentro).length;
       const a = perfil(d, i, dias);
       const c = comparar(ref, a);
-      if (modo === "sim" && c.score < limiar) continue;
+      if (modo === "sim" && (c.score < limiar || c.peso < (cfg.cobertura ?? 0))) continue;
       if (
         modo === "btc" &&
         (hoje.btc === "Sem leitura" || hoje.btc !== d[i].btc)
