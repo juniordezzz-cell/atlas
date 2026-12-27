@@ -426,8 +426,9 @@
   }
   const sensibilidade = document.createElement("details");
   sensibilidade.innerHTML =
-    "<summary>Como a regra de reentrada muda o resultado?</summary>" +
-    "<p>Compare as mesmas datas, faixa, meta e filtros. Cada coluna de prazo conta acertos sobre visitas com acompanhamento completo. Selecione um intervalo para aplicá-lo ao estudo.</p>" +
+    "<summary>Comparar reentradas e regimes do BTC</summary>" +
+    '<div class="bar"><button id="compareGap" aria-pressed="true">Dias fora</button><button id="compareBTC" aria-pressed="false">BTC na entrada</button></div>' +
+    "<p id='criteria'></p>" +
     '<div class="scroll"><table><thead><tr><th>Dias fora</th><th>Visitas filtradas</th><th>Mediana dos acertos</th><th>180 d</th><th>365 d</th><th>730 d</th><th>1095 d</th></tr></thead><tbody></tbody></table></div>';
   document.querySelector(".cp .history").append(sensibilidade);
   const restante = document.createElement("details");
@@ -457,26 +458,44 @@
         "<small>Não há visitas anteriores comparáveis com os filtros atuais.</small>");
   }
   const linhasIntervalos = sensibilidade.querySelector("tbody");
+  let compararBTC = false;
   function compararIntervalos() {
     linhasIntervalos.innerHTML = "";
     if (!study || !sensibilidade.open) return;
-    const regras = [...new Set([7, 15, 30, 60, 90, opts.gap])].sort((a,b) => a-b);
-    linhasIntervalos.innerHTML = regras.map((gap) => {
-      const ativo = gap === opts.gap;
-      const r = ativo ? study : Ciclos.estudar(data, {...opts, gap});
+    const campo = compararBTC ? "regime" : "gap";
+    sensibilidade.querySelector("th").textContent = compararBTC ? "BTC na entrada" : "Dias fora";
+    $("criteria").textContent = (compararBTC
+      ? "O regime é o do dia da entrada. Todos inclui também os casos sem leitura. "
+      : "Cada linha altera apenas os dias fora exigidos para contar outra visita. ") +
+      "Cada prazo mostra acertos sobre visitas com acompanhamento completo. Clique na primeira coluna para aplicar a regra.";
+    const regras = compararBTC
+      ? ["", "Alta", "Baixa", "Transição", "Sem leitura"]
+      : [...new Set([7, 15, 30, 60, 90, opts.gap])].sort((a,b) => a-b);
+    linhasIntervalos.innerHTML = regras.map((regra) => {
+      const ativo = regra === opts[campo];
+      const r = ativo ? study : Ciclos.estudar(data, {...opts, [campo]:regra});
       const tempos = r.prazos.map(({n, acertos}) =>
         "<td>" + (n ? acertos + "/" + n : "—") + "</td>",
       ).join("");
-      return '<tr><td><button data-gap="' + gap + '" aria-pressed="' + ativo + '">' +
-        gap + ' d</button></td><td>' + r.visitas.length + '</td><td>' +
+      const nome = compararBTC ? (regra || "Todos") : regra + " d";
+      return '<tr><td><button data-' + campo + '="' + regra + '" aria-pressed="' + ativo + '">' +
+        nome + '</button></td><td>' + r.visitas.length + '</td><td>' +
         (r.mediana == null ? "—" : fmt(r.mediana) + " d") + "</td>" + tempos + "</tr>";
     }).join("");
   }
   sensibilidade.ontoggle = compararIntervalos;
+  for (const id of ["compareGap", "compareBTC"]) {
+    $(id).onclick = () => {
+      compararBTC = id === "compareBTC";
+      pressed("compareGap", !compararBTC);
+      pressed("compareBTC", compararBTC);
+      compararIntervalos();
+    };
+  }
   linhasIntervalos.onclick = (e) => {
-    const gap = e.target.dataset.gap;
-    if (!gap) return;
-    $("gap").value = gap;
+    const valor = e.target.dataset[compararBTC ? "regime" : "gap"];
+    if (valor === undefined) return;
+    $(compararBTC ? "reg" : "gap").value = valor;
     update();
     linhasIntervalos.querySelector('[aria-pressed="true"]')?.focus({preventScroll:true});
   };
