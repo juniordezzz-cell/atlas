@@ -22,12 +22,44 @@ function EstudosAtlas({$,fmt,pct,load}){
   let active=0
   const current=()=>lists[active]
   const save=()=>{try{localStorage.setItem(store,JSON.stringify(lists))}catch{notice('Não foi possível salvar. Exporte sua lista para mantê-la.')}}
+  function setupGuide(){
+    const topics=[
+      ['intro','Por onde começar','Escolha o prazo e a meta no Ranking. Confira o número de janelas antes de ordenar pelo tempo médio. Marque dois ativos, abra Comparar e clique na sigla para investigar a faixa no Histórico.'],
+      ['hist','Histórico e faixa','Um toque ocorre quando o intervalo da mínima à máxima cruza a faixa. A visita começa no primeiro fechamento dentro dela. Se o intervalo for 30, uma nova visita exige pelo menos 30 fechamentos seguidos fora. A entrada é o dia zero. O zoom altera apenas a leitura do trecho visível.'],
+      ['proj','Projeção e alvo','Escolha um percentual ou um preço em USDT. Cada trajetória histórica é reescalada ao fechamento do corte. A mediana diária é o centro das trajetórias. A faixa P25–P75 cobre a metade central dos preços históricos. Ela exige cinco janelas completas. P10–P90 exige dez.'],
+      ['sim','Semelhantes','A aba compara visitas na mesma idade. A nota agrega preço, distância do topo, BTC, retorno, permanência, sentimento, volatilidade e volume. Cobertura mede o peso dos fatores disponíveis. Clique em uma data para conferir o cálculo. Uma nota alta não mede a chance de lucro.'],
+      ['risk','Probabilidade e risco','Acertar em até 180 dias exige pelo menos um fechamento no alvo até o dia 180. Estar no alvo no dia 180 exige esse fechamento específico. A queda considera a mínima antes do fechamento, inclusive no dia do acerto. A matriz usa o fechamento do corte como referência.'],
+      ['time','Máquina do Tempo','Escolha um corte, simule e só depois revele. Um teste parcial continua em aberto até o fim do prazo. A validação compara erros absolutos percentuais em cortes anteriores. No Ranking, use um corte passado e revele o resultado das janelas seguintes. O universo disponível é o do catálogo atual.'],
+      ['compare','Comparar dois ativos','Selecione dois ativos ou marque duas linhas no Ranking. O período comum começa na listagem mais recente. Base 100 usa 100 × preço / preço inicial. Retorno começa em 0%. Queda compara cada fechamento ao maior fechamento anterior ou atual. A projeção mostra a mediana dos retornos em cada dia, com pelo menos cinco casos. O zoom não muda a amostra.'],
+      ['rank','Ranking e listas','Top 100 refere-se à capitalização do catálogo. A tabela mostra por padrão os ativos com janelas completas. Inclua os demais para consultar a cobertura. Ordene pelos cabeçalhos. Em Minhas listas, use símbolos separados por vírgula ou IDs do CoinGecko. A estrela edita a lista ativa. Os dados ficam neste navegador. Exporte o JSON antes de limpar o armazenamento.'],
+      ['method','Janelas e fórmulas','A última entrada ocorre um prazo antes do corte. Retrocedemos de 30 em 30 dias ou, sem sobreposição, de prazo + 1 em prazo + 1. Frequência = acertos / janelas completas. O alvo 2× exige fechar em pelo menos duas vezes o preço inicial. A queda é a menor variação intradiária desde a entrada até a meta ou o prazo. O Histórico usa visitas, por isso pode mostrar frequências diferentes.'],
+      ['context','Cenário do ranking','O filtro simplificado exige o mesmo regime de BTC e diferenças de até 15 pontos percentuais no retorno de 30 dias e na distância do maior fechamento de 90 dias. No regime de alta, o BTC está acima da média de 200 dias e ela subiu em 30 dias. Na baixa ocorre o inverso. Os demais casos com dados são transição.'],
+      ['limits','Limitações e fontes','Capitalização do CoinGecko e candles diários fechados da Binance spot em USDT. Cada série começa na listagem disponível, que pode ser posterior ao lançamento. Ativos sem par conferido ou com lacunas ficam fora das contas. O Top 500 atual exclui ativos que desapareceram e pode favorecer sobreviventes. Janelas sobrepostas podem compartilhar a mesma alta. Não há taxas, slippage ou garantia de desempenho futuro.'],
+      ['terms','Glossário','Média soma os tempos de acerto e divide pelo número de acertos. Mediana é o valor central dos tempos ordenados. Janela completa dispõe de todos os dias do prazo. Censura indica que o acompanhamento terminou sem observar a meta. Kaplan–Meier estima o tempo até o evento incluindo essas observações. Wilson resume a incerteza de uma proporção e não corrige a dependência entre janelas.']
+    ]
+    const norm=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()
+    function show(){
+      const list=topics.filter(row=>norm(row.join(' ')).includes(norm($('findGuide').value)))
+      $('chapters').innerHTML=list.map(([id,title])=>`<button data-help="${id}">${title}</button>`).join('')
+      $('articles').innerHTML=list.map(([id,title,body],i)=>`<details id="help-${id}" ${i===0?'open':''}><summary>${title}</summary><p>${body}</p></details>`).join('')||'<p>Nenhum tópico encontrado.</p>'
+    }
+    $('findGuide').oninput=show;show()
+    root.addEventListener('click',e=>{
+      let id=e.target.closest('[data-help]')?.dataset.help
+      if(!id)return
+      if(id==='auto')id=document.querySelector('[data-view][aria-pressed=true]')?.dataset.view||'intro'
+      if(tab!=='guide'){document.querySelector('[data-extra=guide]').click();$('findGuide').value='';show()}
+      const el=$('help-'+id)
+      if(el){el.open=true;el.scrollIntoView({block:'start'});el.querySelector('summary').focus({preventScroll:true})}
+    })
+  }
   function menus(value='100'){
     $('listChoice').innerHTML=lists.map((l,i)=>option(i,l.nome)).join('')
     $('listChoice').value=active
     $('universe').innerHTML=[25,50,100,250,500].map(n=>option(n,'Top '+n)).join('')+lists.map((l,i)=>option('l'+i,'★ '+l.nome)).join('')
     $('universe').value=value
   }
+  setupGuide()
   menus()
   $('term').innerHTML=[30,90,180,365,730,1095,1825].map(n=>option(n,n+' dias')).join('')
   $('term').value='365'
@@ -131,7 +163,7 @@ function EstudosAtlas({$,fmt,pct,load}){
     $('pairFull').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await $('pairStage').requestFullscreen()}catch{notice('Tela cheia indisponível neste navegador.')}}
   }
   function render(){
-    if(!tab||!base)return
+    if(!tab||!base||tab==='guide')return
     const o=settings()
     $('customBox').hidden=$('multiple').value!=='custom'
     $('labDate').textContent='Fechamento UTC · '+br(o.fim)
@@ -213,12 +245,15 @@ function EstudosAtlas({$,fmt,pct,load}){
     const b=e.target.closest('button');if(!b)return
     tab=b.dataset.extra||''
     root.classList.toggle('labOpen',!!tab);$('lab').hidden=!tab
+    $('guide').hidden=tab!=='guide'
+    $('guide').nextElementSibling.hidden=tab==='guide'
+    document.querySelector('#labBody [data-help]').dataset.help=tab
     $('rankFilters').hidden=tab!=='rank'
     $('pairFilters').hidden=tab!=='compare'
     $('labTitle').textContent=tab==='compare'?'Comparar ativos':'Ranking histórico'
     for(const el of $('views').children)el.setAttribute('aria-pressed',el===b)
     if(plot){plot.remove();plot=null}
-    if(!tab)return
+    if(!tab||tab==='guide')return
     notice('')
     if(!base){
       target.textContent='Abrindo base de fechamentos…'

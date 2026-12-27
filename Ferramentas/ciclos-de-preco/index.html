@@ -44,10 +44,15 @@
           <button data-view="risk">Probabilidade e risco</button>
           <button data-extra="compare">Comparar</button>
           <button data-extra="rank">Ranking</button>
+          <button data-extra="guide">Guia</button>
         </nav>
         <button id="machine" aria-expanded="false">↶ Máquina do Tempo</button>
       </div>
       <div id="lab" hidden>
+        <div id="guide" class="labGrid" hidden>
+          <aside><h2>Guia de estudos</h2><input aria-label="Buscar no guia" type="search" id="findGuide" placeholder="Ex. mediana, risco"><nav id="chapters"></nav></aside>
+          <section><h2>Como ler o Ciclos de Preço</h2><div id="articles"></div></section>
+        </div>
         <div class="labGrid">
           <aside id="labConfig">
             <h2>Critérios</h2>
@@ -86,7 +91,7 @@
             </div>
           </aside>
           <section id="labBody">
-            <div class="spread"><h2 id="labTitle">Ranking histórico</h2><small id="labDate"></small></div>
+            <div class="spread"><h2 id="labTitle">Ranking histórico</h2><button data-help="rank">ⓘ Como interpretar</button><small id="labDate"></small></div>
             <div id="labMessage" role="status"></div>
             <div id="labContent"></div>
             <small id="labSource"></small>
@@ -309,7 +314,7 @@
           >
         </section>
         <aside id="results">
-          <h2>Resultados</h2>
+          <div class="spread"><h2>Resultados</h2><button data-help="auto" aria-label="Guia desta aba">ⓘ</button></div>
           <div id="summary" aria-live="polite"></div>
         </aside>
       </div>

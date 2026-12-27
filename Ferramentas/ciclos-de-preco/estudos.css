@@ -26,6 +26,12 @@
 #lab .asset small{display:block}
 #lab .fav{color:var(--amber)}
 #lab #labBody{min-width:0}
+#lab #chapters button{width:100%;text-align:left;white-space:normal;margin-bottom:5px}
+#lab #articles p{max-width:78ch;font-size:14px;color:var(--txt2)}
+#lab #articles summary{font-size:14px;color:#9fc4ff}
+#lab #articles details{scroll-margin-top:90px}
+#lab #guide aside{display:block}
+#lab #findGuide{margin:12px 0}
 #lab #pairFilters{display:grid;gap:12px}
 #lab #pairPlot{height:clamp(300px,39vh,510px);margin:10px 0}
 #lab #pairStage:fullscreen{background:#09111e;padding:20px;overflow:auto}
