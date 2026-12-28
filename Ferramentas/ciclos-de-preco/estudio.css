@@ -1,0 +1,179 @@
+.cp .assetPicker {
+  position: relative;
+  min-width: 0;
+  flex: 1;
+}
+.cp .assetPicker #asset { width: 100%; padding-right: 32px; }
+.cp #search #assetArrow {
+  position: absolute; right: 1px; top: 1px; bottom: 1px;
+  padding: 0 9px; border: 0; background: transparent;
+}
+.cp #symbols {
+  position: absolute; z-index: 25; top: calc(100% + 5px); left: 0;
+  width: calc(100% + 56px); max-height: min(300px,40vh); overflow: auto;
+  background: #0d1829; color: #afc2dc; border: 1px solid #375477;
+  border-radius: 8px; padding: 5px; font-size: 12px; overscroll-behavior: contain;
+}
+.cp #symbols [role=option] {
+  display: flex; align-items: center; gap: 9px; cursor: pointer;
+  padding: 9px 6px; border-radius: 5px; overflow-wrap: anywhere;
+}
+.cp #symbols b { min-width: 54px; color: #edf5ff; }
+.cp #symbols [role=option]:hover,.cp #symbols [aria-selected=true] { background:#25446c; }
+.cp .cp-backgrounds {
+  display: flex; align-items: center; gap: 6px; flex-wrap: wrap;
+  font-size: 12px; color: #b7c9e2;
+}
+.cp .cp-backgrounds small { flex-basis:100%; line-height:1.5; }
+.cp .cp-backgrounds button[aria-pressed=true]::before { content:"✓ "; }
+.cp-studio {
+  min-width: 0;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  flex: 1;
+}
+.cp-studio [hidden],
+.cp-studio[hidden] {
+  display: none !important;
+}
+.cp-studio :is(.cp-actions, [data-ui="railActions"]) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+}
+.cp .cp-studio button {
+  font-size: 12px;
+  min-height: 28px;
+  padding: 4px 7px;
+  line-height: 1.2;
+}
+.cp-studio [data-ui="desk"] {
+  display: flex;
+  gap: 6px;
+  flex: 1;
+  min-width: 0;
+}
+.cp-studio [data-ui="pens"] {
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  align-self: flex-start;
+  gap: 1px;
+  padding: 3px;
+  background: #0b1424;
+  border: 1px solid #25344d;
+  border-radius: 8px;
+}
+.cp .cp-studio [data-ui="pens"] button {
+  width: 29px;
+  height: 27px;
+  min-height: 27px;
+  padding: 0;
+  display: grid;
+  place-items: center;
+  border: 1px solid transparent;
+}
+.cp .cp-studio [data-ui="pens"] button:hover,
+.cp .cp-studio [data-ui="pens"] button[aria-pressed="true"] {
+  background: #203e63;
+  border-color: #497db4;
+  color: #89c8ff;
+}
+.cp .cp-studio [data-ui="pens"] button:disabled {
+  opacity: 0.4;
+}
+.cp .cp-studio [data-ui="pens"] button svg {
+  width: 17px !important;
+  height: 17px;
+  fill: none !important;
+  cursor: pointer !important;
+}
+.cp .cp-studio [data-ui="color"] {
+  width: 28px;
+  height: 25px;
+  padding: 1px;
+}
+.cp .cp-studio [data-ui="t-long"] {
+  color: #52dcaf;
+}
+.cp .cp-studio [data-ui="t-short"] {
+  color: #ff8796;
+}
+.cp .cp-studio [data-ui="toolName"] {
+  color: #95bbf9;
+  font-size: 12px;
+  margin: 0 5px;
+}
+.cp .cp-studio :is(#plot, #pairPlot, .cp-plot) {
+  flex: 1;
+  min-width: 0;
+  position: relative;
+  min-height: 475px;
+  margin: 0;
+  height: auto;
+  overflow: hidden;
+}
+.cp-studio .cp-ink {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 5;
+  touch-action: none;
+  cursor: crosshair;
+}
+.cp-studio [data-ui="mini"] {
+  width: 100%;
+  height: 40px;
+  touch-action: none;
+  background: #0b1625;
+  cursor: ew-resize;
+  border-radius: 6px;
+}
+.cp-studio [data-ui="tip"] {
+  font-size: 11px;
+  color: #a4b7ce;
+}
+.cp-studio:fullscreen,
+.cp-replay,
+.cp-studio dialog {
+  padding: 16px;
+  background: #0e1726;
+  color: #dfebff;
+  overflow: auto;
+}
+.cp-studio dialog {
+  border: 1px solid #344661;
+  border-radius: 12px;
+  width: min(390px, 96vw);
+}
+.cp-studio dialog label {
+  display: grid;
+  gap: 6px;
+  margin: 9px 0;
+}
+.cp-studio dialog::backdrop {
+  background: #020917c9;
+}
+.cp-studio dialog.cp-replay {
+  width: min(1300px, 95vw);
+  max-height: 95vh;
+}
+.cp-replay input[type="range"] {
+  flex: 1;
+  min-width: 80px;
+}
+.cp-replay select {
+  width: auto;
+}
+@media (max-width: 700px) {
+  .cp-studio [data-ui="pens"] {
+    max-height: 360px;
+    overflow: auto;
+  }
+  .cp .cp-studio :is(#plot, #pairPlot, .cp-plot) {
+    min-height: 360px;
+  }
+}

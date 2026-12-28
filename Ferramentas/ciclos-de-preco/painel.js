@@ -7,7 +7,7 @@ function PainelCiclos({ $, fmt, pct, dt, iso, num, metric, visitaAtual, update, 
     corte = 0,
     revelado = false,
     destaque = null,
-    zoom = 1,
+    studio,
     ultima = null;
   const valor = (x) => (x == null ? "—" : fmt(+x.toPrecision(5)));
   const dtN = (v, k) => dt({ t: v.t + k * dia });
@@ -65,7 +65,7 @@ function PainelCiclos({ $, fmt, pct, dt, iso, num, metric, visitaAtual, update, 
       .forEach((b) => b.setAttribute("aria-pressed", b.dataset.view === aba));
     document
       .querySelectorAll(
-        ".cp .central > :is(.controls,#readout,#plot,.dates,#visibleStats,.legend,#hint),#pick",
+        ".cp .central > :is(.controls,#readout,#plot,.cp-studio,.dates,#visibleStats,.legend,#hint),#pick",
       )
       .forEach((el) => (el.hidden = !basico));
     hist.hidden = !basico;
@@ -125,7 +125,6 @@ function PainelCiclos({ $, fmt, pct, dt, iso, num, metric, visitaAtual, update, 
     $("pool").value = aba === "sim" ? "sim" : "all";
     $("count").value = "all";
     $("loss").value = "30%";
-    zoom = 1;
     destaque = null;
     h = 180;
     layout();
@@ -137,6 +136,8 @@ function PainelCiclos({ $, fmt, pct, dt, iso, num, metric, visitaAtual, update, 
       prazo.disabled = true;
       $("duration").textContent = "";
     }
+    studio?.destroy();
+    studio = null;
     ultima = null;
     for (const id of ["visual", "extra", "result", "analysis"])
       $(id).innerHTML = "";
@@ -698,6 +699,7 @@ function PainelCiclos({ $, fmt, pct, dt, iso, num, metric, visitaAtual, update, 
       "<h3>Recuperação após queda de " + pct(cfg.perda) + "</h3>" + recuperacao +
       "<h3>Incidência acumulada · Kaplan–Meier</h3>" +
       curva(r);
+    if ($("riskPlot")) studio = EstudioCiclos.risk($("riskPlot"), r.curva.filter(a => a.exibir), h, $("pair").textContent + "." + r.hoje.t);
     $("visual").querySelectorAll("[data-loss]").forEach((b) => {
       b.onclick = () => {
         $("loss").value = b.dataset.loss + "%";
@@ -775,19 +777,8 @@ function PainelCiclos({ $, fmt, pct, dt, iso, num, metric, visitaAtual, update, 
       : pontos.length < r.curva.length
         ? "Curva até o dia " + ultimo.t + ". Restaram menos de três visitas em observação."
         : "";
-    let path = "M45 170";
-    for (const a of pontos)
-      path += "H" + (45 + (505 * a.t) / h) + "V" + (170 - 145 * a.p);
-    const svg =
-      ultimo
-        ? '<svg viewBox="0 0 590 200"><path stroke="#334158" d="M45 25H550M45 97H550M45 170H550"/><path fill="none" stroke="#79a7ff" stroke-width="3" d="' +
-          path +
-          '"/><text x="0" y="30">100%</text><text x="6" y="101">50%</text><text x="15" y="173">0%</text><text x="45" y="192">0 d</text><text x="510" y="192">' +
-          h +
-          " d</text></svg>"
-        : "";
     return (
-      svg +
+      (ultimo ? '<div id="riskPlot" class="cp-plot" aria-label="Probabilidade acumulada por dia"></div>' : '') +
       (aviso ? '<p class="gold">' + aviso + '</p>' : '') +
       tabela(
         ["Dia", "Em observação", "Alvos", "Sem alvo", "Acumulada"],
@@ -804,18 +795,9 @@ function PainelCiclos({ $, fmt, pct, dt, iso, num, metric, visitaAtual, update, 
   function grafico() {
     if (!ultima || aba === "risk") return;
     const { d, r, real } = ultima;
-    const box = $("visual"),
-      w = Math.max(300, box.clientWidth),
-      height = Math.min(530, Math.max(330, w * 0.57)),
-      bottom = height - 34,
-      right = w - 64;
-    const back = Math.min(
-      d.length - 1,
-      Math.round(Math.min(365, h * 0.72) * zoom),
-    );
-    const hist = d.slice(-back - 1).map((v) => v.c),
-      realizado = real.map((v) => v.c);
-    const x = (k) => 8 + ((k + back) * (right - 8)) / (back + h);
+    studio?.destroy();
+    const box = $("visual"), back = d.length-1;
+    const hist = d.map(v=>v.c), realizado = real.map(v=>v.c);
     const show = r.faixas.length > 0 && aba === "proj",
       outer = r.completos.length >= 10;
     const exemplos = r.lista
@@ -826,159 +808,9 @@ function PainelCiclos({ $, fmt, pct, dt, iso, num, metric, visitaAtual, update, 
         i: a.i,
         path: d.slice(a.i, a.i + h + 1).map((v) => (r.hoje.c * v.c) / d[a.i].c),
       }));
-    const valores = show
-      ? r.faixas.flatMap((v) => (outer ? v : v.slice(1, 4)))
-      : exemplos.flatMap((a) => a.path);
     const sobreposto = show && destaque != null ? exemplos[0] : null;
-    if (sobreposto) valores.push(...sobreposto.path);
-    const ext = [...hist, ...realizado, ...valores, r.alvo].map(Math.log);
-    const hi = Math.max(...ext),
-      lo = Math.min(...ext),
-      y = (v) =>
-        40 + ((hi - Math.log(v)) * (bottom - 54)) / Math.max(hi - lo, 0.00001);
-    const label = (xx, yy, t, color = "#9caac0", anchor = "start") =>
-      '<text x="' +
-      xx +
-      '" y="' +
-      yy +
-      '" text-anchor="' +
-      anchor +
-      '" fill="' +
-      color +
-      '">' +
-      t +
-      "</text>";
-    const pts = (a, start = 0) =>
-      a.map((v, i) => x(i + start).toFixed(2) + "," + y(v).toFixed(2));
-    const line = (a, start, c, stroke, dash = "") =>
-      '<polyline fill="none" stroke="' +
-      c +
-      '" stroke-width="' +
-      stroke +
-      '" stroke-dasharray="' +
-      dash +
-      '" points="' +
-      pts(a, start).join(" ") +
-      '"/>';
-    let s =
-      '<rect x="' +
-      x(0) +
-      '" y="26" width="' +
-      (right - x(0)) +
-      '" height="' +
-      (bottom - 26) +
-      '" fill="#4e83ec0c"/>';
-    for (let i = 0; i <= 5; i++) {
-      const v = Math.exp(lo + ((hi - lo) * i) / 5);
-      s +=
-        '<path d="M8 ' +
-        y(v) +
-        "H" +
-        right +
-        '" stroke="#253145"/>' +
-        label(right + 5, y(v) + 4, valor(v));
-    }
-    if (show) {
-      const q = (i) => r.faixas.map((v) => v[i]);
-      const area = (a, b, fill) =>
-        '<polygon fill="' +
-        fill +
-        '" points="' +
-        pts(q(a))
-          .concat(pts(q(b)).reverse())
-          .join(" ") +
-        '"/>';
-      if (outer) s += area(0, 4, "#6399ff18");
-      s +=
-        area(1, 3, "#629bff32") +
-        line(q(1), 0, "#fa8495", 1.4, "5 4") +
-        line(q(3), 0, "#3ed69c", 1.4, "5 4") +
-        line(q(2), 0, "#79afff", 2.4);
-      if (sobreposto) s += line(sobreposto.path, 0, "#d7a5ff", 2);
-    } else
-      exemplos.forEach(
-        (a, i) =>
-          (s += line(
-            a.path,
-            0,
-            ["#73a9ff", "#54d2b4", "#bb93ff", "#f68d9d", "#b8c5e3", "#baba72"][
-              i % 6
-            ],
-            destaque == null ? 1.4 : 2.5,
-          )),
-      );
-    s += line(hist, -back, "#e3edf8", 1.8) + line(realizado, 0, "#ffb053", 2.4);
-    s +=
-      '<path stroke="#f5b942" stroke-dasharray="5 5" d="M8 ' +
-      y(r.alvo) +
-      "H" +
-      right +
-      '"/>' +
-      label(
-        right - 3,
-        y(r.alvo) - 5,
-        "Alvo " + valor(r.alvo),
-        "#ffcf68",
-        "end",
-      );
-    s +=
-      '<path d="M' +
-      x(0) +
-      " 24V" +
-      bottom +
-      '" stroke="#92a2bf" stroke-dasharray="3 4"/>' +
-      label(x(0), 16, "CORTE", "#cedafa", x(0) < 38 ? "start" : "middle") +
-      '<circle cx="' +
-      x(0) +
-      '" cy="' +
-      y(r.hoje.c) +
-      '" r="4" fill="#fff"/>';
-    if (show)
-      r.datas.forEach((t, i) => {
-        if (t != null)
-          s +=
-            '<path stroke="#8fbcff" opacity=".6" stroke-dasharray="2 4" d="M' +
-            x(t) +
-            " 25V" +
-            bottom +
-            '"/>' +
-            label(
-              x(t),
-              12 + i * 11,
-              ["25%", "50%", "75%"][i],
-              "#9ec4ff",
-              "middle",
-            );
-      });
-    // Datas em fonte monoespaçada ocupam cerca de 66 px. Reserve espaço
-    // para as duas pontas antes de incluir datas auxiliares.
-    const curto = right - x(0) < 115;
-    const ancora = curto ? "end" : x(0) < 46 ? "start" : "middle";
-    s += label(x(0), height - 9, dt(r.hoje), "#c3cfe6", ancora) +
-      label(curto ? w - 5 : right, height - 9, dtN(r.hoje, h), "#c3cfe6", "end");
-    if (x(0) > (curto ? 160 : 125)) s += label(8, height - 9, dtN(r.hoje, -back));
-    const meio = Math.floor(h / 2);
-    if (x(meio) - x(0) > (ancora === "start" ? 115 : 80) && right - x(meio) > 115)
-      s += label(
-        x(meio),
-        height - 9,
-        dtN(r.hoje, meio),
-        "#9caac0",
-        "middle",
-      );
     box.innerHTML =
-      '<div class="spread"><small>USDT · Escala logarítmica</small><div class="bar">' +
-      '<button id="less" aria-label="Reduzir zoom" title="Mostrar mais histórico">−</button>' +
-      '<button id="more" aria-label="Aumentar zoom" title="Mostrar menos histórico">+</button>' +
-      '<button id="resetZoom">Restaurar zoom</button>' +
-      '<button id="full" aria-label="Alternar tela cheia" title="Alternar tela cheia">⛶</button></div></div>' +
-      '<svg role="img" aria-label="Histórico e trajetórias a partir do corte" viewBox="0 0 ' +
-      w +
-      " " +
-      height +
-      '">' +
-      s +
-      '<path id="guide" stroke="#a1acc4" stroke-dasharray="2 4"/><circle id="dot" r="4" fill="#9ac4ff" stroke="#07101f"/></svg>' +
+      '<small>USDT · Escala logarítmica</small><div class="cp-plot" id="projectionPlot"></div>' +
       '<input type="range" id="dayCursor" step="1" aria-label="Dia no gráfico" aria-describedby="cursor">' +
       '<div id="cursor"></div><small id="dayHits"></small><div class="bar keys">━ Histórico ' +
       (show
@@ -1034,12 +866,7 @@ function PainelCiclos({ $, fmt, pct, dt, iso, num, metric, visitaAtual, update, 
           " · Janelas completas de " + h + " d";
       }
       const preco = k <= 0 ? hist[back+k] : show ? r.faixas[k][2] : individual?.path[k];
-      $("dot").setAttribute("visibility", preco == null ? "hidden" : "visible");
-      if (preco != null) {
-        $("dot").setAttribute("cx",x(k));
-        $("dot").setAttribute("cy",y(preco));
-      }
-      $("guide").setAttribute("d", "M" + x(k) + " 26V" + bottom);
+      studio?.select(k);
       $("cursor").textContent =
         dtN(r.hoje, k) +
         (k === 0 ? " · Corte" : " · " + (k>0 ? "+" : "") + k + " d") +
@@ -1065,51 +892,15 @@ function PainelCiclos({ $, fmt, pct, dt, iso, num, metric, visitaAtual, update, 
           ? k < realizado.length ? " · Real " + valor(realizado[k]) : " · Sem fechamento observado"
           : "");
     };
+    studio = EstudioCiclos.projection({
+      host: $("projectionPlot"), bars: d, r, show, outer, real: realizado,
+      paths: show ? (sobreposto ? [sobreposto.path] : []) : exemplos.map(a=>a.path),
+      dates: r.datas, h, hover, zone: [num("min"),num("max")],
+      back: Math.min(back, Math.round(Math.min(365,h*.72)))
+    });
     controle.oninput = () => hover(controle.valueAsNumber);
     hover(Math.max(-back,ultima.dia ?? h));
-    const svg = box.querySelector("svg");
-    svg.onpointermove = (e) =>
-      hover(
-        Math.min(
-          h,
-          Math.max(
-            -back,
-            Math.round(
-              (((e.clientX - svg.getBoundingClientRect().left) * w / svg.getBoundingClientRect().width - 8) *
-                (h + back)) /
-                (right - 8) -
-                back,
-            ),
-          ),
-        ),
-      );
-    function ajustarZoom(novo) {
-      const foco = box.contains(document.activeElement) ? document.activeElement.id : "";
-      zoom = Math.min(5, Math.max(0.12, novo));
-      grafico();
-      if (foco) $(foco)?.focus({ preventScroll: true });
-    }
-    $("less").onclick = () => ajustarZoom(zoom * 1.45);
-    $("more").onclick = () => ajustarZoom(zoom * 0.7);
-    $("resetZoom").onclick = () => ajustarZoom(1);
-    svg.onwheel = (e) => {
-      if (e.ctrlKey || e.metaKey || !e.deltaY) return;
-      e.preventDefault();
-      ajustarZoom(zoom * (e.deltaY > 0 ? 1.2 : 0.83));
-    };
-    $("full").onclick = () =>
-      document.fullscreenElement
-        ? document.exitFullscreen()
-        : box.parentElement.requestFullscreen();
   }
-  let largura = 0;
-  new ResizeObserver(() => {
-    const w = $("visual").clientWidth;
-    if (w && w !== largura) {
-      largura = w;
-      grafico();
-    }
-  }).observe($("visual"));
   return { iniciar, limpar, render, reset, configurar(dias) {
     h=dias;
     layout();
