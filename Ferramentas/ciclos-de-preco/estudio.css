@@ -3,23 +3,26 @@
   min-width: 0;
   flex: 1;
 }
-.cp .assetPicker #asset { width: 100%; padding-right: 32px; }
-.cp #search #assetArrow {
+.cp .assetPicker input, #lab .assetPicker input { width: 100%; padding-right: 32px; }
+.cp #search #assetArrow, #lab .assetPicker button {
   position: absolute; right: 1px; top: 1px; bottom: 1px;
-  padding: 0 9px; border: 0; background: transparent;
+  padding: 0 9px; border: 0; background: transparent; margin: 0;
 }
-.cp #symbols {
+#lab .assetPicker {margin-top:6px}
+#lab #listFeedback:empty {display:none}
+#lab .assetPicker [role=listbox] {width:100%;box-sizing:border-box}
+.cp .assetPicker [role=listbox] {
   position: absolute; z-index: 25; top: calc(100% + 5px); left: 0;
   width: calc(100% + 56px); max-height: min(300px,40vh); overflow: auto;
   background: #0d1829; color: #afc2dc; border: 1px solid #375477;
   border-radius: 8px; padding: 5px; font-size: 12px; overscroll-behavior: contain;
 }
-.cp #symbols [role=option] {
+.cp .assetPicker [role=option] {
   display: flex; align-items: center; gap: 9px; cursor: pointer;
   padding: 9px 6px; border-radius: 5px; overflow-wrap: anywhere;
 }
-.cp #symbols b { min-width: 54px; color: #edf5ff; }
-.cp #symbols [role=option]:hover,.cp #symbols [aria-selected=true] { background:#25446c; }
+.cp .assetPicker [role=listbox] b { min-width: 54px; color: #edf5ff; }
+.cp .assetPicker [role=option]:hover,.cp .assetPicker [aria-selected=true] { background:#25446c; }
 .cp .cp-backgrounds {
   display: flex; align-items: center; gap: 6px; flex-wrap: wrap;
   font-size: 12px; color: #b7c9e2;
