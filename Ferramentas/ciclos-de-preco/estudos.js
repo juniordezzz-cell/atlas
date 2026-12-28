@@ -24,6 +24,7 @@ function EstudosAtlas({$,fmt,pct,load}){
   const save=()=>{try{localStorage.setItem(store,JSON.stringify(lists))}catch{notice('Não foi possível salvar. Exporte sua lista para mantê-la.')}}
   function setupGuide(){
     const topics=[
+      ['busca','Buscar ativos e montar listas','Em Comparar, digite a sigla ou o nome nos campos A e B. A seta abre os pares com histórico. Selecione com o mouse ou use as setas e Enter. Esc cancela. No Ranking, abra Minhas listas, crie ou escolha uma lista e pesquise um ativo para adicioná-lo. O catálogo inclui ativos sem histórico, identificados nas sugestões. Para adicionar vários de uma vez, cole as siglas ou IDs no campo em lote.'],
       ['fundos','Fundos do Histórico','Tendência BTC começa ligada. Verde indica fechamento do Bitcoin acima da média de 200 dias com a média subindo em relação a 30 dias antes. Vermelho indica fechamento abaixo da média em queda. Cinza indica transição. Medo e Ganância usa o índice diário do mercado cripto da Alternative.me em UTC. Até 25 é medo extremo, de 26 a 45 medo, de 46 a 54 neutralidade, de 55 a 74 ganância e a partir de 75 ganância extrema. O gráfico exibe o índice da data. Os cálculos de semelhança usam o dia anterior para evitar antecipação. Dias sem leitura não recebem cor. Clique no fundo ativo para desligar. A faixa dourada e os filtros do estudo são independentes.'],
       ['studio','Navegação e desenhos','Use a roda para ampliar, Shift e roda para deslocar ou arraste a seleção inferior. Desenhos recolhe a barra. Para o canal ou a extensão, arraste a base e clique no terceiro ponto. Esc volta à navegação. Ctrl+Z desfaz e Ctrl+Y refaz. As marcações ficam no navegador, separadas por ativo e escala. A régua usa pontos percentuais nas curvas de retorno e risco. Compra e venda simulam preços sem custos. O replay percorre só velas disponíveis no corte.'],
       ['intro','Por onde começar','Escolha o prazo e a meta no Ranking. Confira o número de janelas antes de ordenar pelo tempo médio. Marque dois ativos, abra Comparar e clique na sigla para investigar a faixa no Histórico.'],
@@ -71,6 +72,11 @@ function EstudosAtlas({$,fmt,pct,load}){
     return {fim:cut??base.fim,m:$('multiple').value==='custom'?+$('customM').value:+$('multiple').value,h:+$('term').value,
       modo:$('sampling').value,regime:$('trend').value,separar:$('distinctLab').checked}
   }
+  const pair={coinA:'PENDLE',coinB:'UNI'}
+  function setPair(id,s){
+    pair[id]=s
+    $(id).value=s
+  }
   async function catalog(){
     let b
     const valido=x=>x?.versao===1&&x.lista?.length===500&&x.series?.BTC&&Number.isInteger(x.fim)&&
@@ -86,19 +92,40 @@ function EstudosAtlas({$,fmt,pct,load}){
     base=b;btc=M.regimes(base,Ciclos)
     $('rankCut').max=date(b.fim-1);$('rankCut').min=date(b.series.BTC.ini)
     $('rankCut').value=date(b.fim-365)
-    const options=b.lista.filter(a=>a.par&&b.series[a.par]).sort((a,b)=>a.s.localeCompare(b.s)).map(a=>option(a.s,a.s+' · '+a.nome)).join('')
-    for(const id of ['coinA','coinB'])$(id).innerHTML=options
-    $('coinA').value='PENDLE';$('coinB').value='UNI'
+    const available=b.lista.filter(a=>a.par&&b.series[a.par]).map(a=>a.s)
+    if(!available.includes(pair.coinA))pair.coinA=available.find(s=>s!==pair.coinB)||''
+    if(!available.includes(pair.coinB))pair.coinB=available.find(s=>s!==pair.coinA)||''
+    for(const id of Object.keys(pair))if(document.activeElement!==$(id))setPair(id,pair[id])
   }
-  AtivosCiclos($, load, async () => {
+  async function assets(all=false) {
     try {
       await (pending ??= catalog())
-      return base.lista.filter(a=>a.par && base.series[a.par])
+      return all?base.lista:base.lista.filter(a=>a.par && base.series[a.par])
     } catch (error) {
       pending=null
       throw error
     }
-  })
+  }
+  AtivosCiclos($,load,assets)
+  for(const id of Object.keys(pair)){
+    AtivosCiclos($,a=>{
+      setPair(id,a.s)
+      revealed=false
+      notice('')
+      render()
+    },assets,{id,restore:()=>pair[id]})
+  }
+  AtivosCiclos($,a=>{
+    const ids=current().ids
+    const feedback=$('listFeedback')
+    if(ids.includes(a.id)){feedback.textContent=a.s+' já está em '+current().nome+'.';return}
+    if(ids.length>=500){feedback.textContent='Limite de 500 ativos por lista.';return}
+    ids.push(a.id)
+    selectList(active)
+    feedback.textContent=a.s+' adicionado a '+current().nome+'.'+
+      (a.par&&base.series[a.par]?'':' Sem histórico. Marque “Incluir sem histórico” para exibir.')
+  },()=>assets(true),{id:'listAsset',restore:()=>'',info:a=>
+    (current().ids.includes(a.id)?' · Na lista':'')+(a.par&&base.series[a.par]?'':' · Sem histórico')})
   const grupos={
     DeFi:'AAVE UNI PENDLE CRV COMP MORPHO LDO JUP RAY GMX SNX SUSHI CAKE DYDX CVX YFI MKR SKY INJ ORCA COW KMNO',
     'Layer 1':'BTC ETH SOL BNB ADA AVAX NEAR DOT ATOM SUI APT LTC DOGE BCH TRX ICP ALGO XLM HBAR SEI TON FTM FIL XTZ ZEC DASH ETC',
@@ -178,7 +205,8 @@ function EstudosAtlas({$,fmt,pct,load}){
   }
   function compare(o){
     if(plot){studio?.destroy();studio=null;plot.remove();plot=null}
-    const symbols=[$('coinA').value,$('coinB').value],series=symbols.map(s=>base.series[s])
+    const symbols=[pair.coinA,pair.coinB],series=symbols.map(s=>base.series[s])
+    if(series.some(v=>!v)){target.textContent='Escolha dois ativos com histórico disponível.';return}
     if(symbols[0]===symbols[1]){target.textContent='Escolha dois ativos diferentes.';return}
     const comum=$('shared').value==='common',mode=$('chartType').value,proj=mode==='projection'
     const inicio=comum?Math.max(...series.map(v=>v.ini)):0
@@ -279,6 +307,7 @@ function EstudosAtlas({$,fmt,pct,load}){
     render()
   }
   function selectList(i){
+    $('listFeedback').textContent=''
     revealed=false
     active=i;menus('l'+i);$('query').value=''
     if(Array.isArray(current().rules))rules.forEach((id,k)=>{
@@ -331,7 +360,7 @@ function EstudosAtlas({$,fmt,pct,load}){
       selection();return
     }
     if(e.target.id==='comparePicked'){
-      $('coinA').value=selected[0];$('coinB').value=selected[1]
+      setPair('coinA',selected[0]);setPair('coinB',selected[1])
       document.querySelector('[data-extra=compare]').click();return
     }
     const b=e.target.closest('button');if(!b)return
@@ -348,7 +377,7 @@ function EstudosAtlas({$,fmt,pct,load}){
     if(open){const o=settings();document.querySelector('[data-view=hist]').click();load(open,o);$('navigation').scrollIntoView()}
   }
   $('labConfig').addEventListener('input',e=>{
-    if(e.target.id==='rankCut')return
+    if(e.target.id==='rankCut'||e.target.closest('.assetPicker'))return
     revealed=false
     if(['universe','listChoice','listName','symbolsList','importList'].includes(e.target.id))return
     notice('');render()
