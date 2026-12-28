@@ -43,10 +43,10 @@
     series,
     lines = [],
     candles = true,
-    bands = true,
+    backgroundMode = "btc",
     picking = false,
     first,
-    segments = [],
+    segments = {btc: [], fng: []},
     frame,
     warning = "";
   const chart = L.createChart($("chart"), {
@@ -64,8 +64,8 @@
     timeScale: {
       minBarSpacing: 0.02,
       borderVisible: false,
-      fixLeftEdge: true,
-      fixRightEdge: true,
+      fixLeftEdge: false,
+      fixRightEdge: false,
       lockVisibleTimeRangeOnResize: true,
     },
     localization: {
@@ -88,13 +88,16 @@
       ctx.clearRect(0, 0, w, h);
       if (!series || !w || !data.length) return;
       const visible = axis.getVisibleLogicalRange();
-      if (bands && visible)
-        for (const [i, j, r] of segments) {
+      if (backgroundMode && visible)
+        for (const [i, j, r] of segments[backgroundMode]) {
+          if (j < visible.from-1 || i > visible.to+1) continue;
           const step = w / (visible.to - visible.from + 1);
           const x = (i - visible.from) * step,
             end = (j + 1 - visible.from) * step;
           ctx.fillStyle =
-            { Alta: "#2ec78519", Baixa: "#f0556a19", Transição: "#95a9ce10" }[
+            { Alta: "#2ec78519", Baixa: "#f0556a19", Transição: "#95a9ce10",
+              "Medo extremo": "#f0556a35", Medo: "#f0556a1c", Neutro: "#95a9ce10",
+              Ganância: "#2ec7851c", "Ganância extrema": "#2ec78535" }[
               r
             ] || "transparent";
           ctx.fillRect(x, 0, end - x, h);
@@ -162,6 +165,10 @@
     const texto = "Na tela · " + quantidade + " de " + data.length + " candles";
     if ($("visibleCount").textContent !== texto) $("visibleCount").textContent = texto;
   }
+  function sentiment(v) {
+    return v == null ? "Sem leitura" : v <= 25 ? "Medo extremo" : v <= 45 ? "Medo" :
+      v <= 54 ? "Neutro" : v <= 74 ? "Ganância" : "Ganância extrema";
+  }
   function read(v) {
     $("readout").textContent = v
       ? dt(v) +
@@ -174,11 +181,13 @@
         "   F " +
         fmt(v.c) +
         "   · BTC " +
-        v.btc
+        v.btc + "   · Medo e Ganância " + (v.index == null ? "—" : v.index + "/100 · " + sentiment(v.index))
       : "";
   }
   chart.subscribeCrosshairMove((p) => read(data[p.logical] || data.at(-1)));
+  let studio;
   function drawSeries() {
+    studio?.destroy();
     if (series) chart.removeSeries(series);
     lines = [];
     series = candles
@@ -197,6 +206,19 @@
           : { time: v.t / 1000, value: v.c },
       ),
     );
+    studio = EstudioCiclos.mount({
+      host: $("plot"), chart, ref: () => series, key: sym + ".historico",
+      start: data[0].t / Ciclos.dia, n: data.length, bars: data,
+      data: [data.map(v => v.c)], onDraw: () => pick(false)
+    });
+    studio.root.hidden = !$("future").hidden;
+    const controls = document.createElement("div");
+    controls.className = "cp-backgrounds";
+    controls.innerHTML = '<span>Fundo*</span><button type="button" id="btcBackground" aria-controls="shade">Tendência BTC</button><button type="button" id="fngBackground" aria-controls="shade">Medo e Ganância</button><small id="backgroundNote"></small>';
+    studio.root.querySelector(".cp-actions").after(controls);
+    $("btcBackground").onclick = () => toggleBackground("btc");
+    $("fngBackground").onclick = () => toggleBackground("fng");
+    syncBackground();
     read(data.at(-1));
   }
   function mark(selected) {
@@ -346,10 +368,25 @@
       .applyOptions({ mode: toggle("log") ? 1 : 0, autoScale: true });
     paint();
   };
-  $("bands").onclick = () => {
-    bands = toggle("bands");
+  function syncBackground() {
+    const btc = backgroundMode === "btc", fng = backgroundMode === "fng";
+    pressed("btcBackground", btc);
+    pressed("fngBackground", fng);
+    const legend = btc
+      ? '<span class="up">● Alta</span>　<span class="down">● Baixa</span>　● Transição'
+      : '<span class="down">● Medo (0–45)</span>　● Neutro (46–54)　<span class="up">● Ganância (55–100)</span>';
+    const available = backgroundMode && segments[backgroundMode].some(v=>v[2]!=="Sem leitura");
+    $("backgroundNote").innerHTML = !backgroundMode ? "* Sem fundo. Escolha um indicador para ativar." :
+      !available ? "* Sem dados para este indicador no período. Fundo sem cor." :
+      "* " + legend + (btc ? " · Média do BTC de 200 dias e sua direção em 30 dias." :
+        " · Alternative.me · Tons fortes indicam extremos.") + " Clique de novo para desligar.";
+    $("backgroundLegend").textContent = btc ? "Fundo · Tendência BTC" : fng ? "Fundo · Medo e Ganância" : "Fundo desligado";
+  }
+  function toggleBackground(mode) {
+    backgroundMode = backgroundMode === mode ? null : mode;
+    syncBackground();
     paint();
-  };
+  }
   $("mode").onclick = () => {
     if (!data.length) return;
     const before = axis.getVisibleLogicalRange();
@@ -362,7 +399,7 @@
   $("expand").onclick = async () => {
     try {
       if (document.fullscreenElement) await document.exitFullscreen();
-      else await $("plot").parentElement.requestFullscreen();
+      else await $("plot").closest(".central").requestFullscreen();
     } catch {
       $("hint").textContent =
         "Tela cheia indisponível. Recolha os painéis laterais para ampliar.";
@@ -377,6 +414,7 @@
         panel.scrollIntoView({ block: "center" });
     };
   function pick(active) {
+    if (active) studio?.choose("move");
     first = null;
     paint();
     picking = active;
@@ -776,15 +814,6 @@
     painel.reset();
     defaults();
   };
-  $("symbols").innerHTML =
-    "AAVE BTC ETH SOL LINK UNI BNB XRP ADA AVAX DOGE DOT LTC NEAR SUI ARB OP TRX HYPE PEPE"
-      .split(" ")
-      .map((s) => '<option value="' + s + '"></option>')
-      .join("");
-  $("search").onsubmit = (e) => {
-    e.preventDefault();
-    load($("asset").value);
-  };
   buttons("quick", (b) => load(b.textContent));
   painel.iniciar([]);
   if (!$("assetStatus")) {
@@ -835,6 +864,7 @@
         ...v,
         btc: map.get(v.t) || "Sem leitura",
         fng: sentimentos.get(v.t / Ciclos.dia),
+        index: sentimentos.get(v.t / Ciclos.dia + 1),
       }));
     } catch (err) {
       if (token !== request) return;
@@ -868,10 +898,12 @@
   }
   function recortar(n, modo) {
     data = original.slice(0, n);
-    segments = [];
+    segments = {btc: [], fng: []};
     data.forEach((v, i) => {
-      if (!i || v.btc !== data[i - 1].btc) segments.push([i, i, v.btc]);
-      else segments.at(-1)[1] = i;
+      for (const [group, value] of [[segments.btc, v.btc], [segments.fng, sentiment(v.index)]]) {
+        if (group.at(-1)?.[2] !== value) group.push([i, i, value]);
+        else group.at(-1)[1] = i;
+      }
     });
     const v = data.at(-1),
       s = sym;

@@ -9,7 +9,7 @@ function EstudosAtlas({$,fmt,pct,load}){
   const tiles=items=>'<div class="tiles">'+items.map(([a,b])=>`<div><small>${a}</small><b>${b}</b></div>`).join('')+'</div>'
   const notice=t=>$('labMessage').textContent=t
   let base,btc,tab='',pending,key='taxa',asc=false,rows=[]
-  let plot,selected=[],cut=null,revealed=false
+  let studio,plot,selected=[],cut=null,revealed=false
   const store='atlas.ciclos.listas.v1'
   let lists=[{nome:'Favoritos',ids:[]}]
   function validList(l){
@@ -24,6 +24,8 @@ function EstudosAtlas({$,fmt,pct,load}){
   const save=()=>{try{localStorage.setItem(store,JSON.stringify(lists))}catch{notice('Não foi possível salvar. Exporte sua lista para mantê-la.')}}
   function setupGuide(){
     const topics=[
+      ['fundos','Fundos do Histórico','Tendência BTC começa ligada. Verde indica fechamento do Bitcoin acima da média de 200 dias com a média subindo em relação a 30 dias antes. Vermelho indica fechamento abaixo da média em queda. Cinza indica transição. Medo e Ganância usa o índice diário do mercado cripto da Alternative.me em UTC. Até 25 é medo extremo, de 26 a 45 medo, de 46 a 54 neutralidade, de 55 a 74 ganância e a partir de 75 ganância extrema. O gráfico exibe o índice da data. Os cálculos de semelhança usam o dia anterior para evitar antecipação. Dias sem leitura não recebem cor. Clique no fundo ativo para desligar. A faixa dourada e os filtros do estudo são independentes.'],
+      ['studio','Navegação e desenhos','Use a roda para ampliar, Shift e roda para deslocar ou arraste a seleção inferior. Desenhos recolhe a barra. Para o canal ou a extensão, arraste a base e clique no terceiro ponto. Esc volta à navegação. Ctrl+Z desfaz e Ctrl+Y refaz. As marcações ficam no navegador, separadas por ativo e escala. A régua usa pontos percentuais nas curvas de retorno e risco. Compra e venda simulam preços sem custos. O replay percorre só velas disponíveis no corte.'],
       ['intro','Por onde começar','Escolha o prazo e a meta no Ranking. Confira o número de janelas antes de ordenar pelo tempo médio. Marque dois ativos, abra Comparar e clique na sigla para investigar a faixa no Histórico.'],
       ['score','Score experimental','De 0 a 100 pontos, disponível com cinco janelas. Soma 35 × frequência, 25 × fração do prazo poupada em média nos acertos (zero sem acertos), 20 × parcela preservada na queda média, 10 × consistência × frequência e 10 × qualidade. Consistência é um menos a diferença absoluta das taxas nas duas metades cronológicas. Qualidade chega ao máximo em dez janelas, descontando sobreposição pelo fator mínimo entre 1 e 30 / (prazo + 1). O score não é uma probabilidade. Os filtros do mapa usam a meta principal.'],
       ['hist','Histórico e faixa','Um toque ocorre quando o intervalo da mínima à máxima cruza a faixa. A visita começa no primeiro fechamento dentro dela. Se o intervalo for 30, uma nova visita exige pelo menos 30 fechamentos seguidos fora. A entrada é o dia zero. O zoom altera apenas a leitura do trecho visível.'],
@@ -88,6 +90,15 @@ function EstudosAtlas({$,fmt,pct,load}){
     for(const id of ['coinA','coinB'])$(id).innerHTML=options
     $('coinA').value='PENDLE';$('coinB').value='UNI'
   }
+  AtivosCiclos($, load, async () => {
+    try {
+      await (pending ??= catalog())
+      return base.lista.filter(a=>a.par && base.series[a.par])
+    } catch (error) {
+      pending=null
+      throw error
+    }
+  })
   const grupos={
     DeFi:'AAVE UNI PENDLE CRV COMP MORPHO LDO JUP RAY GMX SNX SUSHI CAKE DYDX CVX YFI MKR SKY INJ ORCA COW KMNO',
     'Layer 1':'BTC ETH SOL BNB ADA AVAX NEAR DOT ATOM SUI APT LTC DOGE BCH TRX ICP ALGO XLM HBAR SEI TON FTM FIL XTZ ZEC DASH ETC',
@@ -166,7 +177,7 @@ function EstudosAtlas({$,fmt,pct,load}){
     $('comparePicked').disabled=selected.length!==2
   }
   function compare(o){
-    if(plot){plot.remove();plot=null}
+    if(plot){studio?.destroy();studio=null;plot.remove();plot=null}
     const symbols=[$('coinA').value,$('coinB').value],series=symbols.map(s=>base.series[s])
     if(symbols[0]===symbols[1]){target.textContent='Escolha dois ativos diferentes.';return}
     const comum=$('shared').value==='common',mode=$('chartType').value,proj=mode==='projection'
@@ -207,7 +218,7 @@ function EstudosAtlas({$,fmt,pct,load}){
       <small>A média e a mediana incluem apenas acertos. Amostras com menos de cinco janelas mostram só contagens.</small>`
     if(!path.some(p=>p.length)){$('pairStage').textContent='Amostras insuficientes para as curvas. Reduza o prazo ou ajuste os filtros.';return}
     const L=LightweightCharts
-    plot=L.createChart($('pairPlot'),{autoSize:true,layout:{background:{color:'transparent'},textColor:'#a3b2c9'},
+    plot=L.createChart($('pairPlot'),{layout:{background:{color:'transparent'},textColor:'#a3b2c9'},
       grid:{vertLines:{color:'#1b2535'},horzLines:{color:'#1b2535'}},timeScale:{minBarSpacing:.02},
       localization:{locale:'pt-BR',dateFormat:'dd/MM/yyyy',priceFormatter:x=>fmt(+x.toFixed(2))+unit}})
     const lines=path.map((data,i)=>{
@@ -221,6 +232,11 @@ function EstudosAtlas({$,fmt,pct,load}){
         return `<span style="color:${colors[i]}">${symbols[i]} ${x==null?'—':fmt(+x.toFixed(2))+unit}</span>`
       }).join(' · ')
     }
+    const firstDay=Math.min(...path.map(p=>p[0]?.time??Infinity))/86400
+    const count=Math.max(...path.map(p=>p.at(-1)?.time??0))/86400-firstDay+1
+    studio=EstudioCiclos.mount({host:$('pairPlot'),chart:plot,ref:()=>lines[path.findIndex(p=>p.length)],
+      key:['par',...symbols,mode,firstDay].join('.'),start:firstDay,n:count,unit:unit?'p.p.':'pontos',
+      data:path.map(p=>{const a=[];for(const v of p)a[v.time/86400-firstDay]=v.value;return a})})
     legend();plot.subscribeCrosshairMove(legend)
     $('pairFit').onclick=()=>plot.timeScale().fitContent()
     $('pairFit').click()
@@ -235,7 +251,7 @@ function EstudosAtlas({$,fmt,pct,load}){
     $('labSource').textContent='Top 500 por capitalização · CoinGecko '+base.coleta.slice(0,10)+' · Binance spot USDT · '+Object.keys(base.series).length+' séries. Frequências históricas não garantem resultados futuros.'
     $('samplingNote').textContent=(o.separar?'Janelas separadas, sem dias em comum.':'A cada 30 dias. Os períodos podem se sobrepor.')+(o.modo==='sim'?' Mesmo regime BTC e proximidade no retorno e na distância do topo.':'')
     if(!(o.m>=1.01&&o.m<=100)||!(o.h>=1&&o.h<=1825)){
-      if(plot){plot.remove();plot=null}
+      if(plot){studio?.destroy();studio=null;plot.remove();plot=null}
       target.textContent='Escolha um prazo válido e um multiplicador entre 1,01 e 100.';return
     }
     if(tab==='compare')compare(o)
@@ -349,7 +365,7 @@ function EstudosAtlas({$,fmt,pct,load}){
     $('pairFilters').hidden=tab!=='compare'
     $('labTitle').textContent=tab==='compare'?'Comparar ativos':'Ranking histórico'
     for(const el of $('views').children)el.setAttribute('aria-pressed',el===b)
-    if(plot){plot.remove();plot=null}
+    if(plot){studio?.destroy();studio=null;plot.remove();plot=null}
     if(!tab||tab==='guide')return
     notice('')
     if(!base){
